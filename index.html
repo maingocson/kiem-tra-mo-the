@@ -638,7 +638,10 @@ tr.cp-row{cursor:pointer} tr.cp-row td:not(:first-child){white-space:nowrap} tr.
 .hm-st.w b{color:var(--warn)}.hm-st.a b{color:var(--accent)}
 .hm-split{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px;color:var(--muted);font-style:normal}
 .hm-split i{font-style:normal;white-space:nowrap}.hm-split em{font-style:normal;font-weight:700;color:var(--ink)}
-.hm-split-top{font-size:14px;gap:4px 16px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.hm-split i[data-hmf]{padding:2px 0;cursor:pointer}
+.hm-f{padding:10px 16px 4px}
+.me-tag{display:inline-block;font-size:11px;font-weight:700;line-height:1;padding:3px 6px;border-radius:999px;background:var(--link-soft);color:var(--link);vertical-align:1px}
+.td.mine{box-shadow:inset 3px 0 0 var(--link)}
 .hm-g .cp-todo-h{margin-bottom:2px}
 .hm-empty{text-align:center;padding:22px 14px;display:flex;flex-direction:column;gap:10px;align-items:center}
 .hm-empty b{font-size:17px}
@@ -4300,20 +4303,26 @@ function renderHome(){custFlush();const{G,all,cash}=homeItems(),now=new Date(),p
   $("#hmMe").innerHTML=hmMeHtml();
   const nTodo=G.due.length+G.cond.length+G.plan.length+G.check.length,allT=[...G.due,...G.cond,...G.plan,...G.check],
     nMe=allT.filter(a=>a.id==="me").length,nCu=nTodo-nMe,nCuP=new Set(allT.filter(a=>a.id!=="me").map(a=>a.id)).size;
-  $("#hmStats").innerHTML=`<button type="button" class="hm-st${nTodo?" w":""}" data-hm="todo"><span>Việc cần làm</span><b>${nTodo}</b><small class="hm-split"><i>Của tôi <em>${nMe}</em></i><i>Khách <em>${nCu}</em>${nCuP?` (${nCuP} khách)`:""}</i></small></button>
+  $("#hmStats").innerHTML=`<button type="button" class="hm-st${nTodo?" w":""}" data-hm="todo"><span>Việc cần làm</span><b>${nTodo}</b><small class="hm-split"><i data-hmf="me">Của tôi <em>${nMe}</em></i><i data-hmf="cu">Khách <em>${nCu}</em>${nCuP?` (${nCuP} khách)`:""}</i></small></button>
     <button type="button" class="hm-st${G.due.length?" w":""}" data-hm="due"><span>Thanh toán sắp/quá hạn</span><b>${G.due.length}</b></button>
     <button type="button" class="hm-st a" data-hm="custs"><span>Khách hàng</span><b>${all.length}</b></button>
     <button type="button" class="hm-st a" data-hm="custs"><span>Dự kiến hoàn (kế hoạch đang chạy)</span><b>${cash?cbMoney(cash):"–"}</b></button>`;
-  const row=a=>`<div class="td" data-open="${esc(a.id)}" data-go="${a.go}"><span class="ic">${TD_IC[a.ic]}</span><span class="t"><b>${esc(a.nm)}</b> · ${a.t}<br><span class="note">${a.s}</span></span></div>`;
+  const fl=L=>hmF==="me"?L.filter(a=>a.id==="me"):hmF==="cu"?L.filter(a=>a.id!=="me"):L,nF=hmF==="me"?nMe:hmF==="cu"?nCu:nTodo;
+  const row=a=>`<div class="td${a.id==="me"?" mine":""}" data-open="${esc(a.id)}" data-go="${a.go}"><span class="ic">${TD_IC[a.ic]}</span><span class="t">${a.id==="me"?'<span class="me-tag">Tôi</span> ':""}<b>${esc(a.nm)}</b> · ${a.t}<br><span class="note">${a.s}</span></span></div>`;
   const grp=(id,title,L)=>L.length?`<div class="today hm-g" id="hm-${id}"><div class="cp-todo-h"><span class="cbk" style="margin:0">${title}</span><span>${L.length}</span></div>${L.slice(0,6).map(row).join("")}${L.length>6?`<details class="grp"><summary>Xem thêm ${L.length-6}</summary>${L.slice(6).map(row).join("")}</details>`:""}</div>`:"";
   const tn=$("#hmTodoN");tn.hidden=!nTodo;tn.textContent=nTodo;tn.classList.toggle("w",G.due.length+G.cond.length>0);hmTabSet(hmTab);
-  $("#hmTodo").innerHTML=nTodo?`<div class="hm-split hm-split-top"><i>Của tôi <em>${nMe}</em> việc</i><i>Của khách <em>${nCu}</em> việc${nCuP?` · ${nCuP} khách`:""}</i></div>`+grp("due","Thanh toán sao kê",G.due)+grp("cond","Sắp hết kỳ tính hoàn, chưa đủ điều kiện",G.cond)+grp("plan","Kế hoạch chi tiêu",G.plan)+grp("check","Kiểm tra mở thẻ",G.check)
+  const pills=`<div class="cs-filter hm-f" role="group" aria-label="Lọc việc">${[["all","Tất cả",nTodo],["me","Của tôi",nMe],["cu","Của khách",nCu]].map(([k,t,n])=>`<button type="button" data-hmf="${k}" aria-pressed="${hmF===k}">${t} ${n}</button>`).join("")}</div>`;
+  $("#hmTodo").innerHTML=nTodo?pills+(nF?grp("due","Thanh toán sao kê",fl(G.due))+grp("cond","Sắp hết kỳ tính hoàn, chưa đủ điều kiện",fl(G.cond))+grp("plan","Kế hoạch chi tiêu",fl(G.plan))+grp("check","Kiểm tra mở thẻ",fl(G.check))
+      :`<div class="today hm-empty"><b>${hmF==="me"?"Bạn không còn việc nào":"Khách không còn việc nào"}</b><span class="note">${hmF==="me"?`Khách còn ${nCu} việc.`:`Bạn còn ${nMe} việc.`}</span></div>`)
     :`<div class="today hm-empty"><b>Không có việc cần làm</b><span class="note">Hạn thanh toán, kỳ tính hoàn sắp hết, kế hoạch chưa xong và khách chưa kiểm tra sẽ hiện ở đây.</span><button class="btn2 acc" type="button" data-hm="custs">Mở danh sách khách</button></div>`}
+/* lọc việc cần làm: Tất cả / Của tôi / Của khách (nhớ trên máy) */
+let hmF=(()=>{try{return localStorage.getItem("kmt.hmF")||"all"}catch(e){return"all"}})();
 /* trang chủ 2 tab như X: Tổng quan | Việc cần làm */
 let hmTab=(()=>{try{return sessionStorage.getItem("kmt.hmTab")||"sum"}catch(e){return"sum"}})();
 function hmTabSet(t){hmTab=t==="todo"?"todo":"sum";try{sessionStorage.setItem("kmt.hmTab",hmTab)}catch(e){}
   $("#hmSum").hidden=hmTab!=="sum";$("#hmTodo").hidden=hmTab!=="todo";document.querySelectorAll("#hmTabs [data-hmtab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.hmtab===hmTab)))}
 $("#v-home").addEventListener("click",e=>{if(e.target.closest("summary"))return;const tb=e.target.closest("[data-hmtab]");if(tb){hmTabSet(tb.dataset.hmtab);return}
+  const hf=e.target.closest("[data-hmf]");if(hf){hmF=hf.dataset.hmf;try{localStorage.setItem("kmt.hmF",hmF)}catch(x){}hmTab="todo";renderHome();window.scrollTo(0,0);return}
   const s=e.target.closest("[data-hm]");
   if(s){const k=s.dataset.hm;if(k==="me"){meGoPlan(true);return}if(k==="custs")showTab("custs");else{let el;if(k!=="due"&&meT0())el=$("#hmMe");else{hmTabSet("todo");el=k==="due"?$("#hm-due"):$("#hmTodo .today")}if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),30)}return}
   const o=e.target.closest("[data-open]");if(o)openCust(o.dataset.open,o.dataset.go)});
