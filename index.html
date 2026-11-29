@@ -403,6 +403,11 @@ details.cp-sec:not([open]){gap:0}
 button.av{cursor:pointer}
 /* Trang Tôi: vùng Kiểm tra & Kế hoạch */
 .me-act{background:var(--accent-soft);border-radius:var(--r);padding:14px 12px 12px;display:flex;flex-direction:column;gap:8px}
+.pf-kick{display:flex;gap:10px;align-items:flex-start;margin:14px 2px -4px;padding-top:12px;border-top:1px solid var(--line)}
+.pf-kick .n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:var(--link-soft);color:var(--link)}
+.pf-kick b{display:block;font-size:16px;font-weight:800}.pf-kick small{display:block;font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:1px}
+.pf-hint{margin:0;font-size:12.5px}
+.mhead:has(+ .stack > p.note:only-child){display:none}
 .me-act h2{margin:0 4px 4px;color:var(--accent)}
 .ma-item{display:flex;align-items:center;gap:12px;width:100%;font:inherit;color:var(--ink);background:var(--surface);border:0;border-radius:12px;padding:12px;text-align:left;cursor:pointer}
 .ma-item:active{opacity:.75}
@@ -991,6 +996,7 @@ input.need{border-color:var(--warn)!important;background:var(--warn-soft)!import
         <label class="f" id="cuNoteL" for="cuNote">Ghi chú<textarea id="cuNote" rows="2" placeholder="VD nhu cầu, lịch hẹn, thẻ khách quan tâm…"></textarea></label>
       </div>
     </section>
+    <div class="pf-kick"><span class="n">1</span><span><b>Tra cứu mở thẻ mới</b><small>Chỉ cần việc làm, CIC và các thẻ tín dụng đang có – nhập nhanh, không cần chọn dòng thẻ</small></span></div>
     <section>
       <h2>Việc làm &amp; tín dụng</h2>
       <div class="panel stack">
@@ -1007,10 +1013,14 @@ input.need{border-color:var(--warn)!important;background:var(--warn-soft)!import
         <div class="mhead"><span>Ngân hàng</span><span>Số thẻ</span><span>HM (tr)</span><span>Đã dùng (tr)</span><span></span></div>
         <div class="stack" id="cuCards"></div>
         <button class="add" id="cuAddCard" type="button"><b>+</b> Thêm ngân hàng</button>
+        <p class="note pf-hint">Mỗi ngân hàng một dòng: <b>Số thẻ</b> đang có ở ngân hàng đó · <b>HM</b> tổng hạn mức · <b>Đã dùng</b> dư nợ hiện tại (đơn vị triệu). Ví dụ: VPBank · 2 · 80 · 15. App dùng để xem còn mở thêm được thẻ ở ngân hàng nào.</p>
+        <button class="ma-item" id="cuCheck2" type="button"><span class="ma-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></svg></span><span class="ma-t"><b>Kiểm tra mở thẻ mới cho khách</b><small>Ngân hàng nào còn có thể mở thẻ</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
       </div>
     </section>
+    <div class="pf-kick"><span class="n">2</span><span><b>Quản lý hoàn tiền chi tiêu</b><small>Khi nào khách cần theo dõi hoàn tiền, lên kế hoạch chi tiêu thì mới nhập phần này</small></span></div>
     <section class="me-act">
       <h2>Thẻ hoàn tiền đang có</h2>
+      <p class="note" style="margin:0 4px 2px">Khác với thẻ tín dụng ở phần 1: ở đây chọn đúng dòng thẻ trong danh mục (VD VPBank StepUp) để app tính tiền hoàn. Chưa cần thì bỏ trống.</p>
       <div class="ma-box">
         <input id="cuCbQ" class="cp-q" type="text" placeholder="Lọc thẻ đang có: tên thẻ, ngân hàng" aria-label="Lọc thẻ hoàn tiền đang có" hidden style="width:100%;margin-bottom:8px">
         <div class="stack cp-owns" id="cuCbCards"></div>
@@ -1276,6 +1286,7 @@ input.need{border-color:var(--warn)!important;background:var(--warn-soft)!import
         <label class="f" for="mePhone">Số điện thoại<input id="mePhone" type="tel" inputmode="tel" placeholder="Không bắt buộc" autocomplete="tel"></label>
       </div>
     </section>
+    <div class="pf-kick"><span class="n">1</span><span><b>Tra cứu mở thẻ mới</b><small>Chỉ cần việc làm, CIC và các thẻ tín dụng đang có – nhập nhanh, không cần chọn dòng thẻ</small></span></div>
     <section>
       <h2>Việc làm &amp; tín dụng</h2>
       <div class="panel stack">
@@ -1292,12 +1303,14 @@ input.need{border-color:var(--warn)!important;background:var(--warn-soft)!import
         <div class="mhead"><span>Ngân hàng</span><span>Số thẻ</span><span>HM (tr)</span><span>Đã dùng (tr)</span><span></span></div>
         <div class="stack" id="meCards"></div>
         <button class="add" id="meAddCard" type="button"><b>+</b> Thêm ngân hàng</button>
+        <p class="note pf-hint">Mỗi ngân hàng một dòng: <b>Số thẻ</b> đang có ở ngân hàng đó · <b>HM</b> tổng hạn mức · <b>Đã dùng</b> dư nợ hiện tại (đơn vị triệu). Ví dụ: VPBank · 2 · 80 · 15. App dùng để xem còn mở thêm được thẻ ở ngân hàng nào.</p>
         <button class="ma-item" id="meCheck" type="button"><span class="ma-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></svg></span><span class="ma-t"><b>Kiểm tra mở thẻ mới cho tôi</b><small>Ngân hàng nào còn có thể mở thẻ</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
       </div>
     </section>
+    <div class="pf-kick"><span class="n">2</span><span><b>Quản lý hoàn tiền chi tiêu</b><small>Khi nào bạn cần theo dõi hoàn tiền, lên kế hoạch chi tiêu thì mới nhập phần này</small></span></div>
     <section class="me-act">
-      <h2>Quản lý hoàn tiền chi tiêu</h2>
-      <p class="note" style="margin:0 4px 2px">Nhập các thẻ hoàn tiền bạn đang có, chọn đúng dòng thẻ trong danh mục để theo dõi và lên kế hoạch chi tiêu.</p>
+      <h2>Thẻ hoàn tiền đang có</h2>
+      <p class="note" style="margin:0 4px 2px">Khác với thẻ tín dụng ở phần 1: ở đây chọn đúng dòng thẻ trong danh mục (VD VPBank StepUp) để app tính tiền hoàn và lên kế hoạch. Chưa cần thì bỏ trống.</p>
       <div class="ma-box">
         <input id="meCbQ" class="cp-q" type="text" placeholder="Lọc thẻ đang có: tên thẻ, ngân hàng" aria-label="Lọc thẻ hoàn tiền đang có" hidden style="width:100%;margin-bottom:8px">
         <div class="stack cp-owns" id="meCbCards"></div>
@@ -3429,7 +3442,7 @@ $("#bkYes").addEventListener("click",()=>{if(!bkCand)return;const{ks,data}=bkCan
 try{if(sessionStorage.getItem("kmt.restored")){sessionStorage.removeItem("kmt.restored");setTimeout(()=>toast("Đã phục hồi dữ liệu từ file sao lưu"),300)}}catch(e){}
 /* trang Tôi */
 function meRows(){
-  $("#meCards").innerHTML=me.rows.length?me.rows.map((r,i)=>`<div class="mrow" data-i="${i}"><input data-mf="bank" type="text" list="bankList" placeholder="Ngân hàng" value="${esc(r.bank)}" aria-label="Ngân hàng"><input data-mf="cards" class="num" type="number" inputmode="numeric" min="0" value="${esc(r.cards)}" aria-label="Số thẻ"><input data-mf="limit" class="num" type="text" inputmode="decimal" value="${esc(r.limit)}" aria-label="Hạn mức triệu"><input data-mf="used" class="num" type="text" inputmode="decimal" value="${esc(r.used)}" aria-label="Đã dùng triệu"><button class="icon-btn" type="button" data-mdel="${i}" aria-label="Xoá dòng">×</button></div>`).join(""):`<p class="note" style="margin:0">Chưa có thẻ nào.</p>`;
+  $("#meCards").innerHTML=me.rows.length?me.rows.map((r,i)=>`<div class="mrow" data-i="${i}"><input data-mf="bank" type="text" list="bankList" placeholder="Ngân hàng" value="${esc(r.bank)}" aria-label="Ngân hàng"><input data-mf="cards" class="num" type="number" inputmode="numeric" min="0" value="${esc(r.cards)}" placeholder="1" aria-label="Số thẻ"><input data-mf="limit" class="num" type="text" inputmode="decimal" value="${esc(r.limit)}" placeholder="VD 50" aria-label="Hạn mức triệu"><input data-mf="used" class="num" type="text" inputmode="decimal" value="${esc(r.used)}" placeholder="VD 10" aria-label="Đã dùng triệu"><button class="icon-btn" type="button" data-mdel="${i}" aria-label="Xoá dòng">×</button></div>`).join(""):`<p class="note" style="margin:0">Chưa có thẻ nào – bấm <b>+ Thêm ngân hàng</b>, mỗi ngân hàng một dòng. Không có thẻ tín dụng thì để trống.</p>`;
   const st=stats(me);$("#meCardSum").textContent=st.cards?`${fmt(st.cards)} thẻ · ${fmt(st.limit)} tr · dùng ${Math.round(st.util)}%`:"";
 }
 function renderMe(){
@@ -4458,7 +4471,7 @@ function renderCustPage(){const c=cust,isMe=!!c.isMe,st=CS_ST[custSt(c)];
 function cuSubHtml(){const c=cust;if(c.isMe)return"Hồ sơ của bạn – cũng sửa được ở tab Tôi";const st=CS_ST[custSt(c)];return`${c.phone?esc(c.phone)+" · ":""}<span class="chip ${st[1]}">${st[0]}</span>`}
 function cuHead(){$("#cuName").textContent=custTitle();$("#cuSub").innerHTML=cuSubHtml();$("#cuAv").innerHTML=avHtml(cust.isMe?me:cust);$("#tbTitle").textContent=custTitle();renderCrumbs()}
 function cuRows(){const c=cust;c.rows=c.rows||[];
-  $("#cuCards").innerHTML=c.rows.length?c.rows.map((r,i)=>`<div class="mrow" data-i="${i}"><input data-mf="bank" type="text" list="bankList" placeholder="Ngân hàng" value="${esc(r.bank)}" aria-label="Ngân hàng"><input data-mf="cards" class="num" type="number" inputmode="numeric" min="0" value="${esc(r.cards)}" aria-label="Số thẻ"><input data-mf="limit" class="num" type="text" inputmode="decimal" value="${esc(r.limit)}" aria-label="Hạn mức triệu"><input data-mf="used" class="num" type="text" inputmode="decimal" value="${esc(r.used)}" aria-label="Đã dùng triệu"><button class="icon-btn" type="button" data-mdel="${i}" aria-label="Xoá dòng">×</button></div>`).join(""):`<p class="note" style="margin:0">Chưa có thẻ nào.</p>`;
+  $("#cuCards").innerHTML=c.rows.length?c.rows.map((r,i)=>`<div class="mrow" data-i="${i}"><input data-mf="bank" type="text" list="bankList" placeholder="Ngân hàng" value="${esc(r.bank)}" aria-label="Ngân hàng"><input data-mf="cards" class="num" type="number" inputmode="numeric" min="0" value="${esc(r.cards)}" placeholder="1" aria-label="Số thẻ"><input data-mf="limit" class="num" type="text" inputmode="decimal" value="${esc(r.limit)}" placeholder="VD 50" aria-label="Hạn mức triệu"><input data-mf="used" class="num" type="text" inputmode="decimal" value="${esc(r.used)}" placeholder="VD 10" aria-label="Đã dùng triệu"><button class="icon-btn" type="button" data-mdel="${i}" aria-label="Xoá dòng">×</button></div>`).join(""):`<p class="note" style="margin:0">Chưa có thẻ nào – bấm <b>+ Thêm ngân hàng</b>, mỗi ngân hàng một dòng. Không có thẻ tín dụng thì để trống.</p>`;
   cuCardSum()}
 function cuCardSum(){const st=stats(cust);$("#cuCardSum").textContent=st.cards?`${fmt(st.cards)} thẻ · ${fmt(st.limit)} tr · dùng ${Math.round(st.util)}%`:""}
 function cuCbRender(){const q=$("#cuCbQ");q.hidden=cbOf(cust).cards.length<=6;$("#cuCbCards").innerHTML=cpCardsHtml(cust,"Chưa có thẻ hoàn tiền nào. Gõ tên thẻ hoặc ngân hàng bên dưới để thêm.",q.value);cpFillSel("#cuCbFind","#cuCbCard",cust)}
@@ -4491,6 +4504,7 @@ $("#cuDel").addEventListener("click",e=>{const b=e.currentTarget;if(cust.isMe)re
   if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Bấm lần nữa để xoá hẳn khách này";setTimeout(()=>{b.dataset.sure="";b.textContent="Xoá khách này"},3000);return}
   b.dataset.sure="";b.textContent="Xoá khách này";clearTimeout(recT);recT=null;const id=cust.id,nm=custTitle();
   setCustList(custList().filter(x=>x.id!==id));cust=me;cicFiles={};xState=null;$("#results").hidden=true;saveCust();showTab("custs");toast(`Đã xoá khách ${nm}`)});
+$("#cuCheck2").addEventListener("click",()=>$("#cuCheck").click());
 $("#cuCheck").addEventListener("click",()=>{showTab("check");if(custHasCredit(cust))runCheck(false);else $("#results").hidden=true});
 $("#cuPlan").addEventListener("click",()=>{showTab("plan");if(!cbOk)toast("Nhập mật khẩu Hoàn tiền để xem kế hoạch")});
 let cpFindWant=null;
