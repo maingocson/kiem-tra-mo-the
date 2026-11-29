@@ -68,7 +68,7 @@ section{display:flex;flex-direction:column;gap:10px}
 .crow-top input{flex:1;min-width:0;font-weight:600}
 .grid3{display:grid;grid-template-columns:.7fr 1fr 1fr;gap:8px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:500;min-width:0}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);font-weight:500;min-width:0}
 input[type=text],input[type=number],input[type=tel],input[type=url],input[type=password],textarea,input:not([type]){
   font:inherit;font-size:16px;color:var(--ink);background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:9px 10px;width:100%;min-width:0;outline:none}
 textarea{min-height:64px;resize:vertical}
@@ -403,9 +403,13 @@ details.cp-sec:not([open]){gap:0}
 button.av{cursor:pointer}
 /* Trang Tôi: vùng Kiểm tra & Kế hoạch */
 .me-act{background:var(--accent-soft);border-radius:var(--r);padding:14px 12px 12px;display:flex;flex-direction:column;gap:8px}
-.pf-kick{display:flex;gap:10px;align-items:flex-start;margin:14px 2px -4px;padding-top:12px;border-top:1px solid var(--line)}
-.pf-kick .n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:var(--link-soft);color:var(--link)}
-.pf-kick b{display:block;font-size:16px;font-weight:800}.pf-kick small{display:block;font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:1px}
+.pf-kick{display:flex;gap:10px;align-items:flex-start;margin:22px 2px -2px;padding-top:16px;border-top:6px solid var(--sunk);scroll-margin-top:64px}
+.pf-kick .n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;background:var(--link);color:#fff;margin-top:1px}
+.pf-kick b{display:block;font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+#v-me h2,#v-cust h2{font-size:16px;font-weight:700;margin:0 4px 6px}#v-me .sec-head h2,#v-cust .sec-head h2{margin-bottom:0}
+.pf-jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:-4px 0 2px}.pf-jump::-webkit-scrollbar{display:none}
+.pf-jump em{font-style:normal;color:var(--muted);font-weight:600}.pf-jump em.w{color:var(--warn)}
+.pf-jump button{flex:none;font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line2);border-radius:99px;padding:6px 12px;cursor:pointer}.pf-kick small{display:block;font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:1px}
 .pf-hint{margin:0;font-size:12.5px}
 .mhead:has(+ .stack > p.note:only-child){display:none}
 .me-act h2{margin:0 4px 4px;color:var(--accent)}
@@ -982,9 +986,7 @@ input.need{border-color:var(--warn)!important;background:var(--warn-soft)!import
       <input type="file" id="cuAvFile" accept="image/*" hidden>
       <b id="cuName"></b><small id="cuSub" class="note"></small>
     </section>
-    <button class="cu-fn" type="button" id="cuCheck"><span class="ma-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></svg></span><span class="t"><b>Kiểm tra mở thẻ</b><small id="cuCheckS"></small></span><span class="go">›</span></button>
-    <button class="cu-fn" type="button" id="cuPlan"><span class="ma-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.5-.9-1.5-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2.1 0 2.9 5.8 1.5 5.8 4.3 0 1.3-1.2 2.1-3 2.1-1.4 0-2.5-.6-3-1.6M12 6.2v1.6M12 16.3v1.5"/></svg></span><span class="t"><b>Kế hoạch chi tiêu hoàn tiền</b><small id="cuPlanS"></small></span><span class="go">›</span></button>
-    <div id="cuLink"></div>
+    <div class="pf-jump" role="navigation" aria-label="Đi tới phần"><button type="button" data-pfj="1">① Tra cứu mở thẻ<em id="cuJ1"></em></button><button type="button" data-pfj="2">② Hoàn tiền<em id="cuJ2"></em></button></div>
     <section>
       <h2>Thông tin</h2>
       <div class="panel stack">
@@ -1014,10 +1016,11 @@ input.need{border-color:var(--warn)!important;background:var(--warn-soft)!import
         <div class="stack" id="cuCards"></div>
         <button class="add" id="cuAddCard" type="button"><b>+</b> Thêm ngân hàng</button>
         <p class="note pf-hint">Mỗi ngân hàng một dòng: <b>Số thẻ</b> đang có ở ngân hàng đó · <b>HM</b> tổng hạn mức · <b>Đã dùng</b> dư nợ hiện tại (đơn vị triệu). Ví dụ: VPBank · 2 · 80 · 15. App dùng để xem còn mở thêm được thẻ ở ngân hàng nào.</p>
-        <button class="ma-item" id="cuCheck2" type="button"><span class="ma-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></svg></span><span class="ma-t"><b>Kiểm tra mở thẻ mới cho khách</b><small>Ngân hàng nào còn có thể mở thẻ</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
       </div>
     </section>
+    <button class="cu-fn" type="button" id="cuCheck"><span class="ma-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></svg></span><span class="t"><b>Kiểm tra mở thẻ</b><small id="cuCheckS"></small></span><span class="go">›</span></button>
     <div class="pf-kick"><span class="n">2</span><span><b>Quản lý hoàn tiền chi tiêu</b><small>Khi nào khách cần theo dõi hoàn tiền, lên kế hoạch chi tiêu thì mới nhập phần này</small></span></div>
+    <div id="cuLink"></div>
     <section class="me-act">
       <h2>Thẻ hoàn tiền đang có</h2>
       <p class="note" style="margin:0 4px 2px">Khác với thẻ tín dụng ở phần 1: ở đây chọn đúng dòng thẻ trong danh mục (VD VPBank StepUp) để app tính tiền hoàn. Chưa cần thì bỏ trống.</p>
@@ -1030,6 +1033,7 @@ input.need{border-color:var(--warn)!important;background:var(--warn-soft)!import
           <button class="btn2 acc wide" id="cuCbAdd" type="button">Thêm thẻ hoàn tiền</button>
         </div>
       </div>
+      <button class="cu-fn" type="button" id="cuPlan"><span class="ma-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.5-.9-1.5-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2.1 0 2.9 5.8 1.5 5.8 4.3 0 1.3-1.2 2.1-3 2.1-1.4 0-2.5-.6-3-1.6M12 6.2v1.6M12 16.3v1.5"/></svg></span><span class="t"><b>Kế hoạch chi tiêu hoàn tiền</b><small id="cuPlanS"></small></span><span class="go">›</span></button>
     </section>
     <p class="note" id="cuSaved" style="margin:0;text-align:center"></p>
     <button class="btn2 danger" type="button" id="cuDel" style="align-self:center;margin-top:4px">Xoá khách này</button>
@@ -1279,6 +1283,7 @@ input.need{border-color:var(--warn)!important;background:var(--warn-soft)!import
       <input type="file" id="meAvFile" accept="image/*" hidden>
       <b id="meTitle"></b>
     </section>
+    <div class="pf-jump" role="navigation" aria-label="Đi tới phần"><button type="button" data-pfj="1">① Tra cứu mở thẻ</button><button type="button" data-pfj="2">② Hoàn tiền</button><button type="button" data-pfj="3">③ Cài đặt</button></div>
     <section>
       <h2>Thông tin</h2>
       <div class="panel stack">
@@ -1324,6 +1329,7 @@ input.need{border-color:var(--warn)!important;background:var(--warn-soft)!import
       <button class="primary" id="meMakePlan" type="button">Lập kế hoạch chi tiêu</button>
       <button class="ma-item" id="meToCb" type="button"><span class="ma-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.5-.9-1.5-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2.1 0 2.9 5.8 1.5 5.8 4.3 0 1.3-1.2 2.1-3 2.1-1.4 0-2.5-.6-3-1.6M12 6.2v1.6M12 16.3v1.5"/></svg></span><span class="ma-t"><b>Danh sách kế hoạch chi tiêu</b><small>Mọi kế hoạch của bạn: đang hoạt động, sắp tới, nháp, đã kết thúc</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
     </section>
+    <div class="pf-kick"><span class="n">3</span><span><b>Cài đặt app</b><small>Giao diện sáng/tối, phông chữ, mục hiện trong kế hoạch – chỉ áp dụng trên máy này</small></span></div>
     <section>
       <h2>Hiển thị</h2>
       <div class="panel stack">
@@ -4364,6 +4370,12 @@ function smpDel(b){const n=custList().filter(x=>x.cust&&x.cust.sample).length;if
   custFlush();if(cust.sample){cust=me;save(K_CUST,{isMe:true})}setCustList(custList().filter(x=>!(x.cust&&x.cust.sample)));renderCustList();smpRefresh();toast(`Đã xoá ${n} khách mẫu`)}
 $("#smpMake").addEventListener("click",smpMake);$("#smpDel").addEventListener("click",e=>smpDel(e.currentTarget));
 $("#smpBox").addEventListener("toggle",smpRefresh);
+/* hồ sơ / trang khách: nút nhảy tới phần ① ② ③; ở trang khách nút kèm số tóm tắt lấy từ ô kết quả */
+function cuJSync(){const c=($("#cuCheckS")||{}).textContent||"",p=($("#cuPlanS")||{}).textContent||"",m=c.match(/Mở được (\d+) ngân hàng/),v=p.match(/Việc cần làm: (\d+)\/(\d+)/),r=v?+v[2]-+v[1]:0,h=p.match(/dự kiến hoàn ([^·\n]+)/);
+  const j1=$("#cuJ1"),j2=$("#cuJ2");j1.textContent=m?` · ${m[1]} NH`:/Chưa kiểm tra|Chưa nhập/.test(c)&&!m?" · chưa kiểm tra":"";j1.className="";
+  j2.textContent=r?` · ${r} việc`:h?` · ${h[1].trim()}`:"";j2.className=r?"w":""}
+["#cuCheckS","#cuPlanS"].forEach(q=>{const el=$(q);if(el)new MutationObserver(cuJSync).observe(el,{childList:true,subtree:true,characterData:true})});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pfj]");if(!b)return;const k=b.closest(".view").querySelectorAll(".pf-kick")[+b.dataset.pfj-1];if(k)k.scrollIntoView({behavior:"smooth",block:"start"})});
 const custRecs=()=>custList().slice().sort((a,b)=>String(b.at).localeCompare(String(a.at)));
 /* kết quả kiểm tra tính lại theo điều kiện mới nhất, nhớ tạm theo lần sửa của khách */
 function csSum(x){const k=x.id+"|"+x.at;let v=csSm.get(k);if(!v){try{v=summaryOf(x.cust)}catch(e){v=x.summary||{ok:[],warn:[]}}csSm.set(k,v)}return v}
@@ -4504,7 +4516,6 @@ $("#cuDel").addEventListener("click",e=>{const b=e.currentTarget;if(cust.isMe)re
   if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Bấm lần nữa để xoá hẳn khách này";setTimeout(()=>{b.dataset.sure="";b.textContent="Xoá khách này"},3000);return}
   b.dataset.sure="";b.textContent="Xoá khách này";clearTimeout(recT);recT=null;const id=cust.id,nm=custTitle();
   setCustList(custList().filter(x=>x.id!==id));cust=me;cicFiles={};xState=null;$("#results").hidden=true;saveCust();showTab("custs");toast(`Đã xoá khách ${nm}`)});
-$("#cuCheck2").addEventListener("click",()=>$("#cuCheck").click());
 $("#cuCheck").addEventListener("click",()=>{showTab("check");if(custHasCredit(cust))runCheck(false);else $("#results").hidden=true});
 $("#cuPlan").addEventListener("click",()=>{showTab("plan");if(!cbOk)toast("Nhập mật khẩu Hoàn tiền để xem kế hoạch")});
 let cpFindWant=null;
