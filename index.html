@@ -784,6 +784,12 @@ details.xrow[open]>summary .xr-cv{transform:rotate(90deg)}
 .dm-lt-h{display:flex;justify-content:space-between;align-items:center}
 .dm-add select{flex:1;min-width:0;font:inherit;font-size:15px;padding:9px;border:1px solid var(--line2);border-radius:12px;background:var(--surface);color:var(--ink)}
 details.mccd{display:inline}details.mccd>summary{display:inline;cursor:pointer;color:var(--link);list-style:none}details.mccd>summary::-webkit-details-marker{display:none}details.mccd[open]>span{display:block;margin-top:2px}
+.nf-cp{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.nf-cp select{font:inherit;font-size:15px;padding:10px;border:1px solid var(--line2);border-radius:12px;background:var(--surface);color:var(--ink);width:100%}
+.nf-pv{font-size:13.5px;line-height:1.45;background:var(--sunk);border-radius:12px;padding:10px 12px}
+.rv-b{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--warn-soft);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.4}.rv-b .btn2{flex:none;padding:8px 12px;font-size:13px}
+.rv-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--warn);margin-left:7px;vertical-align:middle}
+input.need{border-color:var(--warn)!important;background:var(--warn-soft)!important}
 /* nút ghi chi tiêu: nút tròn "+" xanh dương như nút đăng bài của X */
 .cp-fab{width:56px;height:56px;padding:0;justify-content:center;border-radius:50%;background:var(--link);color:#fff;font-size:0;gap:0;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .cp-fab svg{width:26px;height:26px}
@@ -1185,6 +1191,9 @@ details.mccd{display:inline}details.mccd>summary{display:inline;cursor:pointer;c
         <details class="grp" id="cfgNewBox"><summary>+ Thêm thẻ mới vào danh mục</summary>
           <div class="cfg-g" style="margin-top:8px"><label class="note cp-lab">Ngân hàng<select id="cfgNewBank"></select></label><label class="note cp-lab">Dòng thẻ (tên thẻ)<input id="cfgNewName" type="text" placeholder="VD Visa Cashback Platinum"></label>
             <label class="note cp-lab">Tổ chức thẻ<select id="cfgNewNet"></select></label><label class="note cp-lab">Mã thẻ (app tự tạo)<input id="cfgNewId" type="text" autocapitalize="off" placeholder="tự tạo"></label></div><p class="note" id="cfgNewMsg" style="margin:6px 0 0"></p>
+          <div class="nf-cp"><label class="note cp-lab">Sao chép từ thẻ có sẵn <span class="fx-h">(không bắt buộc – nhanh và ít sót khi thẻ mới giống thẻ cũ)</span><select id="cfgNewFrom"></select></label>
+          <div class="seg th2" id="cfgNewMode" role="group" aria-label="Cách sao chép" hidden><button type="button" data-nm="all" aria-pressed="true">Chép cả số liệu</button><button type="button" data-nm="frame" aria-pressed="false">Chỉ chép khung</button></div>
+          <div class="nf-pv" id="cfgNewPv" hidden></div></div>
           <button class="btn2 acc" id="cfgNewAdd" type="button" style="margin-top:8px">Thêm thẻ</button></details>
         <div class="cb-tools">
           <input id="cfgQ" type="text" enterkeyhint="search" placeholder="Tìm thẻ, nhóm chi tiêu hoặc mã MCC (vd 5411)" aria-label="Tìm thẻ trong danh mục" autocomplete="off">
@@ -3585,7 +3594,7 @@ const cfgD=()=>cfgDD||(cfgDD=clone(cbCfg));
 function cfgSave(){cfgNChg++;cfgBarSync()}
 function cfgBarSync(){const b=$("#cfgBar");if(!b)return;b.hidden=!unlocked||curView!=="cbcfg";b.classList.toggle("dirty",cfgNChg>0);$("#cfgBarT").textContent=cfgNChg?`${cfgNChg} thay đổi chưa lưu`:"Không có thay đổi";$("#cfgSaveBtn").disabled=!cfgNChg;$("#cfgCancel").disabled=!cfgNChg}
 const dmD=()=>dmDraft||(dmDraft=clone(Object.fromEntries(Object.keys(DM_DEF).map(x=>[x,dmNow(x)]))));
-function cfgDiscard(){dmDraft=null;cfgT=null;cfgDD=null;cfgNext=null;cfgBuilt=null;cfgNChg=0;cfgEdit.clear()}
+function cfgDiscard(){try{cfgRv.clear()}catch(e){}dmDraft=null;cfgT=null;cfgDD=null;cfgNext=null;cfgBuilt=null;cfgNChg=0;cfgEdit.clear()}
 function cfgSaveAll(){if(!cfgNChg)return;try{dmLearn()}catch(e){}if(cfgNext){cbStore=cfgNext;save(K_CB,cbStore);CB=null}cbCfg=clone(cfgD());save(K_CBCFG,cbCfg);if(dmDraft){dmStore=dmDraft;save(K_DM,dmStore);dmDraft=null;dmApply()}cfgNext=null;cfgNChg=0;cfgBuilt=null;try{cpAlC.clear()}catch(e){}cfgBarSync();cfgInfo();toast("Đã lưu danh mục thẻ hoàn – khách đang dùng thẻ tính theo điều kiện mới")}
 /* thẻ dựng từ bản nháp (để xem đúng như trang Tra cứu) */
 function cfgCardsB(){if(!cfgBuilt){const T=cfgTables(),src={at:""};CFG_TB.forEach(([k])=>src[k]=gridCsv(T[k]));try{cfgBuilt=cbBuild(src)}catch(e){cfgBuilt=cbAll()}}return cfgBuilt}
@@ -3714,7 +3723,8 @@ function cfgRender(){cfgInfo();cfgBarSync();const T=cfgTables(),cards=cfgCardsB(
   $("#cfgList").innerHTML=list.length?list.map(x=>{const hd=x.bank!==prev?`<div class="cb-bank" style="--c1:${cbCol(x.bank)[1]}"><i></i>${esc(x.bank)} <small>${cnt[x.bank]} thẻ</small></div>`:"";prev=x.bank;const ed=cfgEdit.has(x.id);
     return hd+`<div class="cfg-card${ed?" ed":""}" data-cfg="${esc(x.id)}">${x.c?cbCard(x.c,x.h.g):`<div class="panel"><b>${esc(x.r[nm]||x.id)}</b> <span class="bad">thiếu dữ liệu – bấm Sửa để điền</span></div>`}
       <div class="cfg-bar1"><span class="note" data-chips>${x.c?cfgChips(x.c):""}</span><button class="btn2${ed?" acc":""}" type="button" data-cfg-edit="1">${ed?"Xong":"✎ Sửa"}</button></div>${x.c&&!(D[x.id]&&D[x.id].basis)&&!ed?cfgQuickHtml(x.c):""}${ed?`<div class="cfg-ed" data-body>${cfgBodyHtml(x.id)}</div>`:""}</div>`}).join("")
-    :`<div class="panel note">Không có thẻ nào khớp.</div>`}
+    :`<div class="panel note">Không có thẻ nào khớp.</div>`;
+  document.querySelectorAll("#cfgList .cfg-card.ed").forEach(cfgRvMark)}
 const cfgIn=(t,r,k,v,ph,num)=>`<input type="text"${num?' inputmode="numeric"':""} data-t="${t}" data-r="${r}" data-k="${k}" value="${esc(v||"")}"${ph?` placeholder="${esc(ph)}"`:""}>`;
 const cfgK=(G,h,used)=>{const i=G.h.indexOf(h);if(i>0&&used)used.add(i);return i};
 function cfgPick(t,ri,names,used){const G=cfgTables()[t];return names.map(h=>{const k=cfgK(G,h,used);return k>0?cfgField(t,ri,k,h,G.rows[ri][k]):""}).join("")}
@@ -3769,7 +3779,8 @@ function cfgBodyHtml(id){const T=cfgTables(),c=cfgCardsB().find(c=>c.id===id),g=
       return`<div class="cfg-seg">${b}<button class="x" type="button" data-row-del="${t}:${i}">Xoá dòng này</button></div>`}).join("")}<button class="btn2" type="button" data-row-add="${t}">${addTxt}</button>`}};
   /* mỗi mục là một dòng kiểu trang cài đặt của X: icon · tên · tóm tắt · ›, bấm để mở */
   const R0=T.the.rows[ri],tv=h=>{const k=T.the.h.indexOf(h);return k>=0?String(R0[k]||"").trim():""};
-  const xs=(key,ic,title,sum,body)=>`<details class="xrow" data-xs="${key}"${cfgXOpen.has(id+":"+key)?" open":""}><summary><span class="xr-ic">${CFG_XIC[ic]}</span><span class="xr-t"><b>${title}</b>${sum?`<small>${sum}</small>`:""}</span><svg class="xr-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><div class="xr-b">${body}</div></details>`;
+  const RV=cfgRv.get(id);
+  const xs=(key,ic,title,sum,body)=>`<details class="xrow" data-xs="${key}"${cfgXOpen.has(id+":"+key)?" open":""}><summary><span class="xr-ic">${CFG_XIC[ic]}</span><span class="xr-t"><b>${title}${RV&&RV.keys.has(key)?`<i class="rv-dot" title="cần soát"></i>`:""}</b>${sum?`<small>${sum}</small>`:""}</span><svg class="xr-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><div class="xr-b">${body}</div></details>`;
   const s1=xs("cyc","cal","Chu kỳ &amp; miễn lãi",cfgCycSum(id),`<div class="cp-cfg"><label class="note cp-lab">Chu kỳ tính hoàn<select data-f="basis"><option value="">Chưa xác nhận – tạm tính ${def==="thang"?"Tháng dương lịch":"Kỳ sao kê"}</option><option value="ky"${g.basis==="ky"?" selected":""}>Kỳ sao kê</option><option value="thang"${g.basis==="thang"?" selected":""}>Tháng dương lịch</option></select></label>
     <label class="note cp-lab">Miễn lãi (ngày)<input type="number" inputmode="numeric" min="15" max="120" list="cpFreeL" data-f="free" value="${g.free?esc(g.free):""}" placeholder="45"></label></div>
     <div class="cfg-g">${cfgPick("the",ri,["Kỳ từ ngày"],U)}</div>
@@ -3787,11 +3798,19 @@ function cfgBodyHtml(id){const T=cfgTables(),c=cfgCardsB().find(c=>c.id===id),g=
   const G1=sub("nhom","+ Thêm nhóm","Tỷ lệ và trần của nhóm theo từng mức của thẻ ở trên. Trần trống = không giới hạn."),G2=sub("tc","+ Thêm trần chung","Một trần dùng chung cho nhiều nhóm. Nhóm nào ghi tên này ở “Nhóm trần chung” sẽ cộng chung vào trần này.");
   const kc=T.nhom.h.indexOf("Loại chi tiêu"),nUc=kc>0?T.nhom.rows.filter(r=>r[0]===id&&r[1]&&!String(r[kc]||"").trim()).length:0;
   const s7=xs("nhom","grid","Nhóm hoàn tiền",G1.n?`${G1.n} nhóm: ${esc(G1.names.slice(0,3).join(", "))}${G1.n>3?"…":""}${nUc?` · <span class="fx-wi">${nUc} nhóm chưa xác nhận loại chi tiêu</span>`:""}`:"Chưa có nhóm",G1.h),s8=xs("tc","cap","Trần chung nhiều nhóm",G2.n?`${G2.n} trần chung`:"Không có",G2.h);
-  return`<div class="xr-h">Chu kỳ &amp; khách</div>${s1}${s2}
+  return`${cfgRvBanner(id)}<div class="xr-h">Chu kỳ &amp; khách</div>${s1}${s2}
     <div class="xr-h">Điều kiện thẻ <span class="note">· mã ${esc(id)} · tiền ghi bằng đồng, tỷ lệ ghi %</span></div>${s3}${s4}${s5}${s7}${s8}${s5b}${s6}
     <datalist id="cfgTcL-${esc(id)}">${tcNames.map(x=>`<option value="${esc(x)}">`).join("")}</datalist>
     <button class="x" type="button" data-card-del="1" style="margin-top:8px">Xoá thẻ khỏi danh mục</button>`}
 const cfgXOpen=new Set();
+/* thẻ vừa sao chép: mục cần soát (chấm cam ở dòng) và ô số cần nhập (tô cam) */
+const cfgRv=new Map();
+function cfgRvBanner(id){const rv=cfgRv.get(id);if(!rv)return"";const nk=rv.keys.size,nn=rv.need.size;
+  return`<div class="rv-b" data-rv><div><b>Sao chép từ ${esc(rv.from)}</b><br><span data-rvt>${nk||nn?`Còn ${nk?`<b>${nk}</b> mục cần soát (chấm cam)`:""}${nk&&nn?" · ":""}${nn?`<b>${nn}</b> ô số cần nhập (tô cam)`:""}`:"Đã soát hết"}</span></div><button type="button" class="btn2" data-rv-done>Đã soát xong</button></div>`}
+function cfgRvKey(inp){const t=inp.dataset.t,G=cfgTables()[t];if(!G)return"";const r=G.rows[+inp.dataset.r],h=G.h[+inp.dataset.k];return r?`${t}|${t==="the"?"":r[1]}|${h}`:""}
+function cfgRvMark(d){const id=d.dataset.cfg,rv=cfgRv.get(id);if(!rv)return;d.querySelectorAll("input[data-t]").forEach(inp=>{const key=cfgRvKey(inp);if(!rv.need.has(key))return;
+    if(String(inp.value||"").trim()){rv.need.delete(key);return}const vis=inp.type==="hidden"?inp.closest(".fx")&&inp.closest(".fx").querySelector('[data-fxp="m"]'):inp;if(vis)vis.classList.add("need")});
+  const b=d.querySelector("[data-rvt]");if(b){const t=cfgRvBanner(id);b.outerHTML=t?new DOMParser().parseFromString(t,"text/html").querySelector("[data-rvt]").outerHTML:""}}
 function cfgCycSum(id){const g=cfgD()[id]||{},c=cfgCardsB().find(c=>c.id===id),def=c&&cpCalMonth(c)?"thang":"ky",fr=+g.free>=15?+g.free:0;
   return`${g.basis?(g.basis==="thang"?"Tháng dương lịch":"Kỳ sao kê"):`chưa xác nhận – tạm ${def==="thang"?"tháng dương lịch":"kỳ sao kê"}`} · miễn lãi ${fr||45} ngày${fr?"":" (tạm)"}`}
 const CFG_XIC=(()=>{const sv=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -3799,7 +3818,8 @@ const CFG_XIC=(()=>{const sv=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="cu
     card:sv('<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/>'),up:sv('<path d="M4 18 10 12l4 4 6-8"/><path d="M15 8h5v5"/>'),list:sv('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'),
     grid:sv('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'),
     cap:sv('<path d="M4 20h16M7 20V10M12 20V6M17 20v-7"/>'),cash:sv('<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>'),note:sv('<path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/>')}})();
-document.addEventListener("toggle",e=>{const d=e.target;if(!d.classList||!d.classList.contains("xrow"))return;const c=d.closest("[data-cfg]");if(!c)return;const k=c.dataset.cfg+":"+d.dataset.xs;if(d.open)cfgXOpen.add(k);else cfgXOpen.delete(k)},true);
+document.addEventListener("toggle",e=>{const d=e.target;if(!d.classList||!d.classList.contains("xrow"))return;const c=d.closest("[data-cfg]");if(!c)return;const k=c.dataset.cfg+":"+d.dataset.xs;if(d.open)cfgXOpen.add(k);else cfgXOpen.delete(k);
+  const rv=cfgRv.get(c.dataset.cfg);if(d.open&&rv&&rv.keys.delete(d.dataset.xs)){const dot=d.querySelector(".rv-dot");if(dot)dot.remove();cfgRvMark(c)}},true);
 /* ===== trang quản lý danh mục ===== */
 const dmOpen=new Set();
 function dmUse(kind,name){const T=cfgTables(),q=plain(name);
@@ -3871,11 +3891,11 @@ $("#dmBody").addEventListener("change",e=>{if(!unlocked)return;const DD=()=>dmD(
   const old=x.n;x.al=[...new Set([...(x.al||[]),old])];x.n=n;const G=cfgTables().nhom,k=G.h.indexOf("Loại chi tiêu");
   if(k>=0){let ch=0;G.rows.forEach(r=>{const a=String(r[k]||"").split(";");if(a.some(v=>plain(v)===plain(old))){r[k]=a.map(v=>plain(v)===plain(old)?n:v).join(";");ch++}});if(ch)cfgCommit();else cfgSave()}else cfgSave();
   dmRender();cfgRender();toast(`Đã đổi tên – bấm Lưu để áp dụng`)});
-function cfgChipsUp(d){try{dmRender()}catch(e){}const c=cfgCardsB().find(c=>c.id===d.dataset.cfg),ch=d.querySelector("[data-chips]");if(c&&ch)ch.innerHTML=cfgChips(c);
+function cfgChipsUp(d){try{dmRender()}catch(e){}try{d.querySelectorAll(".need").forEach(x=>{if(String(x.value||"").trim())x.classList.remove("need")});cfgRvMark(d)}catch(e){}const c=cfgCardsB().find(c=>c.id===d.dataset.cfg),ch=d.querySelector("[data-chips]");if(c&&ch)ch.innerHTML=cfgChips(c);
   {const T=cfgTables(),id=d.dataset.cfg,kc=T.nhom.h.indexOf("Loại chi tiêu"),n=kc>0?T.nhom.rows.filter(r=>r[0]===id&&r[1]&&!String(r[kc]||"").trim()).length:0,sm=d.querySelector('details.xrow[data-xs="nhom"] .xr-t small');
     if(sm){const w=sm.querySelector(".fx-wi");if(w){if(n)w.textContent=`${n} nhóm chưa xác nhận loại chi tiêu`;else{w.previousSibling&&w.previousSibling.nodeType===3&&(w.previousSibling.textContent=w.previousSibling.textContent.replace(/ · $/,""));w.remove()}}}
     const ri=T.the.rows.findIndex(r=>r[0]===id),si=d.querySelector('details.xrow[data-xs="info"] .xr-t small');if(ri>=0&&si){const R0=T.the.rows[ri],tv=h=>{const k=T.the.h.indexOf(h);return k>=0?String(R0[k]||"").trim():""};si.textContent=[tv("Ngân hàng"),tv("Trạng thái"),tv("Mức tin cậy")?"tin cậy "+tv("Mức tin cậy"):""].filter(Boolean).join(" · ")}}const cs=d.querySelector('details.xrow[data-xs="cyc"] .xr-t small');if(cs)cs.textContent=cfgCycSum(d.dataset.cfg)}
-function cfgReopen(d){const b=d.querySelector("[data-body]");if(b)b.innerHTML=cfgBodyHtml(d.dataset.cfg);cfgChipsUp(d)}
+function cfgReopen(d){const b=d.querySelector("[data-body]");if(b)b.innerHTML=cfgBodyHtml(d.dataset.cfg);cfgChipsUp(d);cfgRvMark(d)}
 $("#cfgLock").addEventListener("submit",async e=>{e.preventDefault();const ok=(await hashPass($("#cfgPass").value.trim()))===PASS_HASH;$("#cfgPass").value="";$("#cfgErr").hidden=ok;if(!ok)return;
   unlocked=true;try{sessionStorage.setItem("kmt.unlock","1")}catch(err){}cfgShow();showLock();showAdmin()});
 $("#cfgLockAgain").addEventListener("click",()=>{unlocked=false;try{sessionStorage.removeItem("kmt.unlock")}catch(err){}cfgShow();showLock();showAdmin()});
@@ -3903,7 +3923,8 @@ $("#cfgList").addEventListener("click",e=>{if(!unlocked)return;const t=e.target,
   if(rd){if(!cfgArm(rd,"Bấm lần nữa để xoá","Xoá dòng này"))return;const p=rd.dataset.rowDel.split(":");T[p[0]].rows.splice(+p[1],1);if(cfgCommit()){cfgReopen(d);toast("Đã xoá")}return}
   if(cd){if(!cfgArm(cd,"Bấm lần nữa – xoá thẻ và mọi nhóm của thẻ","Xoá thẻ khỏi danh mục"))return;["the","nhom","tc"].forEach(k=>T[k].rows=T[k].rows.filter(r=>r[0]!==id));
     if(T.the.rows.length&&cfgCommit()){cfgEdit.delete(id);delete cfgD()[id];cfgSave();cfgRender();toast("Đã xoá thẻ – bấm Lưu để áp dụng")}else{toast("Không xoá được thẻ này");cfgDiscard();cfgRender()}}});
-$("#cfgList").addEventListener("click",e=>{if(!unlocked)return;const ok=e.target.closest(".fx [data-fxok]");if(ok){const bx=ok.closest(".fx");bx.querySelector("input[type=hidden]").value="\u0000";fxCompose(bx);return}
+$("#cfgList").addEventListener("click",e=>{if(!unlocked)return;const rd=e.target.closest("[data-rv-done]");if(rd){const d=rd.closest("[data-cfg]");cfgRv.delete(d.dataset.cfg);d.querySelectorAll(".need").forEach(x=>x.classList.remove("need"));d.querySelectorAll(".rv-dot").forEach(x=>x.remove());const b=d.querySelector("[data-rv]");if(b)b.remove();return}
+  const ok=e.target.closest(".fx [data-fxok]");if(ok){const bx=ok.closest(".fx");bx.querySelector("input[type=hidden]").value="\u0000";fxCompose(bx);return}
   const rm=e.target.closest(".fx [data-fxrm]");if(rm){const bx=rm.closest(".fx");rm.closest("[data-fxv]").remove();fxCompose(bx);return}
   const ad=e.target.closest(".fx [data-fxadd]");if(ad){fxAdd(ad.closest(".fx"));return}
   const c=e.target.closest(".fx [data-fxc]");if(!c)return;const on=c.getAttribute("aria-pressed")!=="true",bx=c.closest(".fx");c.setAttribute("aria-pressed",String(on));
@@ -3928,18 +3949,44 @@ $("#cfgList").addEventListener("change",e=>{const t=e.target;if(!unlocked)return
 const fxSlug=x=>plain(x).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
 function cfgNewBankKey(bank){const b=banksNow().find(x=>x.name===bank);const al=b?[b.name,...b.aliases].find(a=>/^[A-Za-z]{2,5}$/.test(a)&&a===a.toUpperCase()):"";return fxSlug(al||(bank||"").split(/\s+/)[0]).slice(0,6)}
 function cfgNewSync(force){const T=cfgTables(),bank=$("#cfgNewBank").value,name=$("#cfgNewName").value.trim(),idIn=$("#cfgNewId");
-  let base0="";if(force||!idIn.dataset.own){let base=bank&&name?`${cfgNewBankKey(bank)}-${fxSlug(name.replace(/^(the|thẻ)\s+/i,""))}`.slice(0,28).replace(/-+$/,""):"",id=base,n=2;base0=base;while(id&&T.the.rows.some(r=>r[0]===id))id=`${base}-${n++}`;idIn.value=id}
+  let base0="";if(force||!idIn.dataset.own){const bk0=cfgNewBankKey(bank);let ns=fxSlug(name.replace(/^(the|thẻ)\s+/i,""));[bk0,fxSlug(bank)].forEach(p=>{if(p&&ns.startsWith(p+"-"))ns=ns.slice(p.length+1)});
+    let base=bank&&name?`${bk0}-${ns}`.slice(0,28).replace(/-+$/,""):"",id=base,n=2;base0=base;while(id&&T.the.rows.some(r=>r[0]===id))id=`${base}-${n++}`;idIn.value=id}
   const nk=x=>plain(x).replace(/^the\s+/,"").replace(/[^a-z0-9]+/g," ").trim();
   const kb=T.the.h.indexOf("Ngân hàng"),kn=T.the.h.indexOf("Tên thẻ"),dup=bank&&name?T.the.rows.find(r=>canon(r[kb])===canon(bank)&&(nk(r[kn])===nk(name)||(base0&&r[0]===base0))):null;
   $("#cfgNewMsg").innerHTML=dup?`<span class="bad">${esc(bank)} đã có thẻ “${esc(dup[kn])}” (mã ${esc(dup[0])}) – kiểm tra lại trước khi thêm.</span>`:bank&&name?`Sẽ thêm thẻ mã <b>${esc(idIn.value)}</b>.`:"Chọn ngân hàng và nhập dòng thẻ.";return dup}
-function cfgNewFill(){const sb=$("#cfgNewBank");if(!sb.options.length){sb.innerHTML=fxOpt("","— chọn ngân hàng —","")+banksNow().map(b=>fxOpt(b.name,b.name,"")).join("");$("#cfgNewNet").innerHTML=fxOpt("","— chưa rõ —","")+FX_NET.map(x=>fxOpt(x,x,"")).join("")}cfgNewSync()}
+/* sao chép từ thẻ có sẵn: thẻ cùng ngân hàng xếp trước; xem trước thẻ mẫu có những mục nào */
+const CP_NUM={the:["Phí thường niên","Phí ngoại tệ (%)","Mức 1 từ","Mức 2 từ","Mức 3 từ","Trần thẻ M1","Trần thẻ M2","Trần thẻ M3","Trần năm","Hoàn cơ bản (%)","Số GD tối thiểu","Kỳ từ ngày","Hoàn tối thiểu/kỳ","Ngưỡng đổi điểm"],
+  nhom:["Tỷ lệ M1 (%)","Tỷ lệ M2 (%)","Tỷ lệ M3 (%)","Trần M1","Trần M2","Trần M3","GD tối thiểu"],tc:["Trần M1","Trần M2","Trần M3"]};
+const CP_CLR=["Mã thẻ","Tên thẻ","Ưu đãi mở mới","Ghi chú","Nguồn","Hiệu lực từ","Hiệu lực đến","Loại trừ riêng"];
+function cfgSrcInfo(id){const T=cfgTables(),G=T.the,r=G.rows.find(x=>x[0]===id);if(!r)return null;const v=h=>{const k=G.h.indexOf(h);return k>=0?String(r[k]||"").trim():""};
+  const nt=[1,2,3].filter(i=>v("Mức "+i)||i===1).length,gs=T.nhom.rows.filter(x=>x[0]===id).map(x=>x[1]).filter(Boolean),tc=T.tc.rows.filter(x=>x[0]===id).length;
+  const parts=[`${nt>1?nt+" mức hoàn theo chi tiêu":"một mức"}`,`${gs.length} nhóm${gs.length?": "+gs.slice(0,4).join(", ")+(gs.length>4?"…":""):""}`];
+  [["Trần năm","trần năm"],["Số GD tối thiểu","số GD tối thiểu"],["Số nhóm được chọn","khách tự chọn nhóm"],["Hoàn tối thiểu/kỳ","tiền hoàn tối thiểu/kỳ"],["Kỳ từ ngày","kỳ cố định từ ngày "+v("Kỳ từ ngày")],["Hoàn cơ bản (%)","hoàn cơ bản"],["Ngưỡng đổi điểm","ngưỡng đổi điểm"]].forEach(([h,t])=>{if(v(h))parts.push(t)});
+  if(tc)parts.push("trần chung nhiều nhóm");return{r,name:v("Tên thẻ"),bank:v("Ngân hàng"),parts,nt,gs}}
+function cfgNewFromFill(){const sel=$("#cfgNewFrom"),bank=$("#cfgNewBank").value,cur=sel.value,G=cfgTables().the,kb=G.h.indexOf("Ngân hàng"),kn=G.h.indexOf("Tên thẻ");
+  const by={};G.rows.filter(r=>r[0]).forEach(r=>{(by[r[kb]]=by[r[kb]]||[]).push(r)});const bks=Object.keys(by).sort((a,b)=>(canon(b)===canon(bank))-(canon(a)===canon(bank))||a.localeCompare(b));
+  sel.innerHTML=fxOpt("","— không sao chép (thẻ trống) —",cur)+bks.map(b=>`<optgroup label="${esc(b)}${canon(b)===canon(bank)?" (cùng ngân hàng)":""}">${by[b].map(r=>fxOpt(r[0],r[kn]||r[0],cur)).join("")}</optgroup>`).join("");if(cur)sel.value=cur;cfgNewFromPv()}
+function cfgNewFromPv(){const id=$("#cfgNewFrom").value,I=id?cfgSrcInfo(id):null,pv=$("#cfgNewPv");$("#cfgNewMode").hidden=!I;pv.hidden=!I;if(!I)return;
+  const fr=$("#cfgNewMode [aria-pressed=true]").dataset.nm==="frame";
+  pv.innerHTML=`Thẻ mẫu <b>${esc(I.name)}</b> có: ${esc(I.parts.join(" · "))}.<br>${fr?"Chép <b>khung</b>: giữ các nhóm, loại chi tiêu, kênh, MCC, đơn vị bán, cách xếp mức, chu kỳ; <b>để trống mọi con số</b> (tỷ lệ, trần, ngưỡng, phí) – app tô cam các ô cần nhập.":"Chép <b>cả số liệu</b>: mọi điều kiện và con số như thẻ mẫu – app đánh dấu các mục cần soát lại."} Ưu đãi, ghi chú, nguồn, hiệu lực không chép.`}
+function cfgNewFill(){const sb=$("#cfgNewBank");if(!sb.options.length){sb.innerHTML=fxOpt("","— chọn ngân hàng —","")+banksNow().map(b=>fxOpt(b.name,b.name,"")).join("");$("#cfgNewNet").innerHTML=fxOpt("","— chưa rõ —","")+FX_NET.map(x=>fxOpt(x,x,"")).join("")}cfgNewSync();cfgNewFromFill()}
+$("#cfgNewFrom").addEventListener("change",()=>{const id=$("#cfgNewFrom").value;if(id&&!$("#cfgNewBank").value){const I=cfgSrcInfo(id);if(I){$("#cfgNewBank").value=banksNow().some(b=>b.name===I.bank)?I.bank:"";cfgNewSync()}}cfgNewFromPv()});
+$("#cfgNewMode").addEventListener("click",e=>{const b=e.target.closest("[data-nm]");if(!b)return;$("#cfgNewMode").querySelectorAll("[data-nm]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));cfgNewFromPv()});
 $("#cfgNewBox").addEventListener("toggle",()=>{if($("#cfgNewBox").open)cfgNewFill()});
-$("#cfgNewBank").addEventListener("change",()=>cfgNewSync());$("#cfgNewName").addEventListener("input",()=>cfgNewSync());
+$("#cfgNewBank").addEventListener("change",()=>{cfgNewSync();cfgNewFromFill()});$("#cfgNewName").addEventListener("input",()=>cfgNewSync());
 $("#cfgNewId").addEventListener("input",e=>{e.target.dataset.own=e.target.value.trim()?"1":"";cfgNewSync()});
 $("#cfgNewAdd").addEventListener("click",()=>{if(!unlocked)return;const dup=cfgNewSync(),id=fxSlug($("#cfgNewId").value),bank=$("#cfgNewBank").value,name=$("#cfgNewName").value.trim(),net=$("#cfgNewNet").value;
   if(!bank||!name){toast("Chọn ngân hàng và nhập dòng thẻ");return}if(dup){toast("Thẻ này đã có trong danh mục");return}if(!id){toast("Thiếu mã thẻ");return}const T=cfgTables();if(T.the.rows.some(r=>r[0]===id)){toast("Mã thẻ đã có – đổi mã khác");return}
-  const r=T.the.h.map(()=>"");const set=(h,v)=>{const k=T.the.h.indexOf(h);if(k>=0)r[k]=v};set("Mã thẻ",id);set("Ngân hàng",bank);set("Tên thẻ",name);set("Tổ chức thẻ",net);set("Trạng thái","Đang phát hành");set("Mức tin cậy","C");set("Chu kỳ","Kỳ sao kê");
-  T.the.rows.push(r);if(cfgCommit()){["#cfgNewId","#cfgNewBank","#cfgNewName","#cfgNewNet"].forEach(x=>$(x).value="");$("#cfgNewId").dataset.own="";$("#cfgNewBox").open=false;cfgEdit.add(id);$("#cfgQ").value=name;cfgBank="";cfgRender();toast("Đã thêm thẻ – điền điều kiện, thêm nhóm rồi bấm Lưu")}});
+  const src=$("#cfgNewFrom").value,fr=src&&$("#cfgNewMode [aria-pressed=true]").dataset.nm==="frame",SI=src?cfgSrcInfo(src):null;
+  const r=SI?SI.r.slice():T.the.h.map(()=>"");const set=(h,v)=>{const k=T.the.h.indexOf(h);if(k>=0)r[k]=v};
+  const rv=SI?{from:SI.name,keys:new Set(),need:new Set()}:null;
+  if(SI){CP_CLR.forEach(h=>set(h,""));if(fr)CP_NUM.the.forEach(h=>{const k=T.the.h.indexOf(h);if(k>=0&&String(r[k]||"").trim()){rv.need.add("the||"+h);r[k]=""}})}
+  set("Mã thẻ",id);set("Ngân hàng",bank);set("Tên thẻ",name);if(net||!SI)set("Tổ chức thẻ",net);set("Trạng thái","Đang phát hành");set("Mức tin cậy","C");if(!SI)set("Chu kỳ","Kỳ sao kê");
+  T.the.rows.push(r);
+  if(SI){["nhom","tc"].forEach(t=>{const G=T[t];G.rows.filter(x=>x[0]===src).forEach(x=>{const y=x.slice();y[0]=id;if(fr)CP_NUM[t].forEach(h=>{const k=G.h.indexOf(h);if(k>=0&&String(y[k]||"").trim()){rv.need.add(t+"|"+y[1]+"|"+h);y[k]=""}});G.rows.push(y)})});
+    const srcCfg=cfgD()[src];if(srcCfg&&srcCfg.free)(cfgD()[id]=cfgD()[id]||{}).free=srcCfg.free;
+    ["info","cyc","nhom","pay"].forEach(k=>rv.keys.add(k));if(SI.nt>1||String(SI.r[T.the.h.indexOf("Mức 1 từ")]||"").trim())rv.keys.add("lv");
+    if(["Hoàn cơ bản (%)","Số GD tối thiểu","Số nhóm được chọn","Trần năm","Hoàn tối thiểu/kỳ"].some(h=>String(SI.r[T.the.h.indexOf(h)]||"").trim()))rv.keys.add("gen");if(T.tc.rows.some(x=>x[0]===src))rv.keys.add("tc");cfgRv.set(id,rv)}if(cfgCommit()){["#cfgNewId","#cfgNewBank","#cfgNewName","#cfgNewNet","#cfgNewFrom"].forEach(x=>$(x).value="");$("#cfgNewId").dataset.own="";cfgNewFromPv();$("#cfgNewBox").open=false;cfgEdit.add(id);$("#cfgQ").value=name;cfgBank="";cfgRender();toast(rv?`Đã chép từ ${rv.from} – soát các mục có chấm cam rồi bấm Lưu`:"Đã thêm thẻ – điền điều kiện, thêm nhóm rồi bấm Lưu")}});
 /* ---- file Excel (.xlsx) tự tạo, không cần thư viện: zip không nén + XML bảng tính ---- */
 const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC_T[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
