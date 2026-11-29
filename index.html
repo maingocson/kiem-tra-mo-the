@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Mở Thẻ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#FFFFFF">
-<script>/* giao diện chọn ở Tôi → Hiển thị: "" theo máy | light | dark */try{var _t=JSON.parse(localStorage.getItem("kmt.theme.v1")||"null");if(_t==="light"||_t==="dark"||_t==="black")document.documentElement.dataset.theme=_t}catch(e){}</script>
+<script>/* giao diện chọn ở menu Tôi: light | dark (chưa chọn thì theo máy) */try{var _t=JSON.parse(localStorage.getItem("kmt.theme.v1")||"null");if(_t==="black")_t="dark";if(_t==="light"||_t==="dark")document.documentElement.dataset.theme=_t}catch(e){}</script>
 <link rel="apple-touch-icon" href="icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,8 +27,8 @@
   --r:16px;
   padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
-/* màu kiểu X: Sáng (trắng), Tối dịu (Dim, xanh than), Đen tuyền (Lights out). "Theo máy" + máy tối → Tối dịu */
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not([data-theme="black"]){
+/* màu kiểu X: Sáng (trắng) và Tối (xanh than như bản Dim của X). Chưa chọn thì theo máy */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#15202B; --surface:#15202B; --sunk:#1E2732; --ink:#F7F9F9; --muted:#8B98A5; --line:#38444D; --line2:#4E5C69; --av:#38444D;
   --act:#EFF3F4; --act-ink:#0F1419; --link:#1D9BF0; --link-soft:#14324A;
   --accent:#00BA7C; --accent-ink:#0F1419; --accent-soft:#12352C; --gold:#FFC24D;
@@ -38,11 +38,6 @@
   --act:#EFF3F4; --act-ink:#0F1419; --link:#1D9BF0; --link-soft:#14324A;
   --accent:#00BA7C; --accent-ink:#0F1419; --accent-soft:#12352C; --gold:#FFC24D;
   --ok:#00BA7C; --ok-soft:#12352C; --warn:#FFAD1F; --warn-soft:#3A2F14; --bad:#F4507A; --bad-soft:#3D1B29; --info:#4CB1F5; --info-soft:#14324A; --vio:#A991FF; --vio-soft:#2B2547; color-scheme:dark}
-:root[data-theme="black"]{
-  --bg:#000000; --surface:#000000; --sunk:#16181C; --ink:#E7E9EA; --muted:#71767B; --line:#2F3336; --line2:#3E4144; --av:#333639;
-  --act:#EFF3F4; --act-ink:#0F1419; --link:#1D9BF0; --link-soft:#0B2233;
-  --accent:#00BA7C; --accent-ink:#0F1419; --accent-soft:#0C2A20; --gold:#FFC24D;
-  --ok:#00BA7C; --ok-soft:#0C2A20; --warn:#FFAD1F; --warn-soft:#2E2410; --bad:#F4507A; --bad-soft:#2D1219; --info:#4CB1F5; --info-soft:#0B2233; --vio:#A991FF; --vio-soft:#1F1A33; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html[data-font=bvp]{--font:"Be Vietnam Pro",-apple-system,"Helvetica Neue",Arial,sans-serif;--serif:Lora,Georgia,"Times New Roman",serif}
@@ -97,7 +92,7 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--sunk);border:1px solid var(--line);border-radius:12px;padding:4px}
 .seg.four{grid-template-columns:1fr 1fr}
 .me-th{display:grid;gap:6px}
-.seg.th4{grid-template-columns:repeat(4,1fr)}.seg.th4 button{font-size:12.5px;padding:9px 2px;white-space:nowrap}
+.seg.th2{grid-template-columns:1fr 1fr}
 .drawer .dr-th{margin:6px 20px 4px}
 .seg.four button:last-child{grid-column:1/-1}
 .seg button{font:inherit;font-size:13px;font-weight:600;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:10px 4px;cursor:pointer;line-height:1.25}
@@ -400,7 +395,7 @@ details.cp-sec:not([open]){gap:0}
 .tb-mark img{height:34px;max-width:150px;object-fit:contain}
 .tb-mark.own svg{display:none}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tb-mark svg{filter:invert(1)}}
-:root[data-theme="dark"] .tb-mark svg,:root[data-theme="black"] .tb-mark svg{filter:invert(1)}
+:root[data-theme="dark"] .tb-mark svg{filter:invert(1)}
 .av{display:inline-grid;place-items:center;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800;overflow:hidden;flex:none;border:0;padding:0;font-family:inherit}
 .av img{width:100%;height:100%;object-fit:cover;display:block}
 .av.s36{width:36px;height:36px;font-size:15px} .av.s28{width:28px;height:28px;font-size:12px} .av.s64{width:64px;height:64px;font-size:24px} .av.s96{width:96px;height:96px;font-size:34px}
@@ -1220,7 +1215,7 @@ details.xrow[open]>summary .xr-cv{transform:rotate(90deg)}
     <section>
       <h2>Hiển thị</h2>
       <div class="panel stack">
-        <div class="me-th"><span style="font-weight:600">Giao diện</span><div class="seg th4" id="meTheme" role="group" aria-label="Giao diện"><button type="button" data-th="">Theo máy</button><button type="button" data-th="light">Sáng</button><button type="button" data-th="dark">Tối dịu</button><button type="button" data-th="black">Đen tuyền</button></div><span class="note" id="meThNote"></span></div>
+        <div class="me-th"><span style="font-weight:600">Giao diện</span><div class="seg th2" id="meTheme" role="group" aria-label="Giao diện"><button type="button" data-th="light">Sáng</button><button type="button" data-th="dark">Tối</button></div><span class="note" id="meThNote"></span></div>
         <label class="f" for="meFont">Phông chữ<select id="meFont"><option value="">Phông hệ thống iPhone (SF) – mặc định, gần giống X nhất</option><option value="bvp">Be Vietnam Pro + Lora – kiểu sổ tay cũ</option><option value="inter">Inter – gọn, hiện đại</option></select></label>
         <label class="switch" for="meNeedsOn"><span><span style="font-weight:600">Hiện mục “Nhu cầu chi tiêu” trong kế hoạch</span><br><span class="note">Dành cho người muốn tự chỉnh: ngân sách, số tiền từng loại chi, khoản chi biết trước, ghim thẻ. Tắt thì app tự tính theo thẻ.</span></span><input type="checkbox" id="meNeedsOn"></label>
         <p class="note" style="margin:0">X dùng phông Chirp riêng, không cho dùng ngoài. Phông hệ thống iPhone (SF) có nét gần nhất và hiện nhanh vì có sẵn trên máy.</p>
@@ -1265,7 +1260,7 @@ details.xrow[open]>summary .xr-cv{transform:rotate(90deg)}
   <button class="dr-item sm" type="button" data-go="bk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Sao lưu toàn bộ ra file</button>
   <button class="dr-item sm" type="button" data-go="rs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Phục hồi từ file</button>
   <div class="dr-note" id="drBk"></div>
-  <div class="seg th4 dr-th" role="group" aria-label="Giao diện"><button type="button" data-th="">Theo máy</button><button type="button" data-th="light">Sáng</button><button type="button" data-th="dark">Tối dịu</button><button type="button" data-th="black">Đen</button></div>
+  <div class="seg th2 dr-th" role="group" aria-label="Giao diện"><button type="button" data-th="light">Sáng</button><button type="button" data-th="dark">Tối</button></div>
   <div class="dr-foot" id="drFoot"></div>
 </aside>
 
@@ -3254,14 +3249,14 @@ function renderMe(){
 const K_FONT="kmt.font.v1",K_UI="kmt.ui.v1";
 function uiOpt(k){const o=load("kmt.ui.v1")||{};return!!o[k]}
 $("#meNeedsOn").addEventListener("change",e=>{const o=load(K_UI)||{};o.needs=e.target.checked;save(K_UI,o);toast(o.needs?"Đã hiện mục Nhu cầu chi tiêu trong kế hoạch":"Đã ẩn mục Nhu cầu chi tiêu")});const fontSet=v=>{if(v==="sf")v="";if(v)document.documentElement.dataset.font=v;else delete document.documentElement.dataset.font};fontSet(load(K_FONT)||"");
-/* giao diện sáng / tối: theo máy hoặc chọn cố định */
+/* giao diện: Sáng / Tối. Chưa chọn lần nào thì theo cài đặt iPhone */
 const K_THEME="kmt.theme.v1",thMQ=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
-function themeSet(v){const h=document.documentElement;if(v==="light"||v==="dark"||v==="black")h.dataset.theme=v;else{v="";delete h.dataset.theme}
-  const dark=v==="dark"||v==="black"||(!v&&!!(thMQ&&thMQ.matches));const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",v==="black"?"#000000":dark?"#15202B":"#FFFFFF");
-  document.querySelectorAll("#meTheme [data-th],.dr-th [data-th]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.th===(v||""))));
-  const n=$("#meThNote");if(n)n.textContent={dark:"Tối dịu: nền xanh than như bản Dim của X, dịu mắt ban đêm.",black:"Đen tuyền: nền đen hoàn toàn như bản Lights out của X, tiết kiệm pin màn OLED.",light:"Luôn nền trắng, kể cả khi iPhone đang để giao diện Tối."}[v]||`Đổi theo cài đặt iPhone (Màn hình & Độ sáng) – máy đang để giao diện ${dark?"Tối (dùng Tối dịu)":"Sáng"}.`}
+function themeSet(v){const h=document.documentElement;if(v==="black")v="dark";if(v==="light"||v==="dark")h.dataset.theme=v;else{v="";delete h.dataset.theme}
+  const eff=v||(thMQ&&thMQ.matches?"dark":"light");const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",eff==="dark"?"#15202B":"#FFFFFF");
+  document.querySelectorAll("#meTheme [data-th],.dr-th [data-th]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.th===eff)));
+  const n=$("#meThNote");if(n)n.textContent=v?"":"Đang theo cài đặt iPhone – bấm Sáng hoặc Tối để chọn cố định."}
 themeSet(load(K_THEME)||"");if(thMQ&&thMQ.addEventListener)thMQ.addEventListener("change",()=>themeSet(load(K_THEME)||""));
-document.addEventListener("click",e=>{const b=e.target.closest("#meTheme [data-th],.dr-th [data-th]");if(!b)return;const v=b.dataset.th;themeSet(v);if(v)save(K_THEME,v);else try{localStorage.removeItem(K_THEME)}catch(err){}toast({dark:"Đã chuyển sang Tối dịu",black:"Đã chuyển sang Đen tuyền",light:"Đã chuyển sang Sáng"}[v]||"Giao diện đổi theo iPhone")});
+document.addEventListener("click",e=>{const b=e.target.closest("#meTheme [data-th],.dr-th [data-th]");if(!b)return;const v=b.dataset.th;themeSet(v);save(K_THEME,v);toast(v==="dark"?"Đã chuyển sang Tối":"Đã chuyển sang Sáng")});
 $("#meFont").addEventListener("change",e=>{const v=e.target.value;fontSet(v);if(v)save(K_FONT,v);else try{localStorage.removeItem(K_FONT)}catch(err){}toast("Đã đổi phông chữ")});
 function meCbRender(){$("#meCbQ").hidden=cbOf(me).cards.length<=6;$("#meCbCards").innerHTML=cpCardsHtml(me,"Chưa có thẻ hoàn tiền nào. Gõ tên thẻ hoặc ngân hàng bên dưới để thêm.",$("#meCbQ").value);cpFillSel("#meCbFind","#meCbCard",me)}
 function meCbSave(){save(K_ME,me);if(cust.isMe)cust=me}
