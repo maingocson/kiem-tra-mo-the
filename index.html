@@ -636,6 +636,9 @@ tr.cp-row{cursor:pointer} tr.cp-row td:not(:first-child){white-space:nowrap} tr.
 .hm-st span{font-size:13px;color:var(--muted)}
 .hm-st b{font-size:22px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .hm-st.w b{color:var(--warn)}.hm-st.a b{color:var(--accent)}
+.hm-split{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px;color:var(--muted);font-style:normal}
+.hm-split i{font-style:normal;white-space:nowrap}.hm-split em{font-style:normal;font-weight:700;color:var(--ink)}
+.hm-split-top{font-size:14px;gap:4px 16px;padding:10px 16px;border-bottom:1px solid var(--line)}
 .hm-g .cp-todo-h{margin-bottom:2px}
 .hm-empty{text-align:center;padding:22px 14px;display:flex;flex-direction:column;gap:10px;align-items:center}
 .hm-empty b{font-size:17px}
@@ -4277,10 +4280,10 @@ function homeItems(){const all=custRecs(),G={due:[],cond:[],plan:[],check:[]};le
     custAlerts(c,isMe?null:x.id+"|"+x.at).forEach(u=>{if(u.type==="cond")G.cond.push({id:x.id,go:"plan",ic:"warn",k:u.dl,nm,t:`${esc(u.c.bank+" "+u.c.name)}: ${esc(cpCondTxt(u.u))}`,s:`kỳ tính hoàn hết ${cpDM(u.end)} · ${u.dl>0?`còn ${u.dl+1} ngày`:"hôm nay"} · chưa đủ thì kỳ này 0đ`});
       else G.due.push({id:x.id,go:"plan",ic:"due",k:u.dl,nm,t:`${u.type==="over"?'<b class="bad">Quá hạn</b> ':""}Thanh toán sao kê ${esc(u.c.bank+" "+u.c.name)} ${cbMoney(u.amt)}`,s:`sao kê ${cpDM(u.close)} · hạn ${cpDM(u.due)} · ${u.dl<0?`quá ${-u.dl} ngày`:u.dl?`còn ${u.dl} ngày`:"hôm nay"}`})});
     const{ap,ps}=psCur(c);if(ps)cash+=ps.cash||0;
-    if(isMe){}else if(n&&!ap)G.plan.push({id:x.id,go:"plan",ic:"warn",k:1,nm,t:"Chưa có kế hoạch chi tiêu đang áp dụng",s:`${n} thẻ hoàn tiền · bấm để lập kế hoạch`});
+    if(n&&!ap)G.plan.push({id:x.id,go:"plan",ic:"warn",k:1,nm,t:"Chưa có kế hoạch chi tiêu đang áp dụng",s:`${n} thẻ hoàn tiền · bấm để lập kế hoạch`});
     else if(ps&&ps.todo>(ps.done||0))G.plan.push({id:x.id,go:"plandetail",ic:"warn",k:0,nm,t:`${ps.todo-(ps.done||0)} việc chưa xong trong kế hoạch ${cpDM(dParse(ap.from))}–${cpDM(dParse(ap.to))}`,s:`${ps.done||0}/${ps.todo} việc hoàn tất${ps.tot?` · đã chi ${cbMoney(ps.spent)}/${cbMoney(ps.tot)}`:""}`});
     if(!isMe&&!custHasCredit(c)&&custSt(c)!=="damo")G.check.push({id:x.id,go:"check",ic:"warn",k:0,nm,t:"Chưa nhập thẻ tín dụng / CIC",s:"nhập để kiểm tra ngân hàng mở được"})});
-  G.due.sort((a,b)=>a.k-b.k);G.cond.sort((a,b)=>a.k-b.k);G.plan.sort((a,b)=>a.k-b.k);return{G,all,cash}}
+  const so=(a,b)=>(a.id==="me"?0:1)-(b.id==="me"?0:1)||a.k-b.k;G.due.sort(so);G.cond.sort(so);G.plan.sort(so);return{G,all,cash}}
 /* Trang chủ: ô "Kế hoạch chi tiêu của tôi" luôn hiện khi bạn có thẻ hoàn tiền */
 function hmMeHtml(){const d=cbOf(me),n=d.cards.length;if(!n)return"";const{ap,ps}=psCur(me),t0=dToday();let t,L=[],bar="";
   if(ap){const f=dParse(ap.from),to=dParse(ap.to),Ld=dDiff(f,to)+1,left=dDiff(t0,to)+1;t=`Kế hoạch của tôi · ${cpDM(f)}–${cpDM(to)}`;
@@ -4295,16 +4298,16 @@ function renderHome(){custFlush();const{G,all,cash}=homeItems(),now=new Date(),p
   $("#hmHi").textContent=`${h<11?"Chào buổi sáng":h<14?"Chào buổi trưa":h<18?"Chào buổi chiều":"Chào buổi tối"}${me.name?", "+me.name.trim().split(/\s+/).pop():""}`;
   $("#hmDate").textContent=now.toLocaleDateString("vi-VN",{weekday:"long",day:"numeric",month:"numeric",year:"numeric"});
   $("#hmMe").innerHTML=hmMeHtml();
-  const meT=meT0()?1:0;
-  const nTodo=G.due.length+G.cond.length+G.plan.length+G.check.length+meT;
-  $("#hmStats").innerHTML=`<button type="button" class="hm-st${nTodo?" w":""}" data-hm="todo"><span>Việc cần làm</span><b>${nTodo}</b></button>
+  const nTodo=G.due.length+G.cond.length+G.plan.length+G.check.length,allT=[...G.due,...G.cond,...G.plan,...G.check],
+    nMe=allT.filter(a=>a.id==="me").length,nCu=nTodo-nMe,nCuP=new Set(allT.filter(a=>a.id!=="me").map(a=>a.id)).size;
+  $("#hmStats").innerHTML=`<button type="button" class="hm-st${nTodo?" w":""}" data-hm="todo"><span>Việc cần làm</span><b>${nTodo}</b><small class="hm-split"><i>Của tôi <em>${nMe}</em></i><i>Khách <em>${nCu}</em>${nCuP?` (${nCuP} khách)`:""}</i></small></button>
     <button type="button" class="hm-st${G.due.length?" w":""}" data-hm="due"><span>Thanh toán sắp/quá hạn</span><b>${G.due.length}</b></button>
     <button type="button" class="hm-st a" data-hm="custs"><span>Khách hàng</span><b>${all.length}</b></button>
     <button type="button" class="hm-st a" data-hm="custs"><span>Dự kiến hoàn (kế hoạch đang chạy)</span><b>${cash?cbMoney(cash):"–"}</b></button>`;
   const row=a=>`<div class="td" data-open="${esc(a.id)}" data-go="${a.go}"><span class="ic">${TD_IC[a.ic]}</span><span class="t"><b>${esc(a.nm)}</b> · ${a.t}<br><span class="note">${a.s}</span></span></div>`;
   const grp=(id,title,L)=>L.length?`<div class="today hm-g" id="hm-${id}"><div class="cp-todo-h"><span class="cbk" style="margin:0">${title}</span><span>${L.length}</span></div>${L.slice(0,6).map(row).join("")}${L.length>6?`<details class="grp"><summary>Xem thêm ${L.length-6}</summary>${L.slice(6).map(row).join("")}</details>`:""}</div>`:"";
   const tn=$("#hmTodoN");tn.hidden=!nTodo;tn.textContent=nTodo;tn.classList.toggle("w",G.due.length+G.cond.length>0);hmTabSet(hmTab);
-  $("#hmTodo").innerHTML=nTodo?grp("due","Thanh toán sao kê",G.due)+grp("cond","Sắp hết kỳ tính hoàn, chưa đủ điều kiện",G.cond)+grp("plan","Kế hoạch chi tiêu",G.plan)+grp("check","Kiểm tra mở thẻ",G.check)
+  $("#hmTodo").innerHTML=nTodo?`<div class="hm-split hm-split-top"><i>Của tôi <em>${nMe}</em> việc</i><i>Của khách <em>${nCu}</em> việc${nCuP?` · ${nCuP} khách`:""}</i></div>`+grp("due","Thanh toán sao kê",G.due)+grp("cond","Sắp hết kỳ tính hoàn, chưa đủ điều kiện",G.cond)+grp("plan","Kế hoạch chi tiêu",G.plan)+grp("check","Kiểm tra mở thẻ",G.check)
     :`<div class="today hm-empty"><b>Không có việc cần làm</b><span class="note">Hạn thanh toán, kỳ tính hoàn sắp hết, kế hoạch chưa xong và khách chưa kiểm tra sẽ hiện ở đây.</span><button class="btn2 acc" type="button" data-hm="custs">Mở danh sách khách</button></div>`}
 /* trang chủ 2 tab như X: Tổng quan | Việc cần làm */
 let hmTab=(()=>{try{return sessionStorage.getItem("kmt.hmTab")||"sum"}catch(e){return"sum"}})();
