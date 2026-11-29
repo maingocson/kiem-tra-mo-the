@@ -376,9 +376,18 @@ details.cp-sec:not([open]){gap:0}
 .cp-hist td .x.sure{font-weight:800;background:var(--bad-soft);border-radius:6px;padding:2px 6px}
 .cp-hist td .x{font:inherit;font-size:11px;color:var(--bad);background:none;border:0;cursor:pointer;padding:0 2px}
 /* Thanh trên: avatar trái, logo phải */
-.topbar{position:sticky;top:0;z-index:15;display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px;padding:10px 0;margin-bottom:6px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.topbar{position:sticky;top:0;z-index:15;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:10px;padding:10px 0;margin-bottom:6px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .topbar .tb-title{font-family:var(--serif);font-size:20px;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.topbar #brandLogo{height:34px;width:auto;max-width:110px;object-fit:contain;background:#fff;border-radius:8px;padding:2px 6px}
+/* logo ở giữa thanh trên như X: trang chủ hiện logo, trang khác hiện tên trang; logo góc phải chỉ để in PDF */
+.topbar #brandLogo{display:none!important}
+.tb-mid{display:flex;justify-content:center;min-width:0}
+.tb-mark{display:flex;align-items:center;justify-content:center;height:36px;padding:0;border:0;background:none;cursor:pointer}
+.tb-mark[hidden]{display:none}
+.tb-mark svg{width:34px;height:34px;display:block}
+.tb-mark img{height:34px;max-width:150px;object-fit:contain}
+.tb-mark.own svg{display:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tb-mark svg{filter:invert(1)}}
+:root[data-theme="dark"] .tb-mark svg{filter:invert(1)}
 .av{display:inline-grid;place-items:center;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800;overflow:hidden;flex:none;border:0;padding:0;font-family:inherit}
 .av img{width:100%;height:100%;object-fit:cover;display:block}
 .av.s36{width:36px;height:36px;font-size:15px} .av.s28{width:28px;height:28px;font-size:12px} .av.s64{width:64px;height:64px;font-size:24px} .av.s96{width:96px;height:96px;font-size:34px}
@@ -635,7 +644,8 @@ tr.cp-row{cursor:pointer} tr.cp-row td:not(:first-child){white-space:nowrap} tr.
 <div class="wrap">
   <header class="topbar">
     <button class="av s36" id="meBtn" type="button" aria-label="Mở menu tài khoản"></button>
-    <div class="tb-title" id="tbTitle">Mở thẻ</div>
+    <div class="tb-mid"><div class="tb-title" id="tbTitle">Mở thẻ</div><button class="tb-mark" id="tbMark" type="button" aria-label="Smart-B – về đầu trang" hidden><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="#000"/><path d="M63.5 30C60 24 54.5 21 47.5 21C38.5 21 32 26 32 33.5C32 41 38 44 48 47C58 50 64.5 53.5 64.5 62C64.5 70.5 57.5 76 48 76C40.5 76 34.5 73 31 67" fill="none" stroke="#fff" stroke-width="10.5" stroke-linecap="round"/><path d="M48 14V83" stroke="#000" stroke-width="3"/><path fill="#fff" d="M48 3.5Q49.2 9.8 55.5 11Q49.2 12.2 48 18.5Q46.8 12.2 40.5 11Q46.8 9.8 48 3.5Z"/><path d="M48 82V88" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><img id="tbCustom" alt="Logo công ty" hidden></button></div>
+    <span class="tb-r" aria-hidden="true"></span>
     <img id="brandLogo" alt="Smart-B" hidden>
   </header>
   <div class="policy" id="policyBar"><span class="dot" id="pDot"></span><span id="pText">…</span></div>
@@ -3616,7 +3626,7 @@ function showTab(t){
   if(t!=="plandetail"&&t!=="plan"){cpNewOpen=false;cpEditEnd=false}
   curView=t;const v=t==="plan"||t==="plandetail"||t==="look"?"cb":t;
   ["home","check","custs","cust","rules","cb","me","cbcfg"].forEach(x=>$("#v-"+x).hidden=x!==v);
-  $("#tbTitle").textContent={home:"Trang chủ",check:"Kiểm tra mở thẻ",plan:custTitle(),plandetail:custTitle(),look:"Tra cứu",me:"Tôi",custs:"Khách hàng",cust:custTitle(),rules:"Điều kiện",cbcfg:"Danh mục thẻ hoàn"}[t]||"";
+  tbMid(t==="home");$("#tbTitle").textContent={home:"Trang chủ",check:"Kiểm tra mở thẻ",plan:custTitle(),plandetail:custTitle(),look:"Tra cứu",me:"Tôi",custs:"Khách hàng",cust:custTitle(),rules:"Điều kiện",cbcfg:"Danh mục thẻ hoàn"}[t]||"";
   $("#policyBar").hidden=t!=="check";
   renderCrumbs();
   if(t==="me")renderMe();
@@ -3931,8 +3941,11 @@ $("#csYes").addEventListener("click",()=>{
 /* ---------- Logo công ty (lưu trên máy) ---------- */
 const K_LOGO="kmt.logo.v1";
 function logoNow(){try{return localStorage.getItem(K_LOGO)}catch(e){return null}}
+/* giữa thanh trên: trang chủ hiện logo (logo công ty nếu đã chọn), trang khác hiện tên trang */
+function tbMid(home){$("#tbMark").hidden=!home;$("#tbTitle").hidden=home}
+$("#tbMark").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
 function showLogo(){
-  const src=logoNow(),img=$("#brandLogo");
+  const src=logoNow(),img=$("#brandLogo"),own=$("#tbCustom");own.hidden=!src;if(src)own.src=src;else own.removeAttribute("src");$("#tbMark").classList.toggle("own",!!src);
   if(src){img.src=src;img.hidden=false}
   else{img.onerror=()=>{img.hidden=true};img.onload=()=>{img.hidden=false};img.src="logo.png?v=3"}
   $("#logoPrev").innerHTML=src?`<img src="${src}" alt="Logo công ty">`:`<span class="note">Chưa chọn logo${img.hidden?"":" – đang dùng logo mặc định"}</span>`;
