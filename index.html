@@ -959,6 +959,13 @@ input.need{border-color:var(--warn)!important;background:var(--warn-soft)!import
           <button class="btn2 danger" id="csYes" type="button">Đồng ý</button><button class="btn2" id="csNo" type="button">Huỷ</button></div>
       </div>
     </details>
+    <details class="panel cp-step" id="smpBox">
+      <summary><span class="cbk">Khách mẫu để thử app</span></summary>
+      <div class="stack">
+        <p class="note" style="margin:0">Tạo 10 khách giả, mỗi khách 5 thẻ hoàn tiền khác ngân hàng, có kế hoạch đang chạy và vài khoản chi để xem Việc cần làm, Quẹt thẻ nào… Tên có chữ <b>[Mẫu]</b>; xoá một lần là hết, không đụng khách thật.</p>
+        <div class="row-btns"><button class="btn2 acc" id="smpMake" type="button">Tạo 10 khách mẫu</button><button class="btn2 danger" id="smpDel" type="button" hidden>Xoá khách mẫu</button></div>
+      </div>
+    </details>
   </div>
 
   <!-- ===== TRANG KHÁCH ===== -->
@@ -3086,8 +3093,8 @@ function renderPlanOut0(){
   if(chg)alerts.push({ic:"warn",t:`Kế hoạch đã thay đổi – xem lại${cust.isMe?"":" và gửi khách"}`,s:esc(chg.L.slice(0,2).join("; ")+(chg.L.length>2?` và ${chg.L.length-2} thay đổi khác`:""))+` · bấm “Đã xem” ở đầu Tổng quan`});
   custAlerts(cust).filter(u=>u.type!=="cond").forEach(u=>alerts.push({ic:"due",t:`${u.type==="over"?'<b class="bad">Quá hạn</b> ':""}Thanh toán sao kê <b>${esc(u.c.bank+" "+u.c.name)}</b> ${cbMoney(u.amt)}`,s:`sao kê ${cpDM(u.close)} · hạn ${cpDM(u.due)} · ${u.dl<0?`quá ${-u.dl} ngày`:u.dl?`còn ${u.dl} ngày`:"hôm nay"} · bấm thẻ ở mục Thẻ & kỳ để đánh dấu đã trả`}));
   /* việc chung của kế hoạch: chi đủ số tiền từng loại – xoá bớt khoản chi thì việc này mở lại */
-  if(tot>0){const lt=leftTot>=1000?leftTot:0,cats=Object.keys(left).filter(k=>left[k]>=1000).map(k=>CP_NAME[k]||k);
-    alerts.push(lt?{ic:"warn",ring:cpRing(spent,tot,`${Math.min(99,Math.floor(spent/tot*100))}%`,40),t:`Chi tiếp theo kế hoạch <b>${cbMoney(lt)}</b>`,s:`đã chi ${cbMoney(spent)}/${cbMoney(tot)}${cats.length?` · còn: ${esc(cats.slice(0,3).join(", "))}${cats.length>3?"…":""}`:""}${daysLeft?` · còn ${daysLeft} ngày`:""}`}
+  if(tot>0){const lt=leftTot>=1000?leftTot:0,cats=Object.keys(left).filter(k=>left[k]>=1000).map(k=>CP_NAME[k]||k),inN=Math.max(0,tot-leftTot),offN=spent-inN;
+    alerts.push(lt?{ic:"warn",ring:cpRing(inN,tot,`${Math.min(99,Math.floor(inN/tot*100))}%`,40),t:`Chi tiếp theo kế hoạch <b>${cbMoney(lt)}</b>`,s:`đã chi đúng loại ${cbMoney(inN)}/${cbMoney(tot)}${offN>=1000?` (thêm ${cbMoney(offN)} ngoài các loại trong kế hoạch)`:""}${cats.length?` · còn: ${esc(cats.slice(0,3).join(", "))}${cats.length>3?"…":""}`:""}${daysLeft?` · còn ${daysLeft} ngày`:""}`}
       :{ic:"ok",done:1,ring:cpRing(1,1,"100%",40),t:"Đã chi đủ theo kế hoạch",s:`đã chi ${cbMoney(spent)}/${cbMoney(tot)}`})}
   P.cards.forEach(x=>{if(x.c.isNext)return;const c=x.c,a=A[c.id],plan=Object.values(x.sp).reduce((s,v)=>s+v,0),nm=esc(c.bank+" "+c.name),u=U[c.id],dlE=dDiff(t0,dAdd(c.per.t,-1));
     if(u.any&&(plan>0||a.n>0)){const parts=[u.amt?`chi thêm <b>${cbMoney(u.amt)}</b>`:"",u.txn?`quẹt thêm <b>${u.txn} giao dịch</b>`:"",u.pts?"chi thêm cho đủ điểm tối thiểu":""].filter(Boolean).join(" và ");
@@ -4313,6 +4320,37 @@ function planTxt(c){const n=c.cb&&c.cb.cards?c.cb.cards.length:0;if(!n)return"Ch
 const TD_IC={due:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>'};
 let csF="all",csSort="recent",csShow=40;const csSm=new Map();
+/* khách mẫu để thử app: 10 khách, mỗi khách 5 thẻ hoàn tiền khác ngân hàng, kế hoạch đang chạy, vài khoản chi */
+const SMP_N=["Nguyễn Văn An","Trần Thị Bích","Lê Hoàng Cường","Phạm Thu Dung","Hoàng Minh Đức","Vũ Thị Hà","Đặng Quốc Huy","Bùi Thị Lan","Đỗ Văn Minh","Ngô Thị Ngọc"];
+function smpRefresh(){const n=custList().filter(x=>x.cust&&x.cust.sample).length,b=$("#smpDel");b.hidden=!n;b.textContent=`Xoá ${n} khách mẫu`;b.dataset.sure=""}
+function smpMake(){const t0=dToday(),pool=cbAll().filter(c=>!c.stop&&c.groups&&c.groups.length&&!(c.to&&String(c.to)<dKey(t0)));if(pool.length<5){toast("Danh mục thẻ hoàn chưa đủ 5 thẻ");return}
+  let sd=(Date.now()%2147483646)+1;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,pk=L=>L[Math.floor(rnd()*L.length)];
+  const cats=CP_CATS.map(([k])=>k).filter(k=>k!=="khac").slice(0,8).concat("khac"),jobs=Object.keys(JOBS).filter(k=>k!=="none"),sts=Object.keys(CS_ST);
+  const list=custList(),made=[],now=new Date().toISOString();
+  SMP_N.forEach((nm,i)=>{const banks=[...new Set(pool.map(c=>c.bank))].sort(()=>rnd()-.5),cards=[];
+    for(const b of banks){if(cards.length>=5)break;cards.push(pk(pool.filter(c=>c.bank===b)))}
+    while(cards.length<5){const c=pk(pool);if(!cards.includes(c))cards.push(c)}
+    const ents=cards.map(c=>{const gi=c.groups.map((g,k)=>g.pick?k:-1).filter(k=>k>=0),n=Math.min(gi.length,cpNPick(c,0)||2);
+      return{id:c.id,tier:0,pick:gi.sort(()=>rnd()-.5).slice(0,n).sort((a,b)=>a-b),sk:1+Math.floor(rnd()*28)}});
+    const owned=cpOwnedOf({cb:{cards:ents,hist:[]}}),from=dMax(cpPlanMinFrom(owned),dAdd(t0,-12)),to=dAdd(from,29);
+    let needs={};try{needs=cpAutoNeeds(owned)}catch(e){}const nk=Object.keys(needs).filter(k=>+needs[k]>0),cs=nk.length?nk:cats;
+    const hist=[];for(let k=0,n=3+Math.floor(rnd()*5);k<n;k++){const dt=dAdd(t0,-Math.floor(rnd()*Math.max(1,dDiff(from,t0)+1))),ct=rnd()<.85?pk(cs):pk(cats),mx=nk.includes(ct)?Math.max(.3,+needs[ct]*.4):1.5;
+      hist.push({p:`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}`,card:pk(ents).id,cat:ct,amt:Math.round((.2+rnd()*mx)*10)/10,at:new Date(dt.getFullYear(),dt.getMonth(),dt.getDate(),12).toISOString()})}
+    const id=newCustId()+i,c={id,name:"[Mẫu] "+nm,phone:"09"+String(10000000+Math.floor(rnd()*89999999)),note:"Khách mẫu để thử app",
+      rows:cards.slice(0,2+Math.floor(rnd()*2)).map(c=>({bank:c.bank,cards:1,limit:"",used:""})),finCos:Math.floor(rnd()*2),job:pk(jobs),bhxh:rnd()>.3,badDebt:false,example:false,sample:true,created:now,status:pk(sts),
+      cb:{cards:ents,hist,plans:[{id:newPlanId()+i,from:dKey(from),to:dKey(to),status:"active",needs,needsSrc:"auto",known:[],pins:{},created:now}],paid:{},stmt:{},recv:{}}};
+    let sm=null;try{sm=summaryOf(c)}catch(e){}made.push({id,at:now,created:now,cust:c,summary:sm})});
+  if(!setCustList(made.concat(list)))return;
+  /* tính sẵn kế hoạch từng khách để Trang chủ có Việc cần làm ngay */
+  custFlush();const keep=cust,ks=cpSelId;
+  made.forEach(r=>{try{cust=clone(r.cust);cust.id=r.id;cpSelId=null;renderPlan0();custFlush()}catch(e){}});
+  cust=keep;cpSelId=ks;save(K_CUST,cust.isMe?{isMe:true}:cust);
+  renderCustList();smpRefresh();toast("Đã tạo 10 khách mẫu – tên có chữ [Mẫu]")}
+function smpDel(b){const n=custList().filter(x=>x.cust&&x.cust.sample).length;if(!n)return;
+  if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent=`Bấm lần nữa để xoá ${n} khách mẫu`;setTimeout(()=>{if(b.isConnected&&b.dataset.sure==="1")smpRefresh()},4000);return}
+  custFlush();if(cust.sample){cust=me;save(K_CUST,{isMe:true})}setCustList(custList().filter(x=>!(x.cust&&x.cust.sample)));renderCustList();smpRefresh();toast(`Đã xoá ${n} khách mẫu`)}
+$("#smpMake").addEventListener("click",smpMake);$("#smpDel").addEventListener("click",e=>smpDel(e.currentTarget));
+$("#smpBox").addEventListener("toggle",smpRefresh);
 const custRecs=()=>custList().slice().sort((a,b)=>String(b.at).localeCompare(String(a.at)));
 /* kết quả kiểm tra tính lại theo điều kiện mới nhất, nhớ tạm theo lần sửa của khách */
 function csSum(x){const k=x.id+"|"+x.at;let v=csSm.get(k);if(!v){try{v=summaryOf(x.cust)}catch(e){v=x.summary||{ok:[],warn:[]}}csSm.set(k,v)}return v}
