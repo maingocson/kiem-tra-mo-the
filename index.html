@@ -504,6 +504,21 @@ details.cp-own>summary::-webkit-details-marker,details.pc>summary::-webkit-detai
 .nx{display:flex;flex-direction:column;gap:5px}
 .nx-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:14px} .nx-h span{font-size:12px;color:var(--muted);text-align:right}
 .cp-go{display:flex;align-items:center;gap:9px;width:100%;font:inherit;font-size:13px;text-align:left;color:var(--ink);background:var(--accent-soft);border:0;border-radius:10px;padding:7px 9px;cursor:pointer}
+.g-w{display:flex;flex-wrap:wrap;gap:3px;margin:3px 0 1px}
+.g-w i{font-style:normal;font-size:11px;font-weight:600;line-height:1.2;padding:2px 6px;border-radius:99px;background:var(--surface);color:var(--muted);border:1px solid var(--line2)}
+.g-w .w-ch{color:var(--link);border-color:var(--link-soft);background:var(--link-soft)}
+.g-w .w-mcc{font-variant-numeric:tabular-nums}
+.cp-wh{margin:-2px 0 4px 4px;font-size:12.5px}
+.cp-wh summary{cursor:pointer;color:var(--link);font-weight:600;padding:4px 0;list-style:none}
+.cp-wh summary::-webkit-details-marker{display:none}
+.cp-wh summary::after{content:" ›";display:inline-block;transition:transform .15s}.cp-wh[open] summary::after{transform:rotate(90deg)}
+.cp-wh>div{display:grid;gap:6px;padding:8px 10px;border-left:2px solid var(--line2);margin-top:2px}
+.cp-wh>div>div>span{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.cp-wh p{margin:1px 0 0;color:var(--ink)}
+.cp-wh .mcs{display:flex;flex-wrap:wrap;gap:4px}
+.cp-wh .mc{font-style:normal;font-size:12px;padding:2px 7px;border-radius:6px;background:var(--sunk);border:1px solid var(--line)}
+.cp-wh .mc b{font-variant-numeric:tabular-nums}
+.cp-wh .mcs.x .mc{text-decoration:line-through;text-decoration-color:var(--bad);color:var(--muted)}
 .cp-go .cimg.sm{width:46px;border-radius:4px}
 .g-n{flex:1;min-width:0;display:flex;flex-direction:column} .g-n b{font-size:13px;line-height:1.25} .g-n small,.g-a small{font-size:11px;color:var(--muted)}
 .g-a{flex:none;display:flex;flex-direction:column;align-items:flex-end}
@@ -2978,6 +2993,19 @@ function renderPlan0(){
   /* vẽ lại danh sách kế hoạch để dòng đang hoạt động có số liệu vừa tính */
   if(owned.length&&!cpNewOpen&&!cpEditEnd)$("#cpPB").innerHTML=cpPBHtml(d,owned).list;
 }
+/* nơi chi được hoàn của một nhóm: kênh, đơn vị bán, MCC – dòng gọn trong ô thẻ + chi tiết bấm mở */
+function cpWhere(c,g){const sh=[],full=[],more=(L,n)=>L.slice(0,n).join(", ")+(L.length>n?` +${L.length-n}`:""),
+    mcc=L=>L.map(m=>{const n=dmMccName(m);return`<i class="mc"><b>${esc(m)}</b>${n?" "+esc(n):""}</i>`}).join("");
+  if(g){full.push(`<div><span>Nhóm hoàn</span><p>${esc(g.g||"")}</p></div>`);
+    if(g.ch){sh.push(["ch",g.ch]);full.push(`<div><span>Kênh</span><p>${esc(g.ch)}</p></div>`)}
+    if(g.mer.length){sh.push(["mer",more(g.mer,2)]);full.push(`<div><span>Đơn vị bán</span><p>${esc(g.mer.join(", "))}</p></div>`)}
+    if(g.mcc.length){sh.push(["mcc","MCC "+more(g.mcc,3)]);full.push(`<div><span>MCC được hoàn</span><p class="mcs">${mcc(g.mcc)}</p></div>`)}
+    if(g.mccX.length)full.push(`<div><span>MCC không tính</span><p class="mcs x">${mcc(g.mccX)}</p></div>`);
+    if(!g.ch&&!g.mer.length&&!g.mcc.length)sh.push(["g",g.g||"theo nhóm"])}
+  else sh.push(["g","Mọi giao dịch · hoàn cơ bản"]);
+  const bx=c.bankX;if(bx&&(bx.txt.length||bx.mcc.length))full.push(`<div><span>Không tính (cả ngân hàng)</span><p>${esc(bx.txt.join(", "))}${bx.mcc.length?`</p><p class="mcs x">${mcc(bx.mcc)}`:""}</p></div>`);
+  return{sh:sh.length?`<span class="g-w">${sh.map(([k,t])=>`<i class="w-${k}">${esc(t)}</i>`).join("")}</span>`:"",
+    full:full.length>(g?1:0)||(g&&(g.mer.length>2||g.mcc.length))?`<details class="cp-wh"><summary>Nơi chi được hoàn · MCC · kênh</summary><div>${full.join("")}</div></details>`:""}}
 function renderPlanOut0(){
   const d=cpData(),owned=cpOwned(),all=cbAll(),O=$("#cpOut"),now=new Date(),t0=dToday(),PL=cpSel(d);O.classList.remove("multi");
   const A0=cpActual(owned,d.hist,now),ctxs={};owned.forEach(({c})=>ctxs[c.id]=A0[c.id].ctx);
@@ -3093,7 +3121,8 @@ function renderPlanOut0(){
     const cell=use.length?use.map(u=>{const l=u.x.res.lines.find(l=>l.k===k);const G=l&&l.g?cpGRule(l.g):null;
       const fillT=l&&!l.g&&cpSpendTier(u.x.c)&&!u.x.res.below&&(u.x.res.ti>0||(u.x.c.tiers[0].from||0)>0)?"chi để đủ ngưỡng mức":"";
       const uu=U[u.x.c.id],pr=u.x.c.per,plab=u.x.c.isNext?"từ "+cpDM(pr.s)+(dAdd(pr.t,-1)<plTo?" đến "+cpDM(dAdd(pr.t,-1)):""):(dAdd(pr.t,-1)<plTo?"đến "+cpDM(dAdd(pr.t,-1)):"");const cond=[plab,uu.any&&!u.x.c.isNext?"chưa đủ ĐK: "+[uu.amt?"thiếu "+cbMoney(uu.amt):"",uu.txn?"thêm "+uu.txn+" GD":"",uu.pts?"điểm chưa đủ":""].filter(Boolean).join(", "):"",fillT,G&&G.days?"chỉ "+[...G.days].sort().map(v=>Object.keys(CP_DOW).find(z=>CP_DOW[z]===v)).join(", "):"",G&&G.minAmt?"mỗi GD từ "+cbMoney(G.minAmt):""].filter(Boolean).join(" · ");
-      return`<button class="cp-go" type="button" data-q-card="${esc(u.x.c.baseId||u.x.c.id)}" data-q-cat="${k}" data-q-left="${u.a}">${cbImg(u.x.c,1)}<span class="g-n"><b>${esc(u.x.c.bank+" "+u.x.c.name)}</b>${cond?`<small>${esc(cond)}</small>`:""}</span><span class="g-a"><b>${cbMoney(u.a)}</b><small>${l?cbPct(Math.round(l.r*100)/100):""}</small></span></button>`}).join(""):`<span class="note">thẻ nào cũng như nhau</span>`;
+      const W=cpWhere(u.x.c,l&&l.g);
+      return`<button class="cp-go" type="button" data-q-card="${esc(u.x.c.baseId||u.x.c.id)}" data-q-cat="${k}" data-q-left="${u.a}">${cbImg(u.x.c,1)}<span class="g-n"><b>${esc(u.x.c.bank+" "+u.x.c.name)}</b>${W.sh}${cond?`<small>${esc(cond)}</small>`:""}</span><span class="g-a"><b>${cbMoney(u.a)}</b><small>${l?cbPct(Math.round(l.r*100)/100):""}</small></span></button>${W.full}`}).join(""):`<span class="note">thẻ nào cũng như nhau</span>`;
     return`<div class="nx"><div class="nx-h"><b>${esc(CP_NAME[k])}</b><span>còn ${cbMoney(left[k])}${spentCat[k]?` · đã chi ${cbMoney(spentCat[k])}`:""}</span></div>${cell}</div>`}).join("");
   const nextHtml=owned.length&&nextRows?`<div class="cp-next">${nextRows}</div>`
     :(spent&&!leftTot?`<p style="margin:0">Đã chi đủ kế hoạch tháng này.</p>`:"");
@@ -4582,7 +4611,7 @@ renderVersions();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 showPolicy();
 /* chỉ để kiểm thử khi chạy trên máy (localhost) */
-if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))window.__kmt={cbBuild,cpCRule,cpGRule,cbSrc,dmGrids,dmFromGrid,cpPdf,cpXlsx,xlsxBlob,xlsxRead,cfgTables,cfgSegGrid,cfgSegFrom,cfgKindOf,csvGrid,gridCsv,cpStmt,cpCalc,cpActual,cpOptimize,cpAutoNeeds,cbAll,cpCycle,cpAmt,cpGroupCats,shareText:()=>cpShareTxt};
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))window.__kmt={cpWhere,cbBuild,cpCRule,cpGRule,cbSrc,dmGrids,dmFromGrid,cpPdf,cpXlsx,xlsxBlob,xlsxRead,cfgTables,cfgSegGrid,cfgSegFrom,cfgKindOf,csvGrid,gridCsv,cpStmt,cpCalc,cpActual,cpOptimize,cpAutoNeeds,cbAll,cpCycle,cpAmt,cpGroupCats,shareText:()=>cpShareTxt};
 })();
 </script>
 </body>
