@@ -12,7 +12,7 @@
 
 ## Cách dùng
 
-1. Mở link app bằng **Safari** → nút **Chia sẻ** → **Thêm vào MH chính**.
+1. Mở link app bằng **Safari** → nút **Chia sẻ** → **Thêm vào MH chính**. Tên mặc định là **Smart-B** (biểu tượng chữ S ký hiệu tiền). Biểu tượng đã thêm từ trước giữ tên/icon cũ; muốn đổi thì **sao lưu toàn bộ ra file trước**, thêm biểu tượng mới, phục hồi từ file, rồi mới xoá biểu tượng cũ (mỗi biểu tượng có bộ nhớ riêng).
 2. Lần đầu app dùng **điều kiện mẫu**. Vào tab **Điều kiện** (cần mật khẩu; mở khoá một lần là dùng được đến khi tắt app, hoặc bấm **Khoá lại**) → **Sửa điều kiện** để nhập điều kiện thật:
    - sửa từng ngân hàng, **+ Thêm ngân hàng**, hoặc **Xoá ngân hàng này** (bấm 2 lần);
    - bấm **Lưu** ở thanh dưới cùng. **Huỷ** để bỏ thay đổi.
