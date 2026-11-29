@@ -4109,6 +4109,7 @@ function showTab(t){
   if((curView==="cbcfg"||curView==="dm")&&t!=="cbcfg"&&t!=="dm"&&cfgNChg){if(!confirm(`Danh mục thẻ hoàn có ${cfgNChg} thay đổi chưa lưu. Bỏ các thay đổi này?`))return;cfgDiscard()}
   if(t==="cb")t="look";
   if(t!=="plandetail"&&t!=="plan"){cpNewOpen=false;cpEditEnd=false}
+  if(t==="home"&&curView!=="home")hmF="all";
   curView=t;const v=t==="plan"||t==="plandetail"||t==="look"?"cb":t;
   ["home","check","custs","cust","rules","cb","me","cbcfg","dm"].forEach(x=>$("#v-"+x).hidden=x!==v);
   tbMid(t==="home");$("#tbTitle").textContent={home:"Trang chủ",check:"Kiểm tra mở thẻ",plan:custTitle(),plandetail:custTitle(),look:"Tra cứu",me:"Tôi",custs:"Khách hàng",cust:custTitle(),rules:"Điều kiện",cbcfg:"Danh mục thẻ hoàn",dm:"Danh mục dùng chung"}[t]||"";
@@ -4315,14 +4316,14 @@ function renderHome(){custFlush();const{G,all,cash}=homeItems(),now=new Date(),p
   $("#hmTodo").innerHTML=nTodo?pills+(nF?grp("due","Thanh toán sao kê",fl(G.due))+grp("cond","Sắp hết kỳ tính hoàn, chưa đủ điều kiện",fl(G.cond))+grp("plan","Kế hoạch chi tiêu",fl(G.plan))+grp("check","Kiểm tra mở thẻ",fl(G.check))
       :`<div class="today hm-empty"><b>${hmF==="me"?"Bạn không còn việc nào":"Khách không còn việc nào"}</b><span class="note">${hmF==="me"?`Khách còn ${nCu} việc.`:`Bạn còn ${nMe} việc.`}</span></div>`)
     :`<div class="today hm-empty"><b>Không có việc cần làm</b><span class="note">Hạn thanh toán, kỳ tính hoàn sắp hết, kế hoạch chưa xong và khách chưa kiểm tra sẽ hiện ở đây.</span><button class="btn2 acc" type="button" data-hm="custs">Mở danh sách khách</button></div>`}
-/* lọc việc cần làm: Tất cả / Của tôi / Của khách (nhớ trên máy) */
-let hmF=(()=>{try{return localStorage.getItem("kmt.hmF")||"all"}catch(e){return"all"}})();
+/* lọc việc cần làm: Tất cả / Của tôi / Của khách – không nhớ, mỗi lần vào trang chủ lại là Tất cả */
+let hmF="all";
 /* trang chủ 2 tab như X: Tổng quan | Việc cần làm */
 let hmTab=(()=>{try{return sessionStorage.getItem("kmt.hmTab")||"sum"}catch(e){return"sum"}})();
 function hmTabSet(t){hmTab=t==="todo"?"todo":"sum";try{sessionStorage.setItem("kmt.hmTab",hmTab)}catch(e){}
   $("#hmSum").hidden=hmTab!=="sum";$("#hmTodo").hidden=hmTab!=="todo";document.querySelectorAll("#hmTabs [data-hmtab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.hmtab===hmTab)))}
 $("#v-home").addEventListener("click",e=>{if(e.target.closest("summary"))return;const tb=e.target.closest("[data-hmtab]");if(tb){hmTabSet(tb.dataset.hmtab);return}
-  const hf=e.target.closest("[data-hmf]");if(hf){hmF=hf.dataset.hmf;try{localStorage.setItem("kmt.hmF",hmF)}catch(x){}hmTab="todo";renderHome();window.scrollTo(0,0);return}
+  const hf=e.target.closest("[data-hmf]");if(hf){hmF=hf.dataset.hmf;hmTab="todo";renderHome();window.scrollTo(0,0);return}
   const s=e.target.closest("[data-hm]");
   if(s){const k=s.dataset.hm;if(k==="me"){meGoPlan(true);return}if(k==="custs")showTab("custs");else{let el;if(k!=="due"&&meT0())el=$("#hmMe");else{hmTabSet("todo");el=k==="due"?$("#hm-due"):$("#hmTodo .today")}if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),30)}return}
   const o=e.target.closest("[data-open]");if(o)openCust(o.dataset.open,o.dataset.go)});
