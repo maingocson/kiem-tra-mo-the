@@ -101,7 +101,7 @@ Bấm **Xuất PDF** ở phần Kết quả. File PDF có logo, thông tin khác
 
 ## Logo công ty
 
-App dùng sẵn logo **Smart-B** (Bank · Bridge · Benefit): `logo.svg` là bản gốc, `logo.png` hiện ở đầu app và trên PDF, `icon.png` là biểu tượng trên màn hình chính iPhone.
+App dùng sẵn logo **Smart-B** (Bank · Bridge · Benefit), phong cách tối giản như X: ô vuông đen, chữ B trắng cắt góc vuông, chữ Smart-B đậm màu đen: `logo.svg` là bản gốc, `logo.png` hiện ở đầu app và trên PDF, `icon.png` là biểu tượng trên màn hình chính iPhone.
 
 Muốn dùng logo khác trên một máy: tab **Điều kiện** → **Logo công ty** → **Chọn ảnh logo** (bấm **Xoá logo** để quay về Smart-B).
 

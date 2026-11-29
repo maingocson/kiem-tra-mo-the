@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Mở Thẻ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#F5F3EC">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,600;0,700;1,500&family=JetBrains+Mono:wght@500;600&display=swap">
@@ -2442,7 +2442,7 @@ function cpXlsx(){const D=cpShareData,info=[["Kế hoạch",D.plan+(D.draft?" (b
     ["Việc cần làm",{h:["Việc","Chi tiết"],w:[42,70],rows:D.todo.length?D.todo.map(a=>[a.t,a.s]):[["Không có việc cần làm",""]]}],
     ["Hạn thanh toán",{h:["Thẻ","Ngày sao kê","Hạn thanh toán"],w:[36,16,18],rows:D.due.length?D.due.map(x=>[x.card,x.close,x.due]):[["Chưa có hạn thanh toán trong kế hoạch (hoặc chưa nhập ngày sao kê)","",""]]}]])}
 /* PDF: vẽ từng trang A4 lên canvas (giữ đúng chữ tiếng Việt), ghép thành file PDF ảnh – không cần mạng */
-let cpLogo=null;function cpLogoLoad(){if(cpLogo)return;const im=new Image();im.onload=()=>{cpLogo=im};im.src="logo.png"}
+let cpLogo=null;function cpLogoLoad(){if(cpLogo)return;const im=new Image();im.onload=()=>{cpLogo=im};im.src="logo.png?v=2"}
 function cpPdf(){const D=cpShareData,W=1240,H=1754,M=84,CW=W-2*M,pages=[];let cv,x,y;
   const F=(w,sz)=>`${w} ${sz}px -apple-system,"Helvetica Neue",Arial,sans-serif`,C={ink:"#1E2A27",mu:"#5F6B67",ac:"#0B7A63",line:"#E2DED3",soft:"#F3F7F5",warn:"#9A5A00",wsoft:"#FBEFD9"};
   const page=()=>{cv=document.createElement("canvas");cv.width=W;cv.height=H;x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.textBaseline="top";pages.push(cv);y=M;
@@ -3934,7 +3934,7 @@ function logoNow(){try{return localStorage.getItem(K_LOGO)}catch(e){return null}
 function showLogo(){
   const src=logoNow(),img=$("#brandLogo");
   if(src){img.src=src;img.hidden=false}
-  else{img.onerror=()=>{img.hidden=true};img.onload=()=>{img.hidden=false};img.src="logo.png"}
+  else{img.onerror=()=>{img.hidden=true};img.onload=()=>{img.hidden=false};img.src="logo.png?v=2"}
   $("#logoPrev").innerHTML=src?`<img src="${src}" alt="Logo công ty">`:`<span class="note">Chưa chọn logo${img.hidden?"":" – đang dùng logo mặc định"}</span>`;
   $("#logoDel").hidden=!src;
 }
