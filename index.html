@@ -334,6 +334,43 @@ details.cp-sec:not([open]){gap:0}
 #cpView{padding-bottom:64px}
 .cp-prog{height:6px;border-radius:9px;background:var(--line);overflow:hidden} .cp-prog i{display:block;height:100%;background:var(--accent);border-radius:9px}
 .cp-prog.over i{background:var(--warn)}
+/* tiến độ tiền hoàn + chi tiêu, có vạch hôm nay */
+.cp-pg{display:flex;flex-direction:column;gap:10px;background:var(--sunk);border:1px solid var(--line);border-radius:12px;padding:12px}
+.cp-pg-h{display:flex;align-items:baseline;gap:8px;font-size:14px;margin-bottom:5px;position:relative}
+.cp-pg-h>span{color:var(--muted);font-weight:600;min-width:62px}
+.cp-pg-h>b{flex:1;font-variant-numeric:tabular-nums}.cp-pg-h>b small{font-weight:500;color:var(--muted);font-size:13px}
+.cp-pg-h>em{font-style:normal;font-weight:800;font-size:15px;color:var(--k,var(--accent));font-variant-numeric:tabular-nums}
+.cp-bar{position:relative;height:12px;border-radius:99px;background:color-mix(in srgb,var(--line) 85%,transparent);overflow:visible}
+.cp-bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--k,var(--accent));width:0;transition:width .9s cubic-bezier(.2,.8,.2,1);min-width:0}
+.cp-bar.cash{--k:var(--ok)}.cp-bar.spend{--k:var(--info)}.cp-bar.spend.over{--k:var(--warn)}
+.cp-bar>u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink);border-radius:2px;opacity:.55}
+.cp-bar>u::after{content:"";position:absolute;top:-3px;left:-3px;width:8px;height:3px;border-radius:2px;background:inherit}
+.cp-bar.glow>i{animation:cpGlow 1.4s ease-out 1}
+@keyframes cpGlow{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--k) 60%,transparent)}100%{box-shadow:0 0 0 8px transparent}}
+.cp-bump{position:absolute;right:0;top:-6px;font-weight:800;font-size:14px;color:var(--ok);pointer-events:none;animation:cpBump 1.8s ease-out forwards}
+@keyframes cpBump{0%{opacity:0;transform:translateY(8px) scale(.8)}20%{opacity:1;transform:translateY(-6px) scale(1.08)}70%{opacity:1;transform:translateY(-14px)}100%{opacity:0;transform:translateY(-22px)}}
+.cp-pg-t{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.cp-pg-t i{display:inline-block;width:2px;height:12px;background:var(--ink);opacity:.55;border-radius:2px}
+.cp-pace{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.4}
+.cp-pace .ic{flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.cp-pace .ic svg{width:15px;height:15px}
+.cp-pace.ok{background:var(--ok-soft)}.cp-pace.ok .ic{background:var(--ok);color:#fff}
+.cp-pace.warn{background:var(--warn-soft)}.cp-pace.warn .ic{background:var(--warn);color:#fff}
+/* nên làm tiếp để tăng tiền hoàn */
+.cp-acts{display:flex;flex-direction:column;gap:8px}
+.cp-acts-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:15px}
+.cp-acts-h small{font-weight:500;font-size:12.5px;color:var(--muted)}
+.cp-act{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 10px;cursor:pointer;position:relative}
+.cp-act:active{transform:scale(.985)}
+.cp-act .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.cp-act.lock .n{background:var(--warn);color:#fff}
+.cp-act .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.cp-act .t b{font-size:14.5px;line-height:1.3}.cp-act .t small{font-size:12.5px;color:var(--muted);line-height:1.35}
+.cp-act .g{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.cp-act .g b{color:var(--ok);font-size:15px;font-variant-numeric:tabular-nums}
+.cp-act .g span{font-size:12px;font-weight:700;color:var(--accent-ink);background:var(--accent);border-radius:99px;padding:2px 9px}
+.cp-act.push{animation:cpPush 1.6s ease-out 2;border-color:var(--accent)}
+@keyframes cpPush{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.cp-bar>i{transition:none}.cp-bar.glow>i,.cp-act.push,.cp-bump{animation:none}.cp-bump{display:none}}
 .cp-done{font-size:12px;color:var(--muted)}
 .cp-tip{font-size:13px;background:var(--accent-soft);border-radius:10px;padding:8px 10px}
 .cp-hist td .x.sure{font-weight:800;background:var(--bad-soft);border-radius:6px;padding:2px 6px}
@@ -2533,8 +2570,15 @@ function cpJumpOn(){const J=$("#cpJump");if(!J||J.hidden)return;const lim=(parse
   J.querySelectorAll("[data-jt]").forEach(b=>{const el=document.getElementById(b.dataset.jt);if(el&&el.getBoundingClientRect().top<=lim)cur=b});
   if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)J.querySelectorAll("[data-jt]").forEach(b=>{const el=document.getElementById(b.dataset.jt);if(el&&el.getBoundingClientRect().top<innerHeight*.6)cur=b});
   if(!cur)cur=J.querySelector("[data-jt]");J.querySelectorAll("[data-jt]").forEach(b=>{const on=b===cur;if(on!==b.classList.contains("on")){b.classList.toggle("on",on);if(on){const l=b.offsetLeft-J.offsetLeft;if(l<J.scrollLeft||l+b.offsetWidth>J.scrollLeft+J.clientWidth)J.scrollLeft=Math.max(0,l-12)}}})}
-function renderPlan(){try{renderPlan0()}catch(e){cpErrShow(e,"trang kế hoạch")}setTimeout(cpJumpSync,0)}
-function renderPlanOut(){try{renderPlanOut0()}catch(e){cpErrShow(e,"phần phân bổ")}setTimeout(cpJumpSync,0)}
+function renderPlan(){try{renderPlan0()}catch(e){cpErrShow(e,"trang kế hoạch")}cpAnim();setTimeout(cpJumpSync,0)}
+var cpAnimLater=null,cpBarPrev={},cpCashPrev={};
+function cpAnim(){const O=$("#cpOut"),a=cpAnimLater;cpAnimLater=null;if(!O)return;
+  const bars=[...O.querySelectorAll(".cp-bar>i[data-k]")];bars.forEach(i=>{const k=i.dataset.k;i.style.transition="none";i.style.width=(cpBarPrev[k]!=null?cpBarPrev[k]:0)+"%"});
+  void O.offsetWidth;
+  requestAnimationFrame(()=>bars.forEach(i=>{const k=i.dataset.k,w=+i.dataset.w,old=cpBarPrev[k];i.style.transition="";i.style.width=w+"%";if(old!=null&&w>old)i.parentNode.classList.add("glow");cpBarPrev[k]=w}));
+  if(a){const pv=cpCashPrev[a.id];if(pv&&a.cash-pv.cash>=500){const h=O.querySelector(".cp-bar.cash");const hd=h&&h.previousElementSibling;if(hd){const b=document.createElement("span");b.className="cp-bump";b.textContent="+"+cbMoney(a.cash-pv.cash);hd.appendChild(b);setTimeout(()=>b.remove(),2000)}}
+    cpCashPrev[a.id]={cash:a.cash,spent:a.spent}}}
+function renderPlanOut(){try{renderPlanOut0()}catch(e){cpErrShow(e,"phần phân bổ")}cpAnim();setTimeout(cpJumpSync,0)}
 function renderPlan0(){
   const all=cbAll(),d=cpData(),owned=cpOwned();
   $("#cpWho").innerHTML="";$("#cpWho").hidden=true;
@@ -2659,9 +2703,32 @@ function renderPlanOut0(){
   const zeroHtml=zl.length?`<div class="pl-ban warn"><b>${cbMoney(zl.reduce((s,z)=>s+z.amt,0))} đã quẹt nhưng không được hoàn</b>${zl.map(z=>{const g=z.c.groups.filter(g=>g.r.some(v=>v>0&&v<50)).map(g=>g.g);
       const alt=P.cards.filter(x=>(x.sp[z.k]||0)>0&&x.c.baseId!==z.c.id&&x.c.id!==z.c.id).sort((a,b)=>b.sp[z.k]-a.sp[z.k])[0];
       return`<div class="note" style="margin-top:6px">• <b>${cbMoney(z.amt)}</b> ${esc(CP_NAME[z.k]||z.k)} quẹt <b>${esc(z.c.bank+" "+z.c.name)}</b>${z.n>1?` (${z.n} khoản)`:""}: thẻ này ${g.length?`chỉ hoàn ${esc(g.join("; "))}`:"không có hoàn cho nhóm này"}${alt?`. Kế hoạch xếp nhóm này cho <b>${esc(alt.c.bank+" "+alt.c.name)}</b>`:""}.${cpPayGrp(z.c)?" Nếu khoản đó trả bằng Apple Pay/Google Pay thì ngân hàng có thể vẫn hoàn – app chưa ghi được cách thanh toán nên tính 0đ.":""}</div>`}).join("")}</div>`:"";
-  const big=`<div class="cp-hero"><em>Nếu chi đúng kế hoạch, dự kiến hoàn</em><strong>${cpVnd(planCash)}<small>₫</small></strong></div>
-    <div class="cp-led"><div><span>Đã chi</span><i></i><b>${cbMoney(spent)}</b><span class="m">/ ${cbMoney(tot)}</span></div>
-    <div><span>Còn chi theo kế hoạch</span><i></i><b>${cbMoney(leftTot)}</b></div>
+  /* tiến độ: tiền hoàn đã có / dự kiến, chi tiêu / kế hoạch, so với số ngày đã qua */
+  const Ld=dDiff(from,to)+1,passed=Math.max(0,Math.min(Ld,dDiff(from,t0))),tPct=Math.round(passed/Ld*100),cPct=planCash>0?Math.min(100,Math.round(cashNow/planCash*100)):0,sPct=tot>0?Math.min(100,Math.round(spent/tot*100)):0;
+  const perDay=daysLeft>0?leftTot/daysLeft:0,behind=daysLeft>0&&sPct<tPct-5,overSp=spent>tot+1;
+  const ICp={ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'};
+  const pace=overSp?`<div class="cp-pace warn"><span class="ic">${ICp.up}</span><span>Đã chi <b>vượt kế hoạch</b> ${cbMoney(spent-tot)}. Phần chi thêm vẫn nên quẹt đúng thẻ ở mục <b>Quẹt thẻ nào</b>.</span></div>`
+    :cPct>=100?`<div class="cp-pace ok"><span class="ic">${ICp.ok}</span><span><b>Đã đạt tiền hoàn dự kiến.</b> Giữ đúng thẻ cho các khoản còn lại.</span></div>`
+    :behind?`<div class="cp-pace warn"><span class="ic">${ICp.up}</span><span><b>Đang chậm so với lịch:</b> đã qua ${tPct}% thời gian, mới chi ${sPct}%. Để lấy đủ <b>${cbMoney(planCash)}</b>, mỗi ngày cần chi khoảng <b>${cbMoney(perDay)}</b> trong ${daysLeft} ngày còn lại – làm theo các bước bên dưới.</span></div>`
+    :daysLeft>0?`<div class="cp-pace ok"><span class="ic">${ICp.ok}</span><span><b>Đúng tiến độ.</b> Còn ${daysLeft} ngày, trung bình ${cbMoney(perDay)}/ngày – cứ quẹt theo các bước bên dưới.</span></div>`:"";
+  const pgHtml=`<div class="cp-pg">
+    <div><div class="cp-pg-h" style="--k:var(--ok)"><span>Tiền hoàn</span><b>${cbMoney(cashNow)} <small>/ ${cbMoney(planCash)}</small></b><em>${cPct}%</em></div>
+      <div class="cp-bar cash" role="progressbar" aria-label="Tiền hoàn đã có so với dự kiến" aria-valuenow="${cPct}" aria-valuemin="0" aria-valuemax="100"><i data-k="c|${esc(PL.id)}" data-w="${cPct}"></i>${daysLeft>0?`<u style="left:${tPct}%"></u>`:""}</div></div>
+    <div><div class="cp-pg-h" style="--k:${overSp?"var(--warn)":"var(--info)"}"><span>Chi tiêu</span><b>${cbMoney(spent)} <small>/ ${cbMoney(tot)}</small></b><em>${sPct}%</em></div>
+      <div class="cp-bar spend${overSp?" over":""}" role="progressbar" aria-label="Đã chi so với kế hoạch" aria-valuenow="${sPct}" aria-valuemin="0" aria-valuemax="100"><i data-k="s|${esc(PL.id)}" data-w="${sPct}"></i>${daysLeft>0?`<u style="left:${tPct}%"></u>`:""}</div></div>
+    ${daysLeft>0?`<div class="cp-pg-t"><i></i>hôm nay: đã qua ${passed}/${Ld} ngày (${tPct}%) – thanh nào nằm sau vạch là đang chậm</div>`:""}
+    ${pace}</div>`;
+  /* nên làm tiếp: mở khoá kỳ chưa đủ điều kiện trước, rồi các khoản chi có tiền hoàn lớn nhất */
+  const acts=[];
+  P.cards.forEach(x=>{if(x.c.isNext)return;const u=U[x.c.id];if(!u.any||!(x.res.cash>0))return;const dl=dDiff(t0,dAdd(x.c.per.t,-1))+1;
+    acts.push({lock:1,sc:1e12-dl,card:x.c.baseId||x.c.id,cat:Object.keys(x.sp).find(k=>x.sp[k]>0)||"",any:1,left:0,img:cbImg(x.c,1),
+      t:u.txn?`Quẹt thêm ${u.txn} giao dịch`:u.amt?`Chi thêm ${cbMoney(u.amt)}`:"Chi thêm cho đủ điểm",s:`${esc(x.c.bank+" "+x.c.name)} · trước ${cpDM(dAdd(x.c.per.t,-1))}${dl<=7?` (còn ${dl} ngày)`:""} · chưa đủ thì cả kỳ 0đ`,g:x.res.cash,gl:"mở khoá"})});
+  P.cards.forEach(x=>{if(x.c.isNext)return;for(const k in x.sp){const a=x.sp[k];if(!(a>0))continue;const l=x.res.lines.find(l=>l.k===k);if(!l)continue;const sp0={...x.sp};delete sp0[k];let g=0;const g1=a*l.r/100;try{g=Math.min(g1,x.res.cash-cpCalc(x.c,x.e,cpMerge(x.fix,sp0),x.ctx).cash)}catch(err){g=g1}if(g<1000)continue;
+    acts.push({sc:g,card:x.c.baseId||x.c.id,cat:k,left:a,img:cbImg(x.c,1),t:`Chi ${cbMoney(a)} ${esc(CP_NAME[k]||k)}`,s:`${esc(x.c.bank+" "+x.c.name)} · ${cbPct(Math.round(l.r*100)/100)}${dAdd(x.c.per.t,-1)<to?` · đến ${cpDM(dAdd(x.c.per.t,-1))}`:""}`,g,gl:"khoảng"})}});
+  acts.sort((a,b)=>b.sc-a.sc);const top=acts.slice(0,3);
+  const actHtml=top.length&&daysLeft>0&&cPct<100?`<div class="cp-acts"><div class="cp-acts-h"><span>Làm gì để tăng tiền hoàn</span></div><p class="note" style="margin:-4px 0 0;font-size:12.5px">Xếp theo tiền hoàn lớn nhất. Quẹt xong bấm vào dòng để ghi.</p>${top.map((a,i)=>`<button type="button" class="cp-act${a.lock?" lock":""}${i===0&&behind?" push":""}" data-q-card="${esc(a.card)}" data-q-cat="${a.cat}" data-q-left="${Math.round(a.left)}"${a.any?' data-q-any="1"':""}><span class="n">${i+1}</span><span class="t"><b>${a.t}</b><small>${a.s}</small></span><span class="g"><b>+${cbMoney(a.g)}</b><span>${a.gl}</span></span></button>`).join("")}${acts.length>3?`<p class="note" style="margin:0;font-size:12.5px">Còn ${acts.length-3} khoản khác ở mục <b>Quẹt thẻ nào</b>.</p>`:""}</div>`:"";
+  const big=`<div class="cp-hero"><em>Nếu chi đúng kế hoạch, dự kiến hoàn</em><strong>${cpVnd(planCash)}<small>₫</small></strong></div>${pgHtml}${actHtml}
+    <div class="cp-led"><div><span>Còn chi theo kế hoạch</span><i></i><b>${cbMoney(leftTot)}</b></div>
     ${spent+leftTot>0?`<div><span>Dự kiến hoàn mỗi 1tr chi</span><i></i><b>${cbMoney((planCash+carry)/(spent+leftTot)*TRV)}</b><span class="m">${cbPct(Math.round((planCash+carry)/(spent+leftTot)*1000)/10)}</span></div>`:""}
     ${carry?`<div><span>Nhận ở kế hoạch sau (kỳ hết sau ${cpDM(to)})</span><i></i><b>+${cbMoney(carry)}</b></div>`:""}
     ${pending?`<div class="w"><span>Chờ đủ điều kiện (${nPend} thẻ)</span><i></i><b>${cbMoney(pending)}</b></div>`:""}
@@ -2669,7 +2736,6 @@ function renderPlanOut0(){
     ${PL.snap&&Math.abs(planCash-PL.snap.cash)>=1000?`<div><span>So với lúc áp dụng (${cbMoney(PL.snap.cash)})</span><i></i><b>${planCash>=PL.snap.cash?"+":""}${cbMoney(planCash-PL.snap.cash)}</b></div>`:""}</div>
     ${spent?`<p class="note" style="margin:0;font-size:12.5px">“Hoàn tính trên số đã chi” do app tự tính theo các khoản đã ghi, chưa phải tiền ngân hàng đã trả; có thể còn tăng khi thẻ lên mức trong kỳ. “Dự kiến hoàn” là khi chi đủ ${cbMoney(tot)} của cả kế hoạch.</p>`:""}
     ${zeroHtml}
-    <div class="cp-prog${spent>tot?" over":""}" title="Đã chi ${pct}% kế hoạch"><i style="width:${pct}%"></i></div><div class="cp-done">Đã chi ${pct}% kế hoạch · còn ${daysLeft} ngày</div>
     ${over.length?`<div class="note" style="color:var(--warn)">Vượt kế hoạch: ${over.map(k=>`${esc(CP_NAME[k]||k)} (+${cbMoney(spentCat[k]-(needs[k]||0))})`).join(", ")}.</div>`:""}`;
   /* quẹt thẻ nào cho từng nhóm còn lại */
   const nextRows=Object.keys(left).sort((a,b)=>left[b]-left[a]).map(k=>{
@@ -2724,7 +2790,7 @@ function renderPlanOut0(){
     "QUẸT THẺ NÀO:",...Object.keys(left).map(k=>{const use=P.cards.filter(x=>(x.sp[k]||0)>0).sort((a,b)=>a.c.per.s-b.c.per.s);return use.length?`- ${CP_NAME[k]}: `+use.map(x=>`${x.c.bank} ${x.c.name}${x.c.isNext?` từ ${cpDM(x.c.per.s)}`:dAdd(x.c.per.t,-1)<to?` đến ${cpDM(dAdd(x.c.per.t,-1))}`:""} (${cbMoney(x.sp[k])})`).join("; "):""}).filter(Boolean),
     ...(alerts.some(a=>!a.done)?["","VIỆC CẦN LÀM:",...alerts.filter(a=>!a.done).map(a=>"- "+(a.t+" – "+a.s).replace(/<[^>]+>/g,"").replace(/ · bấm thẻ ở mục Thẻ & kỳ để đánh dấu đã trả/,""))]:[]),
     ...(()=>{const L=owned.filter(({c,e})=>cpSk(c,e)).flatMap(({c,e})=>{const o=[];let st=cpStmt(c,e,dAdd(t0,-40));for(let i=0;i<4;i++){if(st.due>=t0&&st.due<=to&&(st.close>=t0||cpTxsIn(d.hist,c.id,st.s,st.t).length)&&!(d.paid&&d.paid[c.id+"|"+dKey(st.close)]))o.push(`- ${c.bank} ${c.name}: sao kê ${cpDM(st.close)}, hạn ${cpDM(st.due)}`);st=cpStmt(c,e,st.t)}return o});return L.length?["","HẠN THANH TOÁN TRONG KẾ HOẠCH:",...L]:[]})()].join("\n");
-  const nLeft=Object.keys(left).length;O.classList.add("multi");
+  const nLeft=Object.keys(left).length;O.classList.add("multi");cpAnimLater={id:PL.id,cash:cashNow,spent};
   O.innerHTML=cpSec("cpSecSum","sum","Tổng quan","Kết quả phân bổ","Tiền hoàn dự kiến, đã chi và tiến độ",big+cpTLHtml(owned,from,to)+`<details class="grp"><summary>App ước tính thế nào?</summary><p class="note" style="margin:4px 0 0">Ước tính theo dữ liệu tab Hoàn tiền. Kiểu chu kỳ, số ngày miễn lãi và phân khúc theo cấu hình của quản lý (Cấu hình → Danh mục thẻ hoàn); ngày sao kê theo từng khách nhập ở bước 1. Thẻ chưa đủ số giao dịch, chi tiêu tối thiểu hoặc điểm tối thiểu thì chưa được tính tiền hoàn. Kế hoạch giả định chi đều các ngày; tiền đã hoàn tính theo đúng ngày, số tiền và số giao dịch đã ghi. Phần vượt trần không được hoàn; không tính ưu đãi đối tác riêng. Luôn đối chiếu thể lệ trước khi tư vấn.</p></details>`,`<button class="btn2" type="button" data-cp-share="1">Gửi khách</button>`)
     +(todo?cpSec("cpSecTodo","todo","Việc cần làm","Việc cần làm","Làm đủ để không mất tiền hoàn",todo,`<span class="cp-n">${nDone}/${alerts.length}</span>`):"")
     +(nextHtml?cpSec("cpSecGo","go","Quẹt thẻ nào","Quẹt thẻ nào cho từng nhóm","Quẹt xong bấm vào ô thẻ để ghi số tiền – kế hoạch tự cập nhật",nextHtml,`<span class="cp-n">${nLeft} nhóm</span>`):"")
