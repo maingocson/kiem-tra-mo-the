@@ -8,8 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mở Thẻ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#F5F3EC">
-<script>/* giao diện chọn ở Tôi → Hiển thị: "" theo máy | light | dark */try{var _t=JSON.parse(localStorage.getItem("kmt.theme.v1")||"null");if(_t==="light"||_t==="dark")document.documentElement.dataset.theme=_t}catch(e){}</script>
+<meta name="theme-color" content="#FFFFFF">
+<script>/* giao diện chọn ở Tôi → Hiển thị: "" theo máy | light | dark */try{var _t=JSON.parse(localStorage.getItem("kmt.theme.v1")||"null");if(_t==="light"||_t==="dark"||_t==="black")document.documentElement.dataset.theme=_t}catch(e){}</script>
 <link rel="apple-touch-icon" href="icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,23 +17,32 @@
 <style>
 /* Layout: một cột kiểu app iPhone, thanh tab dưới cùng; dữ liệu điều kiện đọc từ Google Sheet */
 :root{
-  --bg:#F5F3EC; --surface:#FFFFFF; --sunk:#FAF8F3; --ink:#1E2A27; --muted:#5F6B67; --line:#E2DED3;
-  --accent:#0B7A63; --accent-ink:#FFFFFF; --accent-soft:#DDF1EB; --gold:#B7861C;
-  --ok:#17803D; --ok-soft:#E1F3E7; --warn:#9A5A00; --warn-soft:#FBEFD9; --bad:#BE3328; --bad-soft:#FBE4E1; --info:#2B62B8; --info-soft:#E3ECF9; --vio:#6E46B4; --vio-soft:#EEE7F8;
+  --bg:#FFFFFF; --surface:#FFFFFF; --sunk:#F7F9F9; --ink:#0F1419; --muted:#536471; --line:#EFF3F4; --line2:#CFD9DE; --av:#CFD9DE;
+  --act:#0F1419; --act-ink:#FFFFFF; --link:#1D9BF0; --link-soft:#E8F5FD;
+  --accent:#00A86B; --accent-ink:#FFFFFF; --accent-soft:#E6F6EF; --gold:#C77D00;
+  --ok:#00875A; --ok-soft:#E6F6EF; --warn:#B35C00; --warn-soft:#FFF4E0; --bad:#E0245E; --bad-soft:#FDE8EF; --info:#1D9BF0; --info-soft:#E8F5FD; --vio:#7856FF; --vio-soft:#F0EBFF;
   --serif:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
-  --r:14px;
+  --r:16px;
   padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0B1513; --surface:#13201D; --sunk:#0F1A18; --ink:#E6EFEC; --muted:#93A6A1; --line:#24342F;
-  --accent:#3CC4A0; --accent-ink:#04201A; --accent-soft:#163A31; --gold:#E0B04A;
-  --ok:#4FCB7C; --ok-soft:#14301F; --warn:#E8A84A; --warn-soft:#33270F; --bad:#F07264; --bad-soft:#3A1A17; --info:#7EA8EE; --info-soft:#17253B; --vio:#B699EC; --vio-soft:#281E3B; color-scheme:dark}}
+/* màu kiểu X: Sáng (trắng), Tối dịu (Dim, xanh than), Đen tuyền (Lights out). "Theo máy" + máy tối → Tối dịu */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not([data-theme="black"]){
+  --bg:#15202B; --surface:#15202B; --sunk:#1E2732; --ink:#F7F9F9; --muted:#8B98A5; --line:#38444D; --line2:#4E5C69; --av:#38444D;
+  --act:#EFF3F4; --act-ink:#0F1419; --link:#1D9BF0; --link-soft:#14324A;
+  --accent:#00BA7C; --accent-ink:#0F1419; --accent-soft:#12352C; --gold:#FFC24D;
+  --ok:#00BA7C; --ok-soft:#12352C; --warn:#FFAD1F; --warn-soft:#3A2F14; --bad:#F4507A; --bad-soft:#3D1B29; --info:#4CB1F5; --info-soft:#14324A; --vio:#A991FF; --vio-soft:#2B2547; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0B1513; --surface:#13201D; --sunk:#0F1A18; --ink:#E6EFEC; --muted:#93A6A1; --line:#24342F;
-  --accent:#3CC4A0; --accent-ink:#04201A; --accent-soft:#163A31; --gold:#E0B04A;
-  --ok:#4FCB7C; --ok-soft:#14301F; --warn:#E8A84A; --warn-soft:#33270F; --bad:#F07264; --bad-soft:#3A1A17; --info:#7EA8EE; --info-soft:#17253B; --vio:#B699EC; --vio-soft:#281E3B; color-scheme:dark}
+  --bg:#15202B; --surface:#15202B; --sunk:#1E2732; --ink:#F7F9F9; --muted:#8B98A5; --line:#38444D; --line2:#4E5C69; --av:#38444D;
+  --act:#EFF3F4; --act-ink:#0F1419; --link:#1D9BF0; --link-soft:#14324A;
+  --accent:#00BA7C; --accent-ink:#0F1419; --accent-soft:#12352C; --gold:#FFC24D;
+  --ok:#00BA7C; --ok-soft:#12352C; --warn:#FFAD1F; --warn-soft:#3A2F14; --bad:#F4507A; --bad-soft:#3D1B29; --info:#4CB1F5; --info-soft:#14324A; --vio:#A991FF; --vio-soft:#2B2547; color-scheme:dark}
+:root[data-theme="black"]{
+  --bg:#000000; --surface:#000000; --sunk:#16181C; --ink:#E7E9EA; --muted:#71767B; --line:#2F3336; --line2:#3E4144; --av:#333639;
+  --act:#EFF3F4; --act-ink:#0F1419; --link:#1D9BF0; --link-soft:#0B2233;
+  --accent:#00BA7C; --accent-ink:#0F1419; --accent-soft:#0C2A20; --gold:#FFC24D;
+  --ok:#00BA7C; --ok-soft:#0C2A20; --warn:#FFAD1F; --warn-soft:#2E2410; --bad:#F4507A; --bad-soft:#2D1219; --info:#4CB1F5; --info-soft:#0B2233; --vio:#A991FF; --vio-soft:#1F1A33; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html[data-font=bvp]{--font:"Be Vietnam Pro",-apple-system,"Helvetica Neue",Arial,sans-serif;--serif:Lora,Georgia,"Times New Roman",serif}
@@ -88,6 +97,7 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--sunk);border:1px solid var(--line);border-radius:12px;padding:4px}
 .seg.four{grid-template-columns:1fr 1fr}
 .me-th{display:grid;gap:6px}
+.seg.th4{grid-template-columns:repeat(4,1fr)}.seg.th4 button{font-size:12.5px;padding:9px 2px;white-space:nowrap}
 .drawer .dr-th{margin:6px 20px 4px}
 .seg.four button:last-child{grid-column:1/-1}
 .seg button{font:inherit;font-size:13px;font-weight:600;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:10px 4px;cursor:pointer;line-height:1.25}
@@ -390,7 +400,7 @@ details.cp-sec:not([open]){gap:0}
 .tb-mark img{height:34px;max-width:150px;object-fit:contain}
 .tb-mark.own svg{display:none}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tb-mark svg{filter:invert(1)}}
-:root[data-theme="dark"] .tb-mark svg{filter:invert(1)}
+:root[data-theme="dark"] .tb-mark svg,:root[data-theme="black"] .tb-mark svg{filter:invert(1)}
 .av{display:inline-grid;place-items:center;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800;overflow:hidden;flex:none;border:0;padding:0;font-family:inherit}
 .av img{width:100%;height:100%;object-fit:cover;display:block}
 .av.s36{width:36px;height:36px;font-size:15px} .av.s28{width:28px;height:28px;font-size:12px} .av.s64{width:64px;height:64px;font-size:24px} .av.s96{width:96px;height:96px;font-size:34px}
@@ -640,6 +650,115 @@ tr.cp-row{cursor:pointer} tr.cp-row td:not(:first-child){white-space:nowrap} tr.
 .cu-dl dd small{display:block;color:var(--muted);font-size:13px}
 .cu-link{background:var(--warn-soft);border-radius:12px;padding:10px 12px;font-size:14px;display:flex;flex-direction:column;gap:8px}
 .cu-link .row-btns{gap:6px}
+
+/* ===== Giao diện kiểu X: nền phẳng, đường kẻ mảnh, nút đen bo tròn, xanh lá chỉ cho tiền, xanh dương cho liên kết ===== */
+h1,h2{font-weight:800}
+h2{font-size:20px}
+.panel,.crow,.rule,.tip,.rcard,.today,.cp-todo,.cs-list,.pl-list,.cfg-card,.tk,.who,.policy,.cu-fn,.hm-st,.cp-sec{border-radius:var(--r)}
+input[type=text],input[type=number],input[type=tel],input[type=url],input[type=password],textarea,input:not([type]),.cp select,.cp input,.cp-lab select,.me select,#v-cust select,.cs-tools select,.cp-q,.qs select,#qsNote{background:var(--surface);border-color:var(--line2);border-radius:12px}
+input:focus,textarea:focus,select:focus{border-color:var(--link);box-shadow:0 0 0 3px var(--link-soft);outline:none}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline-color:var(--link)}
+.primary{border-radius:99px;background:var(--act);color:var(--act-ink);font-size:16px;font-weight:800}
+.btn2{border-radius:99px;border-color:var(--line2);background:transparent;font-weight:700}
+.btn2.acc,.savebar button,.cp-log{background:var(--act);color:var(--act-ink);border-color:var(--act);border-radius:99px}
+.savebar .in{border-radius:99px}
+.savebar button.cancel{background:transparent;color:var(--bg)}
+.ghost,.cbsrc a,.cs-more,.pl-who .go,.today .grp>summary,.cp-todo .grp>summary,.pl-list .grp>summary{color:var(--link)}
+.crumb{color:var(--ink)}
+.add{border:1px solid var(--line2);border-radius:99px;color:var(--link)}
+.seg{background:transparent;border:1px solid var(--line2);border-radius:99px;padding:3px}
+.seg button{border-radius:99px;padding:9px 4px}
+.seg button[aria-pressed=true]{background:var(--act);color:var(--act-ink);box-shadow:none}
+.cb-filter button,.cs-filter button{border-color:var(--line2);color:var(--ink);background:transparent;font-weight:700}
+.cb-filter button[aria-pressed=true],.cs-filter button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--act-ink)}
+nav.tabs{background:color-mix(in srgb,var(--bg) 94%,transparent);border-top:1px solid var(--line)}
+nav.tabs button[aria-selected=true]{color:var(--ink)}
+nav.tabs button[aria-selected=true] svg{stroke-width:2.6}
+.av{background:var(--av);color:var(--ink)}
+.ma-ic{background:transparent;color:var(--ink)}
+.me-act{background:var(--sunk)} .me-act h2{color:var(--ink)}
+.panel .ma-item{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 4px}
+.panel .ma-item:first-child{border-top:0}
+.cs-row.me{background:var(--sunk)}
+.cs-row.cur,.pl-row.on{box-shadow:inset 3px 0 0 var(--link)}
+.vrow.cur{border-color:var(--link);background:var(--link-soft)}
+.cfg-card.ed{border-color:var(--link);box-shadow:0 0 0 2px var(--link-soft)}
+.cfg-o.cur{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.cfg-o em{color:var(--ok)}
+.pl-s.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.cp-jump button{border-color:var(--line2)}
+.cp-act .n,.cp-act .g span,.cp-go::after{background:var(--act);color:var(--act-ink)}
+.cp-act.push{border-color:var(--ink)}
+.pl-hint,.cp-tip,.cfg-sum,.cp-go{background:var(--sunk)}
+.pl-hint svg{color:var(--ink)}
+.pl-new{border:1px solid var(--line2)}
+.cfg-sec{color:var(--ink);text-transform:none;letter-spacing:0;font-size:16px;font-weight:800}
+.qs-who{color:var(--muted)}
+.qs{border-radius:20px 20px 0 0}
+.qs input{border-color:var(--line2)}
+.qs-chips button,.cp-picks label{background:transparent;border-color:var(--line2)}
+.tip .k{background:var(--sunk);color:var(--ink)}
+.cfg-save{background:color-mix(in srgb,var(--bg) 94%,transparent);box-shadow:none}
+
+/* tab gạch dưới kiểu X */
+.xtabs{display:flex;border-bottom:1px solid var(--line);margin:0 -16px;padding:0 4px;position:sticky;top:var(--tbh,56px);z-index:11;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.xtabs button{flex:1;position:relative;font:inherit;font-size:15px;font-weight:600;color:var(--muted);background:none;border:0;padding:13px 4px 15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.xtabs button[aria-selected=true]{color:var(--ink);font-weight:800}
+.xtabs button[aria-selected=true]::after{content:"";position:absolute;left:50%;bottom:0;width:58px;margin-left:-29px;height:4px;border-radius:9px;background:var(--link)}
+.xn{font-size:11.5px;font-weight:800;min-width:20px;height:20px;border-radius:99px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;background:var(--link);color:#fff}
+.xn.w{background:var(--warn)}
+/* menu trái kiểu X: mục chính chữ to đậm, nhóm phụ chữ nhỏ, không tiêu đề nhóm */
+.drawer{border-right:1px solid var(--line)}
+.drawer .dr-head{border-bottom:0;padding-bottom:6px}
+.drawer .dr-head b{font-size:20px;font-weight:800}
+.dr-now{background:none;padding:0;margin-top:0;color:var(--muted);font-size:14px}.drawer .dr-now b{color:var(--ink);font-size:14px;font-weight:700;margin:0}
+.dr-stat{font-size:14px;color:var(--muted)}.dr-stat b{color:var(--ink);font-weight:700}
+.drawer .dr-sec{display:none}
+.drawer .dr-item{font-size:20px;font-weight:800;padding:13px 22px;gap:20px}
+.drawer .dr-item svg{width:25px;height:25px}
+.drawer .dr-item.sm{font-size:16px;font-weight:500;padding:11px 22px;gap:18px}
+.drawer .dr-item.sm svg{width:22px;height:22px}
+.drawer .dr-note{padding-left:62px}
+.drawer hr{margin:8px 22px}
+.dr-bd{white-space:nowrap;flex:none;margin-left:auto;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--link-soft);color:var(--link)}
+.dr-bd.or{background:var(--warn-soft);color:var(--warn)}
+/* danh sách tràn viền, kẻ mảnh như dòng thời gian X */
+#hmTodo{gap:0}
+#hmTodo .today{border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0 -16px;padding:12px 16px 6px;background:none}
+#hmTodo .today .cp-todo-h .cbk{font-size:17px;font-weight:800;color:var(--ink)}
+#hmTodo .today.hm-empty{border-bottom:0}
+.cs-list{border:0;border-radius:0;margin:0 -16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cs-row{padding:12px 16px}
+.cs-row .av{background:var(--av)}
+.pl-list{border-radius:var(--r)}
+/* dòng cài đặt kiểu X (trang Danh mục thẻ hoàn → Sửa) */
+.xr-h{font-size:18px;font-weight:800;margin:10px 0 2px}
+.xr-h .note{font-size:12.5px;font-weight:500}
+details.xrow{border-bottom:1px solid var(--line)}
+details.xrow>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:12px 2px;cursor:pointer}
+details.xrow>summary::-webkit-details-marker{display:none}
+.xr-ic{flex:none;width:24px;height:24px;color:var(--ink)}.xr-ic svg{width:24px;height:24px;display:block}
+.xr-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.xr-t b{font-size:16px;font-weight:600}.xr-t small{font-size:13px;color:var(--muted);line-height:1.35}
+.xr-cv{flex:none;width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+details.xrow[open]>summary .xr-cv{transform:rotate(90deg)}
+.xr-b{display:flex;flex-direction:column;gap:8px;padding:2px 0 14px 38px}
+@media (max-width:400px){.xr-b{padding-left:0}}
+/* đầu trang hồ sơ kiểu X: ảnh trái, nút bên phải, tên to bên dưới */
+.panel.me-head{display:grid;grid-template-columns:auto 1fr;align-items:end;justify-items:start;text-align:left;gap:6px 12px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 0 14px}
+.me-head>.av{grid-column:1;grid-row:1;width:80px;height:80px;font-size:30px;box-shadow:0 0 0 4px var(--bg)}
+.me-head>.row-btns{grid-column:2;grid-row:1;justify-self:end;align-self:end}
+.me-head>b,.me-head>small{grid-column:1/-1}
+.me-head>b{font-size:24px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.me-head>small{font-size:15px}
+.cu-fn{border-radius:var(--r)}
+.cu-fn .t b{font-weight:800}
+.cp-hero em{font-style:normal;font-family:var(--font);font-size:14px}
+.cp-hero strong{font-family:var(--font);font-weight:800;letter-spacing:-.03em}
+.cbk,.cfg-st,.cp-own-t b,.pc-t b,.cu-head .t b,.cu-fn .t b{font-family:var(--font)}
+.cbk{font-weight:800}
+/* nút ghi chi tiêu: nút tròn "+" xanh dương như nút đăng bài của X */
+.cp-fab{width:56px;height:56px;padding:0;justify-content:center;border-radius:50%;background:var(--link);color:#fff;font-size:0;gap:0;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.cp-fab svg{width:26px;height:26px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -739,9 +858,9 @@ tr.cp-row{cursor:pointer} tr.cp-row td:not(:first-child){white-space:nowrap} tr.
   <!-- ===== TRANG CHỦ: việc cần làm ===== -->
   <div class="view" id="v-home" hidden>
     <section class="hm-head"><b id="hmHi"></b><small id="hmDate"></small></section>
-    <div id="hmMe"></div>
-    <div class="hm-stats" id="hmStats"></div>
-    <div id="hmTodo" class="stack"></div>
+    <div class="xtabs" id="hmTabs" role="tablist"><button type="button" role="tab" data-hmtab="sum" aria-selected="true">Tổng quan</button><button type="button" role="tab" data-hmtab="todo" aria-selected="false">Việc cần làm<span class="xn" id="hmTodoN" hidden></span></button></div>
+    <div id="hmSum" class="stack"><div id="hmMe"></div><div class="hm-stats" id="hmStats"></div></div>
+    <div id="hmTodo" class="stack" hidden></div>
   </div>
 
   <div class="view" id="v-custs" hidden>
@@ -1101,7 +1220,7 @@ tr.cp-row{cursor:pointer} tr.cp-row td:not(:first-child){white-space:nowrap} tr.
     <section>
       <h2>Hiển thị</h2>
       <div class="panel stack">
-        <div class="me-th"><span style="font-weight:600">Giao diện</span><div class="seg" id="meTheme" role="group" aria-label="Giao diện"><button type="button" data-th="">Theo máy</button><button type="button" data-th="light">Luôn sáng</button><button type="button" data-th="dark">Luôn tối</button></div><span class="note" id="meThNote"></span></div>
+        <div class="me-th"><span style="font-weight:600">Giao diện</span><div class="seg th4" id="meTheme" role="group" aria-label="Giao diện"><button type="button" data-th="">Theo máy</button><button type="button" data-th="light">Sáng</button><button type="button" data-th="dark">Tối dịu</button><button type="button" data-th="black">Đen tuyền</button></div><span class="note" id="meThNote"></span></div>
         <label class="f" for="meFont">Phông chữ<select id="meFont"><option value="">Phông hệ thống iPhone (SF) – mặc định, gần giống X nhất</option><option value="bvp">Be Vietnam Pro + Lora – kiểu sổ tay cũ</option><option value="inter">Inter – gọn, hiện đại</option></select></label>
         <label class="switch" for="meNeedsOn"><span><span style="font-weight:600">Hiện mục “Nhu cầu chi tiêu” trong kế hoạch</span><br><span class="note">Dành cho người muốn tự chỉnh: ngân sách, số tiền từng loại chi, khoản chi biết trước, ghim thẻ. Tắt thì app tự tính theo thẻ.</span></span><input type="checkbox" id="meNeedsOn"></label>
         <p class="note" style="margin:0">X dùng phông Chirp riêng, không cho dùng ngoài. Phông hệ thống iPhone (SF) có nét gần nhất và hiện nhanh vì có sẵn trên máy.</p>
@@ -1134,30 +1253,23 @@ tr.cp-row{cursor:pointer} tr.cp-row td:not(:first-child){white-space:nowrap} tr.
 </div>
 <div class="dr-bg" id="drBg"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Menu tài khoản">
-  <div class="dr-head"><span class="av s64" id="drAv"></span><b id="drName"></b><div class="dr-now" id="drNow"></div></div>
+  <div class="dr-head"><span class="av s64" id="drAv"></span><b id="drName"></b><div class="dr-now" id="drNow"></div><div class="dr-stat" id="drStat"></div></div>
   <button class="dr-item" type="button" data-go="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Hồ sơ của tôi</button>
   <button class="dr-item" type="button" data-go="back" id="drBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>Kiểm tra cho tôi</button>
   <button class="dr-item" type="button" data-go="custs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.2.6 3.5 2.6 3.5 6"/></svg>Khách hàng</button>
   <button class="dr-item" type="button" data-go="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3.1-7 7-7M18 14v7M14.5 17.5h7"/></svg>Khách mới</button>
-  <hr>
-  <div class="dr-sec">Cập nhật</div>
-  <button class="dr-item" type="button" data-go="upd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Cập nhật điều kiện mở thẻ</button>
-  <hr>
-  <div class="dr-sec">Cấu hình</div>
   <button class="dr-item" type="button" data-go="rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Điều kiện mở thẻ</button>
-  <button class="dr-item" type="button" data-go="cbcfg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Danh mục thẻ hoàn</button>
+  <button class="dr-item" type="button" data-go="cbcfg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Danh mục thẻ hoàn<span class="dr-bd" id="drCfgBd" hidden></span></button>
   <hr>
-  <div class="dr-sec">Sao lưu &amp; phục hồi</div>
-  <button class="dr-item" type="button" data-go="bk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Sao lưu toàn bộ ra file</button>
-  <button class="dr-item" type="button" data-go="rs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Phục hồi từ file</button>
+  <button class="dr-item sm" type="button" data-go="upd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Cập nhật điều kiện mở thẻ</button>
+  <button class="dr-item sm" type="button" data-go="bk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Sao lưu toàn bộ ra file</button>
+  <button class="dr-item sm" type="button" data-go="rs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Phục hồi từ file</button>
   <div class="dr-note" id="drBk"></div>
-  <hr>
-  <div class="dr-sec">Giao diện</div>
-  <div class="seg dr-th" role="group" aria-label="Giao diện"><button type="button" data-th="">Theo máy</button><button type="button" data-th="light">Sáng</button><button type="button" data-th="dark">Tối</button></div>
+  <div class="seg th4 dr-th" role="group" aria-label="Giao diện"><button type="button" data-th="">Theo máy</button><button type="button" data-th="light">Sáng</button><button type="button" data-th="dark">Tối dịu</button><button type="button" data-th="black">Đen</button></div>
   <div class="dr-foot" id="drFoot"></div>
 </aside>
 
-<button class="cp-fab" id="cpFab" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ghi chi tiêu</button>
+<button class="cp-fab" id="cpFab" type="button" aria-label="Ghi chi tiêu" title="Ghi chi tiêu" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ghi chi tiêu</button>
 <nav class="tabs"><div class="in" role="tablist">
   <button role="tab" aria-selected="true" data-tab="home" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-5.5h4V20"/></svg>Trang chủ</button>
   <button role="tab" aria-selected="false" data-tab="custs" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5c1.9.8 3 2.6 3 5.5"/></svg>Khách hàng</button>
@@ -2461,7 +2573,7 @@ function cpXlsx(){const D=cpShareData,info=[["Kế hoạch",D.plan+(D.draft?" (b
 /* PDF: vẽ từng trang A4 lên canvas (giữ đúng chữ tiếng Việt), ghép thành file PDF ảnh – không cần mạng */
 let cpLogo=null;function cpLogoLoad(){if(cpLogo)return;const im=new Image();im.onload=()=>{cpLogo=im};im.src="logo.png?v=4"}
 function cpPdf(){const D=cpShareData,W=1240,H=1754,M=84,CW=W-2*M,pages=[];let cv,x,y;
-  const F=(w,sz)=>`${w} ${sz}px -apple-system,"Helvetica Neue",Arial,sans-serif`,C={ink:"#1E2A27",mu:"#5F6B67",ac:"#0B7A63",line:"#E2DED3",soft:"#F3F7F5",warn:"#9A5A00",wsoft:"#FBEFD9"};
+  const F=(w,sz)=>`${w} ${sz}px -apple-system,"Helvetica Neue",Arial,sans-serif`,C={ink:"#0F1419",mu:"#536471",ac:"#00875A",line:"#CFD9DE",soft:"#F7F9F9",warn:"#B35C00",wsoft:"#FFF4E0"};
   const page=()=>{cv=document.createElement("canvas");cv.width=W;cv.height=H;x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.textBaseline="top";pages.push(cv);y=M;
     if(D.draft){x.save();x.translate(W/2,H/2);x.rotate(-Math.PI/6);x.font=F(800,150);x.fillStyle="rgba(190,51,40,.08)";x.textAlign="center";x.fillText("BẢN NHÁP",0,-60);x.restore()}
     x.font=F(500,20);x.fillStyle=C.mu;x.textAlign="right";x.fillText(`Trang ${pages.length}`,W-M,H-M+30);x.textAlign="left";x.fillText(`Kế hoạch chi tiêu hoàn tiền ${D.plan}${D.cust?" · "+D.cust:""}`,M,H-M+30)};
@@ -3065,7 +3177,9 @@ function drOpen(prep){
   $("#drAv").innerHTML=avHtml(me);$("#drName").textContent=me.name||"Chưa đặt tên";
   $("#drNow").innerHTML=cust.isMe?"Đang dùng: <b>hồ sơ của tôi</b>":`Đang tư vấn: <b>${esc(cust.name||"khách chưa đặt tên")}</b>`;
   $("#drBack").hidden=true;
-  $("#drFoot").textContent=`Kiểm Tra Mở Thẻ · ${rules.length} ngân hàng có điều kiện`;}
+  $("#drFoot").textContent=`Kiểm Tra Mở Thẻ · ${rules.length} ngân hàng có điều kiện`;
+  try{const{G,all}=homeItems(),nT=G.due.length+G.cond.length+G.plan.length+G.check.length+(meT0()?1:0);$("#drStat").innerHTML=`<b>${all.length}</b> khách hàng &nbsp; <b>${nT}</b> việc cần làm`}catch(e){$("#drStat").textContent=""}
+  try{const nU=cbAll().filter(c=>!(cbCfg[c.id]&&cbCfg[c.id].basis)).length,bd=$("#drCfgBd");bd.hidden=!nU;bd.textContent=String(nU);bd.title=`${nU} thẻ chưa xác nhận chu kỳ tính hoàn`}catch(e){}}
   if(prep===true)return;
   $("#drawer").classList.add("on");$("#drBg").classList.add("on");$("#drawer").setAttribute("aria-hidden","false");
 }
@@ -3142,12 +3256,12 @@ function uiOpt(k){const o=load("kmt.ui.v1")||{};return!!o[k]}
 $("#meNeedsOn").addEventListener("change",e=>{const o=load(K_UI)||{};o.needs=e.target.checked;save(K_UI,o);toast(o.needs?"Đã hiện mục Nhu cầu chi tiêu trong kế hoạch":"Đã ẩn mục Nhu cầu chi tiêu")});const fontSet=v=>{if(v==="sf")v="";if(v)document.documentElement.dataset.font=v;else delete document.documentElement.dataset.font};fontSet(load(K_FONT)||"");
 /* giao diện sáng / tối: theo máy hoặc chọn cố định */
 const K_THEME="kmt.theme.v1",thMQ=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
-function themeSet(v){const h=document.documentElement;if(v==="light"||v==="dark")h.dataset.theme=v;else delete h.dataset.theme;
-  const dark=v==="dark"||(v!=="light"&&!!(thMQ&&thMQ.matches));const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",dark?"#0B1513":"#F5F3EC");
+function themeSet(v){const h=document.documentElement;if(v==="light"||v==="dark"||v==="black")h.dataset.theme=v;else{v="";delete h.dataset.theme}
+  const dark=v==="dark"||v==="black"||(!v&&!!(thMQ&&thMQ.matches));const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",v==="black"?"#000000":dark?"#15202B":"#FFFFFF");
   document.querySelectorAll("#meTheme [data-th],.dr-th [data-th]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.th===(v||""))));
-  const n=$("#meThNote");if(n)n.textContent=v?(v==="dark"?"Luôn nền tối, kể cả khi iPhone đang để giao diện Sáng.":"Luôn nền sáng, kể cả khi iPhone đang để giao diện Tối."):`Đổi theo cài đặt iPhone (Màn hình & Độ sáng) – máy đang để giao diện ${dark?"Tối":"Sáng"}.`}
+  const n=$("#meThNote");if(n)n.textContent={dark:"Tối dịu: nền xanh than như bản Dim của X, dịu mắt ban đêm.",black:"Đen tuyền: nền đen hoàn toàn như bản Lights out của X, tiết kiệm pin màn OLED.",light:"Luôn nền trắng, kể cả khi iPhone đang để giao diện Tối."}[v]||`Đổi theo cài đặt iPhone (Màn hình & Độ sáng) – máy đang để giao diện ${dark?"Tối (dùng Tối dịu)":"Sáng"}.`}
 themeSet(load(K_THEME)||"");if(thMQ&&thMQ.addEventListener)thMQ.addEventListener("change",()=>themeSet(load(K_THEME)||""));
-document.addEventListener("click",e=>{const b=e.target.closest("#meTheme [data-th],.dr-th [data-th]");if(!b)return;const v=b.dataset.th;themeSet(v);if(v)save(K_THEME,v);else try{localStorage.removeItem(K_THEME)}catch(err){}toast(v==="dark"?"Đã chuyển sang luôn tối":v==="light"?"Đã chuyển sang luôn sáng":"Giao diện đổi theo iPhone")});
+document.addEventListener("click",e=>{const b=e.target.closest("#meTheme [data-th],.dr-th [data-th]");if(!b)return;const v=b.dataset.th;themeSet(v);if(v)save(K_THEME,v);else try{localStorage.removeItem(K_THEME)}catch(err){}toast({dark:"Đã chuyển sang Tối dịu",black:"Đã chuyển sang Đen tuyền",light:"Đã chuyển sang Sáng"}[v]||"Giao diện đổi theo iPhone")});
 $("#meFont").addEventListener("change",e=>{const v=e.target.value;fontSet(v);if(v)save(K_FONT,v);else try{localStorage.removeItem(K_FONT)}catch(err){}toast("Đã đổi phông chữ")});
 function meCbRender(){$("#meCbQ").hidden=cbOf(me).cards.length<=6;$("#meCbCards").innerHTML=cpCardsHtml(me,"Chưa có thẻ hoàn tiền nào. Gõ tên thẻ hoặc ngân hàng bên dưới để thêm.",$("#meCbQ").value);cpFillSel("#meCbFind","#meCbCard",me)}
 function meCbSave(){save(K_ME,me);if(cust.isMe)cust=me}
@@ -3498,29 +3612,43 @@ function cfgBodyHtml(id){const T=cfgTables(),c=cfgCardsB().find(c=>c.id===id),g=
     <label class="note cp-lab">Cách chi để được hoàn<textarea rows="2" data-f="how" placeholder="VD giữ số dư 2 tỷ, chi qua ví…">${esc(S.how||"")}</textarea></label>
     <button class="x" type="button" data-seg-del="${k}">Xoá phân khúc</button></div>`).join("");
   const tcNames=T.tc.rows.filter(r=>r[0]===id).map(r=>r[1]).filter(Boolean);
-  const sub=(t,title,addTxt,hint)=>{const G=T[t],rows=G.rows.map((r,i)=>[r,i]).filter(([r])=>r[0]===id);
-    return`<div class="cfg-sec">${title} (${rows.length})</div>${hint?`<p class="note" style="margin:0">${hint}</p>`:""}${rows.map(([r,i])=>{const used=new Set([1]);let b=`<b class="cfg-st">${esc(r[1]||"(chưa đặt tên)")}</b><div class="cfg-g">${cfgField(t,i,1,G.h[1],r[1])}</div>`+cfgLvRow(t,i,id,used);
+  const sub=(t,addTxt,hint)=>{const G=T[t],rows=G.rows.map((r,i)=>[r,i]).filter(([r])=>r[0]===id);
+    return{n:rows.length,names:rows.map(([r])=>r[1]).filter(Boolean),h:`${hint?`<p class="note" style="margin:0">${hint}</p>`:""}${rows.map(([r,i])=>{const used=new Set([1]);let b=`<b class="cfg-st">${esc(r[1]||"(chưa đặt tên)")}</b><div class="cfg-g">${cfgField(t,i,1,G.h[1],r[1])}</div>`+cfgLvRow(t,i,id,used);
       if(t==="nhom"){b+=`<div class="note" style="font-weight:700">Áp dụng khi</div><div class="cfg-g">${cfgPick(t,i,["Được chọn","Kênh","Ngày","Đơn vị bán","MCC","MCC loại trừ"],used)}</div>`;
         const kt=cfgK(G,"Nhóm trần chung",used);if(kt>0)b+=`<div class="cfg-g"><label class="note cp-lab cfg-w">Nhóm trần chung (dùng chung trần với nhóm khác – ghi đúng tên ở mục Trần chung)<input type="text" list="cfgTcL-${esc(id)}" data-t="${t}" data-r="${i}" data-k="${kt}" value="${esc(r[kt]||"")}" placeholder="${tcNames.length?"VD "+esc(tcNames[0]):"không có"}"></label></div>`}
       else{const kn=G.h.indexOf("Nhóm trần chung"),mem=T.nhom.rows.filter(x=>x[0]===id&&String(x[T.nhom.h.indexOf("Nhóm trần chung")]||"").trim()===String(r[kn>0?kn:1]||"").trim()).map(x=>x[1]);
         b+=`<div class="note">Gồm các nhóm: ${mem.length?esc(mem.join(", ")):`<span class="bad">chưa có nhóm nào ghi tên này</span>`}</div>`}
       const rest=cfgRest(t,i,used);if(rest)b+=`<div class="cfg-g">${rest}</div>`;
-      return`<div class="cfg-seg">${b}<button class="x" type="button" data-row-del="${t}:${i}">Xoá dòng này</button></div>`}).join("")}<button class="btn2" type="button" data-row-add="${t}">${addTxt}</button>`};
-  return`<div class="cbk">Chu kỳ &amp; miễn lãi</div><div class="cp-cfg"><label class="note cp-lab">Chu kỳ tính hoàn<select data-f="basis"><option value="">Chưa xác nhận – tạm tính ${def==="thang"?"Tháng dương lịch":"Kỳ sao kê"}</option><option value="ky"${g.basis==="ky"?" selected":""}>Kỳ sao kê</option><option value="thang"${g.basis==="thang"?" selected":""}>Tháng dương lịch</option></select></label>
+      return`<div class="cfg-seg">${b}<button class="x" type="button" data-row-del="${t}:${i}">Xoá dòng này</button></div>`}).join("")}<button class="btn2" type="button" data-row-add="${t}">${addTxt}</button>`}};
+  /* mỗi mục là một dòng kiểu trang cài đặt của X: icon · tên · tóm tắt · ›, bấm để mở */
+  const R0=T.the.rows[ri],tv=h=>{const k=T.the.h.indexOf(h);return k>=0?String(R0[k]||"").trim():""};
+  const xs=(key,ic,title,sum,body)=>`<details class="xrow" data-xs="${key}"${cfgXOpen.has(id+":"+key)?" open":""}><summary><span class="xr-ic">${CFG_XIC[ic]}</span><span class="xr-t"><b>${title}</b>${sum?`<small>${sum}</small>`:""}</span><svg class="xr-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><div class="xr-b">${body}</div></details>`;
+  const s1=xs("cyc","cal","Chu kỳ &amp; miễn lãi",cfgCycSum(id),`<div class="cp-cfg"><label class="note cp-lab">Chu kỳ tính hoàn<select data-f="basis"><option value="">Chưa xác nhận – tạm tính ${def==="thang"?"Tháng dương lịch":"Kỳ sao kê"}</option><option value="ky"${g.basis==="ky"?" selected":""}>Kỳ sao kê</option><option value="thang"${g.basis==="thang"?" selected":""}>Tháng dương lịch</option></select></label>
     <label class="note cp-lab">Miễn lãi (ngày)<input type="number" inputmode="numeric" min="15" max="120" list="cpFreeL" data-f="free" value="${g.free?esc(g.free):""}" placeholder="45"></label></div>
-    <div class="note">Ngày sao kê do từng khách nhập khi chọn thẻ. Hạn thanh toán = ngày sao kê của khách + (số ngày miễn lãi − 30).</div>
-    <div class="cbk" style="margin-top:6px">Phân khúc khách (${segs.length})</div>${segs.length?"":`<p class="note" style="margin:0">Chưa có – khách đều tính theo điều kiện thông thường. Chi tối thiểu, số GD, trần của phân khúc thay cho điều kiện thông thường (mỗi kỳ).</p>`}${segHtml}
-    <button class="btn2" type="button" data-seg-add="1">+ Thêm phân khúc</button>
-    <div class="cbk" style="margin-top:6px">Điều kiện thẻ</div><p class="note" style="margin:0">Số tiền ghi bằng đồng (VD 10000000), tỷ lệ ghi % (VD 0,5). Mã thẻ: ${esc(id)}. Số <span class="cfg-lv lv1">1</span><span class="cfg-lv lv2">2</span><span class="cfg-lv lv3">3</span> là cùng một mức ở mọi bảng bên dưới.</p>
-    <div class="cfg-sec">Thông tin thẻ</div><div class="cfg-g">${cfgPick("the",ri,["Ngân hàng","Tên thẻ","Tổ chức thẻ","Trạng thái","Mức tin cậy","Phí thường niên","Phí ngoại tệ (%)","Hiệu lực từ","Hiệu lực đến"],U)}</div>
-    <div class="cfg-sec">Các mức hoàn tiền</div><div class="cfg-g">${cfgPick("the",ri,["Xếp mức theo"],U)}</div>
-    <p class="note" style="margin:0">Mỗi dòng là một mức. Chi đạt “Chi từ” thì lên mức đó. Ô trống ở mức 2, 3 lấy theo mức trên.</p>${cfgLvCard(id,ri,U)}
-    <div class="cfg-sec">Điều kiện chung cả thẻ</div><div class="cfg-g">${cfgPick("the",ri,["Hoàn cơ bản (%)","Số GD tối thiểu","Số nhóm được chọn","Trần năm","Ngưỡng đổi điểm","Cách nhận"],U)}</div>
-    <div class="cfg-sec">Ưu đãi, ghi chú</div><div class="cfg-g">${cfgPick("the",ri,["Ưu đãi mở mới","Loại trừ riêng","Ghi chú","Nguồn"],U)}${cfgRest("the",ri,U)}</div>
+    <div class="note">Ngày sao kê do từng khách nhập khi chọn thẻ. Hạn thanh toán = ngày sao kê của khách + (số ngày miễn lãi − 30).</div>`);
+  const s2=xs("seg","user","Phân khúc khách",segs.length?`${segs.length} phân khúc: ${esc(segs.map(S=>S.n||"chưa đặt tên").join(", "))}`:"Chưa có",`${segs.length?"":`<p class="note" style="margin:0">Chưa có – khách đều tính theo điều kiện thông thường. Chi tối thiểu, số GD, trần của phân khúc thay cho điều kiện thông thường (mỗi kỳ).</p>`}${segHtml}
+    <button class="btn2" type="button" data-seg-add="1">+ Thêm phân khúc</button>`);
+  const s3=xs("info","card","Thông tin thẻ",esc([tv("Ngân hàng"),tv("Trạng thái"),tv("Mức tin cậy")?"tin cậy "+tv("Mức tin cậy"):""].filter(Boolean).join(" · ")),`<div class="cfg-g">${cfgPick("the",ri,["Ngân hàng","Tên thẻ","Tổ chức thẻ","Trạng thái","Mức tin cậy","Phí thường niên","Phí ngoại tệ (%)","Hiệu lực từ","Hiệu lực đến"],U)}</div>`);
+  const nt=c?c.nt:1,s4=xs("lv","up","Các mức hoàn tiền",`${nt} mức${c&&c.top!=null?` · đến ${cbPct(c.top)}`:""}${tv("Xếp mức theo")?" · "+esc(tv("Xếp mức theo")):""}`,`<div class="cfg-g">${cfgPick("the",ri,["Xếp mức theo"],U)}</div>
+    <p class="note" style="margin:0">Mỗi dòng là một mức. Chi đạt “Chi từ” thì lên mức đó. Ô trống ở mức 2, 3 lấy theo mức trên. Số <span class="cfg-lv lv1">1</span><span class="cfg-lv lv2">2</span><span class="cfg-lv lv3">3</span> là cùng một mức ở mọi bảng.</p>${cfgLvCard(id,ri,U)}`);
+  const s5=xs("gen","list","Điều kiện chung cả thẻ",esc([tv("Hoàn cơ bản (%)")?"hoàn cơ bản "+tv("Hoàn cơ bản (%)")+"%":"",tv("Số GD tối thiểu")?"≥ "+tv("Số GD tối thiểu")+" GD":"",tv("Trần năm")?"có trần năm":""].filter(Boolean).join(" · ")),`<div class="cfg-g">${cfgPick("the",ri,["Hoàn cơ bản (%)","Số GD tối thiểu","Số nhóm được chọn","Trần năm","Ngưỡng đổi điểm","Cách nhận"],U)}</div>`);
+  const s6=xs("note","note","Ưu đãi, ghi chú",esc(tv("Ưu đãi mở mới")?"có ưu đãi mở mới":tv("Ghi chú")?"có ghi chú":""),`<div class="cfg-g">${cfgPick("the",ri,["Ưu đãi mở mới","Loại trừ riêng","Ghi chú","Nguồn"],U)}${cfgRest("the",ri,U)}</div>`);
+  const G1=sub("nhom","+ Thêm nhóm","Tỷ lệ và trần của nhóm theo từng mức của thẻ ở trên. Trần trống = không giới hạn."),G2=sub("tc","+ Thêm trần chung","Một trần dùng chung cho nhiều nhóm. Nhóm nào ghi tên này ở “Nhóm trần chung” sẽ cộng chung vào trần này.");
+  const s7=xs("nhom","grid","Nhóm hoàn tiền",G1.n?`${G1.n} nhóm: ${esc(G1.names.slice(0,3).join(", "))}${G1.n>3?"…":""}`:"Chưa có nhóm",G1.h),s8=xs("tc","cap","Trần chung nhiều nhóm",G2.n?`${G2.n} trần chung`:"Không có",G2.h);
+  return`<div class="xr-h">Chu kỳ &amp; khách</div>${s1}${s2}
+    <div class="xr-h">Điều kiện thẻ <span class="note">· mã ${esc(id)} · tiền ghi bằng đồng, tỷ lệ ghi %</span></div>${s3}${s4}${s5}${s7}${s8}${s6}
     <datalist id="cfgTcL-${esc(id)}">${tcNames.map(x=>`<option value="${esc(x)}">`).join("")}</datalist>
-    ${sub("nhom","Nhóm hoàn tiền","+ Thêm nhóm","Tỷ lệ và trần của nhóm theo từng mức của thẻ ở trên. Trần trống = không giới hạn.")}${sub("tc","Trần chung nhiều nhóm","+ Thêm trần chung","Một trần dùng chung cho nhiều nhóm. Nhóm nào ghi tên này ở “Nhóm trần chung” sẽ cộng chung vào trần này.")}
     <button class="x" type="button" data-card-del="1" style="margin-top:8px">Xoá thẻ khỏi danh mục</button>`}
-function cfgChipsUp(d){const c=cfgCardsB().find(c=>c.id===d.dataset.cfg),ch=d.querySelector("[data-chips]");if(c&&ch)ch.innerHTML=cfgChips(c)}
+const cfgXOpen=new Set();
+function cfgCycSum(id){const g=cfgD()[id]||{},c=cfgCardsB().find(c=>c.id===id),def=c&&cpCalMonth(c)?"thang":"ky",fr=+g.free>=15?+g.free:0;
+  return`${g.basis?(g.basis==="thang"?"Tháng dương lịch":"Kỳ sao kê"):`chưa xác nhận – tạm ${def==="thang"?"tháng dương lịch":"kỳ sao kê"}`} · miễn lãi ${fr||45} ngày${fr?"":" (tạm)"}`}
+const CFG_XIC=(()=>{const sv=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  return{cal:sv('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),user:sv('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.2.6 3.5 2.8 3.5 6"/>'),
+    card:sv('<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/>'),up:sv('<path d="M4 18 10 12l4 4 6-8"/><path d="M15 8h5v5"/>'),list:sv('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'),
+    grid:sv('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'),
+    cap:sv('<path d="M4 20h16M7 20V10M12 20V6M17 20v-7"/>'),note:sv('<path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/>')}})();
+document.addEventListener("toggle",e=>{const d=e.target;if(!d.classList||!d.classList.contains("xrow"))return;const c=d.closest("[data-cfg]");if(!c)return;const k=c.dataset.cfg+":"+d.dataset.xs;if(d.open)cfgXOpen.add(k);else cfgXOpen.delete(k)},true);
+function cfgChipsUp(d){const c=cfgCardsB().find(c=>c.id===d.dataset.cfg),ch=d.querySelector("[data-chips]");if(c&&ch)ch.innerHTML=cfgChips(c);const cs=d.querySelector('details.xrow[data-xs="cyc"] .xr-t small');if(cs)cs.textContent=cfgCycSum(d.dataset.cfg)}
 function cfgReopen(d){const b=d.querySelector("[data-body]");if(b)b.innerHTML=cfgBodyHtml(d.dataset.cfg);cfgChipsUp(d)}
 $("#cfgLock").addEventListener("submit",async e=>{e.preventDefault();const ok=(await hashPass($("#cfgPass").value.trim()))===PASS_HASH;$("#cfgPass").value="";$("#cfgErr").hidden=ok;if(!ok)return;
   unlocked=true;try{sessionStorage.setItem("kmt.unlock","1")}catch(err){}cfgShow();showLock();showAdmin()});
@@ -3839,10 +3967,16 @@ function renderHome(){custFlush();const{G,all,cash}=homeItems(),now=new Date(),p
     <button type="button" class="hm-st a" data-hm="custs"><span>Dự kiến hoàn (kế hoạch đang chạy)</span><b>${cash?cbMoney(cash):"–"}</b></button>`;
   const row=a=>`<div class="td" data-open="${esc(a.id)}" data-go="${a.go}"><span class="ic">${TD_IC[a.ic]}</span><span class="t"><b>${esc(a.nm)}</b> · ${a.t}<br><span class="note">${a.s}</span></span></div>`;
   const grp=(id,title,L)=>L.length?`<div class="today hm-g" id="hm-${id}"><div class="cp-todo-h"><span class="cbk" style="margin:0">${title}</span><span>${L.length}</span></div>${L.slice(0,6).map(row).join("")}${L.length>6?`<details class="grp"><summary>Xem thêm ${L.length-6}</summary>${L.slice(6).map(row).join("")}</details>`:""}</div>`:"";
+  const tn=$("#hmTodoN");tn.hidden=!nTodo;tn.textContent=nTodo;tn.classList.toggle("w",G.due.length+G.cond.length>0);hmTabSet(hmTab);
   $("#hmTodo").innerHTML=nTodo?grp("due","Thanh toán sao kê",G.due)+grp("cond","Sắp hết kỳ tính hoàn, chưa đủ điều kiện",G.cond)+grp("plan","Kế hoạch chi tiêu",G.plan)+grp("check","Kiểm tra mở thẻ",G.check)
     :`<div class="today hm-empty"><b>Không có việc cần làm</b><span class="note">Hạn thanh toán, kỳ tính hoàn sắp hết, kế hoạch chưa xong và khách chưa kiểm tra sẽ hiện ở đây.</span><button class="btn2 acc" type="button" data-hm="custs">Mở danh sách khách</button></div>`}
-$("#v-home").addEventListener("click",e=>{if(e.target.closest("summary"))return;const s=e.target.closest("[data-hm]");
-  if(s){const k=s.dataset.hm;if(k==="me"){meGoPlan(true);return}if(k==="custs")showTab("custs");else{const el=k==="due"?$("#hm-due"):meT0()?$("#hmMe"):$("#hmTodo .today");if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}return}
+/* trang chủ 2 tab như X: Tổng quan | Việc cần làm */
+let hmTab=(()=>{try{return sessionStorage.getItem("kmt.hmTab")||"sum"}catch(e){return"sum"}})();
+function hmTabSet(t){hmTab=t==="todo"?"todo":"sum";try{sessionStorage.setItem("kmt.hmTab",hmTab)}catch(e){}
+  $("#hmSum").hidden=hmTab!=="sum";$("#hmTodo").hidden=hmTab!=="todo";document.querySelectorAll("#hmTabs [data-hmtab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.hmtab===hmTab)))}
+$("#v-home").addEventListener("click",e=>{if(e.target.closest("summary"))return;const tb=e.target.closest("[data-hmtab]");if(tb){hmTabSet(tb.dataset.hmtab);return}
+  const s=e.target.closest("[data-hm]");
+  if(s){const k=s.dataset.hm;if(k==="me"){meGoPlan(true);return}if(k==="custs")showTab("custs");else{let el;if(k!=="due"&&meT0())el=$("#hmMe");else{hmTabSet("todo");el=k==="due"?$("#hm-due"):$("#hmTodo .today")}if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),30)}return}
   const o=e.target.closest("[data-open]");if(o)openCust(o.dataset.open,o.dataset.go)});
 function openCust(id,go){custFlush();cpSelId=null;cpNewOpen=false;cpEditEnd=false;
   if(id==="me")cust=me;else{const rec=custList().find(x=>x.id===id);if(!rec)return;cust=clone(rec.cust);cust.id=rec.id;cust.example=false}
