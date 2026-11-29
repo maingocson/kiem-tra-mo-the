@@ -783,6 +783,7 @@ details.xrow[open]>summary .xr-cv{transform:rotate(90deg)}
 .dm-lt{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
 .dm-lt-h{display:flex;justify-content:space-between;align-items:center}
 .dm-add select{flex:1;min-width:0;font:inherit;font-size:15px;padding:9px;border:1px solid var(--line2);border-radius:12px;background:var(--surface);color:var(--ink)}
+details.mccd{display:inline}details.mccd>summary{display:inline;cursor:pointer;color:var(--link);list-style:none}details.mccd>summary::-webkit-details-marker{display:none}details.mccd[open]>span{display:block;margin-top:2px}
 /* nút ghi chi tiêu: nút tròn "+" xanh dương như nút đăng bài của X */
 .cp-fab{width:56px;height:56px;padding:0;justify-content:center;border-radius:50%;background:var(--link);color:#fff;font-size:0;gap:0;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .cp-fab svg{width:26px;height:26px}
@@ -1179,7 +1180,7 @@ details.xrow[open]>summary .xr-cv{transform:rotate(90deg)}
         <p class="note" style="margin:0">File Excel gồm các trang: <b>Thẻ</b>, <b>Nhóm</b>, <b>Trần chung</b>, <b>Loại trừ</b>, <b>Chu kỳ &amp; phân khúc</b> – đúng cột như dữ liệu của app. Sửa trong Excel rồi phục hồi lại được; CSV thì mỗi trang một file (chọn nhiều file một lần).</p>
       </div>
       <div class="panel stack">
-        <datalist id="dmMerL"></datalist><datalist id="dmMccL"></datalist>
+        <datalist id="dmMerL"></datalist><datalist id="dmMccL"></datalist><datalist id="dmExL"></datalist>
         <section class="dm" id="dmSec"><div class="xr-h">Danh mục dùng chung</div><p class="note" style="margin:0">Các ô khi sửa thẻ chọn từ đây để tránh gõ sai. Đổi tên một mục thì mọi thẻ đang dùng đổi theo. Sửa xong bấm <b>Lưu</b>.</p><div id="dmBody"></div></section>
         <details class="grp" id="cfgNewBox"><summary>+ Thêm thẻ mới vào danh mục</summary>
           <div class="cfg-g" style="margin-top:8px"><label class="note cp-lab">Ngân hàng<select id="cfgNewBank"></select></label><label class="note cp-lab">Dòng thẻ (tên thẻ)<input id="cfgNewName" type="text" placeholder="VD Visa Cashback Platinum"></label>
@@ -2220,7 +2221,10 @@ const cbBk=c=>`<span class="bk" style="--c1:${cbCol(c.bank)[1]}">${esc(c.bank)}<
 function cbImg(c,sm){const k=CB_IMG[c.id],col=cbCol(c.bank);
   const bk=c.bank.replace(/ Bank$/i,"");
   return`<span class="cimg${sm?" sm":""}${k===2?" v":""}" style="--c1:${col[1]};--c2:${col[2]}"><span class="cf"><b>${esc(bk)}</b><i>${esc(c.net||"")}</i></span>${k?`<img src="du-lieu-hoan-tien/hinh-the/${esc(c.id)}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}</span>`}
-function cbMcc(list){if(!list.length)return"";const sh=list.slice(0,8).join(", ");return"MCC "+esc(sh)+(list.length>8?` <span title="${esc(list.join(", "))}">+${list.length-8} mã</span>`:"")}
+/* MCC ở trang Tra cứu: kèm tên mã; nhiều mã thì bấm để xem đủ */
+function cbMcc(list){if(!list.length)return"";const nm=c=>{let n="";try{n=dmMccName(c)}catch(e){}return n?`${esc(c)} ${esc(n)}`:esc(c)};
+  if(list.length<=3)return"MCC "+list.map(nm).join(", ");
+  return`<details class="mccd"><summary>MCC ${esc(list.slice(0,4).join(", "))}… (${list.length} mã – xem tên)</summary><span>${list.map(nm).join(" · ")}</span></details>`}
 function cbCard(c,hit){
   const per=cbPer(c),nt=c.nt,capMax=Math.max(0,...c.capT.filter(v=>v!=null));
   const chips=[c.top!=null?`<span class="chip ok">đến ${cbPct(c.top)}</span>`:"",capMax?`<span class="chip ch">trần ${cbMoney(capMax)}/${per}</span>`:"",
@@ -2333,7 +2337,13 @@ const dmExSplit=v=>String(v||"").split(";").map(x=>x.trim()).filter(Boolean);
 function dmMerFind(x){const q=plain(x).trim();return q?dmNow("mer").find(m=>plain(m.n)===q||(m.al||[]).some(a=>plain(a)===q)):null}
 function dmMccName(x){const q=String(x).replace(/\s+/g,"");const m=dmNow("mcc").find(m=>m.c.replace(/\s+/g,"")===q);return m?m.n:""}
 const dmMccOk=x=>/^\d{4}$/.test(x)||(/^(\d{4})-(\d{4})$/.test(x)&&+x.slice(0,4)<=+x.slice(5));
-function dmLists(){const a=document.getElementById("dmMerL"),b=document.getElementById("dmMccL");if(a)a.innerHTML=dmNow("mer").flatMap(m=>[m.n,...(m.al||[])]).map(x=>`<option value="${esc(x)}">`).join("");if(b)b.innerHTML=dmNow("mcc").map(m=>`<option value="${esc(m.c)}">${esc(m.n)}</option>`).join("")}
+function dmLists(){const a=document.getElementById("dmMerL"),b=document.getElementById("dmMccL"),c=document.getElementById("dmExL");if(a)a.innerHTML=dmNow("mer").flatMap(m=>[m.n,...(m.al||[])]).map(x=>`<option value="${esc(x)}">`).join("");if(b)b.innerHTML=dmNow("mcc").map(m=>`<option value="${esc(m.c)}">${esc(m.n)}</option>`).join("");if(c)c.innerHTML=dmNow("ex").map(m=>`<option value="${esc(m.n)}">`).join("")}
+/* khi Lưu: đơn vị bán / mã MCC / loại trừ mới gõ trong thẻ tự thêm vào danh mục gợi ý (không cần khai báo trước) */
+function dmLearn(){const T=cfgTables(),D=dmD();let n=0;const G=T.nhom,km=G.h.indexOf("Đơn vị bán"),kc=["MCC","MCC loại trừ"].map(h=>G.h.indexOf(h)).filter(k=>k>=0),kcat=G.h.indexOf("Loại chi tiêu");
+  G.rows.forEach(r=>{if(km>=0)cbList(String(r[km]||"").replace(/,/g,";")).forEach(x=>{if(!dmMerFind(x)){const cs=dmCatParse(r[kcat]||"");D.mer.push({n:x,al:[],cat:cs instanceof Set&&cs.size===1?[...cs][0]:""});n++}});
+    kc.forEach(k=>cbList(String(r[k]||"").replace(/,/g,";")).forEach(x=>{x=x.replace(/\s+/g,"");if(dmMccOk(x)&&!D.mcc.some(m=>m.c===x)){D.mcc.push({c:x,n:""});n++}}))});
+  const L=T.lt,kx=L.h.indexOf("Loại giao dịch loại trừ");if(kx>=0)L.rows.forEach(r=>dmExSplit(r[kx]).forEach(x=>{if(!dmExFind(x)){D.ex.push({n:x,al:[]});n++}}));
+  if(n)D.mcc.sort((a,b)=>a.c.localeCompare(b.c));return n}
 function dmCatKey(name,L){const q=plain(name).trim();if(!q)return null;const x=(L||dmNow("cat")).find(c=>c.k===name||plain(c.n)===q||(c.al||[]).some(a=>plain(a)===q));return x?x.k:null}
 function dmCatParse(t,L){t=String(t||"").trim();if(!t)return null;const q=plain(t);if(t==="*"||q===plain(DM_ALL))return"ALL";if(t==="-"||q===plain(DM_NONE))return new Set();
   return new Set(t.split(";").map(x=>dmCatKey(x,L)).filter(Boolean))}
@@ -3576,7 +3586,7 @@ function cfgSave(){cfgNChg++;cfgBarSync()}
 function cfgBarSync(){const b=$("#cfgBar");if(!b)return;b.hidden=!unlocked||curView!=="cbcfg";b.classList.toggle("dirty",cfgNChg>0);$("#cfgBarT").textContent=cfgNChg?`${cfgNChg} thay đổi chưa lưu`:"Không có thay đổi";$("#cfgSaveBtn").disabled=!cfgNChg;$("#cfgCancel").disabled=!cfgNChg}
 const dmD=()=>dmDraft||(dmDraft=clone(Object.fromEntries(Object.keys(DM_DEF).map(x=>[x,dmNow(x)]))));
 function cfgDiscard(){dmDraft=null;cfgT=null;cfgDD=null;cfgNext=null;cfgBuilt=null;cfgNChg=0;cfgEdit.clear()}
-function cfgSaveAll(){if(!cfgNChg)return;if(cfgNext){cbStore=cfgNext;save(K_CB,cbStore);CB=null}cbCfg=clone(cfgD());save(K_CBCFG,cbCfg);if(dmDraft){dmStore=dmDraft;save(K_DM,dmStore);dmDraft=null;dmApply()}cfgNext=null;cfgNChg=0;cfgBuilt=null;try{cpAlC.clear()}catch(e){}cfgBarSync();cfgInfo();toast("Đã lưu danh mục thẻ hoàn – khách đang dùng thẻ tính theo điều kiện mới")}
+function cfgSaveAll(){if(!cfgNChg)return;try{dmLearn()}catch(e){}if(cfgNext){cbStore=cfgNext;save(K_CB,cbStore);CB=null}cbCfg=clone(cfgD());save(K_CBCFG,cbCfg);if(dmDraft){dmStore=dmDraft;save(K_DM,dmStore);dmDraft=null;dmApply()}cfgNext=null;cfgNChg=0;cfgBuilt=null;try{cpAlC.clear()}catch(e){}cfgBarSync();cfgInfo();toast("Đã lưu danh mục thẻ hoàn – khách đang dùng thẻ tính theo điều kiện mới")}
 /* thẻ dựng từ bản nháp (để xem đúng như trang Tra cứu) */
 function cfgCardsB(){if(!cfgBuilt){const T=cfgTables(),src={at:""};CFG_TB.forEach(([k])=>src[k]=gridCsv(T[k]));try{cfgBuilt=cbBuild(src)}catch(e){cfgBuilt=cbAll()}}return cfgBuilt}
 function cfgShow(){$("#cfgLock").hidden=unlocked;$("#cfgBody").hidden=!unlocked;if(unlocked){if(!cfgNChg)cfgDiscard();cfgRender();dmRender()}else setTimeout(()=>$("#cfgPass").focus(),50);cfgBarSync()}
@@ -3640,20 +3650,23 @@ function fxField(t,r,k,h,v){v=String(v||"");const at=`data-t="${t}" data-r="${r}
       <div class="fx-chips">${L.map(x=>`<button type="button" data-fxc="${esc(x.k)}" aria-pressed="${on(x.k)}">${esc(x.n)}</button>`).join("")}<button type="button" class="sp" data-fxc="*" aria-pressed="${isAll}">${DM_ALL}</button><button type="button" class="sp" data-fxc="-" aria-pressed="${isNone}">${DM_NONE}</button></div>
       ${guess?`<div class="fx-gq"><span>App đang <b>đoán</b> theo tên nhóm – kiểm tra rồi bấm</span><button type="button" class="btn2 acc" data-fxok="1">✓ Đúng, xác nhận</button></div>`:""}</div>`}
   if(t==="nhom"&&h==="Đơn vị bán"){const M=dmNow("mer"),vals=cbList(v.replace(/,/g,";"));
-    return`<div class="note cp-lab cfg-w fx" data-fx="mer">Đơn vị bán <span class="fx-h">(không chọn = mọi đơn vị)</span>${fxHid(t,r,k,v)}<div class="fx-chips fx-sel">${vals.map(x=>{const m=dmMerFind(x);return`<span class="fx-tag${m?"":" unk"}" data-fxv="${esc(m?m.n:x)}">${esc(m?m.n:x)}${m?"":" (chưa có trong danh mục)"}<button type="button" data-fxrm aria-label="Bỏ">×</button></span>`}).join("")}</div>
-      <div class="fx-add"><input type="text" data-fxp="in" list="dmMerL" placeholder="Gõ tên đơn vị, VD Grab, WinMart" enterkeyhint="done"><button type="button" class="btn2" data-fxadd>+ Thêm</button></div></div>`}
+    return`<div class="note cp-lab cfg-w fx" data-fx="mer">Đơn vị bán <span class="fx-h">(không chọn = mọi đơn vị)</span>${fxHid(t,r,k,v)}<div class="fx-chips fx-sel">${vals.map(x=>fxTag("mer",x)).join("")}</div>
+      <div class="fx-add"><input type="text" data-fxp="in" list="dmMerL" placeholder="Gõ hoặc dán nhiều tên: Grab, WinMart…" enterkeyhint="done"><button type="button" class="btn2" data-fxadd>+ Thêm</button></div></div>`}
   if(t==="nhom"&&(h==="MCC"||h==="MCC loại trừ")){const vals=cbList(v.replace(/,/g,";"));
-    return`<div class="note cp-lab cfg-w fx" data-fx="mcc">${h==="MCC"?"Mã MCC <span class=\"fx-h\">(không có = theo mô tả nhóm)</span>":"MCC loại trừ"}${fxHid(t,r,k,v)}<div class="fx-chips fx-sel">${vals.map(x=>{const n=dmMccName(x);return`<span class="fx-tag${n?"":" unk"}" data-fxv="${esc(x)}"><b>${esc(x)}</b>${n?` · ${esc(n)}`:" · chưa có tên"}<button type="button" data-fxrm aria-label="Bỏ">×</button></span>`}).join("")}</div>
-      <div class="fx-add"><input type="text" data-fxp="in" inputmode="numeric" list="dmMccL" placeholder="4 số, VD 5411 hoặc 3000-3298" enterkeyhint="done"><button type="button" class="btn2" data-fxadd>+ Thêm</button></div></div>`}
+    return`<div class="note cp-lab cfg-w fx" data-fx="mcc">${h==="MCC"?"Mã MCC <span class=\"fx-h\">(không có = theo mô tả nhóm)</span>":"MCC loại trừ"}${fxHid(t,r,k,v)}<div class="fx-chips fx-sel">${vals.map(x=>fxTag("mcc",x)).join("")}</div>
+      <div class="fx-add"><input type="text" data-fxp="in" inputmode="numeric" list="dmMccL" placeholder="Gõ hoặc dán nhiều mã: 5411 5499 5812" enterkeyhint="done"><button type="button" class="btn2" data-fxadd>+ Thêm</button></div></div>`}
   if(t==="nhom"&&h==="Được chọn")return lab(`<select ${at}>${fxOpt("","Không – nhóm luôn được hoàn",isYes(v)?"Có":"")}${fxOpt("Có","Có – khách phải chọn nhóm này",isYes(v)?"Có":"")}</select>`);
   return null}
 /* thêm một đơn vị bán / mã MCC vào ô đang sửa (kiểm tra theo danh mục) */
-function fxAdd(box){const inp=box.querySelector('[data-fxp="in"]'),raw=inp.value.trim();if(!raw)return;const f=box.dataset.fx,have=new Set([...box.querySelectorAll("[data-fxv]")].map(b=>plain(b.dataset.fxv)));let val,lab,unk=false;
-  if(f==="mcc"){const x=raw.replace(/\s+/g,"");if(!dmMccOk(x)){toast("Mã MCC phải đủ 4 chữ số (VD 5411) hoặc khoảng 3000-3298");return}val=x;const n=dmMccName(x);lab=`<b>${esc(x)}</b> · ${n?esc(n):"chưa có tên"}`;unk=!n;if(!n)toast("Mã này chưa có tên trong danh mục MCC – đặt tên ở Danh mục dùng chung")}
-  else{let m=dmMerFind(raw);if(!m){const D=dmD(),G=cfgTables().nhom,row=G.rows[+box.querySelector("input[type=hidden]").dataset.r],cat=row?(dmCatParse(row[G.h.indexOf("Loại chi tiêu")]||"")||new Set()):new Set();
-      m={n:raw,al:[],cat:cat instanceof Set&&cat.size?[...cat][0]:""};D.mer.push(m);dmLists();try{dmRender()}catch(e){}toast(`Đã thêm “${raw}” vào danh mục Đơn vị bán`)}val=m.n;lab=esc(m.n)}
-  inp.value="";if(have.has(plain(val))){toast("Đã có trong danh sách");return}
-  box.querySelector(".fx-sel").insertAdjacentHTML("beforeend",`<span class="fx-tag${unk?" unk":""}" data-fxv="${esc(val)}">${lab}<button type="button" data-fxrm aria-label="Bỏ">×</button></span>`);fxCompose(box)}
+/* thêm đơn vị bán / mã MCC: dán nhiều mục một lần (cách nhau dấu phẩy, chấm phẩy, xuống dòng; MCC thêm cả dấu cách), không chặn –
+   chỉ gợi ý: tên gọi khác tự đổi về tên chuẩn, mã MCC chưa đúng dạng 4 số thì đánh dấu cam để soát lại */
+function fxTag(f,x){if(f==="mcc"){const n=dmMccName(x),ok=dmMccOk(x);return`<span class="fx-tag${ok?"":" unk"}" data-fxv="${esc(x)}"><b>${esc(x)}</b>${n?` · ${esc(n)}`:ok?"":" · không đúng dạng 4 số"}<button type="button" data-fxrm aria-label="Bỏ">×</button></span>`}
+  return`<span class="fx-tag" data-fxv="${esc(x)}">${esc(x)}<button type="button" data-fxrm aria-label="Bỏ">×</button></span>`}
+function fxAdd(box){const inp=box.querySelector('[data-fxp="in"]'),raw=inp.value.trim();if(!raw)return;const f=box.dataset.fx,have=new Set([...box.querySelectorAll("[data-fxv]")].map(b=>plain(b.dataset.fxv)));
+  const items=raw.split(f==="mcc"?/[;,\s]+/:/[;,\n]+/).map(x=>x.trim()).filter(Boolean);let n=0;
+  items.forEach(x=>{let v=x;if(f==="mcc")v=x.replace(/\s+/g,"").replace(/[–—]/g,"-");else{const m=dmMerFind(x);if(m)v=m.n}
+    if(have.has(plain(v)))return;have.add(plain(v));box.querySelector(".fx-sel").insertAdjacentHTML("beforeend",fxTag(f,v));n++});
+  inp.value="";if(n)fxCompose(box);if(items.length>1)toast(`Đã thêm ${n} mục`)}
 function fxCompose(box){const hid=box.querySelector("input[type=hidden]"),f=box.dataset.fx;let v=hid.value;
   if(f==="st"){const k=box.querySelector('[data-fxp="k"]').value,d=box.querySelector('[data-fxp="d"]');d.hidden=k==="dang";v=fxStJoin(k,k==="dang"?"":d.value)}
   else if(f==="by"){const sel=box.querySelector('[data-fxp="s"]').value,o=box.querySelector('[data-fxp="o"]');o.hidden=sel!=="~";v=sel==="~"?o.value.trim():sel}
@@ -3786,12 +3799,15 @@ function dmRow(kind,key,title,sum,body){return`<details class="xrow" data-dm="${
 function dmLtHtml(){const G=cfgTables().lt,kb=G.h.indexOf("Ngân hàng"),km=G.h.indexOf("MCC loại trừ"),kx=G.h.indexOf("Loại giao dịch loại trừ"),ks=G.h.indexOf("Nguồn"),EXL=dmNow("ex");
   const rows=G.rows.map((r,i)=>{const items=dmExSplit(r[kx]),on=new Set(),extra=[];items.forEach(x=>{const m=dmExFind(x);if(m)on.add(m.n);else extra.push(x)});
     return`<div class="dm-lt" data-lt="${i}"><div class="dm-lt-h"><b>${esc(r[kb]||"(chưa chọn ngân hàng)")}</b><button class="x" type="button" data-lt-del="${i}">Xoá</button></div>
-      <div class="fx-chips">${EXL.map(m=>`<button type="button" data-lt-ex="${esc(m.n)}" aria-pressed="${on.has(m.n)}">${esc(m.n)}</button>`).join("")}${extra.map(x=>`<span class="fx-tag unk" data-lt-x="${esc(x)}">${esc(x)}<button type="button" data-lt-xrm aria-label="Bỏ">×</button></span>`).join("")}</div>
-      <label class="note cp-lab">MCC loại trừ (cách nhau dấu ;)<input type="text" inputmode="numeric" data-lt-mcc value="${esc(r[km]||"")}" placeholder="VD 6010;6011"></label>
+      <div class="fx-chips">${EXL.map(m=>`<button type="button" data-lt-ex="${esc(m.n)}" aria-pressed="${on.has(m.n)}">${esc(m.n)}</button>`).join("")}${extra.map(x=>`<span class="fx-tag" data-lt-x="${esc(x)}">${esc(x)}<button type="button" data-lt-xrm aria-label="Bỏ">×</button></span>`).join("")}</div>
+      <div class="fx-add"><input type="text" data-lt-in list="dmExL" placeholder="Loại khác – gõ hoặc dán, cách nhau dấu ;"><button type="button" class="btn2" data-lt-add>+ Thêm</button></div>
+      <label class="note cp-lab">MCC loại trừ (gõ hoặc dán, cách nhau dấu cách/;)<input type="text" inputmode="numeric" data-lt-mcc value="${esc(r[km]||"")}" placeholder="VD 6010;6011"></label>
       <label class="note cp-lab">Nguồn<input type="text" data-lt-src value="${esc(ks>=0?r[ks]||"":"")}" placeholder="Link thể lệ"></label></div>`}).join("");
   const have=new Set(G.rows.map(r=>canon(r[kb])));
   return dmRow("note","lt",`Loại trừ theo ngân hàng (${G.rows.length})`,"giao dịch không được hoàn của từng ngân hàng",`${rows}<div class="dm-add"><select id="dmLtBank">${fxOpt("","— thêm ngân hàng —","")}${banksNow().filter(b=>!have.has(canon(b.name))).map(b=>fxOpt(b.name,b.name,"")).join("")}</select><button class="btn2 acc" type="button" id="dmLtAdd">+ Thêm</button></div>`)}
 function dmLtSet(i,h,v){const G=cfgTables().lt,k=G.h.indexOf(h),r=G.rows[i];if(!r||k<0||r[k]===v)return;r[k]=v;cfgCommit()}
+function dmLtAdd(box){const inp=box.querySelector("[data-lt-in]"),items=inp.value.split(/[;\n]+/).map(x=>x.trim()).filter(Boolean);if(!items.length)return;
+  items.forEach(x=>{const m=dmExFind(x);if(m){const b=box.querySelector(`[data-lt-ex="${CSS.escape(m.n)}"]`);if(b)b.setAttribute("aria-pressed","true")}else if(![...box.querySelectorAll("[data-lt-x]")].some(t=>plain(t.dataset.ltX)===plain(x)))box.querySelector(".fx-chips").insertAdjacentHTML("beforeend",`<span class="fx-tag" data-lt-x="${esc(x)}">${esc(x)}<button type="button" data-lt-xrm aria-label="Bỏ">×</button></span>`)});inp.value="";dmLtCompose(box)}
 function dmLtCompose(box){const i=+box.dataset.lt,v=[...[...box.querySelectorAll('[data-lt-ex][aria-pressed="true"]')].map(b=>b.dataset.ltEx),...[...box.querySelectorAll("[data-lt-x]")].map(b=>b.dataset.ltX)].join("; ");dmLtSet(i,"Loại giao dịch loại trừ",v)}
 function dmRender(){const B=$("#dmBody");if(!B)return;dmLists();const L=dmNow("cat"),bk=banksNow();
   const catRows=L.map((x,i)=>{const u=dmUse("cat",x.n);return`<div class="dm-it${x.off?" off":""}"><input type="text" data-dm-cat="${i}" value="${esc(x.n)}" aria-label="Tên loại chi tiêu"><span class="note">${u?`${u} nhóm`:"chưa dùng"}</span>${x.k==="khac"?"":`<button class="btn2" type="button" data-dm-off="${i}"${u&&!x.off?" disabled title=\"Đang có nhóm dùng – không ẩn được\"":""}>${x.off?"Hiện":"Ẩn"}</button>`}</div>`}).join("");
@@ -3810,6 +3826,7 @@ $("#dmBody").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.data
 $("#dmBody").addEventListener("click",e=>{if(!unlocked)return;const g=e.target.closest("[data-dm-go]");if(g){showTab(g.dataset.dmGo);setTimeout(()=>{const x=$("#bdList");if(x){const d=x.closest("details");if(d)d.open=true;x.scrollIntoView({behavior:"smooth",block:"center"})}},200);return}
   const off=e.target.closest("[data-dm-off]");if(off){const D=dmD(),x=D.cat[+off.dataset.dmOff];if(!x)return;if(!x.off&&dmUse("cat",x.n)){toast("Loại này đang có nhóm dùng");return}x.off=!x.off;cfgSave();dmRender();cfgRender();return}
   const lx=e.target.closest("[data-lt-ex]");if(lx){lx.setAttribute("aria-pressed",String(lx.getAttribute("aria-pressed")!=="true"));dmLtCompose(lx.closest(".dm-lt"));return}
+  const la=e.target.closest("[data-lt-add]");if(la){dmLtAdd(la.closest(".dm-lt"));return}
   const lr=e.target.closest("[data-lt-xrm]");if(lr){const bx=lr.closest(".dm-lt");lr.closest("[data-lt-x]").remove();dmLtCompose(bx);return}
   const ld=e.target.closest("[data-lt-del]");if(ld){if(!cfgArm(ld,"Bấm lần nữa để xoá","Xoá"))return;cfgTables().lt.rows.splice(+ld.dataset.ltDel,1);cfgCommit();dmRender();return}
   if(e.target.closest("#dmLtAdd")){const b=$("#dmLtBank").value;if(!b){toast("Chọn ngân hàng");return}const G=cfgTables().lt,r=G.h.map(()=>"");r[G.h.indexOf("Ngân hàng")]=b;G.rows.push(r);cfgCommit();dmOpen.add("lt");dmRender();return}
@@ -3824,7 +3841,8 @@ $("#dmBody").addEventListener("click",e=>{if(!unlocked)return;const g=e.target.c
     let k="u-"+fxSlug(n),i=2;while(D.cat.some(x=>x.k===k))k=`u-${fxSlug(n)}-${i++}`;const kh=D.cat.findIndex(x=>x.k==="khac");D.cat.splice(kh<0?D.cat.length:kh,0,{k,n,w:[],al:[]});cfgSave();dmRender();cfgRender();toast("Đã thêm – bấm Lưu để áp dụng");return}});
 $("#dmBody").addEventListener("input",e=>{const t=e.target.closest("[data-dm-q]");if(!t)return;const q=plain(t.value).trim();t.parentNode.querySelectorAll(".dm-list>.dm-it").forEach(r=>r.hidden=q&&!r.dataset.q.includes(q))});
 $("#dmBody").addEventListener("change",e=>{if(!unlocked)return;const DD=()=>dmD(),t0=e.target;
-  if(t0.dataset.ltMcc!=null){const box=t0.closest(".dm-lt"),v=t0.value.split(/[;,\s]+/).map(x=>x.trim()).filter(Boolean);const bad=v.filter(x=>!dmMccOk(x));if(bad.length){toast(`Mã MCC không hợp lệ: ${bad.join(", ")}`);return}dmLtSet(+box.dataset.lt,"MCC loại trừ",v.join(";"));t0.value=v.join(";");return}
+  if(t0.dataset.ltIn!=null){dmLtAdd(t0.closest(".dm-lt"));return}
+  if(t0.dataset.ltMcc!=null){const box=t0.closest(".dm-lt"),v=t0.value.split(/[;,\s]+/).map(x=>x.trim()).filter(Boolean);const bad=v.filter(x=>!dmMccOk(x));if(bad.length)toast(`Lưu ý: ${bad.join(", ")} không đúng dạng mã 4 số`);dmLtSet(+box.dataset.lt,"MCC loại trừ",v.join(";"));t0.value=v.join(";");return}
   if(t0.dataset.ltSrc!=null){dmLtSet(+t0.closest(".dm-lt").dataset.lt,"Nguồn",t0.value.trim());return}
   if(t0.dataset.dmEx!=null){const m=DD().ex[+t0.dataset.dmEx],n=t0.value.trim();if(!m)return;if(!n||DD().ex.some(y=>y!==m&&plain(y.n)===plain(n))){toast(n?"Trùng tên":"Tên không được trống");t0.value=m.n;return}if(n===m.n)return;
     const old=m.n;m.al=[...new Set([...(m.al||[]),old])];m.n=n;const G=cfgTables().lt,k=G.h.indexOf("Loại giao dịch loại trừ");let ch=0;
@@ -3877,7 +3895,10 @@ $("#cfgList").addEventListener("click",e=>{if(!unlocked)return;const ok=e.target
   const ad=e.target.closest(".fx [data-fxadd]");if(ad){fxAdd(ad.closest(".fx"));return}
   const c=e.target.closest(".fx [data-fxc]");if(!c)return;const on=c.getAttribute("aria-pressed")!=="true",bx=c.closest(".fx");c.setAttribute("aria-pressed",String(on));
   if(on&&bx.dataset.fx==="cat")bx.querySelectorAll("[data-fxc]").forEach(b=>{if(b!==c&&(c.classList.contains("sp")||b.classList.contains("sp")))b.setAttribute("aria-pressed","false")});fxCompose(bx)});
-$("#cfgList").addEventListener("change",e=>{const t=e.target;if(t.dataset.fxp&&unlocked){if(t.dataset.fxp==="in")return;fxCompose(t.closest(".fx"));return}});
+$("#cfgList").addEventListener("change",e=>{const t=e.target;if(t.dataset.fxp&&unlocked){if(t.dataset.fxp==="in"){fxAdd(t.closest(".fx"));return}fxCompose(t.closest(".fx"));return}});
+/* dán danh sách nhiều dòng vào ô một dòng: đổi xuống dòng thành dấu ; để không bị dính chữ */
+document.addEventListener("paste",e=>{const t=e.target;if(!t||!t.matches||!t.matches('[data-fxp="in"],[data-lt-in],[data-lt-mcc]'))return;const tx=(e.clipboardData||window.clipboardData).getData("text");if(!/[\r\n]/.test(tx))return;
+  e.preventDefault();const v=tx.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).join("; "),a=t.selectionStart??t.value.length,b=t.selectionEnd??t.value.length;t.value=t.value.slice(0,a)+v+t.value.slice(b)});
 $("#cfgList").addEventListener("keydown",e=>{const t=e.target;if(e.key==="Enter"&&t.dataset&&t.dataset.fxp==="in"){e.preventDefault();fxAdd(t.closest(".fx"))}});
 $("#cfgList").addEventListener("change",e=>{const t=e.target;if(!unlocked)return;if(t.dataset.fxp)return;const d=t.closest("[data-cfg]");if(!d)return;
   if(t.dataset.t){const T=cfgTables(),G=T[t.dataset.t],r=G.rows[+t.dataset.r];if(!r)return;const k=+t.dataset.k,old=r[k];r[k]=t.value.trim();
