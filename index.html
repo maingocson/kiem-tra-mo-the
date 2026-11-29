@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Mở Thẻ">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#F5F3EC">
+<script>/* giao diện chọn ở Tôi → Hiển thị: "" theo máy | light | dark */try{var _t=JSON.parse(localStorage.getItem("kmt.theme.v1")||"null");if(_t==="light"||_t==="dark")document.documentElement.dataset.theme=_t}catch(e){}</script>
 <link rel="apple-touch-icon" href="icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,6 +87,8 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
 .stepper input{width:64px;text-align:center;font-family:var(--mono);font-weight:600}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--sunk);border:1px solid var(--line);border-radius:12px;padding:4px}
 .seg.four{grid-template-columns:1fr 1fr}
+.me-th{display:grid;gap:6px}
+.drawer .dr-th{margin:6px 20px 4px}
 .seg.four button:last-child{grid-column:1/-1}
 .seg button{font:inherit;font-size:13px;font-weight:600;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:10px 4px;cursor:pointer;line-height:1.25}
 .seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -1098,6 +1101,7 @@ tr.cp-row{cursor:pointer} tr.cp-row td:not(:first-child){white-space:nowrap} tr.
     <section>
       <h2>Hiển thị</h2>
       <div class="panel stack">
+        <div class="me-th"><span style="font-weight:600">Giao diện</span><div class="seg" id="meTheme" role="group" aria-label="Giao diện"><button type="button" data-th="">Theo máy</button><button type="button" data-th="light">Luôn sáng</button><button type="button" data-th="dark">Luôn tối</button></div><span class="note" id="meThNote"></span></div>
         <label class="f" for="meFont">Phông chữ<select id="meFont"><option value="">Phông hệ thống iPhone (SF) – mặc định, gần giống X nhất</option><option value="bvp">Be Vietnam Pro + Lora – kiểu sổ tay cũ</option><option value="inter">Inter – gọn, hiện đại</option></select></label>
         <label class="switch" for="meNeedsOn"><span><span style="font-weight:600">Hiện mục “Nhu cầu chi tiêu” trong kế hoạch</span><br><span class="note">Dành cho người muốn tự chỉnh: ngân sách, số tiền từng loại chi, khoản chi biết trước, ghim thẻ. Tắt thì app tự tính theo thẻ.</span></span><input type="checkbox" id="meNeedsOn"></label>
         <p class="note" style="margin:0">X dùng phông Chirp riêng, không cho dùng ngoài. Phông hệ thống iPhone (SF) có nét gần nhất và hiện nhanh vì có sẵn trên máy.</p>
@@ -1147,6 +1151,9 @@ tr.cp-row{cursor:pointer} tr.cp-row td:not(:first-child){white-space:nowrap} tr.
   <button class="dr-item" type="button" data-go="bk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Sao lưu toàn bộ ra file</button>
   <button class="dr-item" type="button" data-go="rs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Phục hồi từ file</button>
   <div class="dr-note" id="drBk"></div>
+  <hr>
+  <div class="dr-sec">Giao diện</div>
+  <div class="seg dr-th" role="group" aria-label="Giao diện"><button type="button" data-th="">Theo máy</button><button type="button" data-th="light">Sáng</button><button type="button" data-th="dark">Tối</button></div>
   <div class="dr-foot" id="drFoot"></div>
 </aside>
 
@@ -3133,6 +3140,14 @@ function renderMe(){
 const K_FONT="kmt.font.v1",K_UI="kmt.ui.v1";
 function uiOpt(k){const o=load("kmt.ui.v1")||{};return!!o[k]}
 $("#meNeedsOn").addEventListener("change",e=>{const o=load(K_UI)||{};o.needs=e.target.checked;save(K_UI,o);toast(o.needs?"Đã hiện mục Nhu cầu chi tiêu trong kế hoạch":"Đã ẩn mục Nhu cầu chi tiêu")});const fontSet=v=>{if(v==="sf")v="";if(v)document.documentElement.dataset.font=v;else delete document.documentElement.dataset.font};fontSet(load(K_FONT)||"");
+/* giao diện sáng / tối: theo máy hoặc chọn cố định */
+const K_THEME="kmt.theme.v1",thMQ=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
+function themeSet(v){const h=document.documentElement;if(v==="light"||v==="dark")h.dataset.theme=v;else delete h.dataset.theme;
+  const dark=v==="dark"||(v!=="light"&&!!(thMQ&&thMQ.matches));const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",dark?"#0B1513":"#F5F3EC");
+  document.querySelectorAll("#meTheme [data-th],.dr-th [data-th]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.th===(v||""))));
+  const n=$("#meThNote");if(n)n.textContent=v?(v==="dark"?"Luôn nền tối, kể cả khi iPhone đang để giao diện Sáng.":"Luôn nền sáng, kể cả khi iPhone đang để giao diện Tối."):`Đổi theo cài đặt iPhone (Màn hình & Độ sáng) – máy đang để giao diện ${dark?"Tối":"Sáng"}.`}
+themeSet(load(K_THEME)||"");if(thMQ&&thMQ.addEventListener)thMQ.addEventListener("change",()=>themeSet(load(K_THEME)||""));
+document.addEventListener("click",e=>{const b=e.target.closest("#meTheme [data-th],.dr-th [data-th]");if(!b)return;const v=b.dataset.th;themeSet(v);if(v)save(K_THEME,v);else try{localStorage.removeItem(K_THEME)}catch(err){}toast(v==="dark"?"Đã chuyển sang luôn tối":v==="light"?"Đã chuyển sang luôn sáng":"Giao diện đổi theo iPhone")});
 $("#meFont").addEventListener("change",e=>{const v=e.target.value;fontSet(v);if(v)save(K_FONT,v);else try{localStorage.removeItem(K_FONT)}catch(err){}toast("Đã đổi phông chữ")});
 function meCbRender(){$("#meCbQ").hidden=cbOf(me).cards.length<=6;$("#meCbCards").innerHTML=cpCardsHtml(me,"Chưa có thẻ hoàn tiền nào. Gõ tên thẻ hoặc ngân hàng bên dưới để thêm.",$("#meCbQ").value);cpFillSel("#meCbFind","#meCbCard",me)}
 function meCbSave(){save(K_ME,me);if(cust.isMe)cust=me}

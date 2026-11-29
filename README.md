@@ -20,7 +20,7 @@
 
 ## Giao diện
 
-- Phong cách "sổ tay" (hướng D): nền trắng ngà, phông hệ thống iPhone (SF) cho chữ, tiêu đề và số lớn, màu xanh lá của app cho số chính và nút; màu cam đất chỉ dùng cho tiền "chờ điều kiện". Có chế độ tối theo máy.
+- Phong cách "sổ tay" (hướng D): nền trắng ngà, phông hệ thống iPhone (SF) cho chữ, tiêu đề và số lớn, màu xanh lá của app cho số chính và nút; màu cam đất chỉ dùng cho tiền "chờ điều kiện". Có chế độ tối: chọn **Giao diện** ở cuối menu trái (bấm icon Tôi) hoặc Hồ sơ của tôi → Hiển thị – **Theo máy** (mặc định, đổi theo cài đặt Màn hình & Độ sáng của iPhone) / **Sáng** / **Tối**. Lựa chọn lưu trên máy, mở app là áp ngay không nháy màu.
 - Thanh dưới (chỉ icon): **Trang chủ** (màn hình đầu, việc cần làm) · **Khách hàng** · **Tra cứu** (danh mục thẻ hoàn tiền, mật khẩu Hoàn tiền) · **Tôi** (mở khung trượt, giống bấm avatar).
 - Thanh trên kiểu X: avatar của bạn (góc trái); **Trang chủ hiện logo Smart-B ở giữa** (bấm để lên đầu trang, chế độ tối logo đổi sang nền trắng; đã chọn logo công ty thì hiện logo đó), các trang khác hiện tên trang ở giữa.
 - Bấm avatar → khung trượt: Hồ sơ của tôi, Khách hàng, Khách mới; mục **Cập nhật**: Cập nhật điều kiện mở thẻ (nạp file điều kiện mới); mục **Cấu hình**: Điều kiện mở thẻ (mật khẩu như cũ).
