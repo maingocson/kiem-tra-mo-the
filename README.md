@@ -91,7 +91,7 @@ Dưới số dự kiến hoàn có khung **tiến độ**: thanh **Tiền hoàn*
 - **Khoản chi biết trước ngày** (học phí, bảo hiểm…) và **Ghim thẻ cho loại chi** ở bước 2.
 - **Ghi chi tiêu**: chọn **ngày quẹt**; app hiện khoản đó thuộc kỳ tính hoàn và kỳ sao kê nào; cùng thẻ, cùng số tiền, cùng ngày thì hỏi lại (tránh trùng).
 - **Lịch kế hoạch**: dải kỳ tính hoàn của từng thẻ, ▲ ngày sao kê, ● hạn thanh toán, vạch hôm nay.
-- **Gửi khách**: chia sẻ kế hoạch dạng chữ (quẹt thẻ nào, việc cần làm, hạn thanh toán).
+- **Gửi khách**: bấm nút mở khung chọn 3 cách – **Tin nhắn** (chữ, dán vào Zalo/Messenger/SMS như trước), **File PDF** (bản trình bày A4: số dự kiến hoàn, bảng tóm tắt, bảng quẹt thẻ nào gom theo nhóm chi, việc cần làm, hạn thanh toán, chữ "BẢN NHÁP" nếu là nháp), **File Excel** (4 trang: Tóm tắt, Quẹt thẻ nào, Việc cần làm, Hạn thanh toán; số tiền là số để khách tự cộng/lọc). File tạo ngay trên máy, không cần mạng, rồi mở bảng chia sẻ của điện thoại để chọn Zalo hoặc ứng dụng khác (máy không chia sẻ được thì tải file về). Tên file: `ke-hoach-hoan-tien_<tên khách>_<ngày>.pdf/.xlsx`.
 - **Tổng kết** khi kế hoạch kết thúc: dự kiến lúc áp dụng, đã chi, tiền hoàn tính theo giao dịch thật, tiền ngân hàng đã trả, từng kỳ đạt/không đạt, phần chuyển sang kế hoạch sau.
 - Dữ liệu cũ (nhu cầu tháng) được chuyển thành kế hoạch đầu tiên đang áp dụng.
 

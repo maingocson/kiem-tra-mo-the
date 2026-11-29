@@ -569,6 +569,15 @@ tr.cp-row{cursor:pointer} tr.cp-row td:not(:first-child){white-space:nowrap} tr.
 .pl-who .t b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pl-who .t small{font-size:12px;color:var(--muted)}
 .pl-who .go{flex:none;font-size:13px;font-weight:600;color:var(--accent)}
 .pl-ban{border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;background:var(--sunk)}.pl-ban.warn{background:var(--warn-soft)}
+.sh{gap:10px}
+.sh-o{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer}
+.sh-o:active{transform:scale(.985)}
+.sh-o .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.sh-o .t b{font-size:16px}.sh-o .t small{font-size:13px;color:var(--muted);line-height:1.35}
+.sh-o .go{font-size:24px;color:var(--muted);line-height:1}
+.sh-i{flex:none;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.sh-i svg{width:24px;height:24px}
+.sh-i.k-txt{background:var(--info-soft);color:var(--info)}.sh-i.k-pdf{background:var(--bad-soft);color:var(--bad)}.sh-i.k-xls{background:var(--ok-soft);color:var(--ok)}
+.sh-o[aria-busy=true]{opacity:.6;pointer-events:none}
 .qs-who{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px}
 .pl-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
 .pl-row{display:flex;gap:10px;align-items:center;width:100%;font:inherit;color:var(--ink);text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 12px;cursor:pointer}
@@ -1081,6 +1090,13 @@ tr.cp-row{cursor:pointer} tr.cp-row td:not(:first-child){white-space:nowrap} tr.
 
 <datalist id="cpFreeL"><option value="45"><option value="50"><option value="55"><option value="60"></datalist>
 <div class="dr-bg qs-bg" id="qsBg"></div>
+<div class="qs sh" id="sh" role="dialog" aria-modal="true" aria-labelledby="shTitle" hidden>
+  <div class="qs-h"><div><div class="qs-who" id="shWho"></div><b id="shTitle">Gửi kế hoạch cho khách</b><div class="note" id="shSub"></div></div><button class="x" type="button" id="shX" aria-label="Đóng">✕</button></div>
+  <button type="button" class="sh-o" data-sh="txt"><span class="sh-i k-txt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="t"><b>Tin nhắn</b><small>Dán vào Zalo, Messenger, SMS. Gọn, đọc ngay trên điện thoại.</small></span><span class="go">›</span></button>
+  <button type="button" class="sh-o" data-sh="pdf"><span class="sh-i k-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="t"><b>File PDF</b><small>Bản trình bày đẹp, có bảng – để khách xem, lưu hoặc in.</small></span><span class="go">›</span></button>
+  <button type="button" class="sh-o" data-sh="xlsx"><span class="sh-i k-xls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg></span><span class="t"><b>File Excel</b><small>Bảng số liệu (số tiền là số) – khách tự cộng, lọc, sửa.</small></span><span class="go">›</span></button>
+  <p class="note" style="margin:0;font-size:12.5px">Bấm một cách → điện thoại mở bảng chia sẻ, chọn Zalo hoặc ứng dụng muốn gửi. File được tạo ngay trên máy, không đưa lên mạng.</p>
+</div>
 <div class="qs" id="qs" role="dialog" aria-modal="true" aria-labelledby="qsTitle" hidden>
   <div class="qs-h"><div><div class="qs-who" id="qsWho"></div><b id="qsTitle">Ghi chi tiêu</b><div class="note" id="qsSub"></div></div><button class="x" type="button" id="qsX" aria-label="Đóng">✕</button></div>
   <select id="qsCard" aria-label="Thẻ đã quẹt" hidden></select>
@@ -2397,9 +2413,70 @@ function cpPlanDoneHtml(P,owned,d,closed,realized,spent,tot){const from=dParse(P
     <p class="note" style="margin:0">Nhập tiền ngân hàng đã trả ở mục Thẻ &amp; kỳ (bấm thẻ) để đối chiếu.</p>`}
 /* ---- gửi kế hoạch cho khách (chữ, chia sẻ qua Zalo, tin nhắn…) ---- */
 let cpShareTxt="",cpClearedId=null;
-function cpShare(){if(!cpShareTxt){toast("Chưa có kế hoạch để gửi");return}
-  if(navigator.share)navigator.share({title:"Kế hoạch chi tiêu hoàn tiền",text:cpShareTxt}).catch(()=>{});
-  else if(navigator.clipboard)navigator.clipboard.writeText(cpShareTxt).then(()=>toast("Đã chép kế hoạch – dán vào tin nhắn gửi khách"),()=>toast("Không chép được"));}
+var cpShareData=null;
+function cpShare(){if(!cpShareTxt||!cpShareData){toast("Chưa có kế hoạch để gửi");return}const D=cpShareData;
+  $("#shWho").textContent=D.cust?"Khách: "+D.cust:"Kế hoạch của tôi";$("#shSub").textContent=`Kế hoạch ${D.plan}${D.draft?" · bản nháp":""} · ${D.rows.length} dòng quẹt thẻ`;
+  $("#sh").hidden=false;$("#qsBg").classList.add("on");cpLogoLoad()}
+function shClose(){$("#sh").hidden=true;if($("#qs").hidden)$("#qsBg").classList.remove("on")}
+function cpShareTextNow(){if(navigator.share)navigator.share({title:"Kế hoạch chi tiêu hoàn tiền",text:cpShareTxt}).catch(()=>{});
+  else if(navigator.clipboard)navigator.clipboard.writeText(cpShareTxt).then(()=>toast("Đã chép kế hoạch – dán vào tin nhắn gửi khách"),()=>toast("Không chép được"))}
+function cpFileBase(){const D=cpShareData,n=plain(D.cust||"cua-toi").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");return`ke-hoach-hoan-tien_${n}_${D.plan.replace(/[^0-9]+/g,"-").replace(/^-|-$/g,"")}`}
+async function cpShareBlob(blob,name){try{const file=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){if(e&&e.name==="AbortError")return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast("Đã tải file "+name)}
+/* Excel: 4 trang – Tóm tắt, Quẹt thẻ nào, Việc cần làm, Hạn thanh toán; số tiền là số (đồng) */
+function cpXlsx(){const D=cpShareData,info=[["Kế hoạch",D.plan+(D.draft?" (bản nháp – chưa áp dụng)":"")],...(D.cust?[["Khách",D.cust]]:[]),...(D.phone?[["Điện thoại",D.phone]]:[]),["Ngày lập",dDMY(D.made)],["Số ngày còn lại",D.daysLeft]];
+  return xlsxBlob([["Tóm tắt",{h:["Mục","Giá trị"],w:[44,22],rows:[...info,...D.sum.map(([a,b])=>[a+" (đ)",Math.round(b)])]}],
+    ["Quẹt thẻ nào",{h:["Nhóm chi tiêu","Thẻ nên quẹt","Thời gian","Số tiền nên chi (đ)","Tỷ lệ hoàn (%)"],w:[28,34,16,20,15],rows:D.rows.map(r=>[r.cat,r.card,r.when,r.amt,r.r])}],
+    ["Việc cần làm",{h:["Việc","Chi tiết"],w:[42,70],rows:D.todo.length?D.todo.map(a=>[a.t,a.s]):[["Không có việc cần làm",""]]}],
+    ["Hạn thanh toán",{h:["Thẻ","Ngày sao kê","Hạn thanh toán"],w:[36,16,18],rows:D.due.length?D.due.map(x=>[x.card,x.close,x.due]):[["Chưa có hạn thanh toán trong kế hoạch (hoặc chưa nhập ngày sao kê)","",""]]}]])}
+/* PDF: vẽ từng trang A4 lên canvas (giữ đúng chữ tiếng Việt), ghép thành file PDF ảnh – không cần mạng */
+let cpLogo=null;function cpLogoLoad(){if(cpLogo)return;const im=new Image();im.onload=()=>{cpLogo=im};im.src="logo.png"}
+function cpPdf(){const D=cpShareData,W=1240,H=1754,M=84,CW=W-2*M,pages=[];let cv,x,y;
+  const F=(w,sz)=>`${w} ${sz}px -apple-system,"Helvetica Neue",Arial,sans-serif`,C={ink:"#1E2A27",mu:"#5F6B67",ac:"#0B7A63",line:"#E2DED3",soft:"#F3F7F5",warn:"#9A5A00",wsoft:"#FBEFD9"};
+  const page=()=>{cv=document.createElement("canvas");cv.width=W;cv.height=H;x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.textBaseline="top";pages.push(cv);y=M;
+    if(D.draft){x.save();x.translate(W/2,H/2);x.rotate(-Math.PI/6);x.font=F(800,150);x.fillStyle="rgba(190,51,40,.08)";x.textAlign="center";x.fillText("BẢN NHÁP",0,-60);x.restore()}
+    x.font=F(500,20);x.fillStyle=C.mu;x.textAlign="right";x.fillText(`Trang ${pages.length}`,W-M,H-M+30);x.textAlign="left";x.fillText(`Kế hoạch chi tiêu hoàn tiền ${D.plan}${D.cust?" · "+D.cust:""}`,M,H-M+30)};
+  const need=h=>{if(y+h>H-M-10)page()};
+  const wrap=(t,w,font)=>{x.font=font;const out=[];String(t).split("\n").forEach(par=>{let ln="";par.split(" ").forEach(wd=>{const tt=ln?ln+" "+wd:wd;if(x.measureText(tt).width>w&&ln){out.push(ln);ln=wd}else ln=tt});out.push(ln)});return out};
+  const para=(t,sz,col,wt,gap)=>{const f=F(wt||400,sz),L=wrap(t,CW,f);L.forEach(l=>{need(sz*1.45);x.font=f;x.fillStyle=col||C.ink;x.fillText(l,M,y);y+=sz*1.45});y+=gap||0};
+  const head=t=>{need(90);y+=18;x.fillStyle=C.ac;x.fillRect(M,y+4,8,30);x.font=F(800,30);x.fillStyle=C.ink;x.fillText(t,M+22,y);y+=56};
+  const table=(cols,rows,opt)=>{opt=opt||{};const ws=cols.map(c=>c.w*CW),pad=12,fs=22,lh=fs*1.4;
+    const hdr=()=>{x.fillStyle=C.ac;x.fillRect(M,y,CW,44);x.font=F(700,20);x.fillStyle="#fff";let cx=M;cols.forEach((c,i)=>{x.textAlign=c.r?"right":"left";x.fillText(c.h,c.r?cx+ws[i]-pad:cx+pad,y+12);cx+=ws[i]});x.textAlign="left";y+=44};
+    need(44+lh+2*pad);hdr();let prev=null,gi=0;
+    const mk=r=>r.map((v,i)=>wrap(v,ws[i]-2*pad,F(cols[i].b?700:400,fs)));
+    rows.forEach((r,ri)=>{if(opt.grp){const k=r[0];if(k===prev)r=["",...r.slice(1)];else gi++;prev=k}let cells=mk(r),hh=Math.max(...cells.map(c=>c.length))*lh+2*pad;
+      if(y+hh>H-M-10){page();hdr();if(opt.grp&&r[0]===""){r=[prev,...r.slice(1)];cells=mk(r);hh=Math.max(...cells.map(c=>c.length))*lh+2*pad}}
+      if((opt.grp?gi+1:ri)%2){x.fillStyle=C.soft;x.fillRect(M,y,CW,hh)}x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(M,y+hh);x.lineTo(M+CW,y+hh);x.stroke();
+      let cx=M;cells.forEach((L,i)=>{x.font=F(cols[i].b?700:400,fs);x.fillStyle=cols[i].c||C.ink;x.textAlign=cols[i].r?"right":"left";L.forEach((l,li)=>x.fillText(l,cols[i].r?cx+ws[i]-pad:cx+pad,y+pad+li*lh));cx+=ws[i]});x.textAlign="left";y+=hh});y+=10};
+  page();
+  /* đầu trang */
+  if(cpLogo){const h=64,w=cpLogo.width/cpLogo.height*h;x.drawImage(cpLogo,W-M-w,y-6,w,h)}
+  x.font=F(600,22);x.fillStyle=C.ac;x.fillText("KẾ HOẠCH CHI TIÊU HOÀN TIỀN",M,y);y+=36;
+  x.font=F(800,46);x.fillStyle=C.ink;x.fillText(D.plan,M,y);y+=62;
+  para([D.cust?`Khách: ${D.cust}${D.phone?" · "+D.phone:""}`:"Kế hoạch của tôi",`Lập ngày ${dDMY(D.made)}${D.daysLeft?` · còn ${D.daysLeft} ngày`:""}${D.draft?" · BẢN NHÁP – CHƯA ÁP DỤNG":""}`].join("\n"),24,C.mu,500,14);
+  /* ô số tiền */
+  need(170);x.fillStyle=C.soft;x.strokeStyle=C.line;x.beginPath();x.roundRect?x.roundRect(M,y,CW,150,18):x.rect(M,y,CW,150);x.fill();x.stroke();
+  x.font=F(500,24);x.fillStyle=C.mu;x.fillText("Nếu chi đúng kế hoạch, dự kiến được hoàn",M+28,y+24);x.font=F(800,64);x.fillStyle=C.ac;x.fillText(cpVnd(D.sum[0][1])+" đ",M+28,y+60);y+=172;
+  table([{h:"Mục",w:.66},{h:"Số tiền",w:.34,r:1,b:1}],D.sum.slice(1).map(([a,b])=>[a,cbMoney(b)]));
+  head("Quẹt thẻ nào cho từng nhóm chi tiêu");
+  if(D.rows.length)table([{h:"Nhóm chi tiêu",w:.27,b:1},{h:"Thẻ nên quẹt",w:.33},{h:"Thời gian",w:.15},{h:"Số tiền",w:.14,r:1,b:1},{h:"Hoàn",w:.11,r:1,c:C.ac}],D.rows.map(r=>[r.cat,r.card,r.when,cbMoney(r.amt),cbPct(r.r)]),{grp:1});
+  else para("Đã chi đủ kế hoạch.",24,C.mu);
+  if(D.todo.length){head("Việc cần làm");table([{h:"Việc",w:.38,b:1,c:C.warn},{h:"Chi tiết",w:.62}],D.todo.map(a=>[a.t,a.s]))}
+  if(D.due.length){head("Hạn thanh toán trong kế hoạch");table([{h:"Thẻ",w:.5,b:1},{h:"Ngày sao kê",w:.25},{h:"Hạn thanh toán",w:.25,b:1,c:"#BE3328"}],D.due.map(d=>[d.card,d.close,d.due]))}
+  y+=10;para("Số liệu là ước tính theo thể lệ hoàn tiền hiện có và giả định chi đều các ngày. Thẻ chưa đủ số giao dịch hoặc chi tiêu tối thiểu thì chưa được hoàn; phần vượt trần không được hoàn. Vui lòng đối chiếu thể lệ của ngân hàng.",19,C.mu);
+  /* ghép PDF: mỗi trang một ảnh JPEG */
+  const enc=new TextEncoder(),parts=[],offs=[];let len=0;const push=b=>{if(typeof b==="string")b=enc.encode(b);parts.push(b);len+=b.length};
+  const obj=(n,body)=>{offs[n]=len;push(`${n} 0 obj\n`);(Array.isArray(body)?body:[body]).forEach(push);push("\nendobj\n")};
+  push("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");const np=pages.length,kids=pages.map((_,i)=>`${3+i*3} 0 R`).join(" ");
+  obj(1,"<< /Type /Catalog /Pages 2 0 R >>");obj(2,`<< /Type /Pages /Kids [${kids}] /Count ${np} >>`);
+  pages.forEach((c,i)=>{const b64=c.toDataURL("image/jpeg",.9).split(",")[1],bin=atob(b64),jp=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)jp[k]=bin.charCodeAt(k);
+    const pn=3+i*3,cs=`q 595.28 0 0 841.89 0 0 cm /Im0 Do Q`;
+    obj(pn,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${pn+2} 0 R >> >> /Contents ${pn+1} 0 R >>`);
+    obj(pn+1,`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);
+    obj(pn+2,[`<< /Type /XObject /Subtype /Image /Width ${W} /Height ${H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jp.length} >>\nstream\n`,jp,"\nendstream"])});
+  const n=3+np*3,xr=len;let t=`xref\n0 ${n}\n0000000000 65535 f \n`;for(let i=1;i<n;i++)t+=String(offs[i]).padStart(10,"0")+" 00000 n \n";
+  push(t+`trailer\n<< /Size ${n} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);
+  return new Blob(parts,{type:"application/pdf"})}
 /* số tiền gõ tay: 150k, 1,5tr, 2tr5, 2.000.000 (đồng) hoặc 1,5 (triệu) → triệu đồng */
 function cpAmt(v){v=String(v||"").trim().toLowerCase().replace(/\s|đ|vnd/g,"");if(!v)return null;
   const t=v.match(/^(\d+)(tr|trieu|m)(\d{1,3})$/);if(t)return +t[1]+ +("0."+t[3]);
@@ -2643,7 +2720,7 @@ function renderPlan0(){
 function renderPlanOut0(){
   const d=cpData(),owned=cpOwned(),all=cbAll(),O=$("#cpOut"),now=new Date(),t0=dToday(),PL=cpSel(d);O.classList.remove("multi");
   const A0=cpActual(owned,d.hist,now),ctxs={};owned.forEach(({c})=>ctxs[c.id]=A0[c.id].ctx);
-  cpShareTxt="";
+  cpShareTxt="";cpShareData=null;
   if(!PL){$("#cpTK").innerHTML=cpTKHtml(owned,A0,{});$("#cpTK").hidden=!owned.length;O.innerHTML=owned.length?`<p class="note" style="margin:0">Tạo kế hoạch chi tiêu ở trên để app phân bổ chi tiêu tối ưu theo kỳ của từng thẻ.</p>`:`<p class="note" style="margin:0">Thêm thẻ đang có để app lập kế hoạch.</p>`;$("#cpSugBox").hidden=true;$("#cpNowTitle").textContent="Chi tiêu đã ghi";return}
   const from=dParse(PL.from),to=dParse(PL.to),to1=dAdd(to,1),ws=dMax(t0,from),daysLeft=Math.max(0,dDiff(t0,to1)),plTo=to;
   const needs={};CP_CATS.forEach(([k])=>{const v=cpTr(PL.needs&&PL.needs[k]);if(v>0)needs[k]=v});
@@ -2798,6 +2875,12 @@ function renderPlanOut0(){
     "QUẸT THẺ NÀO:",...Object.keys(left).map(k=>{const use=P.cards.filter(x=>(x.sp[k]||0)>0).sort((a,b)=>a.c.per.s-b.c.per.s);return use.length?`- ${CP_NAME[k]}: `+use.map(x=>`${x.c.bank} ${x.c.name}${x.c.isNext?` từ ${cpDM(x.c.per.s)}`:dAdd(x.c.per.t,-1)<to?` đến ${cpDM(dAdd(x.c.per.t,-1))}`:""} (${cbMoney(x.sp[k])})`).join("; "):""}).filter(Boolean),
     ...(alerts.some(a=>!a.done)?["","VIỆC CẦN LÀM:",...alerts.filter(a=>!a.done).map(a=>"- "+(a.t+" – "+a.s).replace(/<[^>]+>/g,"").replace(/ · bấm thẻ ở mục Thẻ & kỳ để đánh dấu đã trả/,""))]:[]),
     ...(()=>{const L=owned.filter(({c,e})=>cpSk(c,e)).flatMap(({c,e})=>{const o=[];let st=cpStmt(c,e,dAdd(t0,-40));for(let i=0;i<4;i++){if(st.due>=t0&&st.due<=to&&(st.close>=t0||cpTxsIn(d.hist,c.id,st.s,st.t).length)&&!(d.paid&&d.paid[c.id+"|"+dKey(st.close)]))o.push(`- ${c.bank} ${c.name}: sao kê ${cpDM(st.close)}, hạn ${cpDM(st.due)}`);st=cpStmt(c,e,st.t)}return o});return L.length?["","HẠN THANH TOÁN TRONG KẾ HOẠCH:",...L]:[]})()].join("\n");
+  cpShareData={plan:cpPlanTitle(PL),draft:PL.status==="draft",cust:cust.isMe?"":custTitle(),phone:cust.isMe?"":(cust.phone||""),made:new Date(),daysLeft,
+    sum:[["Tiền hoàn dự kiến (nếu chi đúng kế hoạch)",planCash],...(carry?[[`Nhận ở kỳ sau (kỳ hết sau ${cpDM(to)})`,carry]]:[]),["Tổng chi theo kế hoạch",tot],["Đã chi",spent],["Còn chi theo kế hoạch",leftTot],["Hoàn tính trên số đã chi",cashNow]],
+    rows:Object.keys(left).sort((a,b)=>left[b]-left[a]).flatMap(k=>P.cards.filter(x=>(x.sp[k]||0)>0).sort((a,b)=>(a.c.per.s-b.c.per.s)||(b.sp[k]-a.sp[k])).map(x=>{const l=x.res.lines.find(l=>l.k===k);
+      return{cat:CP_NAME[k]||k,card:x.c.bank+" "+x.c.name,when:x.c.isNext?"từ "+cpDM(x.c.per.s):dAdd(x.c.per.t,-1)<to?"đến "+cpDM(dAdd(x.c.per.t,-1)):"cả kế hoạch",amt:Math.round(x.sp[k]),r:l?Math.round(l.r*100)/100:0}})),
+    todo:alerts.filter(a=>!a.done).map(a=>({t:a.t.replace(/<[^>]+>/g,""),s:a.s.replace(/<[^>]+>/g,"").replace(/ · bấm thẻ ở mục Thẻ & kỳ để đánh dấu đã trả/,"")})),
+    due:owned.filter(({c,e})=>cpSk(c,e)).flatMap(({c,e})=>{const o=[];let st=cpStmt(c,e,dAdd(t0,-40));for(let i=0;i<4;i++){if(st.due>=t0&&st.due<=to&&(st.close>=t0||cpTxsIn(d.hist,c.id,st.s,st.t).length)&&!(d.paid&&d.paid[c.id+"|"+dKey(st.close)]))o.push({card:c.bank+" "+c.name,close:dDMY(st.close),due:dDMY(st.due),dt:st.due});st=cpStmt(c,e,st.t)}return o}).sort((a,b)=>a.dt-b.dt)};
   const nLeft=Object.keys(left).length;O.classList.add("multi");cpAnimLater={id:PL.id,cash:cashNow,spent};
   O.innerHTML=cpSec("cpSecSum","sum","Tổng quan","Kết quả phân bổ","Tiền hoàn dự kiến, đã chi và tiến độ",big+cpTLHtml(owned,from,to)+`<details class="grp"><summary>App ước tính thế nào?</summary><p class="note" style="margin:4px 0 0">${CP_TXRULE}</p><p class="note" style="margin:6px 0 0">Ước tính theo dữ liệu tab Hoàn tiền. Kiểu chu kỳ, số ngày miễn lãi và phân khúc theo cấu hình của quản lý (Cấu hình → Danh mục thẻ hoàn); ngày sao kê theo từng khách nhập ở bước 1. Thẻ chưa đủ số giao dịch, chi tiêu tối thiểu hoặc điểm tối thiểu thì chưa được tính tiền hoàn. Kế hoạch giả định chi đều các ngày; tiền đã hoàn tính theo đúng ngày, số tiền và số giao dịch đã ghi. Phần vượt trần không được hoàn; không tính ưu đãi đối tác riêng. Luôn đối chiếu thể lệ trước khi tư vấn.</p></details>`,`<button class="btn2" type="button" data-cp-share="1">Gửi khách</button>`)
     +(todo?cpSec("cpSecTodo","todo","Việc cần làm","Việc cần làm","Làm đủ để không mất tiền hoàn",todo,`<span class="cp-n">${nDone}/${alerts.length}</span>`):"")
@@ -2835,6 +2918,10 @@ $("#cpOut").addEventListener("click",e=>{const b=e.target.closest("[data-cp-fill
   else{const v=cpTr(d.needs.khac)+(+b.dataset.need);d.needs.khac=String(Math.round(v/1e4)/100);cpSave();renderPlan();toast("Đã thêm vào nhu cầu chi tiêu khác")}});
 $("#cpFind").addEventListener("input",()=>cpFillSel("#cpFind","#cpCard",cust));
 $("#cpOut").addEventListener("click",e=>{if(e.target.closest("[data-cp-share]"))cpShare()});
+$("#shX").addEventListener("click",shClose);$("#qsBg").addEventListener("click",()=>{if(!$("#sh").hidden)shClose()});
+$("#sh").addEventListener("click",e=>{const b=e.target.closest("[data-sh]");if(!b||!cpShareData)return;const k=b.dataset.sh;
+  if(k==="txt"){shClose();cpShareTextNow();return}
+  b.setAttribute("aria-busy","true");try{const blob=k==="pdf"?cpPdf():cpXlsx();shClose();cpShareBlob(blob,cpFileBase()+(k==="pdf"?".pdf":".xlsx"))}catch(err){toast("Không tạo được file: "+(err&&err.message||err))}finally{b.removeAttribute("aria-busy")}});
 $("#cpOwnQ").addEventListener("input",()=>{$("#cpCards").innerHTML=cpCardsHtml(cust,"",$("#cpOwnQ").value)});
 $("#cpOut").addEventListener("input",e=>{if(e.target.id!=="cpPcQ")return;const q=plain(e.target.value);const all=cbAll();
   document.querySelectorAll("#cpOut details.pc").forEach(d=>{const c=all.find(x=>x.id===d.dataset.pc);d.hidden=!!q&&!(c&&plain(c.bank+" "+c.name).includes(q))});
@@ -3438,7 +3525,7 @@ function zipStore(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
   return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}
 const xEsc=v=>String(v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"");
 const xCol=n=>{let s="";n++;while(n){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
-function xlsxBlob(sheets){const sh=sheets.map(([name,g],si)=>[`xl/worksheets/sheet${si+1}.xml`,`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetData>${[g.h,...g.rows].map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>v===""||v==null?"":`<c r="${xCol(ci)}${ri+1}" t="inlineStr"${ri===0?' s="1"':""}><is><t xml:space="preserve">${xEsc(v)}</t></is></c>`).join("")}</row>`).join("")}</sheetData></worksheet>`]);
+function xlsxBlob(sheets){const sh=sheets.map(([name,g],si)=>[`xl/worksheets/sheet${si+1}.xml`,`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>${g.w?`<cols>${g.w.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols>`:""}<sheetData>${[g.h,...g.rows].map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>v===""||v==null?"":typeof v==="number"&&isFinite(v)?`<c r="${xCol(ci)}${ri+1}"><v>${v}</v></c>`:`<c r="${xCol(ci)}${ri+1}" t="inlineStr"${ri===0?' s="1"':""}><is><t xml:space="preserve">${xEsc(v)}</t></is></c>`).join("")}</row>`).join("")}</sheetData></worksheet>`]);
   return zipStore([["[Content_Types].xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`],
     ["_rels/.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
     ["xl/workbook.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map(([n],i)=>`<sheet name="${xEsc(n)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")}</sheets></workbook>`],
@@ -3957,7 +4044,7 @@ renderVersions();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 showPolicy();
 /* chỉ để kiểm thử khi chạy trên máy (localhost) */
-if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))window.__kmt={xlsxBlob,xlsxRead,cfgTables,cfgSegGrid,cfgSegFrom,cfgKindOf,csvGrid,gridCsv,cpStmt,cpCalc,cpActual,cpOptimize,cpAutoNeeds,cbAll,cpCycle,cpAmt,cpGroupCats,shareText:()=>cpShareTxt};
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))window.__kmt={cpPdf,cpXlsx,xlsxBlob,xlsxRead,cfgTables,cfgSegGrid,cfgSegFrom,cfgKindOf,csvGrid,gridCsv,cpStmt,cpCalc,cpActual,cpOptimize,cpAutoNeeds,cbAll,cpCycle,cpAmt,cpGroupCats,shareText:()=>cpShareTxt};
 })();
 </script>
 </body>
