@@ -751,6 +751,24 @@ details.xrow[open]>summary .xr-cv{transform:rotate(90deg)}
 .cp-hero strong{font-family:var(--font);font-weight:800;letter-spacing:-.03em}
 .cbk,.cfg-st,.cp-own-t b,.pc-t b,.cu-head .t b,.cu-fn .t b{font-family:var(--font)}
 .cbk{font-weight:800}
+/* bộ chọn theo danh mục */
+.fx-row{display:flex;gap:8px;flex-wrap:wrap}.fx-row select{flex:2 1 180px}.fx-row input{flex:1 1 140px}
+.fx-chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0}
+.fx-chips button{font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:transparent;border:1px solid var(--line2);border-radius:99px;padding:6px 11px;cursor:pointer}
+.fx-chips button[aria-pressed=true]{background:var(--act);color:var(--act-ink);border-color:var(--act)}
+.fx-h{font-weight:400}.fx-w{display:block;color:var(--warn);font-size:12px;margin-top:2px}
+.cfg-g select,.cfg-g input[type=date]{font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line2);border-radius:12px;padding:10px;width:100%;min-width:0}
+.fx-chips button.sp{border-style:dashed}
+.fx.fx-g .fx-chips button[aria-pressed=true]{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.fx-gq{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--warn-soft);border-radius:12px;padding:8px 10px;color:var(--ink);font-size:13px}.fx-gq .btn2{padding:6px 12px;font-size:13px}
+.fx-wi{color:var(--warn);font-weight:600}
+.dm{display:flex;flex-direction:column;gap:4px}
+.dm-list{display:flex;flex-direction:column;gap:6px}
+.dm-it{display:flex;align-items:center;gap:8px}.dm-it input{flex:1;min-width:0}.dm-it .note{flex:none;font-size:12px;min-width:58px;text-align:right}.dm-it .btn2{padding:6px 12px;font-size:13px}
+.dm-it.off input{opacity:.5;text-decoration:line-through}
+.dm-add{display:flex;gap:8px}.dm-add input{flex:1;min-width:0}
+.dm-tags{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
+.dm-tag{font-size:12.5px;padding:4px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--muted)}.dm-tag.on{color:var(--ink);font-weight:600}
 /* nút ghi chi tiêu: nút tròn "+" xanh dương như nút đăng bài của X */
 .cp-fab{width:56px;height:56px;padding:0;justify-content:center;border-radius:50%;background:var(--link);color:#fff;font-size:0;gap:0;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .cp-fab svg{width:26px;height:26px}
@@ -1147,8 +1165,10 @@ details.xrow[open]>summary .xr-cv{transform:rotate(90deg)}
         <p class="note" style="margin:0">File Excel gồm các trang: <b>Thẻ</b>, <b>Nhóm</b>, <b>Trần chung</b>, <b>Loại trừ</b>, <b>Chu kỳ &amp; phân khúc</b> – đúng cột như dữ liệu của app. Sửa trong Excel rồi phục hồi lại được; CSV thì mỗi trang một file (chọn nhiều file một lần).</p>
       </div>
       <div class="panel stack">
+        <section class="dm" id="dmSec"><div class="xr-h">Danh mục dùng chung</div><p class="note" style="margin:0">Các ô khi sửa thẻ chọn từ đây để tránh gõ sai. Đổi tên một mục thì mọi thẻ đang dùng đổi theo. Sửa xong bấm <b>Lưu</b>.</p><div id="dmBody"></div></section>
         <details class="grp" id="cfgNewBox"><summary>+ Thêm thẻ mới vào danh mục</summary>
-          <div class="cp-cfg2" style="margin-top:8px"><label class="note cp-lab">Mã thẻ<input id="cfgNewId" type="text" placeholder="vd tcb-abc" autocapitalize="off"></label><label class="note cp-lab">Ngân hàng<input id="cfgNewBank" type="text"></label><label class="note cp-lab">Tên thẻ<input id="cfgNewName" type="text"></label></div>
+          <div class="cfg-g" style="margin-top:8px"><label class="note cp-lab">Ngân hàng<select id="cfgNewBank"></select></label><label class="note cp-lab">Dòng thẻ (tên thẻ)<input id="cfgNewName" type="text" placeholder="VD Visa Cashback Platinum"></label>
+            <label class="note cp-lab">Tổ chức thẻ<select id="cfgNewNet"></select></label><label class="note cp-lab">Mã thẻ (app tự tạo)<input id="cfgNewId" type="text" autocapitalize="off" placeholder="tự tạo"></label></div><p class="note" id="cfgNewMsg" style="margin:6px 0 0"></p>
           <button class="btn2 acc" id="cfgNewAdd" type="button" style="margin-top:8px">Thêm thẻ</button></details>
         <div class="cb-tools">
           <input id="cfgQ" type="text" enterkeyhint="search" placeholder="Tìm thẻ, nhóm chi tiêu hoặc mã MCC (vd 5411)" aria-label="Tìm thẻ trong danh mục" autocomplete="off">
@@ -1933,169 +1953,169 @@ $("#cicSec").addEventListener("click",e=>{
 });
 
 /* ---------- Hoàn tiền: dữ liệu theo form mẫu (4 bảng CSV), hiển thị và cập nhật ---------- */
-const CB_DEF={at:"2026-11-27",the:`Mã thẻ,Ngân hàng,Tên thẻ,Tổ chức thẻ,Trạng thái,Mức tin cậy,Phí thường niên,Phí ngoại tệ (%),Chu kỳ,Xếp mức theo,Mức 1,Mức 1 từ,Mức 2,Mức 2 từ,Mức 3,Mức 3 từ,Trần thẻ M1,Trần thẻ M2,Trần thẻ M3,Trần năm,Hoàn cơ bản (%),Số GD tối thiểu,Số nhóm được chọn,Ưu đãi mở mới,Cách nhận,Ngưỡng đổi điểm,Hiệu lực từ,Hiệu lực đến,Loại trừ riêng,Ghi chú,Nguồn
-sh-cb-chuan,Shinhan Bank,Visa Cash Back Chuẩn,Visa,Đang phát hành,A,,,Kỳ sao kê,Tổng chi kỳ này,Từ 10tr,10000000,,,,,,,,,0.3,,,Thưởng 350.000đ khi kích hoạt và chi tiêu lần đầu trong 60 ngày,Trừ vào dư nợ cuối kỳ sao kê,,,,,Hoàn cơ bản không giới hạn. Giao dịch đã hưởng hoàn đặc biệt thì không hưởng hoàn cơ bản. Chi dưới 10tr/kỳ: ẩm thực cuối tuần chỉ hưởng hoàn cơ bản.,https://shinhan.com.vn/public/uploads/card/PDF/TnC/TC_Cash-Back-Program-CashBack_VN_upload_01.pdf
-sh-cb-vang,Shinhan Bank,Visa Cash Back Vàng,Visa,Đang phát hành,A,,,Kỳ sao kê,Tổng chi kỳ này,Từ 10tr,10000000,,,,,,,,,0.3,,,Thưởng 550.000đ khi kích hoạt và chi tiêu lần đầu trong 60 ngày,Trừ vào dư nợ cuối kỳ sao kê,,,,,Hoàn cơ bản không giới hạn. Giao dịch đã hưởng hoàn đặc biệt thì không hưởng hoàn cơ bản. Chi dưới 10tr/kỳ: ẩm thực cuối tuần chỉ hưởng hoàn cơ bản.,https://shinhan.com.vn/public/uploads/card/PDF/TnC/TC_Cash-Back-Program-CashBack_VN_upload_01.pdf
-sh-cb-bk,Shinhan Bank,Visa Cash Back Bạch Kim,Visa,Đang phát hành,A,,,Kỳ sao kê,Tổng chi kỳ này,Từ 10tr,10000000,,,,,,,,,0.4,,,Thưởng 1.100.000đ khi kích hoạt và chi tiêu lần đầu trong 60 ngày,Trừ vào dư nợ cuối kỳ sao kê,,,,,Hoàn cơ bản không giới hạn. Giao dịch đã hưởng hoàn đặc biệt thì không hưởng hoàn cơ bản. Chi dưới 10tr/kỳ: ẩm thực cuối tuần chỉ hưởng hoàn cơ bản.,https://shinhan.com.vn/public/uploads/card/PDF/TnC/TC_Cash-Back-Program-CashBack_VN_upload_01.pdf
-sh-pwm,Shinhan Bank,Visa PWM Bạch Kim,Visa,Đang phát hành,A,0,0.99,Kỳ sao kê,Tổng chi kỳ này,Từ 10tr,10000000,,,,,1500000,,,,0.5,,,,Trừ vào dư nợ cuối kỳ sao kê,,,,,Chỉ dành cho khách hàng PWM. Trần thẻ là tổng trần các nhóm đặc biệt.,https://shinhan.com.vn/vi/card/the-tin-dung-quoc-te-shinhan-visa-pwm-hang-bach-kim.html
-sh-365,Shinhan Bank,365 Cashback Bạch Kim,Mastercard,Đang phát hành,A,,,Kỳ sao kê,Tổng chi kỳ này,Từ 3tr,3000000,,,,,,,,,0.4,,,,Trừ vào dư nợ cuối kỳ sao kê,,,,,"Mỗi giao dịch chỉ hưởng 1 loại: đặc biệt 1, rồi đặc biệt 2, rồi cơ bản. Chi dưới 3tr/kỳ: chỉ hưởng 0,4%.",https://shinhan.com.vn/vi/card/the-tin-dung-365-cashback-hang-bach-kim.html
-sh-mylife,Shinhan Bank,MyLife Bạch Kim,Visa,Đang phát hành,B,,,Kỳ sao kê,Tổng chi kỳ này,Từ 3tr,3000000,,,,,1200000,,,,0.4,,,Thưởng 1.100.000đ khi kích hoạt và chi từ 1tr trong 60 ngày,"Điểm (1 điểm = 1đ), đổi ra tiền mặt hoặc trừ dư nợ",15000,,,,"MCC theo bảng mã của Visa, trang thẻ không liệt kê",https://shinhan.com.vn/vi/card/the-tin-dung-shinhan-mylife-hang-bach-kim.html
-sh-tiki,Shinhan Bank,"Tiki – Shinhan (Chuẩn, Bạch Kim)",,Đang phát hành,B,,,Kỳ sao kê,,,,,,,,100000,,,,,,,,Điểm (1 điểm = 1đ),15000,,,,,https://shinhan.com.vn/vi/card/the-tin-dung-tiki-shinhan-hang-bach-kim.html
-sh-baemin,Shinhan Bank,BAEMIN – Shinhan,,Đang phát hành,B,,,Kỳ sao kê,,,,,,,,,,,,,,,,Điểm (1 điểm = 1đ),15000,,,,,https://shinhan.com.vn/vi/card/the-tin-dung-baemin-shinhan.html
-sh-ecard,Shinhan Bank,Visa E-Card,Visa,Đang phát hành,B,,,Tháng dương lịch,,,,,,,,,,,3000000,0.1,,,,Ghi có vào tài khoản VND tại Shinhan,,,,,,https://shinhan.com.vn/vi/card/the-tin-dung-quoc-te-visa-ca-nhan-e-card.html
-msb-online,MSB,Visa Online,Visa,Đang phát hành,A,399000,,Kỳ sao kê,Tổng chi kỳ này,Từ 3tr,3000000,,,,,300000,,,3600000,,,,,"Điểm Loyalty (1 điểm = 1đ), tự đổi trên app vào hạn mức thẻ; điểm hết hạn sau 12 tháng",,26/05/2026,,,"Trang thẻ có nhắc thêm rạp phim (CGV, BHD, Galaxy, Lotte, Cinestar) – chưa thấy trong thể lệ",https://www.msb.com.vn/msb-website/2026/06/Visa-online-26.5.2026.pdf
-msb-sig,MSB,Visa Signature,Visa,Đang phát hành,A,1499000,,Kỳ sao kê,Tổng chi kỳ này,Từ 15tr,15000000,,,,,1000000,,,12000000,,,,,"Điểm Loyalty (1 điểm = 1đ), tự đổi trên app vào hạn mức thẻ; điểm hết hạn sau 12 tháng",1000000,26/09/2025,,,"Trang thẻ ghi thêm y tế, bảo hiểm, giáo dục – phần này chưa đọc rõ trong thể lệ (bản scan)",https://www.msb.com.vn/msb-website/2026/06/Visa-Signature-26.9.2025.pdf
-msb-family,MSB,Mastercard Family,Mastercard,Đang phát hành,A,899000,,Kỳ sao kê,Tổng chi kỳ này,Dưới 10tr,0,10–30tr,10000000,Từ 30tr,30000000,500000,700000,900000,10800000,,,,,"Điểm Loyalty (1 điểm = 1đ), tự đổi trên app vào hạn mức thẻ; điểm hết hạn sau 12 tháng",500000,01/01/2025,,,"Đổi điểm theo các mốc 500k, 700k hoặc 900k điểm",https://www.msb.com.vn/msb-website/2026/06/Family-01.1.2025-.pdf
-msb-green,MSB,Mastercard Green World,Mastercard,Đang phát hành,A,1699000,1,Kỳ sao kê,Tổng chi kỳ này,Từ 15tr,15000000,,,,,2000000,,,24000000,,,,,"Điểm Loyalty (1 điểm = 1đ), tự đổi trên app vào hạn mức thẻ; điểm hết hạn sau 12 tháng",,29/05/2026,,,Kèm ưu đãi Xanh SM (5 lượt/tháng) và 6 lượt phòng chờ nội địa – không phải hoàn tiền,https://www.msb.com.vn/msb-website/2026/06/Greenworld-29.05.2026.pdf
-msb-travel,MSB,Visa Travel,Visa,Đang phát hành,A,599000,,Kỳ sao kê,,,,,,,,,,,7200000,,,,,"Điểm Loyalty (1 điểm = 1đ), tự đổi trên app vào hạn mức thẻ; điểm hết hạn sau 12 tháng",,01/01/2025,,,Trần năm lấy từ trang thẻ; phần trần trong thể lệ scan bị mờ,https://www.msb.com.vn/msb-website/2026/06/Visa-travel-01.01.2025.pdf
-msb-elite,MSB,Mastercard World Elite,Mastercard,Đang phát hành,A,15000000,0,Kỳ sao kê,,,,,,,,3000000,,,36000000,,,,,"Điểm Loyalty (1 điểm = 1đ), tự đổi trên app vào hạn mức thẻ; điểm hết hạn sau 12 tháng",3000000,,,,Hạn mức tối thiểu 500tr,https://www.msb.com.vn/msb-website/2026/06/MasterCard-World-Elite-01.01.2025.pdf
-msb-mwave,MSB,Visa M.Wave (kinh doanh),Visa,Đang phát hành,A,499000,,Kỳ sao kê,Gói hội viên,Sapphire (miễn phí),,Ruby (100k/kỳ),,Diamond (200k/kỳ),,500000,800000,1000000,,,,,,"Điểm Loyalty (1 điểm = 1đ), tự đổi trên app vào hạn mức thẻ; điểm hết hạn sau 12 tháng",500000,10/10/2026,,,Gói Diamond: trần 3tr nếu tổng chi kỳ từ 100tr. Đổi gói có hiệu lực từ kỳ sao kê sau.,https://www.msb.com.vn/msb-website/The-le-CTKM-Visa-MWave-2.pdf
-vib-one,VIB,One Card,Visa,Đang phát hành,A,,,Kỳ sao kê,Hạng thẻ (theo hạn mức),Gold,,Platinum,,Signature,,500000,1000000,1500000,,0.1,,1 / 2 / 3 theo hạng,,"Điểm thưởng, đổi ra tiền hoàn hoặc phí thường niên trên MyVIB",,06/03/2025,,,"Đổi nhóm đã chọn tối đa 1 lần/kỳ. Giao dịch đặc biệt (thẻ game, thẻ nạp…) tối đa 10.000 điểm/kỳ.",https://www.vib.com.vn/vn/the-tin-dung/diem-thuong-hoan-tien
-vib-super,VIB,Super Card,,Đang phát hành,A,,,Kỳ sao kê,,,,,,,,1000000,,,,0.1,,1,,"Điểm thưởng, đổi ra tiền hoàn hoặc phí thường niên trên MyVIB",,06/03/2025,,,Tối đa 500.000 điểm mỗi nhóm mỗi kỳ,https://www.vib.com.vn/vn/the-tin-dung/diem-thuong-hoan-tien
-vib-cb,VIB,Cash Back,Mastercard,Đang phát hành,A,,,Kỳ sao kê,Tổng chi kỳ liền trước,Đến 50tr,0,50–100tr,50000000,Trên 100tr,100000000,800000,1000000,2000000,,0.1,,1,"Hoàn 50.000đ/giao dịch lưu thông tin thẻ/đơn vị (Grab, Netflix, Tiki, Agoda…), tối đa 100k/kỳ, 300k cho 3 kỳ đầu","Điểm thưởng, đổi ra tiền hoàn hoặc phí thường niên trên MyVIB",,06/03/2025,,,"Chưa đăng ký nhóm thì chưa được hưởng. Có thể chọn chương trình 0,1% mọi chi tiêu không giới hạn thay cho chương trình nhóm.",https://www.vib.com.vn/vn/the-tin-dung/diem-thuong-hoan-tien
-vib-family,VIB,Family Link,Visa,Đang phát hành,A,,,Kỳ sao kê,Tổng chi kỳ liền trước,Đến 50tr,0,50–100tr,50000000,Trên 100tr,100000000,1000000,1000000,1000000,,0.1,,1,,"Điểm thưởng, đổi ra tiền hoàn hoặc phí thường niên trên MyVIB",,06/03/2025,,,"Áp dụng thẻ phát hành từ 27/04/2024. Bảo hiểm từ giao dịch thứ 3 trong kỳ phải gửi chứng từ. Chưa đăng ký nhóm: chỉ 0,1%.",https://www.vib.com.vn/vn/the-tin-dung/diem-thuong-hoan-tien
-vib-online,VIB,Online Plus 2in1,,Đang phát hành,A,,,Kỳ sao kê,,,,,,,,600000,,,,0.1,,,"Hoàn 50.000đ/giao dịch lưu thông tin thẻ/đơn vị, tối đa 100k/kỳ, 300k cho 3 kỳ đầu","Điểm thưởng, đổi ra tiền hoàn hoặc phí thường niên trên MyVIB",,06/03/2025,,,,https://www.vib.com.vn/vn/the-tin-dung/diem-thuong-hoan-tien
-vib-laz,VIB,LazCard,,Đang phát hành,A,,,Kỳ sao kê,,,,,,,,600000,,,,0.1,,,"Hoàn 50.000đ/giao dịch lưu thông tin thẻ/đơn vị, tối đa 100k/kỳ, 300k cho 3 kỳ đầu","Điểm thưởng, đổi ra tiền hoàn hoặc phí thường niên trên MyVIB",,06/03/2025,,,,https://www.vib.com.vn/vn/the-tin-dung/diem-thuong-hoan-tien
-shb-cb,SHB,Mastercard Cashback,Mastercard,Đang phát hành,B,799000,,Kỳ sao kê,Tổng chi kỳ này,Dưới 50tr,0,Từ 50tr,50000000,,,,,,,0.3,,1,,"Điểm (1 điểm = 1đ) vào Quỹ điểm SHB Rewards, đổi vào thẻ trên SHB SAHA; hết hạn 12 tháng",100000,05/11/2026,,,"Trần đã gồm cả điểm từ chi tiêu khác (0,3%). Điểm chỉ ghi nhận khi đạt từ 100k điểm/kỳ. Phải đăng ký SHB SAHA. Miễn phí thường niên năm đầu. MCC từng nhóm nằm trong thể lệ PDF (chưa đọc được).",https://www.shb.com.vn/the-tin-dung-quoc-te-shb-mastercard-cashback/
-ocb-plat,OCB,Mastercard Platinum,Mastercard,Đang phát hành,B,999000,,Tháng dương lịch,Tổng chi tháng này,Dưới 30tr,0,Từ 30tr,30000000,,,700000,1500000,,,,7,,Hoàn 100% phí năm đầu khi chi 3tr trong 45 ngày,,,,,,Danh mục theo MCC của đơn vị (thể lệ PDF chưa đọc được),https://ocb.com.vn/vi/ca-nhan/the/the-tin-dung/vi-ocb-mastercard-platinum
-ocb-life,OCB,Mastercard Lifestyle,Mastercard,Đang phát hành,B,399000,,Tháng dương lịch,Tổng chi tháng này,Dưới 30tr,0,Từ 30tr,30000000,,,700000,1500000,,,,7,,Hoàn 100% phí năm đầu khi chi 1tr trong 45 ngày,,,,,,,https://ocb.com.vn/vi/ca-nhan/the/the-tin-dung/ocb-mastercard-lifestyle
-ocb-world,OCB,Mastercard World 2in1,Mastercard,Đang phát hành,B,1999000,0.9,Tháng dương lịch,Tổng chi tháng này,Từ 50tr (KH ưu tiên: từ 20tr),50000000,,,,,5000000,,,,0.3,,,,,,,,,KH ưu tiên Gold/Diamond/Elite chỉ cần 20tr/tháng; nếu chi từ 200tr được 5tr thay cho hoàn theo nhóm. Chi tiêu thẻ chính và phụ tính chung.,https://ocb.com.vn/vi/ca-nhan/the/the-tin-dung/ocb-mastercard-word-2in1
-ocb-doctor,OCB,Doctor Mastercard Platinum,Mastercard,Ngừng phát hành từ 22/10/2026 (chủ thẻ cũ vẫn hưởng),B,999000,,Tháng dương lịch,Tổng chi tháng này,Dưới 30tr,0,Từ 30tr,30000000,,,,,,18000000,0.1,7,,,,,,,,,https://ocb.com.vn/vi/ca-nhan/the/chuong-trinh-khuyen-mai
-ocb-jcbp,OCB,JCB Platinum,JCB,Ngừng phát hành từ 22/10/2026 (chủ thẻ cũ vẫn hưởng),B,999000,,Tháng dương lịch,Tổng chi tháng này,Dưới 30tr,0,Từ 30tr,30000000,,,,,,18000000,0.1,7,,,,,,,,,https://ocb.com.vn/vi/ca-nhan/the/chuong-trinh-khuyen-mai
-ocb-jcbg,OCB,JCB Gold,JCB,Ngừng phát hành từ 22/10/2026 (chủ thẻ cũ vẫn hưởng),B,399000,,Tháng dương lịch,Tổng chi tháng này,Dưới 30tr,0,Từ 30tr,30000000,,,,,,18000000,0.1,7,,,,,,,,"Trang ghi ngừng phát hành từ 13/6/2026 ở một chỗ, cần kiểm tra lại",https://ocb.com.vn/vi/ca-nhan/the/chuong-trinh-khuyen-mai
-ocb-igen,OCB,iGen Mastercard Platinum,Mastercard,Ngừng phát hành từ 22/10/2026 (chủ thẻ cũ vẫn hưởng),B,999000,,Tháng dương lịch,Tổng chi tháng này,5–30tr,5000000,Từ 30tr,30000000,,,500000,1000000,,12000000,,,,,,,,,,,https://ocb.com.vn/vi/ca-nhan/the/chuong-trinh-khuyen-mai
-ocb-bamboo,OCB,Bamboo Airways Mastercard Platinum,Mastercard,Ngừng phát hành từ 22/10/2026 (chủ thẻ cũ vẫn hưởng),B,999000,,Tháng dương lịch,,,,,,,,500000,,,6000000,,,,,,,,,,,https://ocb.com.vn/vi/ca-nhan/the/chuong-trinh-khuyen-mai
-ctg-sig,VietinBank,Visa Signature,Visa,Đang phát hành,A,,,Tháng dương lịch,Tổng chi tháng này,Từ 10tr,10000000,,,,,800000,,,,,,,,Hoàn tiền sau khi kết thúc mỗi tháng,,01/08/2026,31/12/2026,,Dành cho khách hàng ưu tiên. Chương trình kết thúc sớm nếu hết ngân sách. Y tế tối đa 300k/tháng.,https://www.vietinbank.vn/ca-nhan/san-pham-dich-vu/danh-sach-the/vietinbank-visa-signature-20-html
-ctg-visacb,VietinBank,Visa Platinum Cashback,Visa,Đang phát hành,C,,,,,,,,,,,,,,,,,,,,,,,,"Trang thẻ chỉ ghi ""Hoàn tiền đến 6%"". Mở mới: hoàn 200.000đ khi chi tiêu hợp lệ trong 30 ngày đầu.",https://www.vietinbank.vn/ca-nhan/san-pham-dich-vu/danh-sach-the
-ctg-mccb,VietinBank,Mastercard Platinum Cashback,Mastercard,Đang phát hành,C,,,,,,,,,,,,,,,,,,,,,,,,"Trang thẻ chỉ ghi ""Hoàn tiền không giới hạn"". Có bản thẻ ảo (Virtual).",https://www.vietinbank.vn/ca-nhan/san-pham-dich-vu/danh-sach-the
-tcb-sig,Techcombank,Visa Signature,Visa,Đang phát hành,B,1499000,1.1,Tháng dương lịch,,,,,,,,5000000,,,46000000,,,,,"Điểm U-Point, đổi trên Techcombank OneU",,,,,"Khách Priority miễn phí thường niên. Trang có chỗ ghi mức khác (50 điểm/1.000đ nhà hàng, trần 3tr) – cần đối chiếu thể lệ.",https://techcombank.com/khach-hang-ca-nhan/chi-tieu/the/the-tin-dung/techcombank-visa-signature
-tcb-private,Techcombank,Private Visa Infinite,Visa,Đang phát hành,B,25000000,1.1,Tháng dương lịch,,,,,,,,5000000,,,60000000,,,,,Rút tiền qua Techcombank Rewards,,,,,Hoàn phí thường niên khi kích hoạt. Khách Private.,https://techcombank.com/khach-hang-ca-nhan/chi-tieu/the/the-tin-dung/techcombank-private-visa-infinite
-tcb-spark,Techcombank,Spark,,Đang phát hành,B,699000,,Tháng dương lịch,Lương chuyển về Techcombank,Không có hoặc dưới 20tr,0,20–40tr,20000000,Từ 40tr,40000000,500000,700000,1000000,,0.1,,,,"Điểm U-Point, đổi trên Techcombank OneU",,,,,Mức tháng sau tính theo lương tháng trước. Trang có chỗ liệt kê nhóm chọn được khác nhau – cần đối chiếu thể lệ.,https://techcombank.com/khach-hang-ca-nhan/chi-tieu/the/the-tin-dung/techcombank-spark
-tcb-everyday,Techcombank,Everyday,,Đang phát hành,B,599000,2.95,Tháng dương lịch,Tổng chi tháng này,Dưới 15tr,0,15–30tr,15000000,Từ 30tr,30000000,,500000,700000,,,,,,"Điểm U-Point, đổi trên Techcombank OneU",,,,,Chỉ giao dịch online từ 200k. Từ 15tr/tháng được gấp đôi; mức từ 30tr trang không ghi rõ tỷ lệ.,https://techcombank.com/khach-hang-ca-nhan/chi-tieu/the/the-tin-dung/techcombank-everyday
-vpb-stepup,VPBank,StepUp,Mastercard,Đang phát hành,A,,,Kỳ sao kê,Tổng chi kỳ này,Dưới 10tr,0,10–100tr,10000000,Từ 100tr,100000000,,,,,0.1,,,Hoàn 400.000đ khi có ít nhất 3 giao dịch và chi từ 2tr trong 30 ngày đầu (chỉ khách chưa có thẻ tín dụng VPBank),"Tài khoản hoàn tiền VPBank, tự chuyển về thẻ trên VPBank NEO khi đủ 500k; hết hạn sau 24 tháng",500000,21/11/2025,20/11/2026,"Ví điện tử (MoMo, ZaloPay, VNPay…); trả góp; xăng dầu; điện, gas, nước; viễn thông, dịch vụ CNTT; giao dịch qua VPBank NEO; chuyển tiền qua Paypal, Skrill; nạp thẻ trả trước; chứng khoán, ngoại hối; thuế, phí, lãi","Kỳ sao kê từ ngày 21 đến ngày 20 tháng sau. Thể lệ này hết hạn 20/11/2026 – chưa thấy bản mới, cần kiểm tra lại với VPBank. Tính cả thẻ chính và phụ.",https://www.vpbank.com.vn/-/media/vpbank-latest/1retail/files/cards/2025/TnC-Step-Up-082025-.pdf
-vpb-z,VPBank,Z JCB,JCB,Đang phát hành,B,,,Kỳ sao kê,,,,,,,,1000000,,,,,,,Hoàn 300.000đ cho khách mở thẻ,"Tài khoản hoàn tiền VPBank, tự chuyển về thẻ trên VPBank NEO khi đủ 500k; hết hạn sau 24 tháng",,27/08/2026,,,"Từ 27/08/2026: nâng lên 15%, trần 500k mỗi ngành, bỏ điều kiện chi tối thiểu (trước đó 10%, cần chi từ 4tr). Trang tin không ghi MCC.",https://www.vpbank.com.vn/tin-tuc/tin-vpbank/2026/the-vpbank-z-jcb-nang-muc-ti-le-hoan-tien-khung
-vpb-lady,VPBank,Lady Mastercard,Mastercard,Đang phát hành,B,,,Kỳ sao kê,Tổng chi kỳ này,Dưới 15tr,0,Từ 15tr,15000000,,,,,,,0.1,,,Trang thẻ: hoàn 400.000đ khi chi từ 2tr trong 30 ngày đầu,"Tài khoản hoàn tiền VPBank, tự chuyển về thẻ trên VPBank NEO khi đủ 500k; hết hạn sau 24 tháng",500000,06/10/2023,30/09/2024,"Ví điện tử (MoMo, ZaloPay, VNPay…); trả góp; xăng dầu; điện, gas, nước; viễn thông, dịch vụ CNTT; giao dịch qua VPBank NEO; chuyển tiền qua Paypal, Skrill; nạp thẻ trả trước; chứng khoán, ngoại hối; thuế, phí, lãi","Bảng tỷ lệ theo thể lệ chính thức mới nhất tìm được. Trang thẻ hiện ghi 'đến 15%' và có thêm thời trang, giải trí – cần đối chiếu thể lệ mới. Miễn phí năm sau khi chi từ 120tr.",https://www.vpbank.com.vn/ca-nhan/the-tin-dung/vpbank-lady-mastercard;https://www.vpbank.com.vn/-/media/vpbank-latest/1retail/cards/credit-cards/Website--The---le---tinh---nang---the-Step-Up--2025-final.pdf
-vpb-diamond-lady,VPBank,Diamond World Lady,Mastercard,Đang phát hành,B,1199000,,Kỳ sao kê,Tổng chi kỳ này,4–30tr,4000000,Từ 30tr,30000000,,,,,,,0.3,,,,"Tài khoản hoàn tiền VPBank, tự chuyển về thẻ trên VPBank NEO khi đủ 500k; hết hạn sau 24 tháng",,28/06/2024,,,"Khách hàng ưu tiên VPBank Diamond. Theo thông báo điều chỉnh 28/06/2024 – chưa thấy bản mới hơn. Phí thường niên chưa VAT, miễn nếu năm trước chi từ 150tr.",https://www.vpbank.com.vn/tin-tuc/tin-vpbank/2024/vpbank-dieu-chinh-uu-dai-hoan-tien-cua-the-tin-dung-vpbank-diamond-world
-vpb-diamond-world,VPBank,Diamond World,Mastercard,Đang phát hành,B,1199000,,Kỳ sao kê,Tổng chi kỳ này,4–30tr,4000000,Từ 30tr,30000000,,,,,,,0.3,,,,"Tài khoản hoàn tiền VPBank, tự chuyển về thẻ trên VPBank NEO khi đủ 500k; hết hạn sau 24 tháng",,28/06/2024,,,"Khách hàng ưu tiên VPBank Diamond. Theo thông báo điều chỉnh 28/06/2024 – chưa thấy bản mới hơn. Phí thường niên chưa VAT, miễn nếu năm trước chi từ 150tr.",https://www.vpbank.com.vn/tin-tuc/tin-vpbank/2024/vpbank-dieu-chinh-uu-dai-hoan-tien-cua-the-tin-dung-vpbank-diamond-world
-vpb-super-shopee,VPBank,Super Shopee Platinum,Visa,Đang phát hành,A,,,Kỳ sao kê,Tổng chi kỳ này,Từ 4tr,4000000,,,,,,,,,0.1,,,Mã giảm giá Shopee 400.000đ khi chi từ 2tr trong 30 ngày đầu,"Tài khoản hoàn tiền VPBank (ghi nhận trong 60 ngày sau ngày sao kê), tự chuyển về thẻ trên VPBank NEO khi đủ 500k; hết hạn sau 24 tháng",500000,08/2025,,"Ví điện tử (MoMo, ZaloPay, VNPay…); trả góp; xăng dầu; điện, gas, nước; viễn thông, dịch vụ CNTT; giao dịch qua VPBank NEO; chuyển tiền qua Paypal, Skrill; nạp thẻ trả trước; chứng khoán, ngoại hối",Kỳ sao kê từ ngày 26 đến ngày 25 tháng sau. Tính cả thẻ chính và thẻ phụ. MCC theo bảng của Visa.,https://www.vpbank.com.vn/-/media/vpbank-latest/1retail/files/cards/2025/Tnc-Super-Shopee-Platinum-082025.pdf
-vpb-shopee,VPBank,Shopee Platinum,,Ngừng mở đăng ký (chủ thẻ cũ vẫn hưởng),B,,,Kỳ sao kê,Tổng chi kỳ này,Từ 2tr,2000000,,,,,,,,,0.1,,,,"Tài khoản hoàn tiền VPBank (ghi nhận trong 60 ngày sau ngày sao kê), tự chuyển về thẻ trên VPBank NEO khi đủ 500k; hết hạn sau 24 tháng",500000,,,,Trang thẻ ghi trần theo tháng. Miễn phí năm sau khi chi 120tr/năm.,https://www.vpbank.com.vn/ca-nhan/the-tin-dung/the-tin-dung-shopee-platinum
-vpb-srewards,VPBank,S Rewards Mastercard (Shopee),Mastercard,Đang phát hành,C,,,Kỳ sao kê,Tổng chi kỳ này,Từ 5tr,5000000,,,,,600000,,,,,,,,Shopee Xu,,,,,Theo bảng tổng hợp và kết quả tìm kiếm; trang shopeecard.vpbank.com.vn chưa mở được để đối chiếu.,https://shopeecard.vpbank.com.vn/`,nhom:`Mã thẻ,Nhóm,Được chọn,MCC,MCC loại trừ,Đơn vị bán,Kênh,Ngày,Tỷ lệ M1 (%),Tỷ lệ M2 (%),Tỷ lệ M3 (%),Trần M1,Trần M2,Trần M3,Nhóm trần chung,Ghi chú
-sh-cb-chuan,Ẩm thực cuối tuần,,5812;5813;5814,,,,T7;CN,5,,,100000,,,,Thể lệ ghi 5% chi tiêu ẩm thực cuối tuần
-sh-cb-vang,Ẩm thực cuối tuần,,5812;5813;5814,,,,T7;CN,5,,,200000,,,,Thể lệ ghi 5% chi tiêu ẩm thực cuối tuần
-sh-cb-bk,Ẩm thực cuối tuần,,5812;5813;5814,,,,T7;CN,5,,,300000,,,,Thể lệ ghi 5% chi tiêu ẩm thực cuối tuần
-sh-pwm,Chi tiêu ngoại tệ tại nước ngoài,,,,,"POS nước ngoài, ngoại tệ",,15,,,500000,,,,
-sh-pwm,Ẩm thực,,5812;5813;5814,,,,,10,,,500000,,,,Chi tiêu bằng VND trong và ngoài nước
-sh-pwm,Mua sắm (thời trang),,5611;5621;5631;5641;5651;5655;5661;5681;5691;5697;5698;5699;7296,,,,,10,,,500000,,,,"Danh sách MCC theo phụ lục 1, có thể còn mã khác ở trang sau"
-sh-365,"Siêu thị, cửa hàng thực phẩm",,5411,,,Chỉ POS (không online),,10,,,400000,,,,12% nếu đồng thời có thẻ ghi nợ Shinhan Be-SAFE đã kích hoạt
-sh-365,Chi tiêu quốc tế,,,,,"POS nước ngoài, ngoại tệ",,3,,,200000,,,,
-sh-mylife,Di chuyển,,,,,,,10,,,300000,,,,
-sh-mylife,"Siêu thị, cửa hàng tiện lợi",,,,,,,10,,,300000,,,,
-sh-mylife,Ăn uống,,,,,,,10,,,300000,,,,
-sh-mylife,Giải trí,,,,,,,10,,,300000,,,,
-sh-tiki,Chi tiêu ngoài Tiki,,,,,,,3,,,100000,,,,Chi tiêu trên app/web Tiki không tích điểm
-sh-baemin,Chi tiêu ngoài BAEMIN,,,,,,,0.3,,,,,,,Không giới hạn
-sh-ecard,Online cuối tuần,,,,,Online,T7;CN,5,,,300000,,,,1.000đ cho mỗi 20.000đ
-sh-ecard,Online ngày thường,,,,,Online,T2;T3;T4;T5;T6,0.2,,,,,,,
-msb-online,Thương mại điện tử,,4814;5262;5399;5411;5611;5691;5722;5732;5734;5817;5999;7298;7311;7372;5499,,Shopee;Lazada;TikTok,,,10,,,,,,,Phải đúng cả MCC và tên đơn vị
-msb-sig,Ăn uống,,5811;5812;5813;5814,,,,,10,,,300000,,,,
-msb-sig,"Y tế, bảo hiểm, giáo dục",,,,,,,10,,,,,,,"Theo trang thẻ, cần đối chiếu thể lệ"
-msb-family,"Gym, Spa",,7997;7230;7298,,,,,10,20,30,,,,,
-msb-family,"Giáo dục, hiệu sách",,8299;8211;8220;8351,,,,,10,20,30,,,,,
-msb-family,"Nghệ thuật, triển lãm, bảo tàng",,5942;5970;5971;7991;7333,,,,,10,20,30,,,,,
-msb-family,Siêu thị,,5411,,Bách Hóa Xanh;7-Eleven;Circle K;Co.opmart;WinMart;WinMart+;Lotte Mart;Big C;Fujimart;Robins;MM Mega Market;Kohnan;AEON;Emart;GO!;SatraMart;HomeFarm;FamilyMart;Sakuko,,,5,,,,,,,Phải đúng MCC 5411 và đúng chuỗi trong danh sách
-msb-green,Hàng không,,4511;4582;3000-3298,,,,,5,,,,,,,
-msb-green,Xanh SM (GreenSM),,4121,,GSM;GreenSM,,,5,,,,,,,
-msb-green,Thực phẩm xanh,,5499;5331;5422,,Organica;Bác Tôm;Sói Biển;Langfarm,,,5,,,,,,,
-msb-green,Siêu thị điện máy,,5732,,Nguyễn Kim;Pico;Điện Máy Xanh;MediaMart;FPT Shop;Thế Giới Di Động;CellphoneS;Apple Store;Samsung,,,5,,,,,,,
-msb-green,Tàu điện Metro,,4111,,,,,100,,,500000,,,,Hoàn 100% vé metro
-msb-travel,Ăn uống tại nước ngoài,,5812;5813;5814,,,Nước ngoài,,6,,,,,,,
-msb-travel,Khách sạn,,7011,,,,,6,,,,,,,
-msb-elite,Hàng hiệu cao cấp,,,,,,,10,,,,,,,Danh sách đơn vị ở phụ lục 1 của thể lệ
-msb-mwave,Quảng cáo,,7311,,Apple;Google;Facebook;TikTok,,,3,5,10,,,,,
-msb-mwave,"Phần mềm, ứng dụng kinh doanh",,5734;7372;5411;5651;5311;5816;5818;5817,,KiotViet;Sapo;Cuccu;ChatGPT;Claude AI;Google Workspace;ZaloBusiness;ZaloAds;Google One;Google Cloud,,,3,5,10,,,,,
-msb-mwave,Thuế,,9311,,,,,3,5,10,,,,,
-vib-one,Mua sắm,Có,7296;7251;5999;5998;5997;5996;5995;5994;5993;5992;5977;5950;5949;5948;5947;5946;5945;5944;5943;5942;5941;5940;5937;5935;5933;5699;5698;5697;5691;5681;5661;5655;5651;5641;5631;5621;5611;5331;5311;5310;5309;5301;5300;5298;5296;5262;5200;5193;5192;5139;5137;5131;5111;5099;5094;5021;0046,,,,,3,6,9,,,,,
-vib-one,Du lịch,Có,7011;3000-3308;3501-3998;4511;4722;0070;0010,,,,,3,6,9,,,,,
-vib-one,Giáo dục,Có,8211;8220;8241;8244;8249;8299,,,,,3,6,9,,,,,
-vib-one,Bảo hiểm,Có,6300,,,,,3,6,9,,,,,
-vib-one,Chi tiêu nước ngoài,Có,,,,"POS, không chạm ở nước ngoài, ngoại tệ",,3,6,9,,,,,
-vib-super,Giao dịch nước ngoài,Có,,,,"POS, không chạm ở nước ngoài, ngoại tệ",,15,,,500000,,,,
-vib-super,Ẩm thực,Có,5811;5812;5813;5814,,,,,10,,,500000,,,,
-vib-super,Du lịch,Có,7011;3000-3308;3501-3998;4511;4722;0070;0010,,,,,10,,,500000,,,,
-vib-super,Mua sắm,Có,7296;7251;5999;5998;5997;5996;5995;5994;5993;5992;5977;5950;5949;5948;5947;5946;5945;5944;5943;5942;5941;5940;5937;5935;5933;5699;5698;5697;5691;5681;5661;5655;5651;5641;5631;5621;5611;5331;5311;5310;5309;5301;5300;5298;5296;5262;5200;5193;5192;5139;5137;5131;5111;5099;5094;5021;0046,,,,,10,,,500000,,,,
-vib-super,Giao dịch trực tuyến,Có,,6300;7399,,Online,,5,,,500000,,,,
-vib-cb,Ẩm thực,Có,5811;5812;5813;5814,,,,,5,8,10,,,,,
-vib-cb,Giải trí,Có,5815;5816;7829;7832;7841;7911;7922;7929;7932;7933;7941;7991-7999,,,,,5,8,10,,,,,
-vib-cb,"Marketing, quảng cáo",Có,5966;5967;5968;5969;7311,,,,,5,8,10,,,,,
-vib-family,Giáo dục,Có,8211;8220;8241;8244;8249;8299,,,,,5,8,10,500000,,,,
-vib-family,Y tế,Có,5047;5122;5975;5976;8011;8021;8031;8041;8042;8049;8050;8062;8071;8099;8351;7230,,,,,5,8,10,500000,,,,
-vib-family,Bảo hiểm,Có,6300,,,,,5,8,10,500000,,,,
-vib-online,Online nước ngoài,,,,,"Online, đơn vị ở nước ngoài, ngoại tệ",,5,,,,,,,
-vib-online,Online khác,,,,,Online,,3,,,,,,,
-vib-laz,Online nước ngoài,,,,,"Online, đơn vị ở nước ngoài, ngoại tệ",,6,,,,,,,
-vib-laz,Online khác,,,,,Online,,3,,,,,,,
-shb-cb,Siêu thị,Có,,,,,,5,10,,300000,600000,,,"Trần gồm cả 0,3% chi tiêu khác"
-shb-cb,Giáo dục,Có,,,,,,5,10,,500000,1000000,,,"Trần gồm cả 0,3% chi tiêu khác"
-shb-cb,Bảo hiểm,Có,,,,,,5,10,,300000,600000,,,"Trần gồm cả 0,3% chi tiêu khác"
-shb-cb,Y tế,Có,,,,,,5,10,,500000,1000000,,,"Trần gồm cả 0,3% chi tiêu khác"
-shb-cb,Thời trang,Có,,,,,,5,10,,300000,600000,,,"Trần gồm cả 0,3% chi tiêu khác"
-ocb-plat,Công nghệ,,,,Thế Giới Di Động;Điện Máy Xanh;Topzone;CellphoneS;Di Động Việt;FPT Shop,,,7,15,,600000,1200000,,,"Gồm cả phần mềm, dịch vụ số, công cụ AI"
-ocb-plat,Làm đẹp,,,,,,,7,15,,,,,Làm đẹp + TTTM,"Thời trang, spa, gym, pilates, salon"
-ocb-plat,"Trung tâm thương mại, siêu thị",,,,,,,3,3,,150000,150000,,Làm đẹp + TTTM,
-ocb-life,Giải trí,,,,Spotify;Netflix;CGV;BHD;Galaxy;Lotte Cinema;Ticketbox,,,7,15,,600000,1200000,,,"Xem phim, nhạc, vé sự kiện, game, khu vui chơi"
-ocb-life,"Làm đẹp, chăm sóc cá nhân",,,,,,,3,7,,150000,300000,,,"Thời trang, mỹ phẩm, spa, gym, salon"
-ocb-world,Ẩm thực,,,,,,,10,,,,,,,
-ocb-world,Thời trang,,,,,,,10,,,,,,,
-ocb-world,"Du lịch (vé máy bay, đại lý)",,,,,,,5,,,500000,,,,
-ocb-world,"Siêu thị, TTTM",,,,,,,5,,,500000,,,,
-ocb-world,Sức khỏe,,,,,,,5,,,500000,,,,
-ocb-world,Bảo hiểm,,,,,,,5,,,500000,,,,
-ocb-doctor,Sức khỏe,,,,,,,7,15,,150000,300000,,,"Bệnh viện, phòng khám, nhà thuốc"
-ocb-doctor,Bảo hiểm,,,,,,,7,15,,150000,300000,,,
-ocb-jcbp,Sức khỏe,,,,,,,7,15,,150000,300000,,,"Bệnh viện, phòng khám, nhà thuốc"
-ocb-jcbp,Bảo hiểm,,,,,,,7,15,,150000,300000,,,
-ocb-jcbg,Giáo dục,,,,,,,7,15,,150000,300000,,,
-ocb-jcbg,"Siêu thị, cửa hàng tiện lợi",,5411,,GS25;Circle K;FamilyMart;MiniStop;7-Eleven;Cheers,,,3,7,,150000,300000,,,
-ocb-igen,"Shopee, TikTok Shop",,,,Shopee;TikTok Shop,Online,,7,12,,350000,700000,,,
-ocb-igen,"Apple Pay, Google Pay",,,,,Ví Apple Pay/Google Pay,,3,3,,150000,300000,,,
-ocb-bamboo,Bamboo Airways,,,,Bamboo Airways,,,10,,,,,,,
-ocb-bamboo,"Du lịch (khách sạn, đại lý)",,,,,,,5,,,,,,,
-ctg-sig,Y tế,,5047;5122;5912;8011;8021;8031;8041;8042;8043;8049;8050;8062;8071;8099,,,,,10,,,300000,,,,
-ctg-sig,Giáo dục,,8211;8220;8241;8249;8299,,,,,10,,,,,,,
-ctg-sig,Golf,,7992,,,,,5,,,,,,,
-tcb-sig,Nhà hàng đối tác,,,,Dim Tu Tac;Le17 Bistro;Ginza Sushi Ichi;Crystal Jade;Isushi;Ashima;Hutong;Woomaster,,,10,,,,,,,Danh sách đầy đủ trong PDF của ngân hàng
-tcb-sig,Nhà hàng khác,,5812;5814,,,,,5,,,,,,,
-tcb-sig,"Du lịch, khách sạn",,4722;5962;7011;3501-3604;3607;4112;4121;4131;4411;4511;4789;7512;3000-3308,,,,,3,,,,,,,
-tcb-sig,Thêm: mua sắm nước ngoài (chi từ 50tr/tháng),,,,,Mua trực tiếp ở nước ngoài,,2,,,1000000,,,,Cộng thêm khi tổng chi tháng từ 50tr
-tcb-sig,"Thêm: nước ngoài, học phí, bảo hiểm (chi từ 100tr/tháng)",,,,,,,2,,,2000000,,,,Cộng thêm khi tổng chi tháng từ 100tr; mỗi giao dịch từ 30tr; tối đa 10tr/năm
-tcb-private,Nhà hàng đối tác,,,,,,,10,,,,,,,
-tcb-private,Nhà hàng trong và ngoài nước,,,,,,,5,,,,,,,
-tcb-spark,"Du lịch, thời trang",,,,,,,8,10,12,,,,,
-tcb-spark,"Siêu thị, nhà hàng, mua sắm online",,,,,,,2,4,6,,,,,
-tcb-everyday,Online quốc tế,,,,,"Online, ngoại tệ",,8,16,,,,,,Giao dịch từ 200k
-tcb-everyday,Online nội địa,,,,,Online,,5,10,,,,,,Giao dịch từ 200k
-vpb-stepup,Chi tiêu online,,,5960;6300,,Online,,6,15,15,300000,700000,1500000,,"Mọi MCC online, trừ bảo hiểm (5960, 6300), Shopee/ShopeeFood và các mã không hoàn tiền"
-vpb-stepup,Ăn uống,,5811;5812;5813;5814;5921,,,,,2,4,4,100000,200000,200000,,
-vpb-z,Ăn uống,,,,,,,15,,,500000,,,,
-vpb-z,"Giải trí, Fitness",,,,,,,15,,,500000,,,,
-vpb-z,Gọi xe,,,,,,,15,,,500000,,,,
-vpb-z,Đặt đồ ăn,,,,,,,15,,,500000,,,,
-vpb-lady,Bảo hiểm trực tuyến,,,,,,,7.5,15,,150000,300000,,,
-vpb-lady,Giáo dục,,,,,,,7.5,15,,100000,200000,,,
-vpb-lady,"Chăm sóc sắc đẹp, y tế",,,,,,,5,10,,150000,300000,,,
-vpb-lady,Siêu thị,,,,,,,2.5,5,,100000,200000,,,
-vpb-diamond-lady,"Ăn uống, thời trang",,,,,,,5,10,,,,,,
-vpb-diamond-lady,Siêu thị,,5411,,,,,3,5,,,,,,
-vpb-diamond-lady,Golf,,,,,,,0.5,1,,500000,1000000,,,
-vpb-diamond-world,"Ăn uống, thời trang",,,,,,,5,10,,,,,,
-vpb-diamond-world,Siêu thị,,5411,,,,,3,5,,,,,,
-vpb-diamond-world,Golf,,,,,,,0.5,1,,500000,1000000,,,
-vpb-super-shopee,"Shopee, ShopeeFood",,,,Shopee;ShopeeFood,,,10,,,400000,,,,
-vpb-super-shopee,"Ăn uống, siêu thị, Grab/Be",,,,Co.op;BigC;Lotte Mart;WinMart;Grab;Be,,,2,,,200000,,,,Siêu thị theo các chuỗi trong thể lệ
-vpb-shopee,"Shopee, ShopeeFood",,,,Shopee;ShopeeFood,,,6,,,250000,,,,
-vpb-shopee,"Ăn uống, siêu thị, Grab/Be",,,,Co.op;Big C;Lotte Mart;WinMart;Grab;Be,,,1,,,150000,,,,
-vpb-srewards,"Shopee, ShopeeFood",,,,Shopee;ShopeeFood,,,12,,,400000,,,,
-vpb-srewards,"Ăn uống, siêu thị, di chuyển",,,,Co.op;Big C;Lotte Mart;WinMart;Grab;Be,,,2,,,200000,,,,`,tc:`Mã thẻ,Nhóm trần chung,Trần M1,Trần M2,Trần M3,Ghi chú
+const CB_DEF={at:"2026-11-27",the:`Mã thẻ,Ngân hàng,Tên thẻ,Tổ chức thẻ,Trạng thái,Mức tin cậy,Phí thường niên,Phí ngoại tệ (%),Chu kỳ,Xếp mức theo,Mức 1,Mức 1 từ,Mức 2,Mức 2 từ,Mức 3,Mức 3 từ,Trần thẻ M1,Trần thẻ M2,Trần thẻ M3,Trần năm,Hoàn cơ bản (%),Số GD tối thiểu,Số nhóm được chọn,Ưu đãi mở mới,Cách nhận,Kiểu nhận,Ngưỡng đổi điểm,Hiệu lực từ,Hiệu lực đến,Loại trừ riêng,Ghi chú,Nguồn
+sh-cb-chuan,Shinhan Bank,Visa Cash Back Chuẩn,Visa,Đang phát hành,A,,,Kỳ sao kê,Tổng chi kỳ này,Từ 10tr,10000000,,,,,,,,,0.3,,,Thưởng 350.000đ khi kích hoạt và chi tiêu lần đầu trong 60 ngày,Trừ vào dư nợ cuối kỳ sao kê,Trừ vào dư nợ,,,,,Hoàn cơ bản không giới hạn. Giao dịch đã hưởng hoàn đặc biệt thì không hưởng hoàn cơ bản. Chi dưới 10tr/kỳ: ẩm thực cuối tuần chỉ hưởng hoàn cơ bản.,https://shinhan.com.vn/public/uploads/card/PDF/TnC/TC_Cash-Back-Program-CashBack_VN_upload_01.pdf
+sh-cb-vang,Shinhan Bank,Visa Cash Back Vàng,Visa,Đang phát hành,A,,,Kỳ sao kê,Tổng chi kỳ này,Từ 10tr,10000000,,,,,,,,,0.3,,,Thưởng 550.000đ khi kích hoạt và chi tiêu lần đầu trong 60 ngày,Trừ vào dư nợ cuối kỳ sao kê,Trừ vào dư nợ,,,,,Hoàn cơ bản không giới hạn. Giao dịch đã hưởng hoàn đặc biệt thì không hưởng hoàn cơ bản. Chi dưới 10tr/kỳ: ẩm thực cuối tuần chỉ hưởng hoàn cơ bản.,https://shinhan.com.vn/public/uploads/card/PDF/TnC/TC_Cash-Back-Program-CashBack_VN_upload_01.pdf
+sh-cb-bk,Shinhan Bank,Visa Cash Back Bạch Kim,Visa,Đang phát hành,A,,,Kỳ sao kê,Tổng chi kỳ này,Từ 10tr,10000000,,,,,,,,,0.4,,,Thưởng 1.100.000đ khi kích hoạt và chi tiêu lần đầu trong 60 ngày,Trừ vào dư nợ cuối kỳ sao kê,Trừ vào dư nợ,,,,,Hoàn cơ bản không giới hạn. Giao dịch đã hưởng hoàn đặc biệt thì không hưởng hoàn cơ bản. Chi dưới 10tr/kỳ: ẩm thực cuối tuần chỉ hưởng hoàn cơ bản.,https://shinhan.com.vn/public/uploads/card/PDF/TnC/TC_Cash-Back-Program-CashBack_VN_upload_01.pdf
+sh-pwm,Shinhan Bank,Visa PWM Bạch Kim,Visa,Đang phát hành,A,0,0.99,Kỳ sao kê,Tổng chi kỳ này,Từ 10tr,10000000,,,,,1500000,,,,0.5,,,,Trừ vào dư nợ cuối kỳ sao kê,Trừ vào dư nợ,,,,,Chỉ dành cho khách hàng PWM. Trần thẻ là tổng trần các nhóm đặc biệt.,https://shinhan.com.vn/vi/card/the-tin-dung-quoc-te-shinhan-visa-pwm-hang-bach-kim.html
+sh-365,Shinhan Bank,365 Cashback Bạch Kim,Mastercard,Đang phát hành,A,,,Kỳ sao kê,Tổng chi kỳ này,Từ 3tr,3000000,,,,,,,,,0.4,,,,Trừ vào dư nợ cuối kỳ sao kê,Trừ vào dư nợ,,,,,"Mỗi giao dịch chỉ hưởng 1 loại: đặc biệt 1, rồi đặc biệt 2, rồi cơ bản. Chi dưới 3tr/kỳ: chỉ hưởng 0,4%.",https://shinhan.com.vn/vi/card/the-tin-dung-365-cashback-hang-bach-kim.html
+sh-mylife,Shinhan Bank,MyLife Bạch Kim,Visa,Đang phát hành,B,,,Kỳ sao kê,Tổng chi kỳ này,Từ 3tr,3000000,,,,,1200000,,,,0.4,,,Thưởng 1.100.000đ khi kích hoạt và chi từ 1tr trong 60 ngày,"Điểm (1 điểm = 1đ), đổi ra tiền mặt hoặc trừ dư nợ",Trừ vào dư nợ,15000,,,,"MCC theo bảng mã của Visa, trang thẻ không liệt kê",https://shinhan.com.vn/vi/card/the-tin-dung-shinhan-mylife-hang-bach-kim.html
+sh-tiki,Shinhan Bank,"Tiki – Shinhan (Chuẩn, Bạch Kim)",,Đang phát hành,B,,,Kỳ sao kê,,,,,,,,100000,,,,,,,,Điểm (1 điểm = 1đ),Điểm thưởng,15000,,,,,https://shinhan.com.vn/vi/card/the-tin-dung-tiki-shinhan-hang-bach-kim.html
+sh-baemin,Shinhan Bank,BAEMIN – Shinhan,,Đang phát hành,B,,,Kỳ sao kê,,,,,,,,,,,,,,,,Điểm (1 điểm = 1đ),Điểm thưởng,15000,,,,,https://shinhan.com.vn/vi/card/the-tin-dung-baemin-shinhan.html
+sh-ecard,Shinhan Bank,Visa E-Card,Visa,Đang phát hành,B,,,Tháng dương lịch,,,,,,,,,,,3000000,0.1,,,,Ghi có vào tài khoản VND tại Shinhan,Ghi có tài khoản,,,,,,https://shinhan.com.vn/vi/card/the-tin-dung-quoc-te-visa-ca-nhan-e-card.html
+msb-online,MSB,Visa Online,Visa,Đang phát hành,A,399000,,Kỳ sao kê,Tổng chi kỳ này,Từ 3tr,3000000,,,,,300000,,,3600000,,,,,"Điểm Loyalty (1 điểm = 1đ), tự đổi trên app vào hạn mức thẻ; điểm hết hạn sau 12 tháng",Điểm thưởng,,26/05/2026,,,"Trang thẻ có nhắc thêm rạp phim (CGV, BHD, Galaxy, Lotte, Cinestar) – chưa thấy trong thể lệ",https://www.msb.com.vn/msb-website/2026/06/Visa-online-26.5.2026.pdf
+msb-sig,MSB,Visa Signature,Visa,Đang phát hành,A,1499000,,Kỳ sao kê,Tổng chi kỳ này,Từ 15tr,15000000,,,,,1000000,,,12000000,,,,,"Điểm Loyalty (1 điểm = 1đ), tự đổi trên app vào hạn mức thẻ; điểm hết hạn sau 12 tháng",Điểm thưởng,1000000,26/09/2025,,,"Trang thẻ ghi thêm y tế, bảo hiểm, giáo dục – phần này chưa đọc rõ trong thể lệ (bản scan)",https://www.msb.com.vn/msb-website/2026/06/Visa-Signature-26.9.2025.pdf
+msb-family,MSB,Mastercard Family,Mastercard,Đang phát hành,A,899000,,Kỳ sao kê,Tổng chi kỳ này,Dưới 10tr,0,10–30tr,10000000,Từ 30tr,30000000,500000,700000,900000,10800000,,,,,"Điểm Loyalty (1 điểm = 1đ), tự đổi trên app vào hạn mức thẻ; điểm hết hạn sau 12 tháng",Điểm thưởng,500000,01/01/2025,,,"Đổi điểm theo các mốc 500k, 700k hoặc 900k điểm",https://www.msb.com.vn/msb-website/2026/06/Family-01.1.2025-.pdf
+msb-green,MSB,Mastercard Green World,Mastercard,Đang phát hành,A,1699000,1,Kỳ sao kê,Tổng chi kỳ này,Từ 15tr,15000000,,,,,2000000,,,24000000,,,,,"Điểm Loyalty (1 điểm = 1đ), tự đổi trên app vào hạn mức thẻ; điểm hết hạn sau 12 tháng",Điểm thưởng,,29/05/2026,,,Kèm ưu đãi Xanh SM (5 lượt/tháng) và 6 lượt phòng chờ nội địa – không phải hoàn tiền,https://www.msb.com.vn/msb-website/2026/06/Greenworld-29.05.2026.pdf
+msb-travel,MSB,Visa Travel,Visa,Đang phát hành,A,599000,,Kỳ sao kê,,,,,,,,,,,7200000,,,,,"Điểm Loyalty (1 điểm = 1đ), tự đổi trên app vào hạn mức thẻ; điểm hết hạn sau 12 tháng",Điểm thưởng,,01/01/2025,,,Trần năm lấy từ trang thẻ; phần trần trong thể lệ scan bị mờ,https://www.msb.com.vn/msb-website/2026/06/Visa-travel-01.01.2025.pdf
+msb-elite,MSB,Mastercard World Elite,Mastercard,Đang phát hành,A,15000000,0,Kỳ sao kê,,,,,,,,3000000,,,36000000,,,,,"Điểm Loyalty (1 điểm = 1đ), tự đổi trên app vào hạn mức thẻ; điểm hết hạn sau 12 tháng",Điểm thưởng,3000000,,,,Hạn mức tối thiểu 500tr,https://www.msb.com.vn/msb-website/2026/06/MasterCard-World-Elite-01.01.2025.pdf
+msb-mwave,MSB,Visa M.Wave (kinh doanh),Visa,Đang phát hành,A,499000,,Kỳ sao kê,Gói hội viên,Sapphire (miễn phí),,Ruby (100k/kỳ),,Diamond (200k/kỳ),,500000,800000,1000000,,,,,,"Điểm Loyalty (1 điểm = 1đ), tự đổi trên app vào hạn mức thẻ; điểm hết hạn sau 12 tháng",Điểm thưởng,500000,10/10/2026,,,Gói Diamond: trần 3tr nếu tổng chi kỳ từ 100tr. Đổi gói có hiệu lực từ kỳ sao kê sau.,https://www.msb.com.vn/msb-website/The-le-CTKM-Visa-MWave-2.pdf
+vib-one,VIB,One Card,Visa,Đang phát hành,A,,,Kỳ sao kê,Hạng thẻ (theo hạn mức),Gold,,Platinum,,Signature,,500000,1000000,1500000,,0.1,,1 / 2 / 3 theo hạng,,"Điểm thưởng, đổi ra tiền hoàn hoặc phí thường niên trên MyVIB",Điểm thưởng,,06/03/2025,,,"Đổi nhóm đã chọn tối đa 1 lần/kỳ. Giao dịch đặc biệt (thẻ game, thẻ nạp…) tối đa 10.000 điểm/kỳ.",https://www.vib.com.vn/vn/the-tin-dung/diem-thuong-hoan-tien
+vib-super,VIB,Super Card,,Đang phát hành,A,,,Kỳ sao kê,,,,,,,,1000000,,,,0.1,,1,,"Điểm thưởng, đổi ra tiền hoàn hoặc phí thường niên trên MyVIB",Điểm thưởng,,06/03/2025,,,Tối đa 500.000 điểm mỗi nhóm mỗi kỳ,https://www.vib.com.vn/vn/the-tin-dung/diem-thuong-hoan-tien
+vib-cb,VIB,Cash Back,Mastercard,Đang phát hành,A,,,Kỳ sao kê,Tổng chi kỳ liền trước,Đến 50tr,0,50–100tr,50000000,Trên 100tr,100000000,800000,1000000,2000000,,0.1,,1,"Hoàn 50.000đ/giao dịch lưu thông tin thẻ/đơn vị (Grab, Netflix, Tiki, Agoda…), tối đa 100k/kỳ, 300k cho 3 kỳ đầu","Điểm thưởng, đổi ra tiền hoàn hoặc phí thường niên trên MyVIB",Điểm thưởng,,06/03/2025,,,"Chưa đăng ký nhóm thì chưa được hưởng. Có thể chọn chương trình 0,1% mọi chi tiêu không giới hạn thay cho chương trình nhóm.",https://www.vib.com.vn/vn/the-tin-dung/diem-thuong-hoan-tien
+vib-family,VIB,Family Link,Visa,Đang phát hành,A,,,Kỳ sao kê,Tổng chi kỳ liền trước,Đến 50tr,0,50–100tr,50000000,Trên 100tr,100000000,1000000,1000000,1000000,,0.1,,1,,"Điểm thưởng, đổi ra tiền hoàn hoặc phí thường niên trên MyVIB",Điểm thưởng,,06/03/2025,,,"Áp dụng thẻ phát hành từ 27/04/2024. Bảo hiểm từ giao dịch thứ 3 trong kỳ phải gửi chứng từ. Chưa đăng ký nhóm: chỉ 0,1%.",https://www.vib.com.vn/vn/the-tin-dung/diem-thuong-hoan-tien
+vib-online,VIB,Online Plus 2in1,,Đang phát hành,A,,,Kỳ sao kê,,,,,,,,600000,,,,0.1,,,"Hoàn 50.000đ/giao dịch lưu thông tin thẻ/đơn vị, tối đa 100k/kỳ, 300k cho 3 kỳ đầu","Điểm thưởng, đổi ra tiền hoàn hoặc phí thường niên trên MyVIB",Điểm thưởng,,06/03/2025,,,,https://www.vib.com.vn/vn/the-tin-dung/diem-thuong-hoan-tien
+vib-laz,VIB,LazCard,,Đang phát hành,A,,,Kỳ sao kê,,,,,,,,600000,,,,0.1,,,"Hoàn 50.000đ/giao dịch lưu thông tin thẻ/đơn vị, tối đa 100k/kỳ, 300k cho 3 kỳ đầu","Điểm thưởng, đổi ra tiền hoàn hoặc phí thường niên trên MyVIB",Điểm thưởng,,06/03/2025,,,,https://www.vib.com.vn/vn/the-tin-dung/diem-thuong-hoan-tien
+shb-cb,SHB,Mastercard Cashback,Mastercard,Đang phát hành,B,799000,,Kỳ sao kê,Tổng chi kỳ này,Dưới 50tr,0,Từ 50tr,50000000,,,,,,,0.3,,1,,"Điểm (1 điểm = 1đ) vào Quỹ điểm SHB Rewards, đổi vào thẻ trên SHB SAHA; hết hạn 12 tháng",Điểm thưởng,100000,05/11/2026,,,"Trần đã gồm cả điểm từ chi tiêu khác (0,3%). Điểm chỉ ghi nhận khi đạt từ 100k điểm/kỳ. Phải đăng ký SHB SAHA. Miễn phí thường niên năm đầu. MCC từng nhóm nằm trong thể lệ PDF (chưa đọc được).",https://www.shb.com.vn/the-tin-dung-quoc-te-shb-mastercard-cashback/
+ocb-plat,OCB,Mastercard Platinum,Mastercard,Đang phát hành,B,999000,,Tháng dương lịch,Tổng chi tháng này,Dưới 30tr,0,Từ 30tr,30000000,,,700000,1500000,,,,7,,Hoàn 100% phí năm đầu khi chi 3tr trong 45 ngày,,,,,,,Danh mục theo MCC của đơn vị (thể lệ PDF chưa đọc được),https://ocb.com.vn/vi/ca-nhan/the/the-tin-dung/vi-ocb-mastercard-platinum
+ocb-life,OCB,Mastercard Lifestyle,Mastercard,Đang phát hành,B,399000,,Tháng dương lịch,Tổng chi tháng này,Dưới 30tr,0,Từ 30tr,30000000,,,700000,1500000,,,,7,,Hoàn 100% phí năm đầu khi chi 1tr trong 45 ngày,,,,,,,,https://ocb.com.vn/vi/ca-nhan/the/the-tin-dung/ocb-mastercard-lifestyle
+ocb-world,OCB,Mastercard World 2in1,Mastercard,Đang phát hành,B,1999000,0.9,Tháng dương lịch,Tổng chi tháng này,Từ 50tr (KH ưu tiên: từ 20tr),50000000,,,,,5000000,,,,0.3,,,,,,,,,,KH ưu tiên Gold/Diamond/Elite chỉ cần 20tr/tháng; nếu chi từ 200tr được 5tr thay cho hoàn theo nhóm. Chi tiêu thẻ chính và phụ tính chung.,https://ocb.com.vn/vi/ca-nhan/the/the-tin-dung/ocb-mastercard-word-2in1
+ocb-doctor,OCB,Doctor Mastercard Platinum,Mastercard,Ngừng phát hành từ 22/10/2026 (chủ thẻ cũ vẫn hưởng),B,999000,,Tháng dương lịch,Tổng chi tháng này,Dưới 30tr,0,Từ 30tr,30000000,,,,,,18000000,0.1,7,,,,,,,,,,https://ocb.com.vn/vi/ca-nhan/the/chuong-trinh-khuyen-mai
+ocb-jcbp,OCB,JCB Platinum,JCB,Ngừng phát hành từ 22/10/2026 (chủ thẻ cũ vẫn hưởng),B,999000,,Tháng dương lịch,Tổng chi tháng này,Dưới 30tr,0,Từ 30tr,30000000,,,,,,18000000,0.1,7,,,,,,,,,,https://ocb.com.vn/vi/ca-nhan/the/chuong-trinh-khuyen-mai
+ocb-jcbg,OCB,JCB Gold,JCB,Ngừng phát hành từ 22/10/2026 (chủ thẻ cũ vẫn hưởng),B,399000,,Tháng dương lịch,Tổng chi tháng này,Dưới 30tr,0,Từ 30tr,30000000,,,,,,18000000,0.1,7,,,,,,,,,"Trang ghi ngừng phát hành từ 13/6/2026 ở một chỗ, cần kiểm tra lại",https://ocb.com.vn/vi/ca-nhan/the/chuong-trinh-khuyen-mai
+ocb-igen,OCB,iGen Mastercard Platinum,Mastercard,Ngừng phát hành từ 22/10/2026 (chủ thẻ cũ vẫn hưởng),B,999000,,Tháng dương lịch,Tổng chi tháng này,5–30tr,5000000,Từ 30tr,30000000,,,500000,1000000,,12000000,,,,,,,,,,,,https://ocb.com.vn/vi/ca-nhan/the/chuong-trinh-khuyen-mai
+ocb-bamboo,OCB,Bamboo Airways Mastercard Platinum,Mastercard,Ngừng phát hành từ 22/10/2026 (chủ thẻ cũ vẫn hưởng),B,999000,,Tháng dương lịch,,,,,,,,500000,,,6000000,,,,,,,,,,,,https://ocb.com.vn/vi/ca-nhan/the/chuong-trinh-khuyen-mai
+ctg-sig,VietinBank,Visa Signature,Visa,Đang phát hành,A,,,Tháng dương lịch,Tổng chi tháng này,Từ 10tr,10000000,,,,,800000,,,,,,,,Hoàn tiền sau khi kết thúc mỗi tháng,,,01/08/2026,31/12/2026,,Dành cho khách hàng ưu tiên. Chương trình kết thúc sớm nếu hết ngân sách. Y tế tối đa 300k/tháng.,https://www.vietinbank.vn/ca-nhan/san-pham-dich-vu/danh-sach-the/vietinbank-visa-signature-20-html
+ctg-visacb,VietinBank,Visa Platinum Cashback,Visa,Đang phát hành,C,,,,,,,,,,,,,,,,,,,,,,,,,"Trang thẻ chỉ ghi ""Hoàn tiền đến 6%"". Mở mới: hoàn 200.000đ khi chi tiêu hợp lệ trong 30 ngày đầu.",https://www.vietinbank.vn/ca-nhan/san-pham-dich-vu/danh-sach-the
+ctg-mccb,VietinBank,Mastercard Platinum Cashback,Mastercard,Đang phát hành,C,,,,,,,,,,,,,,,,,,,,,,,,,"Trang thẻ chỉ ghi ""Hoàn tiền không giới hạn"". Có bản thẻ ảo (Virtual).",https://www.vietinbank.vn/ca-nhan/san-pham-dich-vu/danh-sach-the
+tcb-sig,Techcombank,Visa Signature,Visa,Đang phát hành,B,1499000,1.1,Tháng dương lịch,,,,,,,,5000000,,,46000000,,,,,"Điểm U-Point, đổi trên Techcombank OneU",Điểm thưởng,,,,,"Khách Priority miễn phí thường niên. Trang có chỗ ghi mức khác (50 điểm/1.000đ nhà hàng, trần 3tr) – cần đối chiếu thể lệ.",https://techcombank.com/khach-hang-ca-nhan/chi-tieu/the/the-tin-dung/techcombank-visa-signature
+tcb-private,Techcombank,Private Visa Infinite,Visa,Đang phát hành,B,25000000,1.1,Tháng dương lịch,,,,,,,,5000000,,,60000000,,,,,Rút tiền qua Techcombank Rewards,,,,,,Hoàn phí thường niên khi kích hoạt. Khách Private.,https://techcombank.com/khach-hang-ca-nhan/chi-tieu/the/the-tin-dung/techcombank-private-visa-infinite
+tcb-spark,Techcombank,Spark,,Đang phát hành,B,699000,,Tháng dương lịch,Lương chuyển về Techcombank,Không có hoặc dưới 20tr,0,20–40tr,20000000,Từ 40tr,40000000,500000,700000,1000000,,0.1,,,,"Điểm U-Point, đổi trên Techcombank OneU",Điểm thưởng,,,,,Mức tháng sau tính theo lương tháng trước. Trang có chỗ liệt kê nhóm chọn được khác nhau – cần đối chiếu thể lệ.,https://techcombank.com/khach-hang-ca-nhan/chi-tieu/the/the-tin-dung/techcombank-spark
+tcb-everyday,Techcombank,Everyday,,Đang phát hành,B,599000,2.95,Tháng dương lịch,Tổng chi tháng này,Dưới 15tr,0,15–30tr,15000000,Từ 30tr,30000000,,500000,700000,,,,,,"Điểm U-Point, đổi trên Techcombank OneU",Điểm thưởng,,,,,Chỉ giao dịch online từ 200k. Từ 15tr/tháng được gấp đôi; mức từ 30tr trang không ghi rõ tỷ lệ.,https://techcombank.com/khach-hang-ca-nhan/chi-tieu/the/the-tin-dung/techcombank-everyday
+vpb-stepup,VPBank,StepUp,Mastercard,Đang phát hành,A,,,Kỳ sao kê,Tổng chi kỳ này,Dưới 10tr,0,10–100tr,10000000,Từ 100tr,100000000,,,,,0.1,,,Hoàn 400.000đ khi có ít nhất 3 giao dịch và chi từ 2tr trong 30 ngày đầu (chỉ khách chưa có thẻ tín dụng VPBank),"Tài khoản hoàn tiền VPBank, tự chuyển về thẻ trên VPBank NEO khi đủ 500k; hết hạn sau 24 tháng",Tài khoản hoàn tiền,500000,21/11/2025,20/11/2026,"Ví điện tử (MoMo, ZaloPay, VNPay…); trả góp; xăng dầu; điện, gas, nước; viễn thông, dịch vụ CNTT; giao dịch qua VPBank NEO; chuyển tiền qua Paypal, Skrill; nạp thẻ trả trước; chứng khoán, ngoại hối; thuế, phí, lãi","Kỳ sao kê từ ngày 21 đến ngày 20 tháng sau. Thể lệ này hết hạn 20/11/2026 – chưa thấy bản mới, cần kiểm tra lại với VPBank. Tính cả thẻ chính và phụ.",https://www.vpbank.com.vn/-/media/vpbank-latest/1retail/files/cards/2025/TnC-Step-Up-082025-.pdf
+vpb-z,VPBank,Z JCB,JCB,Đang phát hành,B,,,Kỳ sao kê,,,,,,,,1000000,,,,,,,Hoàn 300.000đ cho khách mở thẻ,"Tài khoản hoàn tiền VPBank, tự chuyển về thẻ trên VPBank NEO khi đủ 500k; hết hạn sau 24 tháng",Tài khoản hoàn tiền,,27/08/2026,,,"Từ 27/08/2026: nâng lên 15%, trần 500k mỗi ngành, bỏ điều kiện chi tối thiểu (trước đó 10%, cần chi từ 4tr). Trang tin không ghi MCC.",https://www.vpbank.com.vn/tin-tuc/tin-vpbank/2026/the-vpbank-z-jcb-nang-muc-ti-le-hoan-tien-khung
+vpb-lady,VPBank,Lady Mastercard,Mastercard,Đang phát hành,B,,,Kỳ sao kê,Tổng chi kỳ này,Dưới 15tr,0,Từ 15tr,15000000,,,,,,,0.1,,,Trang thẻ: hoàn 400.000đ khi chi từ 2tr trong 30 ngày đầu,"Tài khoản hoàn tiền VPBank, tự chuyển về thẻ trên VPBank NEO khi đủ 500k; hết hạn sau 24 tháng",Tài khoản hoàn tiền,500000,06/10/2023,30/09/2024,"Ví điện tử (MoMo, ZaloPay, VNPay…); trả góp; xăng dầu; điện, gas, nước; viễn thông, dịch vụ CNTT; giao dịch qua VPBank NEO; chuyển tiền qua Paypal, Skrill; nạp thẻ trả trước; chứng khoán, ngoại hối; thuế, phí, lãi","Bảng tỷ lệ theo thể lệ chính thức mới nhất tìm được. Trang thẻ hiện ghi 'đến 15%' và có thêm thời trang, giải trí – cần đối chiếu thể lệ mới. Miễn phí năm sau khi chi từ 120tr.",https://www.vpbank.com.vn/ca-nhan/the-tin-dung/vpbank-lady-mastercard;https://www.vpbank.com.vn/-/media/vpbank-latest/1retail/cards/credit-cards/Website--The---le---tinh---nang---the-Step-Up--2025-final.pdf
+vpb-diamond-lady,VPBank,Diamond World Lady,Mastercard,Đang phát hành,B,1199000,,Kỳ sao kê,Tổng chi kỳ này,4–30tr,4000000,Từ 30tr,30000000,,,,,,,0.3,,,,"Tài khoản hoàn tiền VPBank, tự chuyển về thẻ trên VPBank NEO khi đủ 500k; hết hạn sau 24 tháng",Tài khoản hoàn tiền,,28/06/2024,,,"Khách hàng ưu tiên VPBank Diamond. Theo thông báo điều chỉnh 28/06/2024 – chưa thấy bản mới hơn. Phí thường niên chưa VAT, miễn nếu năm trước chi từ 150tr.",https://www.vpbank.com.vn/tin-tuc/tin-vpbank/2024/vpbank-dieu-chinh-uu-dai-hoan-tien-cua-the-tin-dung-vpbank-diamond-world
+vpb-diamond-world,VPBank,Diamond World,Mastercard,Đang phát hành,B,1199000,,Kỳ sao kê,Tổng chi kỳ này,4–30tr,4000000,Từ 30tr,30000000,,,,,,,0.3,,,,"Tài khoản hoàn tiền VPBank, tự chuyển về thẻ trên VPBank NEO khi đủ 500k; hết hạn sau 24 tháng",Tài khoản hoàn tiền,,28/06/2024,,,"Khách hàng ưu tiên VPBank Diamond. Theo thông báo điều chỉnh 28/06/2024 – chưa thấy bản mới hơn. Phí thường niên chưa VAT, miễn nếu năm trước chi từ 150tr.",https://www.vpbank.com.vn/tin-tuc/tin-vpbank/2024/vpbank-dieu-chinh-uu-dai-hoan-tien-cua-the-tin-dung-vpbank-diamond-world
+vpb-super-shopee,VPBank,Super Shopee Platinum,Visa,Đang phát hành,A,,,Kỳ sao kê,Tổng chi kỳ này,Từ 4tr,4000000,,,,,,,,,0.1,,,Mã giảm giá Shopee 400.000đ khi chi từ 2tr trong 30 ngày đầu,"Tài khoản hoàn tiền VPBank (ghi nhận trong 60 ngày sau ngày sao kê), tự chuyển về thẻ trên VPBank NEO khi đủ 500k; hết hạn sau 24 tháng",Tài khoản hoàn tiền,500000,08/2025,,"Ví điện tử (MoMo, ZaloPay, VNPay…); trả góp; xăng dầu; điện, gas, nước; viễn thông, dịch vụ CNTT; giao dịch qua VPBank NEO; chuyển tiền qua Paypal, Skrill; nạp thẻ trả trước; chứng khoán, ngoại hối",Kỳ sao kê từ ngày 26 đến ngày 25 tháng sau. Tính cả thẻ chính và thẻ phụ. MCC theo bảng của Visa.,https://www.vpbank.com.vn/-/media/vpbank-latest/1retail/files/cards/2025/Tnc-Super-Shopee-Platinum-082025.pdf
+vpb-shopee,VPBank,Shopee Platinum,,Ngừng mở đăng ký (chủ thẻ cũ vẫn hưởng),B,,,Kỳ sao kê,Tổng chi kỳ này,Từ 2tr,2000000,,,,,,,,,0.1,,,,"Tài khoản hoàn tiền VPBank (ghi nhận trong 60 ngày sau ngày sao kê), tự chuyển về thẻ trên VPBank NEO khi đủ 500k; hết hạn sau 24 tháng",Tài khoản hoàn tiền,500000,,,,Trang thẻ ghi trần theo tháng. Miễn phí năm sau khi chi 120tr/năm.,https://www.vpbank.com.vn/ca-nhan/the-tin-dung/the-tin-dung-shopee-platinum
+vpb-srewards,VPBank,S Rewards Mastercard (Shopee),Mastercard,Đang phát hành,C,,,Kỳ sao kê,Tổng chi kỳ này,Từ 5tr,5000000,,,,,600000,,,,,,,,Shopee Xu,,,,,,Theo bảng tổng hợp và kết quả tìm kiếm; trang shopeecard.vpbank.com.vn chưa mở được để đối chiếu.,https://shopeecard.vpbank.com.vn/`,nhom:`Mã thẻ,Nhóm,Loại chi tiêu,Được chọn,MCC,MCC loại trừ,Đơn vị bán,Kênh,Ngày,Tỷ lệ M1 (%),Tỷ lệ M2 (%),Tỷ lệ M3 (%),Trần M1,Trần M2,Trần M3,Nhóm trần chung,Ghi chú
+sh-cb-chuan,Ẩm thực cuối tuần,,,5812;5813;5814,,,,T7;CN,5,,,100000,,,,Thể lệ ghi 5% chi tiêu ẩm thực cuối tuần
+sh-cb-vang,Ẩm thực cuối tuần,,,5812;5813;5814,,,,T7;CN,5,,,200000,,,,Thể lệ ghi 5% chi tiêu ẩm thực cuối tuần
+sh-cb-bk,Ẩm thực cuối tuần,,,5812;5813;5814,,,,T7;CN,5,,,300000,,,,Thể lệ ghi 5% chi tiêu ẩm thực cuối tuần
+sh-pwm,Chi tiêu ngoại tệ tại nước ngoài,,,,,,"Tại quầy (POS), Nước ngoài, Ngoại tệ",,15,,,500000,,,,
+sh-pwm,Ẩm thực,,,5812;5813;5814,,,,,10,,,500000,,,,Chi tiêu bằng VND trong và ngoài nước
+sh-pwm,Mua sắm (thời trang),,,5611;5621;5631;5641;5651;5655;5661;5681;5691;5697;5698;5699;7296,,,,,10,,,500000,,,,"Danh sách MCC theo phụ lục 1, có thể còn mã khác ở trang sau"
+sh-365,"Siêu thị, cửa hàng thực phẩm",,,5411,,,Chỉ tại quầy,,10,,,400000,,,,12% nếu đồng thời có thẻ ghi nợ Shinhan Be-SAFE đã kích hoạt
+sh-365,Chi tiêu quốc tế,,,,,,"Tại quầy (POS), Nước ngoài, Ngoại tệ",,3,,,200000,,,,
+sh-mylife,Di chuyển,,,,,,,,10,,,300000,,,,
+sh-mylife,"Siêu thị, cửa hàng tiện lợi",,,,,,,,10,,,300000,,,,
+sh-mylife,Ăn uống,,,,,,,,10,,,300000,,,,
+sh-mylife,Giải trí,,,,,,,,10,,,300000,,,,
+sh-tiki,Chi tiêu ngoài Tiki,,,,,,,,3,,,100000,,,,Chi tiêu trên app/web Tiki không tích điểm
+sh-baemin,Chi tiêu ngoài BAEMIN,,,,,,,,0.3,,,,,,,Không giới hạn
+sh-ecard,Online cuối tuần,,,,,,Online,T7;CN,5,,,300000,,,,1.000đ cho mỗi 20.000đ
+sh-ecard,Online ngày thường,,,,,,Online,T2;T3;T4;T5;T6,0.2,,,,,,,
+msb-online,Thương mại điện tử,,,4814;5262;5399;5411;5611;5691;5722;5732;5734;5817;5999;7298;7311;7372;5499,,Shopee;Lazada;TikTok,,,10,,,,,,,Phải đúng cả MCC và tên đơn vị
+msb-sig,Ăn uống,,,5811;5812;5813;5814,,,,,10,,,300000,,,,
+msb-sig,"Y tế, bảo hiểm, giáo dục",,,,,,,,10,,,,,,,"Theo trang thẻ, cần đối chiếu thể lệ"
+msb-family,"Gym, Spa",,,7997;7230;7298,,,,,10,20,30,,,,,
+msb-family,"Giáo dục, hiệu sách",,,8299;8211;8220;8351,,,,,10,20,30,,,,,
+msb-family,"Nghệ thuật, triển lãm, bảo tàng",,,5942;5970;5971;7991;7333,,,,,10,20,30,,,,,
+msb-family,Siêu thị,,,5411,,Bách Hóa Xanh;7-Eleven;Circle K;Co.opmart;WinMart;WinMart+;Lotte Mart;Big C;Fujimart;Robins;MM Mega Market;Kohnan;AEON;Emart;GO!;SatraMart;HomeFarm;FamilyMart;Sakuko,,,5,,,,,,,Phải đúng MCC 5411 và đúng chuỗi trong danh sách
+msb-green,Hàng không,,,4511;4582;3000-3298,,,,,5,,,,,,,
+msb-green,Xanh SM (GreenSM),,,4121,,GSM;GreenSM,,,5,,,,,,,
+msb-green,Thực phẩm xanh,,,5499;5331;5422,,Organica;Bác Tôm;Sói Biển;Langfarm,,,5,,,,,,,
+msb-green,Siêu thị điện máy,,,5732,,Nguyễn Kim;Pico;Điện Máy Xanh;MediaMart;FPT Shop;Thế Giới Di Động;CellphoneS;Apple Store;Samsung,,,5,,,,,,,
+msb-green,Tàu điện Metro,,,4111,,,,,100,,,500000,,,,Hoàn 100% vé metro
+msb-travel,Ăn uống tại nước ngoài,,,5812;5813;5814,,,Nước ngoài,,6,,,,,,,
+msb-travel,Khách sạn,,,7011,,,,,6,,,,,,,
+msb-elite,Hàng hiệu cao cấp,,,,,,,,10,,,,,,,Danh sách đơn vị ở phụ lục 1 của thể lệ
+msb-mwave,Quảng cáo,,,7311,,Apple;Google;Facebook;TikTok,,,3,5,10,,,,,
+msb-mwave,"Phần mềm, ứng dụng kinh doanh",,,5734;7372;5411;5651;5311;5816;5818;5817,,KiotViet;Sapo;Cuccu;ChatGPT;Claude AI;Google Workspace;ZaloBusiness;ZaloAds;Google One;Google Cloud,,,3,5,10,,,,,
+msb-mwave,Thuế,,,9311,,,,,3,5,10,,,,,
+vib-one,Mua sắm,,Có,7296;7251;5999;5998;5997;5996;5995;5994;5993;5992;5977;5950;5949;5948;5947;5946;5945;5944;5943;5942;5941;5940;5937;5935;5933;5699;5698;5697;5691;5681;5661;5655;5651;5641;5631;5621;5611;5331;5311;5310;5309;5301;5300;5298;5296;5262;5200;5193;5192;5139;5137;5131;5111;5099;5094;5021;0046,,,,,3,6,9,,,,,
+vib-one,Du lịch,,Có,7011;3000-3308;3501-3998;4511;4722;0070;0010,,,,,3,6,9,,,,,
+vib-one,Giáo dục,,Có,8211;8220;8241;8244;8249;8299,,,,,3,6,9,,,,,
+vib-one,Bảo hiểm,,Có,6300,,,,,3,6,9,,,,,
+vib-one,Chi tiêu nước ngoài,,Có,,,,"Tại quầy (POS), Không chạm, Nước ngoài, Ngoại tệ",,3,6,9,,,,,
+vib-super,Giao dịch nước ngoài,,Có,,,,"Tại quầy (POS), Không chạm, Nước ngoài, Ngoại tệ",,15,,,500000,,,,
+vib-super,Ẩm thực,,Có,5811;5812;5813;5814,,,,,10,,,500000,,,,
+vib-super,Du lịch,,Có,7011;3000-3308;3501-3998;4511;4722;0070;0010,,,,,10,,,500000,,,,
+vib-super,Mua sắm,,Có,7296;7251;5999;5998;5997;5996;5995;5994;5993;5992;5977;5950;5949;5948;5947;5946;5945;5944;5943;5942;5941;5940;5937;5935;5933;5699;5698;5697;5691;5681;5661;5655;5651;5641;5631;5621;5611;5331;5311;5310;5309;5301;5300;5298;5296;5262;5200;5193;5192;5139;5137;5131;5111;5099;5094;5021;0046,,,,,10,,,500000,,,,
+vib-super,Giao dịch trực tuyến,,Có,,6300;7399,,Online,,5,,,500000,,,,
+vib-cb,Ẩm thực,,Có,5811;5812;5813;5814,,,,,5,8,10,,,,,
+vib-cb,Giải trí,,Có,5815;5816;7829;7832;7841;7911;7922;7929;7932;7933;7941;7991-7999,,,,,5,8,10,,,,,
+vib-cb,"Marketing, quảng cáo",,Có,5966;5967;5968;5969;7311,,,,,5,8,10,,,,,
+vib-family,Giáo dục,,Có,8211;8220;8241;8244;8249;8299,,,,,5,8,10,500000,,,,
+vib-family,Y tế,,Có,5047;5122;5975;5976;8011;8021;8031;8041;8042;8049;8050;8062;8071;8099;8351;7230,,,,,5,8,10,500000,,,,
+vib-family,Bảo hiểm,,Có,6300,,,,,5,8,10,500000,,,,
+vib-online,Online nước ngoài,,,,,,"Online, Nước ngoài, Ngoại tệ",,5,,,,,,,
+vib-online,Online khác,,,,,,Online,,3,,,,,,,
+vib-laz,Online nước ngoài,,,,,,"Online, Nước ngoài, Ngoại tệ",,6,,,,,,,
+vib-laz,Online khác,,,,,,Online,,3,,,,,,,
+shb-cb,Siêu thị,,Có,,,,,,5,10,,300000,600000,,,"Trần gồm cả 0,3% chi tiêu khác"
+shb-cb,Giáo dục,,Có,,,,,,5,10,,500000,1000000,,,"Trần gồm cả 0,3% chi tiêu khác"
+shb-cb,Bảo hiểm,,Có,,,,,,5,10,,300000,600000,,,"Trần gồm cả 0,3% chi tiêu khác"
+shb-cb,Y tế,,Có,,,,,,5,10,,500000,1000000,,,"Trần gồm cả 0,3% chi tiêu khác"
+shb-cb,Thời trang,,Có,,,,,,5,10,,300000,600000,,,"Trần gồm cả 0,3% chi tiêu khác"
+ocb-plat,Công nghệ,,,,,Thế Giới Di Động;Điện Máy Xanh;Topzone;CellphoneS;Di Động Việt;FPT Shop,,,7,15,,600000,1200000,,,"Gồm cả phần mềm, dịch vụ số, công cụ AI"
+ocb-plat,Làm đẹp,,,,,,,,7,15,,,,,Làm đẹp + TTTM,"Thời trang, spa, gym, pilates, salon"
+ocb-plat,"Trung tâm thương mại, siêu thị",,,,,,,,3,3,,150000,150000,,Làm đẹp + TTTM,
+ocb-life,Giải trí,,,,,Spotify;Netflix;CGV;BHD;Galaxy;Lotte Cinema;Ticketbox,,,7,15,,600000,1200000,,,"Xem phim, nhạc, vé sự kiện, game, khu vui chơi"
+ocb-life,"Làm đẹp, chăm sóc cá nhân",,,,,,,,3,7,,150000,300000,,,"Thời trang, mỹ phẩm, spa, gym, salon"
+ocb-world,Ẩm thực,,,,,,,,10,,,,,,,
+ocb-world,Thời trang,,,,,,,,10,,,,,,,
+ocb-world,"Du lịch (vé máy bay, đại lý)",,,,,,,,5,,,500000,,,,
+ocb-world,"Siêu thị, TTTM",,,,,,,,5,,,500000,,,,
+ocb-world,Sức khỏe,,,,,,,,5,,,500000,,,,
+ocb-world,Bảo hiểm,,,,,,,,5,,,500000,,,,
+ocb-doctor,Sức khỏe,,,,,,,,7,15,,150000,300000,,,"Bệnh viện, phòng khám, nhà thuốc"
+ocb-doctor,Bảo hiểm,,,,,,,,7,15,,150000,300000,,,
+ocb-jcbp,Sức khỏe,,,,,,,,7,15,,150000,300000,,,"Bệnh viện, phòng khám, nhà thuốc"
+ocb-jcbp,Bảo hiểm,,,,,,,,7,15,,150000,300000,,,
+ocb-jcbg,Giáo dục,,,,,,,,7,15,,150000,300000,,,
+ocb-jcbg,"Siêu thị, cửa hàng tiện lợi",,,5411,,GS25;Circle K;FamilyMart;MiniStop;7-Eleven;Cheers,,,3,7,,150000,300000,,,
+ocb-igen,"Shopee, TikTok Shop",,,,,Shopee;TikTok Shop,Online,,7,12,,350000,700000,,,
+ocb-igen,"Apple Pay, Google Pay",,,,,,Ví Apple/Google Pay,,3,3,,150000,300000,,,
+ocb-bamboo,Bamboo Airways,,,,,Bamboo Airways,,,10,,,,,,,
+ocb-bamboo,"Du lịch (khách sạn, đại lý)",,,,,,,,5,,,,,,,
+ctg-sig,Y tế,,,5047;5122;5912;8011;8021;8031;8041;8042;8043;8049;8050;8062;8071;8099,,,,,10,,,300000,,,,
+ctg-sig,Giáo dục,,,8211;8220;8241;8249;8299,,,,,10,,,,,,,
+ctg-sig,Golf,,,7992,,,,,5,,,,,,,
+tcb-sig,Nhà hàng đối tác,,,,,Dim Tu Tac;Le17 Bistro;Ginza Sushi Ichi;Crystal Jade;Isushi;Ashima;Hutong;Woomaster,,,10,,,,,,,Danh sách đầy đủ trong PDF của ngân hàng
+tcb-sig,Nhà hàng khác,,,5812;5814,,,,,5,,,,,,,
+tcb-sig,"Du lịch, khách sạn",,,4722;5962;7011;3501-3604;3607;4112;4121;4131;4411;4511;4789;7512;3000-3308,,,,,3,,,,,,,
+tcb-sig,Thêm: mua sắm nước ngoài (chi từ 50tr/tháng),,,,,,"Tại quầy (POS), Nước ngoài",,2,,,1000000,,,,Cộng thêm khi tổng chi tháng từ 50tr
+tcb-sig,"Thêm: nước ngoài, học phí, bảo hiểm (chi từ 100tr/tháng)",,,,,,,,2,,,2000000,,,,Cộng thêm khi tổng chi tháng từ 100tr; mỗi giao dịch từ 30tr; tối đa 10tr/năm
+tcb-private,Nhà hàng đối tác,,,,,,,,10,,,,,,,
+tcb-private,Nhà hàng trong và ngoài nước,,,,,,,,5,,,,,,,
+tcb-spark,"Du lịch, thời trang",,,,,,,,8,10,12,,,,,
+tcb-spark,"Siêu thị, nhà hàng, mua sắm online",,,,,,,,2,4,6,,,,,
+tcb-everyday,Online quốc tế,,,,,,"Online, Ngoại tệ",,8,16,,,,,,Giao dịch từ 200k
+tcb-everyday,Online nội địa,,,,,,Online,,5,10,,,,,,Giao dịch từ 200k
+vpb-stepup,Chi tiêu online,,,,5960;6300,,Online,,6,15,15,300000,700000,1500000,,"Mọi MCC online, trừ bảo hiểm (5960, 6300), Shopee/ShopeeFood và các mã không hoàn tiền"
+vpb-stepup,Ăn uống,,,5811;5812;5813;5814;5921,,,,,2,4,4,100000,200000,200000,,
+vpb-z,Ăn uống,,,,,,,,15,,,500000,,,,
+vpb-z,"Giải trí, Fitness",,,,,,,,15,,,500000,,,,
+vpb-z,Gọi xe,,,,,,,,15,,,500000,,,,
+vpb-z,Đặt đồ ăn,,,,,,,,15,,,500000,,,,
+vpb-lady,Bảo hiểm trực tuyến,,,,,,,,7.5,15,,150000,300000,,,
+vpb-lady,Giáo dục,,,,,,,,7.5,15,,100000,200000,,,
+vpb-lady,"Chăm sóc sắc đẹp, y tế",,,,,,,,5,10,,150000,300000,,,
+vpb-lady,Siêu thị,,,,,,,,2.5,5,,100000,200000,,,
+vpb-diamond-lady,"Ăn uống, thời trang",,,,,,,,5,10,,,,,,
+vpb-diamond-lady,Siêu thị,,,5411,,,,,3,5,,,,,,
+vpb-diamond-lady,Golf,,,,,,,,0.5,1,,500000,1000000,,,
+vpb-diamond-world,"Ăn uống, thời trang",,,,,,,,5,10,,,,,,
+vpb-diamond-world,Siêu thị,,,5411,,,,,3,5,,,,,,
+vpb-diamond-world,Golf,,,,,,,,0.5,1,,500000,1000000,,,
+vpb-super-shopee,"Shopee, ShopeeFood",,,,,Shopee;ShopeeFood,,,10,,,400000,,,,
+vpb-super-shopee,"Ăn uống, siêu thị, Grab/Be",,,,,Co.op;BigC;Lotte Mart;WinMart;Grab;Be,,,2,,,200000,,,,Siêu thị theo các chuỗi trong thể lệ
+vpb-shopee,"Shopee, ShopeeFood",,,,,Shopee;ShopeeFood,,,6,,,250000,,,,
+vpb-shopee,"Ăn uống, siêu thị, Grab/Be",,,,,Co.op;Big C;Lotte Mart;WinMart;Grab;Be,,,1,,,150000,,,,
+vpb-srewards,"Shopee, ShopeeFood",,,,,Shopee;ShopeeFood,,,12,,,400000,,,,
+vpb-srewards,"Ăn uống, siêu thị, di chuyển",,,,,Co.op;Big C;Lotte Mart;WinMart;Grab;Be,,,2,,,200000,,,,`,tc:`Mã thẻ,Nhóm trần chung,Trần M1,Trần M2,Trần M3,Ghi chú
 ocb-plat,Làm đẹp + TTTM,300000,300000,,`,lt:`Ngân hàng,MCC loại trừ,Loại giao dịch loại trừ,Nguồn
 Shinhan Bank,,Rút/ứng tiền mặt; tạm ứng linh hoạt; trả góp 0%; thanh toán hóa đơn qua Shinhan; phí; lãi; hoàn thuế; giao dịch nợ quá hạn; giao dịch nộp thanh toán sau ngày đến hạn; giao dịch hủy/tranh chấp/hoàn trả,https://shinhan.com.vn/public/uploads/card/PDF/TnC/TC_Cash-Back-Program-CashBack_VN_upload_01.pdf
 MSB,,"Trả góp; rút tiền mặt; giao dịch hoàn, hủy; giao dịch khống, gian lận",Thể lệ các thẻ MSB
@@ -2117,6 +2137,27 @@ function cbExpired(v){const m=String(v||"").trim().match(/^(?:(\d{1,2})\/)?(\d{1
 function cbFill(a,n){const o=[];for(let i=0;i<n;i++)o.push(a[i]!=null?a[i]:(i?o[i-1]:null));return o}
 /* chu kỳ tính hoàn chỉ có 2 giá trị: "Kỳ sao kê" | "Tháng dương lịch" (chữ khác giữ nguyên để quản lý thấy và xác nhận) */
 const cbCycTxt=v=>{const t=plain(v||"");return/thang/.test(t)?"Tháng dương lịch":/ky|sao ke/.test(t)?"Kỳ sao kê":String(v||"").trim()};
+/* ===== Danh sách cố định (app định nghĩa – gắn với cách tính, không cho thêm) ===== */
+const FX_NET=["Visa","Mastercard","JCB","American Express","UnionPay","Napas"];
+const FX_LV=[["A","A – có thể lệ"],["B","B – theo trang thẻ"],["C","C – chưa rõ"]];
+const FX_BY=["Tổng chi kỳ này","Tổng chi tháng này","Tổng chi kỳ liền trước"];
+const FX_PAY=["Trừ vào dư nợ","Điểm thưởng","Tài khoản hoàn tiền","Ghi có tài khoản"];
+const FX_DOW=["T2","T3","T4","T5","T6","T7","CN"];
+const FX_CH=["Online","Tại quầy (POS)","Chỉ tại quầy","Không chạm","Nước ngoài","Ngoại tệ","Ví Apple/Google Pay"];
+const FX_ST=[["dang","Đang phát hành"],["moi","Ngừng mở mới (chủ thẻ cũ vẫn hưởng)"],["han","Ngừng hẳn"]];
+function fxPayGuess(t){const q=plain(t||"");return/tru vao du no|tru du no/.test(q)?"Trừ vào dư nợ":/tai khoan hoan tien/.test(q)?"Tài khoản hoàn tiền":/diem/.test(q)?"Điểm thưởng":/ghi co|tai khoan vnd/.test(q)?"Ghi có tài khoản":""}
+/* Kênh: ghi bằng các mục cố định, phần không nhận ra giữ lại ở "ghi thêm" */
+function fxChParse(v){const tok=new Set(),extra=[];String(v||"").split(",").forEach(part=>{part=part.trim();const q=plain(part);if(!part)return;let hit=false;
+    if(/khong online|chi pos|chi tai quay/.test(q)){tok.add("Chỉ tại quầy");hit=true}
+    else{if(/online|truc tuyen/.test(q)){tok.add("Online");hit=true}if(/(^|[^a-z])pos([^a-z]|$)|tai quay|truc tiep/.test(q)){tok.add("Tại quầy (POS)");hit=true}
+      if(/khong cham/.test(q)){tok.add("Không chạm");hit=true}if(/nuoc ngoai|quoc te/.test(q)){tok.add("Nước ngoài");hit=true}if(/ngoai te/.test(q)){tok.add("Ngoại tệ");hit=true}
+      if(/apple pay|google pay|apple\/google/.test(q)){tok.add("Ví Apple/Google Pay");hit=true}}
+    if(!hit)extra.push(part)});return{tok,extra:extra.join(", ")}}
+const fxChJoin=(tok,extra)=>[...FX_CH.filter(t=>tok.has(t)),...(extra?[extra.trim()]:[])].filter(Boolean).join(", ");
+/* Trạng thái: loại + ngày → câu chuẩn (app nhận "ngừng" để ẩn thẻ ngừng phát hành) */
+function fxStParse(v){const q=plain(v||""),m=String(v||"").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  return{k:!v||!/ngung/.test(q)?"dang":/chu the cu|van huong/.test(q)?"moi":"han",d:m?`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`:""}}
+function fxStJoin(k,d){const dm=d?d.split("-").reverse().join("/"):"";return k==="moi"?`Ngừng mở mới${dm?" từ "+dm:""} (chủ thẻ cũ vẫn hưởng)`:k==="han"?`Ngừng hẳn${dm?" từ "+dm:""}`:"Đang phát hành"}
 function cbBuild(src){
   const T=parseCSV(src.the),G=parseCSV(src.nhom),S=parseCSV(src.tc||""),X=parseCSV(src.lt||"");
   const cards=T.filter(r=>r["Mã thẻ"]&&r["Tên thẻ"]).map(r=>{
@@ -2125,13 +2166,13 @@ function cbBuild(src){
     return{id:r["Mã thẻ"],bank:r["Ngân hàng"]||"",name:r["Tên thẻ"],net:r["Tổ chức thẻ"]||"",st:r["Trạng thái"]||"",lv:(r["Mức tin cậy"]||"C").trim().toUpperCase().slice(0,1),
       fee:cbN(r["Phí thường niên"]),fx:cbN(r["Phí ngoại tệ (%)"]),cyc:cbCycTxt(r["Chu kỳ"]),by:r["Xếp mức theo"]||"",tiers,nt,
       capT:cbFill([cbN(r["Trần thẻ M1"]),cbN(r["Trần thẻ M2"]),cbN(r["Trần thẻ M3"])],nt),capY:cbN(r["Trần năm"]),base:cbN(r["Hoàn cơ bản (%)"]),
-      minTxn:cbN(r["Số GD tối thiểu"]),pick:r["Số nhóm được chọn"]||"",welcome:r["Ưu đãi mở mới"]||"",pay:r["Cách nhận"]||"",redeem:cbN(r["Ngưỡng đổi điểm"]),
+      minTxn:cbN(r["Số GD tối thiểu"]),pick:r["Số nhóm được chọn"]||"",welcome:r["Ưu đãi mở mới"]||"",pay:r["Cách nhận"]||"",payK:r["Kiểu nhận"]||fxPayGuess(r["Cách nhận"]),redeem:cbN(r["Ngưỡng đổi điểm"]),
       from:r["Hiệu lực từ"]||"",to:r["Hiệu lực đến"]||"",excl:r["Loại trừ riêng"]||"",note:r["Ghi chú"]||"",src:cbList(r["Nguồn"]),groups:[],shared:[],
       stop:/ngừng/i.test(r["Trạng thái"]||""),exp:cbExpired(r["Hiệu lực đến"])};
   });
   const byId=Object.fromEntries(cards.map(c=>[c.id,c]));
   G.forEach(r=>{const c=byId[r["Mã thẻ"]];if(!c||!r["Nhóm"])return;
-    c.groups.push({g:r["Nhóm"],pick:isYes(r["Được chọn"]),mcc:cbList(r["MCC"]),mccX:cbList(r["MCC loại trừ"]),mer:cbList(r["Đơn vị bán"]),ch:r["Kênh"]||"",day:r["Ngày"]||"",
+    c.groups.push({g:r["Nhóm"],catTxt:(r["Loại chi tiêu"]||"").trim(),pick:isYes(r["Được chọn"]),mcc:cbList(r["MCC"]),mccX:cbList(r["MCC loại trừ"]),mer:cbList(r["Đơn vị bán"]),ch:r["Kênh"]||"",day:r["Ngày"]||"",
       r:cbFill([cbN(r["Tỷ lệ M1 (%)"]),cbN(r["Tỷ lệ M2 (%)"]),cbN(r["Tỷ lệ M3 (%)"])],c.nt),cap:cbFill([cbN(r["Trần M1"]),cbN(r["Trần M2"]),cbN(r["Trần M3"])],c.nt),share:r["Nhóm trần chung"]||"",note:r["Ghi chú"]||""})});
   S.forEach(r=>{const c=byId[r["Mã thẻ"]];if(c&&r["Nhóm trần chung"])c.shared.push({n:r["Nhóm trần chung"],cap:cbFill([cbN(r["Trần M1"]),cbN(r["Trần M2"]),cbN(r["Trần M3"])],c.nt),note:r["Ghi chú"]||""})});
   const excl={};X.forEach(r=>{if(r["Ngân hàng"])excl[canon(r["Ngân hàng"])]={mcc:cbList(r["MCC loại trừ"]),txt:cbList(r["Loại giao dịch loại trừ"]),src:r["Nguồn"]||""}});
@@ -2243,7 +2284,7 @@ $("#cbReset").addEventListener("click",e=>{
 });
 
 /* ---------- Kế hoạch hoàn tiền cho khách: thẻ đang có, lịch sử chi tiêu, kế hoạch tối ưu ---------- */
-const CP_CATS=[
+const CP_CATS_DEF=[
  ["an_uong","Ăn uống, nhà hàng",["an uong","am thuc","nha hang","dat do an"]],
  ["sieu_thi","Siêu thị, tiện lợi",["sieu thi","cua hang tien loi","thuc pham"]],
  ["shopee","Shopee, ShopeeFood",["shopee"]],
@@ -2259,7 +2300,19 @@ const CP_CATS=[
  ["di_chuyen","Gọi xe, di chuyển",["di chuyen","goi xe","grab","xanh sm","greensm"]],
  ["nuoc_ngoai","Chi tiêu ở nước ngoài",["nuoc ngoai","quoc te","ngoai te"]],
  ["khac","Chi tiêu khác",[]]];
-const CP_NAME=Object.fromEntries(CP_CATS.map(c=>[c[0],c[1]]));
+/* ===== Danh mục quản lý (lưu trên máy, sửa ở Danh mục thẻ hoàn → Danh mục dùng chung) ===== */
+const K_DM="kmt.dm.v1";let dmStore=load(K_DM)||{};var dmDraft=null;
+const DM_DEF={cat:CP_CATS_DEF.map(([k,n,w])=>({k,n,w,al:[]}))};
+const dmNow=x=>(dmDraft&&dmDraft[x])||(dmStore[x]&&dmStore[x].length?dmStore[x]:DM_DEF[x]||[]);
+let CP_CATS=[],CP_NAME={};
+function dmApply(){const L=dmNow("cat").filter(x=>!x.off);CP_CATS=[...L.filter(x=>x.k!=="khac"),...L.filter(x=>x.k==="khac")].map(x=>[x.k,x.n,x.w||[]]);
+  CP_NAME=Object.fromEntries(dmNow("cat").map(x=>[x.k,x.n]));["#cpHCat","#cpQCat","#cpKnC"].forEach(s=>{const e=document.querySelector(s);if(e)e.innerHTML=""})}
+dmApply();
+/* "Loại chi tiêu" của nhóm: tên trong danh mục, cách nhau dấu ;  · "*" = mọi loại chi tiêu · "-" = không tính vào kế hoạch */
+const DM_ALL="Mọi loại chi tiêu",DM_NONE="Không tính vào kế hoạch";
+function dmCatKey(name,L){const q=plain(name).trim();if(!q)return null;const x=(L||dmNow("cat")).find(c=>c.k===name||plain(c.n)===q||(c.al||[]).some(a=>plain(a)===q));return x?x.k:null}
+function dmCatParse(t,L){t=String(t||"").trim();if(!t)return null;const q=plain(t);if(t==="*"||q===plain(DM_ALL))return"ALL";if(t==="-"||q===plain(DM_NONE))return new Set();
+  return new Set(t.split(";").map(x=>dmCatKey(x,L)).filter(Boolean))}
 const TRV=1e6;
 const cbAll=()=>{if(!CB)CB=cbBuild(cbSrc());return CB};
 /* nhóm của thẻ → các nhóm chi tiêu chuẩn (ước lượng theo tên nhóm; nhóm chỉ áp dụng đối tác/thương hiệu riêng thì bỏ qua) */
@@ -2273,6 +2326,7 @@ const CP_TXRULE=`<b>Nhãn của khoản đã ghi</b> (theo thể lệ thẻ cho 
 function cpPayGrp(c){return!!c&&c.groups.some(g=>/apple pay|google pay|samsung pay/.test(plain(g.g)))}
 function cpGroupCats(g){
   if(g.cats)return g.cats;
+  if(g.catTxt){const p=dmCatParse(g.catTxt);if(p){g.cats=p;return p}}
   const name=plain(g.g),txt=plain(g.g+" "+g.mer.join(" ")+" "+g.ch),note=plain(g.note);let r;
   if(/^them:|doi tac|metro|bamboo|apple pay|hang hieu/.test(name)||/danh sach don vi/.test(note)||g.r.every(v=>v==null||v>=50))r=new Set();
   else if(/nuoc ngoai|quoc te|ngoai te/.test(txt))r=new Set(["nuoc_ngoai"]);
@@ -3496,11 +3550,12 @@ let cfgDD=null,cfgNext=null,cfgBuilt=null,cfgNChg=0;const cfgEdit=new Set();
 const cfgD=()=>cfgDD||(cfgDD=clone(cbCfg));
 function cfgSave(){cfgNChg++;cfgBarSync()}
 function cfgBarSync(){const b=$("#cfgBar");if(!b)return;b.hidden=!unlocked||curView!=="cbcfg";b.classList.toggle("dirty",cfgNChg>0);$("#cfgBarT").textContent=cfgNChg?`${cfgNChg} thay đổi chưa lưu`:"Không có thay đổi";$("#cfgSaveBtn").disabled=!cfgNChg;$("#cfgCancel").disabled=!cfgNChg}
-function cfgDiscard(){cfgT=null;cfgDD=null;cfgNext=null;cfgBuilt=null;cfgNChg=0;cfgEdit.clear()}
-function cfgSaveAll(){if(!cfgNChg)return;if(cfgNext){cbStore=cfgNext;save(K_CB,cbStore);CB=null}cbCfg=clone(cfgD());save(K_CBCFG,cbCfg);cfgNext=null;cfgNChg=0;cfgBuilt=null;try{cpAlC.clear()}catch(e){}cfgBarSync();cfgInfo();toast("Đã lưu danh mục thẻ hoàn – khách đang dùng thẻ tính theo điều kiện mới")}
+const dmD=()=>dmDraft||(dmDraft=clone(Object.fromEntries(Object.keys(DM_DEF).map(x=>[x,dmNow(x)]))));
+function cfgDiscard(){dmDraft=null;cfgT=null;cfgDD=null;cfgNext=null;cfgBuilt=null;cfgNChg=0;cfgEdit.clear()}
+function cfgSaveAll(){if(!cfgNChg)return;if(cfgNext){cbStore=cfgNext;save(K_CB,cbStore);CB=null}cbCfg=clone(cfgD());save(K_CBCFG,cbCfg);if(dmDraft){dmStore=dmDraft;save(K_DM,dmStore);dmDraft=null;dmApply()}cfgNext=null;cfgNChg=0;cfgBuilt=null;try{cpAlC.clear()}catch(e){}cfgBarSync();cfgInfo();toast("Đã lưu danh mục thẻ hoàn – khách đang dùng thẻ tính theo điều kiện mới")}
 /* thẻ dựng từ bản nháp (để xem đúng như trang Tra cứu) */
 function cfgCardsB(){if(!cfgBuilt){const T=cfgTables(),src={at:""};CFG_TB.forEach(([k])=>src[k]=gridCsv(T[k]));try{cfgBuilt=cbBuild(src)}catch(e){cfgBuilt=cbAll()}}return cfgBuilt}
-function cfgShow(){$("#cfgLock").hidden=unlocked;$("#cfgBody").hidden=!unlocked;if(unlocked){if(!cfgNChg)cfgDiscard();cfgRender()}else setTimeout(()=>$("#cfgPass").focus(),50);cfgBarSync()}
+function cfgShow(){$("#cfgLock").hidden=unlocked;$("#cfgBody").hidden=!unlocked;if(unlocked){if(!cfgNChg)cfgDiscard();cfgRender();dmRender()}else setTimeout(()=>$("#cfgPass").focus(),50);cfgBarSync()}
 const trIn=v=>v?String(Math.round(v/1e4)/100).replace(".",","):"";
 /* bảng dữ liệu dạng lưới {h:[cột], rows:[[ô]]} để sửa và ghi lại CSV đúng cấu trúc */
 function csvGrid(text){text=String(text||"").replace(/^﻿/,"");if(!text.trim())return{h:[],rows:[]};
@@ -3515,7 +3570,9 @@ function csvGrid(text){text=String(text||"").replace(/^﻿/,"");if(!text.trim())
 const gridCsv=g=>[g.h,...g.rows].map(r=>r.map(v=>csvCell(String(v==null?"":v))).join(",")).join("\n");
 const CFG_TB=[["the","Thẻ"],["nhom","Nhóm"],["tc","Trần chung"],["lt","Loại trừ"]];
 let cfgT=null;
-function cfgTables(){if(!cfgT){const src=cbSrc();cfgT={};CFG_TB.forEach(([k])=>cfgT[k]=csvGrid(src[k]||(CB_DEF[k]||"")));Object.keys(cbCfg).forEach(id=>{if(cbCfg[id].basis)cfgCycCell(id,cbCfg[id].basis)})}return cfgT}
+function cfgTables(){if(!cfgT){const src=cbSrc();cfgT={};CFG_TB.forEach(([k])=>cfgT[k]=csvGrid(src[k]||(CB_DEF[k]||"")));
+    {const G=cfgT.nhom,kn=G.h.indexOf("Nhóm");if(kn>0&&G.h.indexOf("Loại chi tiêu")<0){G.h.splice(kn+1,0,"Loại chi tiêu");G.rows.forEach(r=>r.splice(kn+1,0,""))}}
+    {const G=cfgT.the,kp=G.h.indexOf("Cách nhận");if(kp>0&&G.h.indexOf("Kiểu nhận")<0){G.h.splice(kp+1,0,"Kiểu nhận");G.rows.forEach(r=>r.splice(kp+1,0,fxPayGuess(r[kp])))}}Object.keys(cbCfg).forEach(id=>{if(cbCfg[id].basis)cfgCycCell(id,cbCfg[id].basis)})}return cfgT}
 const cfgBLab=b=>b==="thang"?"Tháng dương lịch":"Kỳ sao kê";
 /* ghi chu kỳ vào ô "Chu kỳ" của bảng Thẻ (bản nháp) – không tính là thay đổi riêng */
 function cfgCycCell(id,b){const G=cfgT&&cfgT.the;if(!G)return;const k=G.h.indexOf("Chu kỳ"),r=G.rows.find(r=>r[0]===id);if(k>0&&r&&b){r[k]=cfgBLab(b);cfgBuilt=null;if(cfgNext)cfgNext.the=gridCsv(G)}}
@@ -3537,14 +3594,46 @@ function cfgSegFrom(grid,the){const ix=n=>grid.h.findIndex(h=>plain(h)===plain(n
     if(!Object.keys(g).length)delete out[id]});return out}
 function cfgInfo(){const T=cfgTables();$("#cfgInfo").innerHTML=`${T.the.rows.length} thẻ · ${T.nhom.rows.length} nhóm hoàn tiền · ${cbStore&&cbStore.the?`đã sửa trên máy ${esc(String(cbStore.at||"").slice(0,10))}`:"dữ liệu gốc của app"}. Xem thẻ giống trang Tra cứu; bấm <b>✎ Sửa</b> ở thẻ để sửa chu kỳ, miễn lãi, phân khúc và mọi điều kiện. Sửa xong bấm <b>Lưu</b> ở thanh dưới – chưa Lưu thì khách chưa tính theo điều kiện mới.`}
 const CFG_LONG=new Set(["Ưu đãi mở mới","Cách nhận","Loại trừ riêng","Ghi chú","Nguồn","Đơn vị bán","MCC","MCC loại trừ"]);
-const cfgField=(t,r,k,h,v)=>CFG_LONG.has(h)?`<label class="note cp-lab cfg-w">${esc(h)}<textarea rows="2" data-t="${t}" data-r="${r}" data-k="${k}">${esc(v)}</textarea></label>`
-  :`<label class="note cp-lab">${esc(h)}<input type="text" data-t="${t}" data-r="${r}" data-k="${k}" value="${esc(v)}"></label>`;
+/* ô nhập theo danh mục: chọn thay vì gõ, tránh nhập sai */
+const fxOpt=(val,txt,cur)=>`<option value="${esc(val)}"${val===cur?" selected":""}>${esc(txt)}</option>`;
+const fxHid=(t,r,k,v)=>`<input type="hidden" data-t="${t}" data-r="${r}" data-k="${k}" value="${esc(v)}">`;
+function fxField(t,r,k,h,v){v=String(v||"");const at=`data-t="${t}" data-r="${r}" data-k="${k}"`,lab=x=>`<label class="note cp-lab">${esc(h)}${x}</label>`;
+  if(t==="the"&&h==="Ngân hàng"){const L=banksNow(),m=v?L.find(b=>canon(b.name)===canon(v)):null;
+    return`<label class="note cp-lab">Ngân hàng<select ${at}>${!v?fxOpt("","— chọn ngân hàng —",""):""}${m||!v?"":fxOpt(v,"⚠ "+v+" (chưa có trong danh mục)",v)}${L.map(b=>fxOpt(b.name,b.name,m?m.name:v)).join("")}</select>${m&&m.name!==v?`<small class="fx-w">Dữ liệu ghi “${esc(v)}” – chọn lại để ghi đúng tên chuẩn</small>`:""}</label>`}
+  if(t==="the"&&h==="Tổ chức thẻ")return lab(`<select ${at}>${fxOpt("","— chưa rõ —",v)}${v&&!FX_NET.includes(v)?fxOpt(v,"⚠ "+v,v):""}${FX_NET.map(x=>fxOpt(x,x,v)).join("")}</select>`);
+  if(t==="the"&&h==="Mức tin cậy")return lab(`<select ${at}>${FX_LV.map(([a,b])=>fxOpt(a,b,(v||"C").toUpperCase().slice(0,1))).join("")}</select>`);
+  if(t==="the"&&h==="Kiểu nhận")return lab(`<select ${at}>${fxOpt("","— chưa rõ —",v)}${v&&!FX_PAY.includes(v)?fxOpt(v,"⚠ "+v,v):""}${FX_PAY.map(x=>fxOpt(x,x,v)).join("")}</select>`);
+  if(t==="the"&&h==="Trạng thái"){const S=fxStParse(v);return`<div class="note cp-lab cfg-w fx" data-fx="st">Trạng thái${fxHid(t,r,k,v)}<div class="fx-row"><select data-fxp="k">${FX_ST.map(([a,b])=>fxOpt(a,b,S.k)).join("")}</select><input type="date" data-fxp="d" value="${S.d}" aria-label="Từ ngày"${S.k==="dang"?" hidden":""}></div></div>`}
+  if(t==="the"&&h==="Xếp mức theo"){const oth=v&&!FX_BY.includes(v);return`<div class="note cp-lab cfg-w fx" data-fx="by">Xếp mức theo${fxHid(t,r,k,v)}<div class="fx-row"><select data-fxp="s">${fxOpt("","Không xếp mức (một mức)",oth?"~":v)}${FX_BY.map(x=>fxOpt(x,x,oth?"~":v)).join("")}${fxOpt("~","Khác (gói, hạng, lương…)",oth?"~":v)}</select><input type="text" data-fxp="o" value="${oth?esc(v):""}" placeholder="Ghi rõ điều kiện xếp mức"${oth?"":" hidden"}></div></div>`}
+  if(t==="nhom"&&h==="Ngày"){const on=new Set(cbList(v.replace(/[,\s]+/g,";")));return`<div class="note cp-lab cfg-w fx" data-fx="dow">Ngày áp dụng <span class="fx-h">(không chọn = mọi ngày)</span>${fxHid(t,r,k,v)}<div class="fx-chips">${FX_DOW.map(x=>`<button type="button" data-fxc="${x}" aria-pressed="${on.has(x)}">${x}</button>`).join("")}</div></div>`}
+  if(t==="nhom"&&h==="Kênh"){const P=fxChParse(v);return`<div class="note cp-lab cfg-w fx" data-fx="ch">Kênh <span class="fx-h">(không chọn = mọi kênh)</span>${fxHid(t,r,k,v)}<div class="fx-chips">${FX_CH.map(x=>`<button type="button" data-fxc="${esc(x)}" aria-pressed="${P.tok.has(x)}">${esc(x)}</button>`).join("")}</div><input type="text" data-fxp="x" value="${esc(P.extra)}" placeholder="Ghi thêm (không bắt buộc)"></div>`}
+  if(t==="the"&&(h==="Hiệu lực từ"||h==="Hiệu lực đến")){const m=v.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(v.trim()&&!m)return null;
+    return`<div class="note cp-lab fx" data-fx="date">${esc(h)}${fxHid(t,r,k,v)}<input type="date" data-fxp="d" value="${m?`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`:""}"></div>`}
+  if(t==="nhom"&&h==="Loại chi tiêu"){const L=dmNow("cat").filter(x=>!x.off),G=cfgTables().nhom,row=G.rows[r],id=row[0],gn=row[G.h.indexOf("Nhóm")];
+    let cur=dmCatParse(v,dmNow("cat")),guess=false;if(!cur){const c=cfgCardsB().find(c=>c.id===id),g=c&&c.groups.find(x=>x.g===gn);if(g){const gg={...g,cats:null,catTxt:""};cur=cpGroupCats(gg);guess=true}else cur=new Set()}
+    const isAll=cur==="ALL",isNone=cur instanceof Set&&!cur.size&&(v.trim()==="-"||plain(v)===plain(DM_NONE)||(guess&&!cur.size)),on=k=>cur instanceof Set&&cur.has(k);
+    return`<div class="note cp-lab cfg-w fx${guess?" fx-g":""}" data-fx="cat">Loại chi tiêu <span class="fx-h">(để app biết khi lập kế hoạch nên quẹt nhóm này cho khoản chi nào)</span>${fxHid(t,r,k,v)}
+      <div class="fx-chips">${L.map(x=>`<button type="button" data-fxc="${esc(x.k)}" aria-pressed="${on(x.k)}">${esc(x.n)}</button>`).join("")}<button type="button" class="sp" data-fxc="*" aria-pressed="${isAll}">${DM_ALL}</button><button type="button" class="sp" data-fxc="-" aria-pressed="${isNone}">${DM_NONE}</button></div>
+      ${guess?`<div class="fx-gq"><span>App đang <b>đoán</b> theo tên nhóm – kiểm tra rồi bấm</span><button type="button" class="btn2 acc" data-fxok="1">✓ Đúng, xác nhận</button></div>`:""}</div>`}
+  if(t==="nhom"&&h==="Được chọn")return lab(`<select ${at}>${fxOpt("","Không – nhóm luôn được hoàn",isYes(v)?"Có":"")}${fxOpt("Có","Có – khách phải chọn nhóm này",isYes(v)?"Có":"")}</select>`);
+  return null}
+function fxCompose(box){const hid=box.querySelector("input[type=hidden]"),f=box.dataset.fx;let v=hid.value;
+  if(f==="st"){const k=box.querySelector('[data-fxp="k"]').value,d=box.querySelector('[data-fxp="d"]');d.hidden=k==="dang";v=fxStJoin(k,k==="dang"?"":d.value)}
+  else if(f==="by"){const sel=box.querySelector('[data-fxp="s"]').value,o=box.querySelector('[data-fxp="o"]');o.hidden=sel!=="~";v=sel==="~"?o.value.trim():sel}
+  else if(f==="date"){const d=box.querySelector('[data-fxp="d"]').value;v=d?d.split("-").reverse().join("/"):""}
+  else if(f==="cat"){const p=[...box.querySelectorAll('[data-fxc][aria-pressed="true"]')].map(b=>b.dataset.fxc);
+    const CN=Object.fromEntries(dmNow("cat").map(x=>[x.k,x.n]));v=p.includes("*")?DM_ALL:p.includes("-")?DM_NONE:p.map(k=>CN[k]||k).join(";");box.classList.remove("fx-g");const gq=box.querySelector(".fx-gq");if(gq)gq.remove()}
+  else if(f==="dow")v=[...box.querySelectorAll('[data-fxc][aria-pressed="true"]')].map(b=>b.dataset.fxc).join(";");
+  else if(f==="ch")v=fxChJoin(new Set([...box.querySelectorAll('[data-fxc][aria-pressed="true"]')].map(b=>b.dataset.fxc)),box.querySelector('[data-fxp="x"]').value);
+  if(v===hid.value)return;hid.value=v;hid.dispatchEvent(new Event("change",{bubbles:true}))}
+const cfgField=(t,r,k,h,v)=>fxField(t,r,k,h,v)||(CFG_LONG.has(h)?`<label class="note cp-lab cfg-w">${esc(h)}<textarea rows="2" data-t="${t}" data-r="${r}" data-k="${k}">${esc(v)}</textarea></label>`
+  :`<label class="note cp-lab">${esc(h)}<input type="text" data-t="${t}" data-r="${r}" data-k="${k}" value="${esc(v)}"></label>`);
 /* xác nhận nhanh kiểu tính hoàn (chu kỳ) ngay trên thẻ, không cần mở Sửa */
 const cfgGuess=c=>cpCalMonth(c)?"thang":"ky",cfgBTxt=b=>b==="thang"?"Theo tháng dương lịch":"Theo kỳ sao kê";
 function cfgQuickHtml(c){const b=cfgGuess(c),opt=(v,t,sub)=>`<button type="button" class="cfg-o${v===b?" cur":""}" data-cfg-ok="${v}"><b>${t}</b><small>${sub}</small>${v===b?`<em>app đang dùng</em>`:""}</button>`;
   return`<div class="cfg-q" data-cfgq><span>Xác nhận chu kỳ tính hoàn – bấm 1 trong 2:${c.cyc?` <span class="note">(dữ liệu ghi “${esc(c.cyc)}”)</span>`:""}</span><div class="cfg-os">${opt("ky","Kỳ sao kê","từ ngày sau sao kê đến ngày sao kê kỳ sau")}${opt("thang","Tháng dương lịch","từ ngày 1 đến cuối tháng")}</div></div>`}
 function cfgChips(c){const g=cfgD()[c.id]||{},segs=g.segs||[],b=g.basis||(cpCalMonth(c)?"thang":"ky"),fr=+g.free>=15?+g.free:45;
-  return[`<span class="chip ${b==="thang"?"acc":"ch"}">${b==="thang"?"Theo tháng":"Theo kỳ sao kê"}</span>`,g.basis?"":`<span class="chip warn">chưa xác nhận</span>`,`miễn lãi ${fr} ngày${g.free?"":" (tạm)"}`,segs.length?`${segs.length} phân khúc`:""].filter(Boolean).join(" ")}
+  return[`<span class="chip ${b==="thang"?"acc":"ch"}">${b==="thang"?"Theo tháng":"Theo kỳ sao kê"}</span>`,g.basis?"":`<span class="chip warn">chưa xác nhận</span>`,`miễn lãi ${fr} ngày${g.free?"":" (tạm)"}`,c.groups.some(x=>!x.catTxt)?`<span class="chip warn">nhóm chưa gắn loại chi tiêu</span>`:"",segs.length?`${segs.length} phân khúc`:""].filter(Boolean).join(" ")}
 let cfgBank="",cfgLv="";
 function cfgRender(){cfgInfo();cfgBarSync();const T=cfgTables(),cards=cfgCardsB(),q=($("#cfgQ").value||"").trim(),D=cfgD(),bk=T.the.h.indexOf("Ngân hàng"),nm=T.the.h.indexOf("Tên thẻ");
   const rows=T.the.rows.filter(r=>r[0]).map(r=>({id:r[0],r,c:cards.find(x=>x.id===r[0])||null,bank:String(r[bk]||"")}));
@@ -3609,7 +3698,7 @@ function cfgBodyHtml(id){const T=cfgTables(),c=cfgCardsB().find(c=>c.id===id),g=
   const tcNames=T.tc.rows.filter(r=>r[0]===id).map(r=>r[1]).filter(Boolean);
   const sub=(t,addTxt,hint)=>{const G=T[t],rows=G.rows.map((r,i)=>[r,i]).filter(([r])=>r[0]===id);
     return{n:rows.length,names:rows.map(([r])=>r[1]).filter(Boolean),h:`${hint?`<p class="note" style="margin:0">${hint}</p>`:""}${rows.map(([r,i])=>{const used=new Set([1]);let b=`<b class="cfg-st">${esc(r[1]||"(chưa đặt tên)")}</b><div class="cfg-g">${cfgField(t,i,1,G.h[1],r[1])}</div>`+cfgLvRow(t,i,id,used);
-      if(t==="nhom"){b+=`<div class="note" style="font-weight:700">Áp dụng khi</div><div class="cfg-g">${cfgPick(t,i,["Được chọn","Kênh","Ngày","Đơn vị bán","MCC","MCC loại trừ"],used)}</div>`;
+      if(t==="nhom"){b+=`<div class="cfg-g">${cfgPick(t,i,["Loại chi tiêu"],used)}</div><div class="note" style="font-weight:700">Áp dụng khi</div><div class="cfg-g">${cfgPick(t,i,["Được chọn","Kênh","Ngày","Đơn vị bán","MCC","MCC loại trừ"],used)}</div>`;
         const kt=cfgK(G,"Nhóm trần chung",used);if(kt>0)b+=`<div class="cfg-g"><label class="note cp-lab cfg-w">Nhóm trần chung (dùng chung trần với nhóm khác – ghi đúng tên ở mục Trần chung)<input type="text" list="cfgTcL-${esc(id)}" data-t="${t}" data-r="${i}" data-k="${kt}" value="${esc(r[kt]||"")}" placeholder="${tcNames.length?"VD "+esc(tcNames[0]):"không có"}"></label></div>`}
       else{const kn=G.h.indexOf("Nhóm trần chung"),mem=T.nhom.rows.filter(x=>x[0]===id&&String(x[T.nhom.h.indexOf("Nhóm trần chung")]||"").trim()===String(r[kn>0?kn:1]||"").trim()).map(x=>x[1]);
         b+=`<div class="note">Gồm các nhóm: ${mem.length?esc(mem.join(", ")):`<span class="bad">chưa có nhóm nào ghi tên này</span>`}</div>`}
@@ -3626,12 +3715,16 @@ function cfgBodyHtml(id){const T=cfgTables(),c=cfgCardsB().find(c=>c.id===id),g=
   const s3=xs("info","card","Thông tin thẻ",esc([tv("Ngân hàng"),tv("Trạng thái"),tv("Mức tin cậy")?"tin cậy "+tv("Mức tin cậy"):""].filter(Boolean).join(" · ")),`<div class="cfg-g">${cfgPick("the",ri,["Ngân hàng","Tên thẻ","Tổ chức thẻ","Trạng thái","Mức tin cậy","Phí thường niên","Phí ngoại tệ (%)","Hiệu lực từ","Hiệu lực đến"],U)}</div>`);
   const nt=c?c.nt:1,s4=xs("lv","up","Các mức hoàn tiền",`${nt} mức${c&&c.top!=null?` · đến ${cbPct(c.top)}`:""}${tv("Xếp mức theo")?" · "+esc(tv("Xếp mức theo")):""}`,`<div class="cfg-g">${cfgPick("the",ri,["Xếp mức theo"],U)}</div>
     <p class="note" style="margin:0">Mỗi dòng là một mức. Chi đạt “Chi từ” thì lên mức đó. Ô trống ở mức 2, 3 lấy theo mức trên. Số <span class="cfg-lv lv1">1</span><span class="cfg-lv lv2">2</span><span class="cfg-lv lv3">3</span> là cùng một mức ở mọi bảng.</p>${cfgLvCard(id,ri,U)}`);
-  const s5=xs("gen","list","Điều kiện chung cả thẻ",esc([tv("Hoàn cơ bản (%)")?"hoàn cơ bản "+tv("Hoàn cơ bản (%)")+"%":"",tv("Số GD tối thiểu")?"≥ "+tv("Số GD tối thiểu")+" GD":"",tv("Trần năm")?"có trần năm":""].filter(Boolean).join(" · ")),`<div class="cfg-g">${cfgPick("the",ri,["Hoàn cơ bản (%)","Số GD tối thiểu","Số nhóm được chọn","Trần năm","Ngưỡng đổi điểm","Cách nhận"],U)}</div>`);
+  const s5=xs("gen","list","Điều kiện chung cả thẻ",esc([tv("Hoàn cơ bản (%)")?"hoàn cơ bản "+tv("Hoàn cơ bản (%)")+"%":"",tv("Số GD tối thiểu")?"≥ "+tv("Số GD tối thiểu")+" GD":"",tv("Trần năm")?"có trần năm":""].filter(Boolean).join(" · ")),`<div class="cfg-g">${cfgPick("the",ri,["Hoàn cơ bản (%)","Số GD tối thiểu","Số nhóm được chọn","Trần năm"],U)}</div>`);
+  const pk=tv("Kiểu nhận"),needR=/Điểm|Tài khoản hoàn/.test(pk)||tv("Ngưỡng đổi điểm");
+  const s5b=xs("pay","cash","Nhận tiền hoàn",esc(pk||"chưa chọn cách nhận"),`<div class="cfg-g">${cfgPick("the",ri,needR?["Kiểu nhận","Ngưỡng đổi điểm","Cách nhận"]:["Kiểu nhận","Cách nhận"],U)}</div>${needR?"":`<p class="note" style="margin:0">Ô <b>Ngưỡng đổi điểm</b> chỉ hiện khi nhận bằng Điểm thưởng hoặc Tài khoản hoàn tiền.</p>`}`);
+  if(!needR)cfgK(T.the,"Ngưỡng đổi điểm",U);
   const s6=xs("note","note","Ưu đãi, ghi chú",esc(tv("Ưu đãi mở mới")?"có ưu đãi mở mới":tv("Ghi chú")?"có ghi chú":""),`<div class="cfg-g">${cfgPick("the",ri,["Ưu đãi mở mới","Loại trừ riêng","Ghi chú","Nguồn"],U)}${cfgRest("the",ri,U)}</div>`);
   const G1=sub("nhom","+ Thêm nhóm","Tỷ lệ và trần của nhóm theo từng mức của thẻ ở trên. Trần trống = không giới hạn."),G2=sub("tc","+ Thêm trần chung","Một trần dùng chung cho nhiều nhóm. Nhóm nào ghi tên này ở “Nhóm trần chung” sẽ cộng chung vào trần này.");
-  const s7=xs("nhom","grid","Nhóm hoàn tiền",G1.n?`${G1.n} nhóm: ${esc(G1.names.slice(0,3).join(", "))}${G1.n>3?"…":""}`:"Chưa có nhóm",G1.h),s8=xs("tc","cap","Trần chung nhiều nhóm",G2.n?`${G2.n} trần chung`:"Không có",G2.h);
+  const kc=T.nhom.h.indexOf("Loại chi tiêu"),nUc=kc>0?T.nhom.rows.filter(r=>r[0]===id&&r[1]&&!String(r[kc]||"").trim()).length:0;
+  const s7=xs("nhom","grid","Nhóm hoàn tiền",G1.n?`${G1.n} nhóm: ${esc(G1.names.slice(0,3).join(", "))}${G1.n>3?"…":""}${nUc?` · <span class="fx-wi">${nUc} nhóm chưa xác nhận loại chi tiêu</span>`:""}`:"Chưa có nhóm",G1.h),s8=xs("tc","cap","Trần chung nhiều nhóm",G2.n?`${G2.n} trần chung`:"Không có",G2.h);
   return`<div class="xr-h">Chu kỳ &amp; khách</div>${s1}${s2}
-    <div class="xr-h">Điều kiện thẻ <span class="note">· mã ${esc(id)} · tiền ghi bằng đồng, tỷ lệ ghi %</span></div>${s3}${s4}${s5}${s7}${s8}${s6}
+    <div class="xr-h">Điều kiện thẻ <span class="note">· mã ${esc(id)} · tiền ghi bằng đồng, tỷ lệ ghi %</span></div>${s3}${s4}${s5}${s7}${s8}${s5b}${s6}
     <datalist id="cfgTcL-${esc(id)}">${tcNames.map(x=>`<option value="${esc(x)}">`).join("")}</datalist>
     <button class="x" type="button" data-card-del="1" style="margin-top:8px">Xoá thẻ khỏi danh mục</button>`}
 const cfgXOpen=new Set();
@@ -3641,9 +3734,33 @@ const CFG_XIC=(()=>{const sv=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="cu
   return{cal:sv('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),user:sv('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.2.6 3.5 2.8 3.5 6"/>'),
     card:sv('<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/>'),up:sv('<path d="M4 18 10 12l4 4 6-8"/><path d="M15 8h5v5"/>'),list:sv('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'),
     grid:sv('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'),
-    cap:sv('<path d="M4 20h16M7 20V10M12 20V6M17 20v-7"/>'),note:sv('<path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/>')}})();
+    cap:sv('<path d="M4 20h16M7 20V10M12 20V6M17 20v-7"/>'),cash:sv('<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>'),note:sv('<path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/>')}})();
 document.addEventListener("toggle",e=>{const d=e.target;if(!d.classList||!d.classList.contains("xrow"))return;const c=d.closest("[data-cfg]");if(!c)return;const k=c.dataset.cfg+":"+d.dataset.xs;if(d.open)cfgXOpen.add(k);else cfgXOpen.delete(k)},true);
-function cfgChipsUp(d){const c=cfgCardsB().find(c=>c.id===d.dataset.cfg),ch=d.querySelector("[data-chips]");if(c&&ch)ch.innerHTML=cfgChips(c);const cs=d.querySelector('details.xrow[data-xs="cyc"] .xr-t small');if(cs)cs.textContent=cfgCycSum(d.dataset.cfg)}
+/* ===== trang quản lý danh mục ===== */
+const dmOpen=new Set();
+function dmUse(kind,name){const T=cfgTables(),q=plain(name);if(kind==="cat"){const G=T.nhom,k=G.h.indexOf("Loại chi tiêu");return k<0?0:G.rows.filter(r=>String(r[k]||"").split(";").some(x=>plain(x)===q)).length}
+  if(kind==="bank"){const G=T.the,k=G.h.indexOf("Ngân hàng");return G.rows.filter(r=>canon(r[k])===canon(name)).length}return 0}
+function dmRow(kind,key,title,sum,body){return`<details class="xrow" data-dm="${key}"${dmOpen.has(key)?" open":""}><summary><span class="xr-ic">${CFG_XIC[kind]}</span><span class="xr-t"><b>${title}</b><small>${sum}</small></span><svg class="xr-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><div class="xr-b">${body}</div></details>`}
+function dmRender(){const B=$("#dmBody");if(!B)return;const L=dmNow("cat"),bk=banksNow();
+  const catRows=L.map((x,i)=>{const u=dmUse("cat",x.n);return`<div class="dm-it${x.off?" off":""}"><input type="text" data-dm-cat="${i}" value="${esc(x.n)}" aria-label="Tên loại chi tiêu"><span class="note">${u?`${u} nhóm`:"chưa dùng"}</span>${x.k==="khac"?"":`<button class="btn2" type="button" data-dm-off="${i}"${u&&!x.off?" disabled title=\"Đang có nhóm dùng – không ẩn được\"":""}>${x.off?"Hiện":"Ẩn"}</button>`}</div>`}).join("");
+  const fixed=[["Tổ chức thẻ",FX_NET],["Trạng thái",FX_ST.map(x=>x[1])],["Mức tin cậy",FX_LV.map(x=>x[1])],["Chu kỳ tính hoàn",["Kỳ sao kê","Tháng dương lịch"]],["Xếp mức theo",[...FX_BY,"Khác (ghi rõ)"]],["Kiểu nhận tiền hoàn",FX_PAY],["Kênh",FX_CH],["Ngày trong tuần",FX_DOW]];
+  B.innerHTML=dmRow("cal","bank",`Ngân hàng (${bk.length})`,"dùng chung với Kiểm tra mở thẻ / CIC",`<div class="dm-tags">${bk.map(b=>{const u=dmUse("bank",b.name);return`<span class="dm-tag${u?" on":""}">${esc(b.name)}${u?` · ${u}`:""}</span>`}).join("")}</div><p class="note" style="margin:0">Thêm, sửa ngân hàng và tên gọi khác ở <b>Điều kiện mở thẻ → Danh mục ngân hàng</b>. Số sau tên = số thẻ hoàn đang dùng.</p><button class="btn2" type="button" data-dm-go="rules">Mở Danh mục ngân hàng</button>`)
+   +dmRow("grid","cat",`Loại chi tiêu (${L.filter(x=>!x.off).length})`,"mỗi nhóm hoàn tiền gắn vào loại nào – dùng khi lập kế hoạch",`<div class="dm-list">${catRows}</div><div class="dm-add"><input type="text" id="dmCatNew" placeholder="Tên loại chi tiêu mới"><button class="btn2 acc" type="button" id="dmCatAdd">+ Thêm</button></div><p class="note" style="margin:0">Đổi tên thì mọi nhóm đang dùng tên cũ đổi theo. Loại đang có nhóm dùng thì không ẩn được.</p>`)
+   +dmRow("list","fixed","Danh sách cố định",`${fixed.length} danh sách gắn với cách tính tiền hoàn – không sửa`,fixed.map(([n,a])=>`<div><b style="font-size:14px">${esc(n)}</b><div class="dm-tags">${a.map(x=>`<span class="dm-tag">${esc(x)}</span>`).join("")}</div></div>`).join(""))}
+$("#dmBody").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.dm){if(d.open)dmOpen.add(d.dataset.dm);else dmOpen.delete(d.dataset.dm)}},true);
+$("#dmBody").addEventListener("click",e=>{if(!unlocked)return;const g=e.target.closest("[data-dm-go]");if(g){showTab(g.dataset.dmGo);setTimeout(()=>{const x=$("#bdList");if(x){const d=x.closest("details");if(d)d.open=true;x.scrollIntoView({behavior:"smooth",block:"center"})}},200);return}
+  const off=e.target.closest("[data-dm-off]");if(off){const D=dmD(),x=D.cat[+off.dataset.dmOff];if(!x)return;if(!x.off&&dmUse("cat",x.n)){toast("Loại này đang có nhóm dùng");return}x.off=!x.off;cfgSave();dmRender();cfgRender();return}
+  if(e.target.closest("#dmCatAdd")){const n=$("#dmCatNew").value.trim();if(!n)return;const D=dmD();if(D.cat.some(x=>plain(x.n)===plain(n)||(x.al||[]).some(a=>plain(a)===plain(n)))){toast("Đã có loại chi tiêu này");return}
+    let k="u-"+fxSlug(n),i=2;while(D.cat.some(x=>x.k===k))k=`u-${fxSlug(n)}-${i++}`;const kh=D.cat.findIndex(x=>x.k==="khac");D.cat.splice(kh<0?D.cat.length:kh,0,{k,n,w:[],al:[]});cfgSave();dmRender();cfgRender();toast("Đã thêm – bấm Lưu để áp dụng");return}});
+$("#dmBody").addEventListener("change",e=>{if(!unlocked)return;const t=e.target.closest("[data-dm-cat]");if(!t)return;const D=dmD(),x=D.cat[+t.dataset.dmCat],n=t.value.trim();if(!x)return;
+  if(!n||D.cat.some(y=>y!==x&&plain(y.n)===plain(n))){toast(n?"Trùng tên loại khác":"Tên không được trống");t.value=x.n;return}if(n===x.n)return;
+  const old=x.n;x.al=[...new Set([...(x.al||[]),old])];x.n=n;const G=cfgTables().nhom,k=G.h.indexOf("Loại chi tiêu");
+  if(k>=0){let ch=0;G.rows.forEach(r=>{const a=String(r[k]||"").split(";");if(a.some(v=>plain(v)===plain(old))){r[k]=a.map(v=>plain(v)===plain(old)?n:v).join(";");ch++}});if(ch)cfgCommit();else cfgSave()}else cfgSave();
+  dmRender();cfgRender();toast(`Đã đổi tên – bấm Lưu để áp dụng`)});
+function cfgChipsUp(d){const c=cfgCardsB().find(c=>c.id===d.dataset.cfg),ch=d.querySelector("[data-chips]");if(c&&ch)ch.innerHTML=cfgChips(c);
+  {const T=cfgTables(),id=d.dataset.cfg,kc=T.nhom.h.indexOf("Loại chi tiêu"),n=kc>0?T.nhom.rows.filter(r=>r[0]===id&&r[1]&&!String(r[kc]||"").trim()).length:0,sm=d.querySelector('details.xrow[data-xs="nhom"] .xr-t small');
+    if(sm){const w=sm.querySelector(".fx-wi");if(w){if(n)w.textContent=`${n} nhóm chưa xác nhận loại chi tiêu`;else{w.previousSibling&&w.previousSibling.nodeType===3&&(w.previousSibling.textContent=w.previousSibling.textContent.replace(/ · $/,""));w.remove()}}}
+    const ri=T.the.rows.findIndex(r=>r[0]===id),si=d.querySelector('details.xrow[data-xs="info"] .xr-t small');if(ri>=0&&si){const R0=T.the.rows[ri],tv=h=>{const k=T.the.h.indexOf(h);return k>=0?String(R0[k]||"").trim():""};si.textContent=[tv("Ngân hàng"),tv("Trạng thái"),tv("Mức tin cậy")?"tin cậy "+tv("Mức tin cậy"):""].filter(Boolean).join(" · ")}}const cs=d.querySelector('details.xrow[data-xs="cyc"] .xr-t small');if(cs)cs.textContent=cfgCycSum(d.dataset.cfg)}
 function cfgReopen(d){const b=d.querySelector("[data-body]");if(b)b.innerHTML=cfgBodyHtml(d.dataset.cfg);cfgChipsUp(d)}
 $("#cfgLock").addEventListener("submit",async e=>{e.preventDefault();const ok=(await hashPass($("#cfgPass").value.trim()))===PASS_HASH;$("#cfgPass").value="";$("#cfgErr").hidden=ok;if(!ok)return;
   unlocked=true;try{sessionStorage.setItem("kmt.unlock","1")}catch(err){}cfgShow();showLock();showAdmin()});
@@ -3652,8 +3769,8 @@ $("#cfgQ").addEventListener("input",()=>{clearTimeout(cfgRender.t);cfgRender.t=s
 $("#cfgHide").addEventListener("change",cfgRender);$("#cfgUnc").addEventListener("change",cfgRender);
 $("#cfgBanks").addEventListener("click",e=>{const b=e.target.closest("[data-cb]");if(!b)return;cfgBank=b.dataset.cb;cfgRender()});
 $("#cfgLvs").addEventListener("click",e=>{const b=e.target.closest("[data-clv]");if(!b)return;cfgLv=b.dataset.clv;cfgRender()});
-$("#cfgSaveBtn").addEventListener("click",()=>{if(!unlocked)return;cfgSaveAll();cfgRender()});
-$("#cfgCancel").addEventListener("click",e=>{const b=e.currentTarget;if(!cfgNChg)return;if(!cfgArm(b,"Bấm lần nữa để bỏ","Huỷ"))return;b.dataset.sure="";b.textContent="Huỷ";cfgDiscard();cfgRender();toast("Đã bỏ các thay đổi chưa lưu")});
+$("#cfgSaveBtn").addEventListener("click",()=>{if(!unlocked)return;cfgSaveAll();cfgRender();dmRender()});
+$("#cfgCancel").addEventListener("click",e=>{const b=e.currentTarget;if(!cfgNChg)return;if(!cfgArm(b,"Bấm lần nữa để bỏ","Huỷ"))return;b.dataset.sure="";b.textContent="Huỷ";cfgDiscard();cfgRender();dmRender();toast("Đã bỏ các thay đổi chưa lưu")});
 window.addEventListener("beforeunload",e=>{if(cfgNChg){e.preventDefault();e.returnValue=""}});
 $("#cfgList").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.id){d.open?cbOpenIds.add(d.dataset.id):cbOpenIds.delete(d.dataset.id)}},true);
 const cfgOf=el=>{const d=el.closest("[data-cfg]"),D=cfgD();return d?(D[d.dataset.cfg]=D[d.dataset.cfg]||{}):null};
@@ -3672,7 +3789,11 @@ $("#cfgList").addEventListener("click",e=>{if(!unlocked)return;const t=e.target,
   if(rd){if(!cfgArm(rd,"Bấm lần nữa để xoá","Xoá dòng này"))return;const p=rd.dataset.rowDel.split(":");T[p[0]].rows.splice(+p[1],1);if(cfgCommit()){cfgReopen(d);toast("Đã xoá")}return}
   if(cd){if(!cfgArm(cd,"Bấm lần nữa – xoá thẻ và mọi nhóm của thẻ","Xoá thẻ khỏi danh mục"))return;["the","nhom","tc"].forEach(k=>T[k].rows=T[k].rows.filter(r=>r[0]!==id));
     if(T.the.rows.length&&cfgCommit()){cfgEdit.delete(id);delete cfgD()[id];cfgSave();cfgRender();toast("Đã xoá thẻ – bấm Lưu để áp dụng")}else{toast("Không xoá được thẻ này");cfgDiscard();cfgRender()}}});
-$("#cfgList").addEventListener("change",e=>{const t=e.target;if(!unlocked)return;const d=t.closest("[data-cfg]");if(!d)return;
+$("#cfgList").addEventListener("click",e=>{if(!unlocked)return;const ok=e.target.closest(".fx [data-fxok]");if(ok){const bx=ok.closest(".fx");bx.querySelector("input[type=hidden]").value="\u0000";fxCompose(bx);return}
+  const c=e.target.closest(".fx [data-fxc]");if(!c)return;const on=c.getAttribute("aria-pressed")!=="true",bx=c.closest(".fx");c.setAttribute("aria-pressed",String(on));
+  if(on&&bx.dataset.fx==="cat")bx.querySelectorAll("[data-fxc]").forEach(b=>{if(b!==c&&(c.classList.contains("sp")||b.classList.contains("sp")))b.setAttribute("aria-pressed","false")});fxCompose(bx)});
+$("#cfgList").addEventListener("change",e=>{const t=e.target;if(t.dataset.fxp&&unlocked){fxCompose(t.closest(".fx"));return}});
+$("#cfgList").addEventListener("change",e=>{const t=e.target;if(!unlocked)return;if(t.dataset.fxp)return;const d=t.closest("[data-cfg]");if(!d)return;
   if(t.dataset.t){const T=cfgTables(),G=T[t.dataset.t],r=G.rows[+t.dataset.r];if(!r)return;const k=+t.dataset.k,old=r[k];r[k]=t.value.trim();
     if(cfgCommit()){cfgChipsUp(d);if(t.dataset.t==="the"){const sm=d.querySelector("[data-lvsum]");if(sm)sm.innerHTML=cfgLvSum(d.dataset.cfg);const H=G.h[k],m=/^Mức (\d)$/.exec(H);if(m)d.querySelectorAll(`[data-lvname="${m[1]}"]`).forEach(x=>x.textContent=t.value.trim()||H)}const st=t.closest(".cfg-seg");if(st&&k===1){const b=st.querySelector(".cfg-st");if(b)b.textContent=t.value.trim()||"(chưa đặt tên)"}}else{r[k]=old;t.value=old}return}
   const f=t.dataset.f;if(!f)return;const g=cfgOf(t);const sg=t.closest(".cfg-seg[data-k]");
@@ -3683,10 +3804,22 @@ $("#cfgList").addEventListener("change",e=>{const t=e.target;if(!unlocked)return
   else if(f==="basis"){if(t.value){g.basis=t.value;cfgCycCell(d.dataset.cfg,t.value)}else delete g.basis}
   else if(f==="free"){const v=parseInt(t.value);if(v>=15&&v<=120)g.free=v;else{delete g.free;t.value=""}}
   cfgClean();cfgSave();cfgChipsUp(d)});
-$("#cfgNewAdd").addEventListener("click",()=>{if(!unlocked)return;const id=$("#cfgNewId").value.trim().toLowerCase().replace(/\s+/g,"-"),bank=$("#cfgNewBank").value.trim(),name=$("#cfgNewName").value.trim();
-  if(!id||!bank||!name){toast("Nhập đủ mã thẻ, ngân hàng, tên thẻ");return}const T=cfgTables();if(T.the.rows.some(r=>r[0]===id)){toast("Mã thẻ đã có");return}
-  const r=T.the.h.map(()=>"");const set=(h,v)=>{const k=T.the.h.indexOf(h);if(k>=0)r[k]=v};set("Mã thẻ",id);set("Ngân hàng",bank);set("Tên thẻ",name);set("Trạng thái","Đang phát hành");set("Mức tin cậy","C");set("Chu kỳ","Kỳ sao kê");
-  T.the.rows.push(r);if(cfgCommit()){["#cfgNewId","#cfgNewBank","#cfgNewName"].forEach(x=>$(x).value="");$("#cfgNewBox").open=false;cfgEdit.add(id);$("#cfgQ").value=name;cfgBank="";cfgRender();toast("Đã thêm thẻ – điền điều kiện, thêm nhóm rồi bấm Lưu")}});
+/* thêm thẻ mới: ngân hàng và tổ chức thẻ chọn từ danh mục, mã thẻ tự tạo, báo trùng */
+const fxSlug=x=>plain(x).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+function cfgNewBankKey(bank){const b=banksNow().find(x=>x.name===bank);const al=b?[b.name,...b.aliases].find(a=>/^[A-Za-z]{2,5}$/.test(a)&&a===a.toUpperCase()):"";return fxSlug(al||(bank||"").split(/\s+/)[0]).slice(0,6)}
+function cfgNewSync(force){const T=cfgTables(),bank=$("#cfgNewBank").value,name=$("#cfgNewName").value.trim(),idIn=$("#cfgNewId");
+  let base0="";if(force||!idIn.dataset.own){let base=bank&&name?`${cfgNewBankKey(bank)}-${fxSlug(name.replace(/^(the|thẻ)\s+/i,""))}`.slice(0,28).replace(/-+$/,""):"",id=base,n=2;base0=base;while(id&&T.the.rows.some(r=>r[0]===id))id=`${base}-${n++}`;idIn.value=id}
+  const nk=x=>plain(x).replace(/^the\s+/,"").replace(/[^a-z0-9]+/g," ").trim();
+  const kb=T.the.h.indexOf("Ngân hàng"),kn=T.the.h.indexOf("Tên thẻ"),dup=bank&&name?T.the.rows.find(r=>canon(r[kb])===canon(bank)&&(nk(r[kn])===nk(name)||(base0&&r[0]===base0))):null;
+  $("#cfgNewMsg").innerHTML=dup?`<span class="bad">${esc(bank)} đã có thẻ “${esc(dup[kn])}” (mã ${esc(dup[0])}) – kiểm tra lại trước khi thêm.</span>`:bank&&name?`Sẽ thêm thẻ mã <b>${esc(idIn.value)}</b>.`:"Chọn ngân hàng và nhập dòng thẻ.";return dup}
+function cfgNewFill(){const sb=$("#cfgNewBank");if(!sb.options.length){sb.innerHTML=fxOpt("","— chọn ngân hàng —","")+banksNow().map(b=>fxOpt(b.name,b.name,"")).join("");$("#cfgNewNet").innerHTML=fxOpt("","— chưa rõ —","")+FX_NET.map(x=>fxOpt(x,x,"")).join("")}cfgNewSync()}
+$("#cfgNewBox").addEventListener("toggle",()=>{if($("#cfgNewBox").open)cfgNewFill()});
+$("#cfgNewBank").addEventListener("change",()=>cfgNewSync());$("#cfgNewName").addEventListener("input",()=>cfgNewSync());
+$("#cfgNewId").addEventListener("input",e=>{e.target.dataset.own=e.target.value.trim()?"1":"";cfgNewSync()});
+$("#cfgNewAdd").addEventListener("click",()=>{if(!unlocked)return;const dup=cfgNewSync(),id=fxSlug($("#cfgNewId").value),bank=$("#cfgNewBank").value,name=$("#cfgNewName").value.trim(),net=$("#cfgNewNet").value;
+  if(!bank||!name){toast("Chọn ngân hàng và nhập dòng thẻ");return}if(dup){toast("Thẻ này đã có trong danh mục");return}if(!id){toast("Thiếu mã thẻ");return}const T=cfgTables();if(T.the.rows.some(r=>r[0]===id)){toast("Mã thẻ đã có – đổi mã khác");return}
+  const r=T.the.h.map(()=>"");const set=(h,v)=>{const k=T.the.h.indexOf(h);if(k>=0)r[k]=v};set("Mã thẻ",id);set("Ngân hàng",bank);set("Tên thẻ",name);set("Tổ chức thẻ",net);set("Trạng thái","Đang phát hành");set("Mức tin cậy","C");set("Chu kỳ","Kỳ sao kê");
+  T.the.rows.push(r);if(cfgCommit()){["#cfgNewId","#cfgNewBank","#cfgNewName","#cfgNewNet"].forEach(x=>$(x).value="");$("#cfgNewId").dataset.own="";$("#cfgNewBox").open=false;cfgEdit.add(id);$("#cfgQ").value=name;cfgBank="";cfgRender();toast("Đã thêm thẻ – điền điều kiện, thêm nhóm rồi bấm Lưu")}});
 /* ---- file Excel (.xlsx) tự tạo, không cần thư viện: zip không nén + XML bảng tính ---- */
 const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC_T[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
