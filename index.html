@@ -2452,7 +2452,7 @@ function cpXlsx(){const D=cpShareData,info=[["Kế hoạch",D.plan+(D.draft?" (b
     ["Việc cần làm",{h:["Việc","Chi tiết"],w:[42,70],rows:D.todo.length?D.todo.map(a=>[a.t,a.s]):[["Không có việc cần làm",""]]}],
     ["Hạn thanh toán",{h:["Thẻ","Ngày sao kê","Hạn thanh toán"],w:[36,16,18],rows:D.due.length?D.due.map(x=>[x.card,x.close,x.due]):[["Chưa có hạn thanh toán trong kế hoạch (hoặc chưa nhập ngày sao kê)","",""]]}]])}
 /* PDF: vẽ từng trang A4 lên canvas (giữ đúng chữ tiếng Việt), ghép thành file PDF ảnh – không cần mạng */
-let cpLogo=null;function cpLogoLoad(){if(cpLogo)return;const im=new Image();im.onload=()=>{cpLogo=im};im.src="logo.png?v=3"}
+let cpLogo=null;function cpLogoLoad(){if(cpLogo)return;const im=new Image();im.onload=()=>{cpLogo=im};im.src="logo.png?v=4"}
 function cpPdf(){const D=cpShareData,W=1240,H=1754,M=84,CW=W-2*M,pages=[];let cv,x,y;
   const F=(w,sz)=>`${w} ${sz}px -apple-system,"Helvetica Neue",Arial,sans-serif`,C={ink:"#1E2A27",mu:"#5F6B67",ac:"#0B7A63",line:"#E2DED3",soft:"#F3F7F5",warn:"#9A5A00",wsoft:"#FBEFD9"};
   const page=()=>{cv=document.createElement("canvas");cv.width=W;cv.height=H;x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.textBaseline="top";pages.push(cv);y=M;
@@ -3947,7 +3947,7 @@ $("#tbMark").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smoot
 function showLogo(){
   const src=logoNow(),img=$("#brandLogo"),own=$("#tbCustom");own.hidden=!src;if(src)own.src=src;else own.removeAttribute("src");$("#tbMark").classList.toggle("own",!!src);
   if(src){img.src=src;img.hidden=false}
-  else{img.onerror=()=>{img.hidden=true};img.onload=()=>{img.hidden=false};img.src="logo.png?v=3"}
+  else{img.onerror=()=>{img.hidden=true};img.onload=()=>{img.hidden=false};img.src="logo.png?v=4"}
   $("#logoPrev").innerHTML=src?`<img src="${src}" alt="Logo công ty">`:`<span class="note">Chưa chọn logo${img.hidden?"":" – đang dùng logo mặc định"}</span>`;
   $("#logoDel").hidden=!src;
 }
@@ -4045,7 +4045,7 @@ async function buildPdfDoc(){
     {text:"Kết quả mang tính tham khảo, đối chiếu theo bảng điều kiện mở thẻ online tại thời điểm kiểm tra. Ngân hàng là bên thẩm định và quyết định cuối cùng.",fontSize:8.5,color:"#777",margin:[0,18,0,0]}
   ];
   return{pageSize:"A4",pageMargins:[40,36,40,44],content,
-    footer:(cur,total)=>({columns:[{text:"Smart-B · Bank · Bridge · Benefit",color:"#999"},{text:`Trang ${cur}/${total}`,alignment:"right",color:"#999"}],fontSize:8,margin:[40,14,40,0]}),
+    footer:(cur,total)=>({columns:[{text:"Smart-B",color:"#999"},{text:`Trang ${cur}/${total}`,alignment:"right",color:"#999"}],fontSize:8,margin:[40,14,40,0]}),
     defaultStyle:{font:"Roboto",fontSize:10.5,color:C.ink,lineHeight:1.2},
     styles:{h:{fontSize:12.5,bold:true,color:C.brand}},
     info:{title:`Kết quả kiểm tra mở thẻ – ${c.name||"khách hàng"}`}};
