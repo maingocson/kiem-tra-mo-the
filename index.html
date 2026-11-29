@@ -709,6 +709,7 @@ nav.tabs button[aria-selected=true] svg{stroke-width:2.6}
 .pl-s.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .cp-jump button{border-color:var(--line2)}
 .cp-act .n,.cp-act .g span,.cp-go::after{background:var(--act);color:var(--act-ink)}
+.cp-act .g span{max-width:92px;text-align:center;line-height:1.25;font-size:11px;padding:3px 8px;border-radius:10px}
 .cp-act.push{border-color:var(--ink)}
 .pl-hint,.cp-tip,.cfg-sum,.cp-go{background:var(--sunk)}
 .pl-hint svg{color:var(--ink)}
@@ -3127,9 +3128,9 @@ function renderPlanOut0(){
   const acts=[];
   P.cards.forEach(x=>{if(x.c.isNext)return;const u=U[x.c.id];if(!u.any||!(x.res.cash>0))return;const dl=dDiff(t0,dAdd(x.c.per.t,-1))+1;
     acts.push({lock:1,sc:1e12-dl,card:x.c.baseId||x.c.id,cat:Object.keys(x.sp).find(k=>x.sp[k]>0)||"",any:1,left:0,img:cbImg(x.c,1),
-      t:u.txn?`Quẹt thêm ${u.txn} giao dịch`:u.amt?`Chi thêm ${cbMoney(u.amt)}`:"Chi thêm cho đủ điểm",s:`${esc(x.c.bank+" "+x.c.name)} · trước ${cpDM(dAdd(x.c.per.t,-1))}${dl<=7?` (còn ${dl} ngày)`:""} · chưa đủ thì cả kỳ 0đ`,g:x.res.cash,gl:"mở khoá"})});
+      t:u.txn?`Quẹt thêm ${u.txn} giao dịch`:u.amt?`Chi thêm ${cbMoney(u.amt)}`:"Chi thêm cho đủ điểm",s:`${esc(x.c.bank+" "+x.c.name)} · trước ${cpDM(dAdd(x.c.per.t,-1))}${dl<=7?` (còn ${dl} ngày)`:""} · chưa đủ thì cả kỳ 0đ`,g:x.res.cash,gl:"nhận khi đủ điều kiện"})});
   P.cards.forEach(x=>{if(x.c.isNext)return;for(const k in x.sp){const a=x.sp[k];if(!(a>0))continue;const l=x.res.lines.find(l=>l.k===k);if(!l)continue;const sp0={...x.sp};delete sp0[k];let g=0;const g1=a*l.r/100;try{g=Math.min(g1,x.res.cash-cpCalc(x.c,x.e,cpMerge(x.fix,sp0),x.ctx).cash)}catch(err){g=g1}if(g<1000)continue;
-    acts.push({sc:g,card:x.c.baseId||x.c.id,cat:k,left:a,img:cbImg(x.c,1),t:`Chi ${cbMoney(a)} ${esc(CP_NAME[k]||k)}`,s:`${esc(x.c.bank+" "+x.c.name)} · ${cbPct(Math.round(l.r*100)/100)}${dAdd(x.c.per.t,-1)<to?` · đến ${cpDM(dAdd(x.c.per.t,-1))}`:""}`,g,gl:"khoảng"})}});
+    acts.push({sc:g,card:x.c.baseId||x.c.id,cat:k,left:a,img:cbImg(x.c,1),t:`Chi ${cbMoney(a)} ${esc(CP_NAME[k]||k)}`,s:`${esc(x.c.bank+" "+x.c.name)} · ${cbPct(Math.round(l.r*100)/100)}${dAdd(x.c.per.t,-1)<to?` · đến ${cpDM(dAdd(x.c.per.t,-1))}`:""}`,g,gl:"hoàn thêm (ước tính)"})}});
   acts.sort((a,b)=>b.sc-a.sc);const top=acts.slice(0,3);
   const actHtml=top.length&&daysLeft>0&&cPct<100?`<div class="cp-acts"><div class="cp-acts-h"><span>Làm gì để tăng tiền hoàn</span></div><p class="note" style="margin:-4px 0 0;font-size:12.5px">Xếp theo tiền hoàn lớn nhất. Quẹt xong bấm vào dòng để ghi.</p>${top.map((a,i)=>`<button type="button" class="cp-act${a.lock?" lock":""}${i===0&&behind?" push":""}" data-q-card="${esc(a.card)}" data-q-cat="${a.cat}" data-q-left="${Math.round(a.left)}"${a.any?' data-q-any="1"':""}><span class="n">${i+1}</span><span class="t"><b>${a.t}</b><small>${a.s}</small></span><span class="g"><b>+${cbMoney(a.g)}</b><span>${a.gl}</span></span></button>`).join("")}${acts.length>3?`<p class="note" style="margin:0;font-size:12.5px">Còn ${acts.length-3} khoản khác ở mục <b>Quẹt thẻ nào</b>.</p>`:""}</div>`:"";
   const big=`<div class="cp-hero"><em>Nếu chi đúng kế hoạch, dự kiến hoàn</em><strong>${cpVnd(planCash)}<small>₫</small></strong></div>${pgHtml}${actHtml}
