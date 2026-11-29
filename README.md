@@ -173,7 +173,7 @@ Xem chính sách hoàn tiền của các thẻ tín dụng: tỷ lệ và trần
 
 ### Theo dõi chi tiêu theo kế hoạch
 
-- Kết quả kế hoạch: số hoàn dự kiến lớn ở trên, các dòng Đã chi / Còn chi / Chờ đủ điều kiện / Đã được hoàn, khung **Việc cần làm** (hạn thanh toán, điều kiện còn thiếu kèm vòng tiến độ như 2/7 giao dịch, 1/3tr). Nút nổi **+ Ghi chi tiêu** đưa tới ô ghi nhanh.
+- Kết quả kế hoạch: số hoàn dự kiến lớn ở trên, các dòng Đã chi / Còn chi / Chờ đủ điều kiện / Đã được hoàn, khung **Việc cần làm** (hạn thanh toán, điều kiện còn thiếu kèm vòng tiến độ như 2/7 giao dịch, 1/3tr). Luôn có một việc chung **Chi tiếp theo kế hoạch** (còn bao nhiêu, loại chi tiêu nào): chỉ xong khi đã chi đủ mọi loại; xoá bớt khoản chi thì việc này mở lại và Trang chủ báo ngay. Nút nổi **+ Ghi chi tiêu** đưa tới ô ghi nhanh.
 
 - Hoàn tiền → Kế hoạch: nhập thẻ đang có (bước 1) và nhu cầu chi tiêu tháng (bước 3) → app lập kế hoạch: nhóm nào quẹt thẻ nào, bao nhiêu.
 - App **tự tính nhu cầu chi tiêu** theo thẻ: mỗi thẻ chi vừa đủ để lấy hết trần các nhóm hoàn cao và đủ ngưỡng mức. Mục **Nhu cầu chi tiêu** (ngân sách, số tiền từng loại chi, khoản chi biết trước, ghim thẻ) **mặc định ẩn**; bật ở **Tôi → Hiển thị → Hiện mục “Nhu cầu chi tiêu” trong kế hoạch** nếu muốn tự chỉnh. Không còn nút "Tính lại kế hoạch": kế hoạch tự tính lại mỗi khi mở, ghi chi tiêu, thêm/xoá thẻ hay sửa nhu cầu.

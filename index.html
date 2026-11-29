@@ -3023,6 +3023,10 @@ function renderPlanOut0(){
     return u.txn?cpRing(a.n,c.minTxn,`${a.n}/${c.minTxn}`,sz):u.amt?cpRing(a.res.total,u.f,`${cpTrS(a.res.total)}/${cpTrS(u.f)}tr`,sz):""};
   const alerts=[],cap1=t=>t.charAt(0).toUpperCase()+t.slice(1);
   custAlerts(cust).filter(u=>u.type!=="cond").forEach(u=>alerts.push({ic:"due",t:`${u.type==="over"?'<b class="bad">Quá hạn</b> ':""}Thanh toán sao kê <b>${esc(u.c.bank+" "+u.c.name)}</b> ${cbMoney(u.amt)}`,s:`sao kê ${cpDM(u.close)} · hạn ${cpDM(u.due)} · ${u.dl<0?`quá ${-u.dl} ngày`:u.dl?`còn ${u.dl} ngày`:"hôm nay"} · bấm thẻ ở mục Thẻ & kỳ để đánh dấu đã trả`}));
+  /* việc chung của kế hoạch: chi đủ số tiền từng loại – xoá bớt khoản chi thì việc này mở lại */
+  if(tot>0){const lt=leftTot>=1000?leftTot:0,cats=Object.keys(left).filter(k=>left[k]>=1000).map(k=>CP_NAME[k]||k);
+    alerts.push(lt?{ic:"warn",ring:cpRing(spent,tot,`${Math.min(99,Math.floor(spent/tot*100))}%`,40),t:`Chi tiếp theo kế hoạch <b>${cbMoney(lt)}</b>`,s:`đã chi ${cbMoney(spent)}/${cbMoney(tot)}${cats.length?` · còn: ${esc(cats.slice(0,3).join(", "))}${cats.length>3?"…":""}`:""}${daysLeft?` · còn ${daysLeft} ngày`:""}`}
+      :{ic:"ok",done:1,ring:cpRing(1,1,"100%",40),t:"Đã chi đủ theo kế hoạch",s:`đã chi ${cbMoney(spent)}/${cbMoney(tot)}`})}
   P.cards.forEach(x=>{if(x.c.isNext)return;const c=x.c,a=A[c.id],plan=Object.values(x.sp).reduce((s,v)=>s+v,0),nm=esc(c.bank+" "+c.name),u=U[c.id],dlE=dDiff(t0,dAdd(c.per.t,-1));
     if(u.any&&(plan>0||a.n>0)){const parts=[u.amt?`chi thêm <b>${cbMoney(u.amt)}</b>`:"",u.txn?`quẹt thêm <b>${u.txn} giao dịch</b>`:"",u.pts?"chi thêm cho đủ điểm tối thiểu":""].filter(Boolean).join(" và ");
       alerts.push(plan>0?{ic:"warn",ring:ringFor(x,40),t:cap1(parts),s:`${nm} · trước ${cpDM(dAdd(c.per.t,-1))}${dlE<=CP_REMIND?` (còn ${dlE+1} ngày)`:""} · chưa đủ thì cả kỳ 0đ${x.res.cash?` (đang chờ ${cbMoney(x.res.cash)})`:""}${u.txn?" · chia nhỏ khoản chi":""}`}
