@@ -72,6 +72,13 @@ Khách hàng là trung tâm của app: mỗi khách có thông tin chung, phần
 
 ## Kế hoạch chi tiêu & kỳ thẻ
 
+**Kế hoạch theo nhóm thẻ – mỗi tháng 2 kế hoạch** (cách mới từ 30/11/2026):
+- **Nhóm 1–15**: thẻ có ngày sao kê 1–15. **Nhóm 16–31**: thẻ sao kê 16–31 và **mọi thẻ tính hoàn theo tháng dương lịch**. Thẻ chưa nhập ngày sao kê chưa vào nhóm nào (app nhắc nhập).
+- Mỗi kế hoạch đặt tên theo tháng chốt kỳ, VD “Nhóm 1–15 · tháng 12/2026 (11/11–10/12/2026)”. **Mỗi thẻ đúng 1 kỳ** – kỳ chốt trong tháng đó; ngày bắt đầu/kết thúc app tự lấy theo kỳ các thẻ, không cần nhập. Tiền hoàn tròn theo trần, không còn phần “kỳ chốt sau”.
+- **Tạo kế hoạch 2 bước** (＋ Kế hoạch mới): **Bước 1** chọn nhóm (số thẻ mỗi nhóm) và tháng chốt kỳ (3 tháng gần nhất còn lập được, ghi “đã có kế hoạch” / “chưa có”; tháng có thẻ đã chốt kỳ thì bỏ). **Bước 2** mỗi thẻ một ô: kỳ, **Mức thường** (chi bao nhiêu, hoàn bao nhiêu) và từng **mốc chi bù** cao hơn (chi thêm, hoàn thêm, mỗi 1tr được bao nhiêu %); mốc dưới **1,5%** (chi phí giao dịch trung bình) có cảnh báo ⚠️ “cân nhắc kẻo lỗ”. Dòng tổng: ngày, tổng chi, dự kiến hoàn → **Tạo kế hoạch**. Mốc đã chọn giữ cho các tháng sau.
+- **Chống tạo trùng**: đã có kế hoạch cùng nhóm cùng tháng (kể cả nháp), hoặc trùng ngày với kế hoạch cũ (gồm mọi thẻ) đang chạy → báo rõ, khoá nút Tạo, có nút **Mở kế hoạch đó**. Kế hoạch cũ đang chạy giữ nguyên đến hết ngày (bấm “Kết thúc hôm nay” để chuyển sang cách mới sớm).
+- **2 kế hoạch chạy song song**: Trang chủ, danh sách khách, trang Tôi cộng cả 2 (dự kiến hoàn, đã chi, việc). Kế hoạch theo nhóm có nút **Xoá kế hoạch** (bấm 2 lần) thay cho đổi ngày.
+
 Trang khách → **Kế hoạch chi tiêu hoàn tiền** mở **trang danh sách kế hoạch** (kèm thẻ của khách và Thẻ & kỳ). Bấm một kế hoạch để mở **trang chi tiết** riêng (kết quả phân bổ, việc cần làm, ghi chi tiêu, nhu cầu chi tiêu ở cuối trang); nút ‹ Danh sách kế hoạch để quay lại. Việc "chưa xong trong kế hoạch" ở Trang chủ mở thẳng chi tiết kế hoạch đang hoạt động; nút Ghi chi tiêu ở trang danh sách cũng mở kế hoạch đang hoạt động.
 
 Chống nhầm khách / nhầm kế hoạch: thanh trên cùng của cả 2 trang kế hoạch ghi **tên khách**; đầu trang chi tiết có thẻ **Kế hoạch của khách** (ảnh, tên, số điện thoại, bấm **Hồ sơ ›** để về trang khách); xem bản nháp, kế hoạch sắp tới hay đã kết thúc thì có dải báo rõ và nhắc kế hoạch nào đang hoạt động; khung **Ghi chi tiêu** ghi "Khách: …" trên tên thẻ; nội dung **Gửi khách** của bản nháp ghi "(BẢN NHÁP – CHƯA ÁP DỤNG)". Trang danh sách có ô gợi ý **Bấm vào một kế hoạch** ở đầu, mỗi dòng có dấu ›.
