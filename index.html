@@ -2646,6 +2646,16 @@ const newPlanId=()=>"k"+Date.now().toString(36)+Math.random().toString(36).slice
 let cpSelId=null,cpNewOpen=false,cpNewTo=null,cpNewFrom=null,cpEditEnd=false;
 const cpStTxt={draft:["Nháp","ch"],active:["Đang hoạt động","ok"],next:["Sắp tới","warn"],done:["Đã kết thúc","acc"]};
 const cpStOf=P=>P.status==="active"&&P.from>dKey(dToday())?"next":P.status;
+/* tự tạo kế hoạch tháng sau cho nhóm thẻ đã dùng kế hoạch theo nhóm: khi tới ngày bắt đầu kỳ đầu tiên của tháng sau.
+   Giữ mốc chi bù đã chọn (lưu theo thẻ). Không tự tạo nếu kế hoạch gần nhất của nhóm đã được người dùng Đóng. */
+function cpAutoNext(d){if(!d.plans||!d.plans.some(P=>P.grp))return false;const t0=dToday(),all=cbAll();let ch=false;
+  const owned=d.cards.map(e=>({c:all.find(c=>c.id===e.id),e})).filter(x=>x.c).map(x=>({c:cpEff(x.c,x.e),e:x.e}));
+  ["a","b"].forEach(g=>{const L=d.plans.filter(P=>P.grp===g&&P.mon&&P.status!=="draft").sort((a,b)=>a.mon.localeCompare(b.mon)),last=L[L.length-1];if(!last||last.closed)return;
+    let[y,m]=last.mon.split("-").map(Number);
+    for(let i=0;i<6;i++){m++;if(m>12){m=1;y++}const sp=cpGrpSpan(owned,g,y,m-1);if(!sp||sp.from>t0)return;if(sp.minEnd<t0)continue;
+      const mon=`${y}-${String(m).padStart(2,"0")}`;if(cpGrpDup(d,g,mon,sp.from,sp.to))return;
+      d.plans.push({id:newPlanId(),grp:g,mon,from:dKey(sp.from),to:dKey(sp.to),status:"active",needs:{},needsSrc:"auto",known:[],pins:{},created:new Date().toISOString(),auto:1});ch=true}});
+  return ch}
 function cpPlanTick(d){const t=dKey(dToday());d.plans.forEach(P=>{if(P.status==="active"&&P.to<t)P.status="done"})}
 const cpActivePlan=d=>{const t=dKey(dToday());return d.plans.find(P=>P.status==="active"&&P.from<=t&&P.to>=t)||null};
 /* kế hoạch theo nhóm thẻ: mỗi tháng 2 kế hoạch – Nhóm 1–15 (thẻ sao kê ngày 1–15), Nhóm 16–31 (sao kê ngày 16–31 và mọi thẻ tính hoàn theo tháng dương lịch).
@@ -2720,7 +2730,7 @@ function cpPlanReal(P,owned,d){const t0=dToday(),f=dParse(P.from),to=dParse(P.to
   owned.forEach(({c,e})=>cpPeriods(c,e,f,dMin(to,t0)).forEach(p=>{const end=dAdd(p.t,-1);if(end>=t0||end>to||end<f||!cpInPlan(P,c,e,p))return;const st=cpPerState(c,e,d.hist,p,null);cash+=st.res.cash;n++;const rv=d.recv[c.id+"|"+dKey(p.s)];if(rv!=null){rcv+=rv;nR++}}));
   return{cash,rcv,nR,n}}
 function cpPlanRow(P,d,owned,sel){owned=cpPlanOwned(P,owned);const t0=dToday(),st=cpStOf(P),S=cpStTxt[st],f=dParse(P.from),to=dParse(P.to),L=dDiff(f,to)+1,ps=(cust.planSums&&cust.planSums[P.id])||(cust.planSum&&cust.planSum.plan===P.id?cust.planSum:null);let sub="";
-  if(st==="active")sub=`còn ${dDiff(t0,to)+1}/${L} ngày${ps&&ps.tot?` · dự kiến hoàn <b>${cbMoney(ps.cash)}</b> · đã chi ${cbMoney(ps.spent)}/${cbMoney(ps.tot)}${ps.todo?` · việc ${ps.done||0}/${ps.todo}`:""}`:""}`;
+  if(st==="active")sub=`${P.auto?"tự tạo · ":""}còn ${dDiff(t0,to)+1}/${L} ngày${ps&&ps.tot?` · dự kiến hoàn <b>${cbMoney(ps.cash)}</b> · đã chi ${cbMoney(ps.spent)}/${cbMoney(ps.tot)}${ps.todo?` · việc ${ps.done||0}/${ps.todo}`:""}`:""}`;
   else if(st==="next")sub=`${L} ngày · bắt đầu sau ${dDiff(t0,f)} ngày, tự chuyển sang đang hoạt động`;
   else if(st==="draft")sub=`${L} ngày · phương án chưa chốt`;
   else{const r=cpPlanReal(P,owned,d);sub=`${L} ngày${P.snap?` · dự kiến ${cbMoney(P.snap.cash)}`:""} · app tính <b>${cbMoney(r.cash)}</b>${r.nR?` · NH trả ${cbMoney(r.rcv)}`:""}`}
@@ -3006,7 +3016,7 @@ function cbOf(p){if(!p.cb)p.cb={cards:[],hist:[]};const d=p.cb;d.cards=d.cards||
       d.plans.push({id:newPlanId(),from:dKey(f),to:dKey(to),status:"active",needs:old||{},budget:d.budget,needsSrc:d.needsSrc,known:[],pins:{},created:new Date().toISOString()})}}
   ["needs","budget","needsSrc"].forEach(f=>{const ds=Object.getOwnPropertyDescriptor(d,f);if(ds&&ds.get)return;if(ds)delete d[f];
     Object.defineProperty(d,f,{configurable:true,enumerable:false,get(){const P=cpSel(d);return P?(f==="needs"?(P.needs=P.needs||{}):P[f]):(f==="needs"?{}:undefined)},set(v){const P=cpSel(d);if(P){if(v===undefined)delete P[f];else P[f]=v}}})});
-  cpPlanTick(d);return d}
+  cpPlanTick(d);try{cpAutoNext(d)}catch(e){}return d}
 function cpData(){return cbOf(cust)}
 function cpOwnedOf(p){const all=cbAll(),d=cbOf(p);return d.cards.map(e=>({c:all.find(c=>c.id===e.id),e})).filter(x=>x.c).map(x=>({c:cpEff(x.c,x.e),e:x.e}))}
 function cpOwned(){return cpOwnedOf(cust)}
