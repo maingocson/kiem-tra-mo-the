@@ -2766,10 +2766,11 @@ function cpPBHtml(d,owned){const t0=dToday(),P=cpSel(d),list=d.plans.slice().sor
     const sk=cpStOf(P),act=d.plans.find(x=>cpStOf(x)==="active"&&x!==P);
     const ban=sk==="draft"?`<div class="pl-ban warn"><b>Đây là bản nháp, chưa áp dụng.</b> App chưa nhắc việc theo kế hoạch này.${act?` Kế hoạch đang hoạt động: <b>${cpPlanTitle(act)}</b>.`:""}</div>`:sk==="done"?`<div class="pl-ban"><b>Kế hoạch đã kết thúc</b> – chỉ để xem lại và đối chiếu.${act?` Đang hoạt động: <b>${cpPlanTitle(act)}</b>.`:""}</div>`:sk==="next"?`<div class="pl-ban warn"><b>Kế hoạch sắp tới</b> – bắt đầu ${dDMY(f)}, chưa tính chi tiêu hiện tại.</div>`:"";
     info=`${ban}<div class="pl-i"><div><span class="chip ${st[1]}">${st[0]}</span> <span class="note">${L} ngày${P.status==="active"?(f>t0?` · bắt đầu sau ${dDiff(t0,f)} ngày`:` · còn ${dl} ngày`):""}</span>${P.status!=="done"&&uiOpt("needs")?`<div class="note" style="margin-top:4px">Sửa nhu cầu chi tiêu, khoản chi biết trước, ghim thẻ ở mục “Nhu cầu chi tiêu” cuối trang.</div>`:""}</div></div>
-      ${P.grp?`<div class="row-btns"><button class="btn2 danger" type="button" data-pl-act="del">Xoá kế hoạch</button></div>`:""}
-      ${!P.grp&&P.status==="active"&&!cpEditEnd?`<div class="row-btns"><button class="btn2" type="button" data-pl-act="edit">Đổi ngày kết thúc</button>${f<=t0?`<button class="btn2" type="button" data-pl-act="endnow">Kết thúc hôm nay</button>`:`<button class="btn2" type="button" data-pl-act="unapply">Đưa về nháp</button>`}</div>`:""}
+      ${!P.grp&&P.status==="active"&&!cpEditEnd?`<div class="row-btns"><button class="btn2" type="button" data-pl-act="edit">Đổi ngày kết thúc</button>${f>t0?`<button class="btn2" type="button" data-pl-act="unapply">Đưa về nháp</button>`:""}</div>`:""}
+      ${!cpEditEnd?`<div class="row-btns">${P.status==="active"?`<button class="btn2" type="button" data-pl-act="close">Đóng kế hoạch</button>`:""}<button class="btn2 danger" type="button" data-pl-act="del">Xoá kế hoạch</button></div>
+      <p class="note" style="margin:0"><b>Đóng</b>: kết thúc từ hôm nay, giữ lại để xem và đối chiếu. <b>Xoá</b>: bỏ hẳn kế hoạch (bấm 2 lần). Cả hai đều giữ nguyên các khoản chi đã ghi của khách.</p>`:""}
       ${P.status==="active"&&cpEditEnd?`<div class="cp-add"><input type="date" id="cpPlEnd" value="${P.to}" min="${dKey(dMax(t0,dAdd(f,CP_PLAN_MIN-1)))}" max="${dKey(dAdd(f,CP_PLAN_MAX-1))}"><button class="btn2 acc" type="button" data-pl-act="saveend">Lưu</button><button class="btn2" type="button" data-pl-act="canceledit">Huỷ</button></div><p class="note" style="margin:0">Kế hoạch kế tiếp (nếu có) tự dời ngày bắt đầu để nối liền.</p>`:""}
-      ${P.status==="draft"?`<div class="row-btns"><button class="btn2 acc" type="button" data-pl-act="apply">Áp dụng kế hoạch này</button><button class="btn2 danger" type="button" data-pl-act="del">Xoá nháp</button></div>`:""}`}
+      ${P.status==="draft"?`<div class="row-btns"><button class="btn2 acc" type="button" data-pl-act="apply">Áp dụng kế hoạch này</button></div>`:""}`}
   let form="";
   if(cpNewOpen||!list.length)form=cpNewHtml(d,owned,list.length);
   const newBtn=list.length&&!cpNewOpen?`<button class="btn2" type="button" data-pl-act="new">＋ Kế hoạch mới</button>`:"";
@@ -2796,12 +2797,15 @@ function cpPlanAct(a){const d=cpData(),P=cpSel(d),t0=dToday();
   if(a==="saveend"){const to=dParse(($("#cpPlEnd")||{}).value);if(!to)return;const err=cpPlanCheck(d,P,dParse(P.from),to,"active");if(err){toast(err);return}
     const old=P.to;P.to=dKey(to);cpShiftNext(d,old,P.to);P.snap=null;cpEditEnd=false;cpSave();renderPlan();cpPageTitle();toast("Đã đổi ngày kết thúc");return}
   if(a==="endnow"){const old=P.to,to=dMax(t0,dParse(P.from));P.to=dKey(to);cpShiftNext(d,old,P.to);cpSave();renderPlan();cpPageTitle();toast("Kế hoạch kết thúc hôm nay – tạo kế hoạch tiếp theo từ ngày mai");return}
+  if(a==="close"){const b=$('[data-pl-act="close"]');if(b&&b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Bấm lần nữa để đóng";setTimeout(()=>{if(b.isConnected){b.dataset.sure="";b.textContent="Đóng kế hoạch"}},3000);return}
+    if(P.grp){P.status="done";if(P.to>dKey(t0))P.to=dKey(dMax(t0,dParse(P.from)));P.closed=dKey(t0)}else{const old=P.to,to=dMax(t0,dParse(P.from));P.to=dKey(to);P.status="done";P.closed=dKey(t0);cpShiftNext(d,old,P.to)}
+    if(cust.planSums)delete cust.planSums[P.id];cust.planSum=cpSumAgg(cust);cpSave();renderPlan();cpPageTitle();toast("Đã đóng kế hoạch – vẫn xem lại được trong mục Đã kết thúc");return}
   if(a==="unapply"){P.status="draft";P.snap=null;cpSave();renderPlan();return}
   if(a==="apply"){const err=cpPlanCheck(d,P,dParse(P.from),dParse(P.to),"active");if(err){toast(err);return}
     const slot=cpPlanSlot(d);if(slot&&dKey(slot)!==P.from&&!d.plans.some(x=>x!==P&&(x.status==="active"||x.status==="done")&&x.to>=P.from)){toast(`Kế hoạch phải bắt đầu ${dDMY(slot)} để nối liền kế hoạch trước`);return}
     d.plans=d.plans.filter(x=>!(x!==P&&x.status==="draft"&&x.from===P.from));P.status="active";P.snap=null;cpSave();renderPlan();toast("Đã áp dụng kế hoạch");return}
   if(a==="del"){const b=$('[data-pl-act="del"]');if(b&&b.dataset.sure!=="1"){const orig=b.textContent;b.dataset.sure="1";b.textContent="Bấm lần nữa để xoá";setTimeout(()=>{if(b.isConnected){b.dataset.sure="";b.textContent=orig}},3000);return}
-    d.plans=d.plans.filter(x=>x!==P);if(cust.planSums)delete cust.planSums[P.id];cpSelId=null;cpSave();showTab("plan");toast(P.grp?"Đã xoá kế hoạch":"Đã xoá nháp");return}}
+    d.plans=d.plans.filter(x=>x!==P);if(cust.planSums)delete cust.planSums[P.id];cust.planSum=cpSumAgg(cust);cpSelId=null;cpSave();showTab("plan");toast("Đã xoá kế hoạch – các khoản chi đã ghi vẫn giữ");return}}
 /* ---- lịch kế hoạch: kỳ tính hoàn, ngày sao kê, hạn thanh toán của từng thẻ trên một trục ---- */
 function cpTLHtml(owned,from,to){const t0=dToday(),N=dDiff(from,dAdd(to,1)),pos=d=>Math.max(0,Math.min(100,dDiff(from,d)/N*100));
   const rows=owned.map(({c,e})=>{const segs=cpPeriods(c,e,from,to).map((p,i)=>{const a=dMax(p.s,from),b=dMin(p.t,dAdd(to,1)),w=pos(b)-pos(a);return`<i class="sg${i%2?" b":""}" style="left:${pos(a)}%;width:${w}%">${w>18?`${cpDM(p.s)}–${cpDM(dAdd(p.t,-1))}`:""}</i>`}).join("");
