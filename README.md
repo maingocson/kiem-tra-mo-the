@@ -86,7 +86,10 @@ Khách hàng là trung tâm của app: mỗi khách có thông tin chung, phần
 - **Trong kế hoạch**, khối đầu **Mốc chi**: dải lịch 4 mốc (xong / đang chạy / sắp tới / trễ / đã chốt kỳ) có vạch hôm nay; **Hôm nay nên quẹt** (tối đa 4 việc: mở khoá điều kiện → khoản lớn làm sớm → khoản thường ngày chia theo ngày → chi bù cuối, mỗi dòng có nút Ghi); mỗi mốc một khung: còn chi bao nhiêu, nhịp/ngày, từng thẻ với các loại chi còn lại (bấm để ghi).
 - **Hạn mềm / hạn cứng**: qua hạn mốc mà chưa đủ → **Trễ Mốc N – còn cứu**, hạn cứng là ngày chốt kỳ của thẻ (còn chi bù được, kèm số tiền hoàn sẽ mất); qua ngày chốt kỳ → không đạt / đã chốt kỳ.
 - **Việc cần làm** theo mốc: đang chạy (hạn mốc, nhịp/ngày, tô cam khi nặng), trễ (hạn cứng), sắp bắt đầu (trước 3 ngày), xong. Trang chủ và danh sách khách ghi mốc đang chạy, VD “Mốc 3 · hạn 30/11 (trễ)”.
-- **Tự tạo tháng sau** khi tới ngày đầu kỳ sớm nhất của tháng đó, giữ cách xếp thẻ linh hoạt và mốc chi bù; không tự tạo nếu tháng gần nhất đã bị Đóng.
+- **Tự tạo tháng sau** khi tới ngày đầu kỳ sớm nhất của tháng đó, giữ cách xếp thẻ linh hoạt và mốc chi bù; không tự tạo nếu tháng gần nhất đã bị Đóng. Lâu không mở app thì chỉ tạo tháng đang chạy, không tạo bù các tháng đã qua.
+- **Mục tiêu theo từng thẻ**: mỗi kỳ thẻ có số phải chi riêng; khách lỡ chi cùng loại ở thẻ khác (ngoài kế hoạch) không làm giảm mục tiêu của thẻ trong kế hoạch. Thẻ có ngưỡng chi (VD từ 5tr mới được hoàn) mà các loại chi đã giao cho thẻ tốt hơn thì app chi bù “khác” cho đủ ngưỡng nếu đáng, không đáng thì bỏ thẻ đó – không bao giờ giao chi cho thẻ mà hoàn 0đ.
+- Khung mốc chỉ liệt kê thẻ có trong kế hoạch tháng đó; thẻ ngoài kế hoạch mà đã lỡ chi thì ghi “Ngoài kế hoạch tháng này” (không giục chi thêm để mở khoá).
+- **Gửi khách (tin nhắn)** ghi mốc và khung ngày chi của từng thẻ, VD “OCB Mastercard World 2in1 · Mốc 1 chi 01/12–13/12 (10tr)”.
 - Kế hoạch kiểu cũ (gồm mọi thẻ, hoặc theo nhóm Kỳ 1/Kỳ 2) vẫn xem được; tạo kế hoạch mới thì theo 4 mốc.
 
 **Kế hoạch theo nhóm thẻ – mỗi tháng 2 kế hoạch** (cách mới từ 30/11/2026):
@@ -168,7 +171,7 @@ Danh mục thẻ hoàn có cột **Ngày sao kê** (1–31, 31 = cuối tháng) 
 
 1. Gửi Claude **link thể lệ** hoặc **file PDF / ảnh chụp** thể lệ thẻ mới. Claude đọc, sắp xếp đúng cột của Danh mục thẻ hoàn (mức, tỷ lệ, trần, nhóm hoàn, loại chi tiêu, MCC, đơn vị bán, kênh, chu kỳ, loại trừ, hiệu lực, nguồn) và tạo file Excel bằng `cong-cu/tao-file-the.py` (xem hướng dẫn trong file).
 2. Trong app: **Tôi → Danh mục thẻ hoàn** (mật khẩu quản lý) → **Thêm thẻ từ file** → chọn file.
-3. App hiện trước: số thẻ, mỗi thẻ **thêm mới** hay **cập nhật thẻ đã có**, số nhóm hoàn → **Thêm vào danh mục**.
+3. App hiện trước: số thẻ, mỗi thẻ **thêm mới** hay **cập nhật thẻ đã có**, số nhóm hoàn → **Thêm vào danh mục**. Thẻ thiếu Ngân hàng hoặc Tên thẻ thì app báo đỏ và khoá nút thêm; thẻ mới chưa có nhóm hoàn thì app nhắc (chỉ hoàn cơ bản).
 4. App **chỉ thêm/cập nhật đúng các thẻ trong file** (theo Mã thẻ – thay cả nhóm hoàn và trần chung của thẻ đó), giữ nguyên mọi thẻ khác; loại trừ ngân hàng trong file thì cập nhật theo tên ngân hàng. Thẻ vào ở trạng thái **chưa duyệt** → kiểm tra, bấm **Lưu**, rồi **Duyệt áp dụng**. Bấm **Huỷ** ở thanh dưới để bỏ.
 5. Gửi file qua Zalo cho máy khác, máy đó làm bước 2–4 là có thẻ mới.
 
@@ -242,7 +245,7 @@ Xem chính sách hoàn tiền của các thẻ tín dụng: tỷ lệ và trần
 - Hoàn tiền → Kế hoạch: nhập thẻ đang có (bước 1) và nhu cầu chi tiêu tháng (bước 3) → app lập kế hoạch: nhóm nào quẹt thẻ nào, bao nhiêu.
 - App **tự tính nhu cầu chi tiêu** theo thẻ: mỗi thẻ chi vừa đủ để lấy hết trần các nhóm hoàn cao và đủ ngưỡng mức. Không còn mục Nhu cầu chi tiêu để tự chỉnh: kế hoạch tự tính lại mỗi khi mở, ghi chi tiêu, thêm/xoá thẻ.
 - Nhanh nhất: trong kết quả kế hoạch, **bấm vào ô thẻ** (hoặc dòng nhóm, hay nút **＋ Ghi chi tiêu thẻ này** trong phần Theo từng thẻ – nút này cho chọn nhóm) → gõ số tiền hoặc chọn nhanh 100k/200k/500k/1tr/2tr/Còn lại → **Ghi chi tiêu**.
-- Nút nổi **＋ Ghi chi tiêu** (góc dưới) mở cùng khung ghi, có thêm ô **chọn thẻ** (mặc định thẻ còn nhiều tiền cần chi nhất) và nhóm chi tiêu; ở trang danh sách thì mở kế hoạch đang hoạt động trước. Gõ số tiền (`150k`, `1,5tr`, `2tr5`, `1.200.000`), thêm **ghi chú** nếu cần (mua gì, ở đâu – hiện in nghiêng dưới khoản chi trong danh sách đã ghi và lịch sử) → **Ghi chi tiêu**, kế hoạch tự tính lại phần còn lại. Mục **Chi tiêu đã ghi** trong trang chi tiết chỉ còn danh sách các khoản đã ghi.
+- Nút nổi **＋ Ghi chi tiêu** (góc dưới) mở cùng khung ghi, có thêm ô **chọn thẻ** (mặc định thẻ còn nhiều tiền cần chi nhất) và nhóm chi tiêu; ở trang danh sách thì mở kế hoạch đang hoạt động trước. Gõ số tiền (`150k`, `150 nghìn`, `1,5tr`, `1 triệu`, `2tr5`, `1.200.000`; số trơn 100–999 hiểu là nghìn, VD `500` = 500k), thêm **ghi chú** nếu cần (mua gì, ở đâu – hiện in nghiêng dưới khoản chi trong danh sách đã ghi và lịch sử) → **Ghi chi tiêu**, kế hoạch tự tính lại phần còn lại. Mục **Chi tiêu đã ghi** trong trang chi tiết chỉ còn danh sách các khoản đã ghi.
 - Khoản đã ghi nằm chung trong lịch sử chi tiêu (cuối khối Chi tiêu đã ghi). Kế hoạch mới luôn tự tính theo thẻ, không chép từ lịch sử.
 
 ## Ràng buộc được tính khi lập kế hoạch và theo dõi
