@@ -1034,7 +1034,7 @@ input.need{border-color:var(--warn)!important;background:var(--warn-soft)!import
       <summary><span class="cbk">Khách mẫu để thử app</span></summary>
       <div class="stack">
         <p class="note" style="margin:0">Tạo 10 khách giả, mỗi khách 5 thẻ hoàn tiền khác ngân hàng (hoặc 1 khách 20 / 30 thẻ để thử khách nhiều thẻ), có kế hoạch đang chạy và vài khoản chi để xem Việc cần làm, Quẹt thẻ nào… Tên có chữ <b>[Mẫu]</b>; xoá một lần là hết, không đụng khách thật.</p>
-        <div class="row-btns"><button class="btn2 acc" id="smpMake" type="button">Tạo 10 khách mẫu (5 thẻ)</button><button class="btn2" id="smpMake20" type="button">+ Khách 20 thẻ</button><button class="btn2" id="smpMake30" type="button">+ Khách 30 thẻ</button><button class="btn2 danger" id="smpDel" type="button" hidden>Xoá khách mẫu</button></div>
+        <div class="row-btns"><button class="btn2 acc" id="smpMake" type="button">Tạo 10 khách mẫu (5 thẻ)</button><button class="btn2" id="smpMake20" type="button">+ Khách 20 thẻ</button><button class="btn2" id="smpMake3x20" type="button">+ 3 khách 20 thẻ</button><button class="btn2" id="smpMake30" type="button">+ Khách 30 thẻ</button><button class="btn2 danger" id="smpDel" type="button" hidden>Xoá khách mẫu</button></div>
       </div>
     </details>
   </div>
@@ -4693,18 +4693,18 @@ function smpMake(names,nc){names=names||SMP_N;nc=nc||5;const t0=dToday(),pool=cb
     while(cards.length<nc){const c=pk(pool);if(!cards.includes(c))cards.push(c)}
     const ents=cards.map(c=>{const gi=c.groups.map((g,k)=>g.pick?k:-1).filter(k=>k>=0),n=Math.min(gi.length,cpNPick(c,0)||2);
       return{id:c.id,tier:0,pick:gi.sort(()=>rnd()-.5).slice(0,n).sort((a,b)=>a-b),sk:1+Math.floor(rnd()*28)}});
-    const owned=cpOwnedOf({cb:{cards:ents,hist:[]}}),from=dMax(cpPlanMinFrom(owned),dAdd(t0,-12)),to=dAdd(from,29);
+    const owned=cpOwnedOf({cb:{cards:ents,hist:[]}}),mon=`${t0.getFullYear()}-${String(t0.getMonth()+1).padStart(2,"0")}`,{moc}=cpNwBal(owned,{y:t0.getFullYear(),m:t0.getMonth()}),sp4=cpM4Span(owned,mon,moc),from=sp4?dMax(sp4.from,dAdd(t0,-25)):dAdd(t0,-12),to=sp4?sp4.to:dAdd(from,29);
     let needs={};try{needs=cpAutoNeeds(owned)}catch(e){}const nk=Object.keys(needs).filter(k=>+needs[k]>0),cs=nk.length?nk:cats;
     const hist=[];for(let k=0,n=3+Math.floor(rnd()*5)+Math.floor(nc/2);k<n;k++){const dt=dAdd(t0,-Math.floor(rnd()*Math.max(1,dDiff(from,t0)+1))),ct=rnd()<.85?pk(cs):pk(cats),mx=nk.includes(ct)?Math.max(.3,+needs[ct]*.4):1.5;
       hist.push({p:`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}`,card:pk(ents).id,cat:ct,amt:Math.round((.2+rnd()*mx)*10)/10,at:new Date(dt.getFullYear(),dt.getMonth(),dt.getDate(),12).toISOString()})}
     const id=newCustId()+i,c={id,name:"[Mẫu] "+nm,phone:"09"+String(10000000+Math.floor(rnd()*89999999)),note:"Khách mẫu để thử app",
       rows:nc>5?[...new Set(cards.map(c=>c.bank))].map(b=>({bank:b,cards:cards.filter(c=>c.bank===b).length,limit:"",used:""})):cards.slice(0,2+Math.floor(rnd()*2)).map(c=>({bank:c.bank,cards:1,limit:"",used:""})),finCos:Math.floor(rnd()*2),job:pk(jobs),bhxh:rnd()>.3,badDebt:false,example:false,sample:true,created:now,status:pk(sts),
-      cb:{cards:ents,hist,plans:[{id:newPlanId()+i,from:dKey(from),to:dKey(to),status:"active",needs,needsSrc:"auto",known:[],pins:{},created:now}],paid:{},stmt:{},recv:{}}};
+      cb:{cards:ents,hist,plans:[sp4?{id:newPlanId()+i,kind:"m4",mon,moc,from:dKey(sp4.from),to:dKey(sp4.to),status:sp4.to<t0?"done":"active",needs:{},needsSrc:"auto",known:[],pins:{},created:now}:{id:newPlanId()+i,from:dKey(from),to:dKey(to),status:"active",needs,needsSrc:"auto",known:[],pins:{},created:now}],paid:{},stmt:{},recv:{}}};
     let sm=null;try{sm=summaryOf(c)}catch(e){}made.push({id,at:now,created:now,cust:c,summary:sm})});
   if(!setCustList(made.concat(list)))return;
   /* tính sẵn kế hoạch từng khách để Trang chủ có Việc cần làm ngay */
   custFlush();const keep=cust,ks=cpSelId;
-  made.forEach(r=>{try{cust=clone(r.cust);cust.id=r.id;cpSelId=null;renderPlan0();custFlush()}catch(e){}});
+  made.forEach(r=>{try{cust=clone(r.cust);cust.id=r.id;const ids=cpActivePlans(cbOf(cust)).map(P=>P.id);(ids.length?ids:[null]).forEach(id=>{cpSelId=id;renderPlan0()});custFlush()}catch(e){}});
   cust=keep;cpSelId=ks;save(K_CUST,cust.isMe?{isMe:true}:cust);
   renderCustList();smpRefresh();toast(names.length>1?`Đã tạo ${names.length} khách mẫu – tên có chữ [Mẫu]`:`Đã tạo khách mẫu ${nc} thẻ – tên có chữ [Mẫu]`)}
 function smpDel(b){const n=custList().filter(x=>x.cust&&x.cust.sample).length;if(!n)return;
@@ -4712,6 +4712,7 @@ function smpDel(b){const n=custList().filter(x=>x.cust&&x.cust.sample).length;if
   custFlush();if(cust.sample){cust=me;save(K_CUST,{isMe:true})}setCustList(custList().filter(x=>!(x.cust&&x.cust.sample)));renderCustList();smpRefresh();toast(`Đã xoá ${n} khách mẫu`)}
 $("#smpMake").addEventListener("click",()=>smpMake());
 $("#smpMake20").addEventListener("click",()=>smpMake(["Khách 20 thẻ – Trịnh Văn Phúc"],20));
+$("#smpMake3x20").addEventListener("click",()=>smpMake(["Khách 20 thẻ – Phan Minh Khôi","Khách 20 thẻ – Đỗ Thu Hà","Khách 20 thẻ – Vũ Quang Huy"],20));
 $("#smpMake30").addEventListener("click",()=>smpMake(["Khách 30 thẻ – Lý Thị Quỳnh"],30));$("#smpDel").addEventListener("click",e=>smpDel(e.currentTarget));
 $("#smpBox").addEventListener("toggle",smpRefresh);
 /* hồ sơ / trang khách: nút nhảy tới phần ① ② ③; ở trang khách nút kèm số tóm tắt lấy từ ô kết quả */
