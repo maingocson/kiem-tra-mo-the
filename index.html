@@ -2918,10 +2918,10 @@ function cpCardMax(c,e,ti){
   const t=c.tiers[ti],tot=out.reduce((a,b)=>a+b.amt,0);
   if(cpSpendTier(c)&&t&&t.from&&tot<t.from){if(!(e&&e.fill!=null&&ti<=e.fill))return null;out.push({k:"khac",amt:t.from-tot,r:c.base||0,fill:true})}
   return out}
-/* nhu cầu cả kế hoạch theo từng kỳ thẻ: kỳ kết thúc trong kế hoạch được giao đủ mức tối ưu của 1 kỳ (không chia đều theo ngày),
-   kỳ còn chạy sau ngày kết thúc chỉ giao phần ứng với số ngày nằm trong kế hoạch. tg[mã thẻ][ngày đầu kỳ][loại chi] = số tiền (đồng) dành cho kỳ đó */
+/* nhu cầu cả kế hoạch theo từng kỳ thẻ: mọi kỳ có ngày nằm trong kế hoạch đều được giao đủ mức tối ưu của cả kỳ (tiền hoàn tròn theo trần),
+   kể cả kỳ còn chạy sau ngày kết thúc – không tự chia theo ngày; khách chi gấp hơn trong số ngày của kế hoạch. tg[mã thẻ][ngày đầu kỳ][loại chi] = số tiền (đồng) dành cho kỳ đó */
 function cpKyF(c,e,from,to){const to1=dAdd(to,1);return cpPeriods(c,e,from,to).map(p=>{const a0=dMax(p.s,from),b0=dMin(p.t,to1),inD=Math.max(0,dDiff(a0,b0)),len=Math.max(1,dDiff(p.s,p.t));
-  return{p,f:p.t<=to1&&inD>0?1:Math.min(1,inD/len)}})}
+  return{p,f:inD>0?1:0}})}
 function cpAutoPlan(owned,from,to){cpAutoNeeds(owned,0);const L=cpAutoNeeds.last||[],byId=Object.fromEntries(owned.map(o=>[o.c.id,o])),needs={},tg={};let fillMax=0;
   L.forEach(x=>{const o=byId[x.card];if(!o||!(x.amt>0))return;let F=0;
     cpKyF(o.c,o.e,from,to).forEach(({p,f})=>{if(f<=0)return;F+=f;const T=(tg[x.card]=tg[x.card]||{}),K=(T[dKey(p.s)]=T[dKey(p.s)]||{});K[x.k]=(K[x.k]||0)+x.amt*f});
