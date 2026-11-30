@@ -3103,7 +3103,10 @@ function renderPlan0(){
   cpQPerUp();
   if(!$("#cpPer").value){const t=new Date();t.setMonth(t.getMonth()-1);$("#cpPer").value=t.toISOString().slice(0,7)}
   /* 3. chi tiêu tháng này: lọc theo thẻ, mặc định 10 khoản mới nhất */
-  const rf=PLx?dParse(PLx.from):null,rt=PLx?dAdd(dParse(PLx.to),1):null,per=cpNowPer(),nowRows=d.hist.map((h,i)=>[h,i]).filter(([h])=>rf?(x=>x>=rf&&x<rt)(cpTxDate(h)):h.p===per);
+  /* chỉ chi tiêu của kế hoạch đang xem: kế hoạch theo nhóm = thẻ của nhóm, trong đúng kỳ của thẻ */
+  const KYx={};if(PLx&&PLx.grp&&PLx.mon){const[y,m]=PLx.mon.split("-").map(Number);cpPlanOwned(PLx,owned).forEach(({c,e})=>KYx[c.id]=cpGrpKy(c,e,y,m-1))}
+  const inPl=h=>{const x=cpTxDate(h);if(PLx&&PLx.grp){const k=KYx[h.card];return!!k&&x>=k.s&&x<k.t}return x>=rf&&x<rt};
+  const rf=PLx?dParse(PLx.from):null,rt=PLx?dAdd(dParse(PLx.to),1):null,per=cpNowPer(),nowRows=d.hist.map((h,i)=>[h,i]).filter(([h])=>rf?inPl(h):h.p===per);
   const fSel=$("#cpNowF"),fv=fSel.value,used=[...new Set(nowRows.map(([h])=>h.card))];
   fSel.innerHTML=`<option value="">Tất cả thẻ (${nowRows.length} giao dịch)</option>`+used.map(id=>{const c=all.find(x=>x.id===id);const n=nowRows.filter(([h])=>h.card===id).length;return`<option value="${esc(id)}">${esc(c?c.bank+" "+c.name:"(thẻ đã xoá)")} (${n})</option>`}).join("");
   if(used.includes(fv))fSel.value=fv;fSel.hidden=used.length<2;
@@ -3254,7 +3257,7 @@ function renderPlanOut0(){
   const tdRow=a=>`<div class="td${a.done?" done":""}"><span class="ic">${IC[a.ic]}</span><span class="t">${a.tag||""}${a.t}<br><span class="note">${a.s}</span></span>${a.ring||""}</div>`;
   const todo=alerts.length?`<div class="cp-todo"><div class="cp-todo-p" title="${nDone}/${alerts.length} việc hoàn tất"><i style="width:${Math.round(nDone/alerts.length*100)}%"></i></div>${alerts.some(a=>!a.done&&a.t.includes("pace"))?`<p class="note pace-note">Xếp theo số ngày còn lại của <b>kỳ từng thẻ</b> (mỗi thẻ một chu kỳ riêng: theo sao kê hoặc tháng dương lịch). <b>Nhịp</b> là số tiền / giao dịch cần làm mỗi ngày đến hết kỳ – việc có nhịp <b>nặng</b> có thể nên làm trước dù còn nhiều ngày, bạn tự cân nhắc thứ tự.</p>`:""}${alerts.slice(0,4).map(tdRow).join("")}${alerts.length>4?`<details class="grp"><summary>Xem thêm ${alerts.length-4} việc</summary>${alerts.slice(4).map(tdRow).join("")}</details>`:""}</div>`:"";
   /* khoản đã quẹt nhưng thẻ không hoàn cho nhóm đó */
-  const zr={};d.hist.forEach(h=>{const dt=cpTxDate(h);if(dt<from||dt>=to1)return;const c=all.find(x=>x.id===h.card),t=cpTxKind(c,h.cat);if(t!=="none"&&t!=="base")return;const key=h.card+"|"+h.cat;(zr[key]=zr[key]||{c,k:h.cat,t,amt:0,n:0}).amt+=h.amt*TRV;zr[key].n++});
+  const zr={};d.hist.forEach(h=>{const dt=cpTxDate(h);if(dt<from||dt>=to1)return;if(PL.grp){const k=KY[h.card];if(!k||dt<k.s||dt>=k.t)return}const c=all.find(x=>x.id===h.card),t=cpTxKind(c,h.cat);if(t!=="none"&&t!=="base")return;const key=h.card+"|"+h.cat;(zr[key]=zr[key]||{c,k:h.cat,t,amt:0,n:0}).amt+=h.amt*TRV;zr[key].n++});
   const zAlt=z=>{const r=P.cards.filter(x=>(x.sp[z.k]||0)>0&&x.c.baseId!==z.c.id&&x.c.id!==z.c.id).map(x=>{const l=x.res.lines.find(l=>l.k===z.k);return{x,r:l?l.r:0}}).sort((a,b)=>b.r-a.r||b.x.sp[z.k]-a.x.sp[z.k])[0];return r};
   const zl=Object.values(zr).map(z=>({...z,alt:zAlt(z)})).filter(z=>z.t==="none"||(z.alt&&z.alt.r>=(z.c.base||0)+1)).sort((a,b)=>(a.t==="none"?0:1)-(b.t==="none"?0:1)||b.amt-a.amt);
   const z0=zl.filter(z=>z.t==="none").reduce((s,z)=>s+z.amt,0),zb=zl.filter(z=>z.t==="base").reduce((s,z)=>s+z.amt,0);
