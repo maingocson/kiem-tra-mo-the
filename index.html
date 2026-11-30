@@ -2745,7 +2745,7 @@ function cpNwMonths(d,owned,g){const t0=dToday(),out=[];for(let i=-1;i<=3;i++){c
     if(!sp||sp.minEnd<t0)continue;/* bỏ tháng có thẻ đã chốt kỳ */const mon=`${y}-${String(m+1).padStart(2,"0")}`;out.push({mon,y,m,sp,dup:cpGrpDup(d,g,mon,sp.from,sp.to)})}return out.slice(0,3)}
 function cpNewHtml(d,owned,hasList){const t0=dToday(),gs=["a","b"].map(g=>({g,L:owned.filter(o=>cpGrpOf(o.c,o.e)===g)})),noSk=owned.filter(o=>!cpGrpOf(o.c,o.e));
   if(!cpNwG||!gs.find(x=>x.g===cpNwG&&x.L.length))cpNwG=(gs.find(x=>x.L.length&&cpNwMonths(d,owned,x.g).some(m=>!m.dup))||gs.find(x=>x.L.length)||{}).g||null;
-  const ms=cpNwG?cpNwMonths(d,owned,cpNwG):[];if(!ms.find(m=>m.mon===cpNwMon))cpNwMon=(ms.find(m=>!m.dup)||ms[0]||{}).mon||null;const M=ms.find(m=>m.mon===cpNwMon);
+  const ms=cpNwG?cpNwMonths(d,owned,cpNwG):[];cpNwMon=(ms.find(m=>!(m.dup&&m.dup.P.grp))||{}).mon||null;const M=ms.find(m=>m.mon===cpNwMon);
   const gBtn=({g,L})=>`<button type="button" class="pl-s${g===cpNwG?" on":""}" data-nw-g="${g}"${L.length?"":" disabled"}><b>${CP_GRP[g]}</b><span>${g==="a"?"thẻ sao kê ngày 1–15":"thẻ sao kê ngày 16–31 và thẻ tính hoàn theo tháng"}</span><span>${L.length?`${L.length} thẻ`:"không có thẻ"}</span></button>`;
   let s2="";
   if(M){const rows=M.sp.L.map(({c,e})=>{const p=cpGrpKy(c,e,M.y,M.m),O=cpCardOpts(c,e),b=O.base,sel=cpNwFill[c.id]!==undefined?cpNwFill[c.id]:(e.fill!=null?e.fill:null),selO=O.opts.find(o=>o.nt===sel);
@@ -2761,7 +2761,7 @@ function cpNewHtml(d,owned,hasList){const t0=dToday(),gs=["a","b"].map(g=>({g,L:
   return`<div class="pl-new"><b>Kế hoạch mới</b>
     <div class="nw-st"><b>Bước 1 · Chọn nhóm thẻ theo ngày sao kê</b><div class="nw-g">${gs.map(gBtn).join("")}</div>
       ${noSk.length?`<p class="note" style="margin:0;color:var(--warn)">${noSk.length} thẻ chưa có ngày sao kê nên chưa vào nhóm nào: ${esc(noSk.map(o=>o.c.bank+" "+o.c.name).join(", "))} – nhập ngày sao kê ở mục Thẻ của khách.</p>`:""}
-      ${ms.length?`<div class="note">Tháng chốt kỳ:</div><div class="nw-m">${ms.map(m=>`<button type="button" class="pl-s${m.mon===cpNwMon?" on":""}${m.dup?" dup":""}" data-nw-mon="${m.mon}"><b>Tháng ${m.m+1}/${String(m.y).slice(2)}</b><span>${cpDM(m.sp.from)}–${cpDM(m.sp.to)}</span><span>${m.dup?(m.dup.P.grp?"đã có":"trùng KH cũ"):"chưa có"}</span></button>`).join("")}</div>`:cpNwG?`<p class="note" style="margin:0">Không còn tháng nào để lập cho nhóm này.</p>`:`<p class="note" style="margin:0">Thêm thẻ hoàn tiền và ngày sao kê để lập kế hoạch.</p>`}</div>
+      ${M?`<p class="note" style="margin:0">App tự lấy kỳ đang chạy của các thẻ${ms[0]&&ms[0].mon!==M.mon?" – kỳ này đã có kế hoạch nên lập cho kỳ kế tiếp":""}: <b>${cpDM(M.sp.from)}–${dDMY(M.sp.to)}</b>.</p>`:cpNwG?`<p class="note" style="margin:0">Nhóm này đã có kế hoạch cho kỳ đang chạy và kỳ kế tiếp.</p>`:`<p class="note" style="margin:0">Thêm thẻ hoàn tiền và ngày sao kê để lập kế hoạch.</p>`}</div>
     ${s2}</div>`}
 function cpNewMake(){const d=cpData(),owned=cpOwned(),ms=cpNwG?cpNwMonths(d,owned,cpNwG):[],M=ms.find(m=>m.mon===cpNwMon);if(!M){toast("Chọn nhóm thẻ và tháng");return}
   const dup=cpGrpDup(d,cpNwG,M.mon,M.sp.from,M.sp.to);if(dup){toast(dup.msg);return}
