@@ -665,6 +665,7 @@ tr.cp-row{cursor:pointer} tr.cp-row td:not(:first-child){white-space:nowrap} tr.
 .nw-o{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;border:1px solid var(--line);border-radius:10px;cursor:pointer}.nw-o.on{border-color:var(--ok);background:var(--ok-soft)}.nw-o input[type=radio]{-webkit-appearance:radio;appearance:auto;width:18px;height:18px;min-width:18px;padding:0;margin:2px 0 0;border:0;border-radius:50%;box-shadow:none;background:none;flex:0 0 18px;accent-color:var(--ok)}
 .nw-o>span{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}.nw-o b{font-size:14px}.nw-o small{font-size:12.5px;color:var(--muted)}.nw-o .nw-w{color:var(--warn);font-weight:600}
 .pl-new [data-nw-make][disabled]{opacity:.35;cursor:not-allowed}
+.cfg-add{display:flex;flex-direction:column;gap:6px}.cfg-add .btn2{align-self:flex-start}
 .nw-sum{font-size:14px;padding:8px 10px;border-radius:10px;background:var(--sunk)}.nw-sum .mny{color:var(--ok)}
 .cp-off{background:var(--ok-soft);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}.cp-off>p{margin:0;font-size:13px;color:var(--muted)}.cp-off-h{color:var(--ok)}
 .cp-off-o{display:flex;flex-direction:column;gap:6px}.cp-mk{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;width:100%;border:1px solid var(--ok);background:var(--surface);color:var(--ink);border-radius:10px;padding:7px 10px;font:inherit;cursor:pointer}
@@ -1310,6 +1311,9 @@ input.need{border-color:var(--warn)!important;background:var(--warn-soft)!import
       <div class="panel stack">
         <datalist id="dmMerL"></datalist><datalist id="dmMccL"></datalist><datalist id="dmExL"></datalist>
         <p class="note" style="margin:0">Bấm <b>✎ Sửa</b> ở từng thẻ để sửa; sửa xong bấm <b>Lưu</b> ở thanh dưới.</p>
+        <div class="cfg-add"><button class="btn2 acc" id="cfgAddFileBtn" type="button">Thêm thẻ từ file</button><span class="note">File Excel/CSV chỉ chứa thẻ mới (VD file Claude soạn từ thể lệ ngân hàng) – app chỉ thêm hoặc cập nhật đúng các thẻ trong file, giữ nguyên các thẻ khác.</span></div>
+        <input type="file" id="cfgAddFile" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple hidden>
+        <div class="cfg-rs" id="cfgAddBox" hidden><div id="cfgAddMsg"></div><div class="row-btns"><button class="btn2 acc" id="cfgAddOk" type="button">Thêm vào danh mục</button><button class="ghost" id="cfgAddNo" type="button">Huỷ</button></div></div>
         <details class="grp" id="cfgNewBox"><summary>+ Thêm thẻ mới vào danh mục</summary>
           <div class="cfg-g" style="margin-top:8px"><label class="note cp-lab">Ngân hàng<select id="cfgNewBank"></select></label><label class="note cp-lab">Dòng thẻ (tên thẻ)<input id="cfgNewName" type="text" placeholder="VD Visa Cashback Platinum"></label>
             <label class="note cp-lab">Tổ chức thẻ<select id="cfgNewNet"></select></label><label class="note cp-lab">Mã thẻ (app tự tạo)<input id="cfgNewId" type="text" autocapitalize="off" placeholder="tự tạo"></label></div><p class="note" id="cfgNewMsg" style="margin:6px 0 0"></p>
@@ -4408,6 +4412,34 @@ $("#cfgFile").addEventListener("change",async e=>{const files=[...e.target.files
 $("#cfgRsNo").addEventListener("click",()=>{cfgRsCand=null;$("#cfgRsBox").hidden=true});
 $("#cfgRsOk").addEventListener("click",()=>{if(!cfgRsCand||!unlocked)return;cbStore=cfgRsCand.next;save(K_CB,cbStore);CB=null;cfgDiscard();if(cfgRsCand.seg){cbCfg=cfgRsCand.seg;save(K_CBCFG,cbCfg)}if(cfgRsCand.dm){dmStore={...dmStore,...cfgRsCand.dm};save(K_DM,dmStore);dmApply()}
   cfgRsCand=null;$("#cfgRsBox").hidden=true;cfgRender();dmRender();toast("Đã phục hồi danh mục thẻ hoàn")});
+/* thêm/cập nhật thẻ từ file: chỉ các thẻ có trong file (theo Mã thẻ), giữ nguyên thẻ khác; cột ghép theo tên cột; thẻ thêm vào ở trạng thái chưa duyệt */
+let cfgAddCand=null;
+const cfgMapRow=(sh,row,dh)=>dh.map(h=>{const i=sh.findIndex(x=>plain(x)===plain(h));return i>=0?(row[i]??""):""});
+const cfgKeyIx=(G,k)=>{const i=G.h.findIndex(h=>plain(h)===plain(k==="lt"?"Ngân hàng":"Mã thẻ"));return i<0?0:i};
+async function cfgReadFiles(files){const got={},bad=[];
+  for(const f of files){try{if(/\.xlsx$/i.test(f.name)){for(const sh of await xlsxRead(await f.arrayBuffer())){const k=cfgKindOf(sh.name,sh.g);if(k)got[k]=sh.g}}
+      else{const g=csvGrid(await f.text()),k=cfgKindOf("",g);if(k)got[k]=g;else bad.push(f.name)}}
+    catch(err){bad.push(f.name);if(err&&err.message==="cu")throw err}}
+  return{got,bad}}
+$("#cfgAddFileBtn").addEventListener("click",()=>{if(unlocked)$("#cfgAddFile").click()});
+$("#cfgAddFile").addEventListener("change",async e=>{const files=[...e.target.files];e.target.value="";if(!files.length)return;let r;
+  try{r=await cfgReadFiles(files)}catch(err){toast("Máy này chưa đọc được file Excel đã lưu lại – hãy dùng file CSV");return}
+  const{got,bad}=r;if(!got.the){toast("Không thấy trang Thẻ trong file – cần có trang Thẻ (cột Mã thẻ, Ngân hàng, Tên thẻ…)");return}
+  const S=got.the,ki=cfgKeyIx(S,"the"),bi=S.h.findIndex(h=>plain(h)==="ngan hang"),ni=S.h.findIndex(h=>plain(h)==="ten the"),T=cfgTables();
+  const cards=S.rows.map(row=>({id:String(row[ki]||"").trim(),bank:row[bi]||"",name:row[ni]||""})).filter(x=>x.id);if(!cards.length){toast("Trang Thẻ không có dòng nào có Mã thẻ");return}
+  const kn=got.nhom?cfgKeyIx(got.nhom,"nhom"):0,cnt=id=>got.nhom?got.nhom.rows.filter(r=>String(r[kn]||"").trim()===id).length:0,has=id=>T.the.rows.some(r=>r[cfgKeyIx(T.the,"the")]===id);
+  cfgAddCand=got;$("#cfgAddMsg").innerHTML=`<b>Đọc được ${cards.length} thẻ</b><ul style="margin:4px 0;padding-left:18px">${cards.map(x=>`<li>${esc(x.bank+" "+x.name)} <span class="note">(${esc(x.id)})</span> – ${has(x.id)?`<b style="color:var(--warn)">cập nhật thẻ đã có</b>`:`<b style="color:var(--ok)">thêm mới</b>`} · ${cnt(x.id)} nhóm hoàn</li>`).join("")}</ul><span class="note">${[got.tc?"có Trần chung":"",got.lt?"có Loại trừ ngân hàng":"",got.seg?"có Chu kỳ & phân khúc":"",bad.length?`bỏ qua ${bad.length} file lạ`:""].filter(Boolean).join(" · ")}${got.tc||got.lt||got.seg||bad.length?" · ":""}Thẻ vào ở trạng thái <b>chưa duyệt</b>; thêm xong kiểm tra rồi bấm <b>Lưu</b>.</span>`;$("#cfgAddBox").hidden=false});
+$("#cfgAddNo").addEventListener("click",()=>{cfgAddCand=null;$("#cfgAddBox").hidden=true});
+$("#cfgAddOk").addEventListener("click",()=>{const got=cfgAddCand;if(!got||!unlocked)return;const T=cfgTables(),ki=cfgKeyIx(got.the,"the");
+  const ids=got.the.rows.map(r=>String(r[ki]||"").trim()).filter(Boolean);
+  const G=T.the,gk=cfgKeyIx(G,"the");got.the.rows.forEach(r=>{const id=String(r[ki]||"").trim();if(!id)return;const nr=cfgMapRow(got.the.h,r,G.h);nr[gk]=id;const i=G.rows.findIndex(x=>x[gk]===id);if(i>=0)G.rows[i]=nr;else G.rows.push(nr)});
+  ["nhom","tc"].forEach(k=>{const S=got[k],D=T[k];if(!S)return;const sk=cfgKeyIx(S,k),dk=cfgKeyIx(D,k);D.rows=D.rows.filter(r=>!ids.includes(String(r[dk]||"").trim()));
+    S.rows.filter(r=>ids.includes(String(r[sk]||"").trim())).forEach(r=>{const nr=cfgMapRow(S.h,r,D.h);nr[dk]=String(r[sk]).trim();D.rows.push(nr)})});
+  if(got.lt){const L=T.lt,sk=cfgKeyIx(got.lt,"lt"),dk=cfgKeyIx(L,"lt");got.lt.rows.forEach(r=>{const b=plain(r[sk]||"");if(!b)return;const nr=cfgMapRow(got.lt.h,r,L.h),i=L.rows.findIndex(x=>plain(x[dk]||"")===b);if(i>=0)L.rows[i]=nr;else L.rows.push(nr)})}
+  const D=cfgD();if(got.seg){const S=cfgSegFrom(got.seg,T.the);ids.forEach(id=>{if(S[id])D[id]={...S[id]}})}ids.forEach(id=>{if(D[id])delete D[id].apv});
+  if(!cfgCommit())return;cfgAddCand=null;$("#cfgAddBox").hidden=true;ids.forEach(id=>cfgEdit.delete(id));cfgApvF="";cfgRender();
+  const el=document.querySelector(`#cfgList [data-cfg="${CSS.escape(ids[0])}"]`);if(el)el.scrollIntoView({block:"start",behavior:"smooth"});
+  toast(`Đã thêm ${ids.length} thẻ vào bản nháp – kiểm tra rồi bấm Lưu`)});
 $("#cfgReset").addEventListener("click",e=>{const b=e.currentTarget;if(!unlocked||!cfgArm(b,"Bấm lần nữa để về dữ liệu gốc","Về dữ liệu gốc"))return;
   b.dataset.sure="";b.textContent="Về dữ liệu gốc";try{localStorage.removeItem(K_CB)}catch(err){}cbStore=null;CB=null;cfgDiscard();cfgRender();toast("Đã về dữ liệu hoàn tiền gốc (giữ chu kỳ & phân khúc)")});
 let curView="custs";

@@ -141,6 +141,14 @@ Thanh đầu trang hiện *Điều kiện ngày … · N ngân hàng* – ngày 
 1. **Người quản lý:** sửa điều kiện ở tab Điều kiện, bấm **Lưu**, rồi **Sao lưu ra file** và gửi file CSV cho mọi người (Zalo, email…).
 2. **Người dùng:** bấm avatar góc trên trái → mục **Cập nhật** → **Cập nhật điều kiện mở thẻ**, chọn file vừa nhận, bấm **Cập nhật** để xác nhận. Không cần mật khẩu. Bảng cũ vẫn giữ trong *Các bản đã lưu trên máy* (tab Điều kiện).
 
+## Thêm thẻ mới từ file (khi có chính sách mới)
+
+1. Gửi Claude **link thể lệ** hoặc **file PDF / ảnh chụp** thể lệ thẻ mới. Claude đọc, sắp xếp đúng cột của Danh mục thẻ hoàn (mức, tỷ lệ, trần, nhóm hoàn, loại chi tiêu, MCC, đơn vị bán, kênh, chu kỳ, loại trừ, hiệu lực, nguồn) và tạo file Excel bằng `cong-cu/tao-file-the.py` (xem hướng dẫn trong file).
+2. Trong app: **Tôi → Danh mục thẻ hoàn** (mật khẩu quản lý) → **Thêm thẻ từ file** → chọn file.
+3. App hiện trước: số thẻ, mỗi thẻ **thêm mới** hay **cập nhật thẻ đã có**, số nhóm hoàn → **Thêm vào danh mục**.
+4. App **chỉ thêm/cập nhật đúng các thẻ trong file** (theo Mã thẻ – thay cả nhóm hoàn và trần chung của thẻ đó), giữ nguyên mọi thẻ khác; loại trừ ngân hàng trong file thì cập nhật theo tên ngân hàng. Thẻ vào ở trạng thái **chưa duyệt** → kiểm tra, bấm **Lưu**, rồi **Duyệt áp dụng**. Bấm **Huỷ** ở thanh dưới để bỏ.
+5. Gửi file qua Zalo cho máy khác, máy đó làm bước 2–4 là có thẻ mới.
+
 ## Sao lưu & phục hồi (tab Điều kiện)
 
 - **Sao lưu ra file:** xuất bảng điều kiện đang dùng thành file `.csv`. Trên iPhone chọn *Lưu vào Tệp*, hoặc gửi qua Zalo, email…
@@ -280,6 +288,7 @@ Cập nhật: sửa trong Excel → lưu từng trang thành CSV → mở khoá 
 
 ```
 index.html               ứng dụng (GitHub Pages)
+cong-cu/tao-file-the.py  tạo file Excel "Thêm thẻ từ file" từ dữ liệu thể lệ (JSON)
 du-lieu-hoan-tien/       form mẫu Excel và 4 file CSV dữ liệu hoàn tiền
 icon.png                 biểu tượng trên màn hình chính
 logo.svg, logo.png       logo Smart-B
