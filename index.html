@@ -2332,7 +2332,7 @@ function cbBuild(src){
     return{id:r["Mã thẻ"],bank:r["Ngân hàng"]||"",name:r["Tên thẻ"],net:r["Tổ chức thẻ"]||"",st:r["Trạng thái"]||"",lv:(r["Mức tin cậy"]||"C").trim().toUpperCase().slice(0,1),
       fee:cbN(r["Phí thường niên"]),fx:cbN(r["Phí ngoại tệ (%)"]),cyc:cbCycTxt(r["Chu kỳ"]),by:r["Xếp mức theo"]||"",tiers,nt,
       capT:cbFill([cbN(r["Trần thẻ M1"]),cbN(r["Trần thẻ M2"]),cbN(r["Trần thẻ M3"])],nt),capY:cbN(r["Trần năm"]),base:cbN(r["Hoàn cơ bản (%)"]),
-      minTxn:cbN(r["Số GD tối thiểu"]),cycFrom:cbN(r["Kỳ từ ngày"]),minCashF:cbN(r["Hoàn tối thiểu/kỳ"]),pick:r["Số nhóm được chọn"]||"",welcome:r["Ưu đãi mở mới"]||"",pay:r["Cách nhận"]||"",payK:r["Kiểu nhận"]||fxPayGuess(r["Cách nhận"]),redeem:cbN(r["Ngưỡng đổi điểm"]),
+      minTxn:cbN(r["Số GD tối thiểu"]),cycFrom:cbN(r["Kỳ từ ngày"]),skDef:(v=>v>=1&&v<=31?Math.round(v):0)(cbN(r["Ngày sao kê"])),minCashF:cbN(r["Hoàn tối thiểu/kỳ"]),pick:r["Số nhóm được chọn"]||"",welcome:r["Ưu đãi mở mới"]||"",pay:r["Cách nhận"]||"",payK:r["Kiểu nhận"]||fxPayGuess(r["Cách nhận"]),redeem:cbN(r["Ngưỡng đổi điểm"]),
       from:r["Hiệu lực từ"]||"",to:r["Hiệu lực đến"]||"",excl:r["Loại trừ riêng"]||"",note:r["Ghi chú"]||"",src:cbList(r["Nguồn"]),groups:[],shared:[],
       stop:/ngừng/i.test(r["Trạng thái"]||""),exp:cbExpired(r["Hiệu lực đến"])};
   });
@@ -2388,7 +2388,7 @@ function cbCard(c,hit,apv){
   const head=`<div class="cbh"><div class="cbh-l">${cbImg(c)}<div>${cbBk(c)}<b>${esc(c.name)}</b><div class="cbsub">${esc(c.net||"")}</div></div></div><span class="lv ${esc(c.lv)}" title="Mức tin cậy">${esc(c.lv)}</span></div><div class="chips">${chips}</div>`;
   const kv=[["Chu kỳ tính hoàn",(cpBasis(c)==="thang"?"Tháng dương lịch":"Kỳ sao kê")+(cpBasisOk(c)?"":" (theo thể lệ, chưa xác nhận)")],["Xếp mức theo",c.by],["Hoàn cơ bản",c.base!=null?cbPct(c.base)+" chi tiêu khác":""],["Trần năm",c.capY!=null?cbMoney(c.capY):""],
     ["Phí thường niên",c.fee!=null?(c.fee?cbMoney(c.fee):"Miễn phí"):""],["Phí ngoại tệ",c.fx!=null?cbPct(c.fx):""],["Số GD tối thiểu",c.minTxn?c.minTxn+" giao dịch/"+per:""],
-    ["Chọn nhóm",c.pick],["Ngưỡng đổi điểm",c.redeem?cbMoney(c.redeem)+" điểm":""],["Hiệu lực",[c.from,c.to].filter(Boolean).join(" – ")]].filter(x=>x[1]);
+    ["Chọn nhóm",c.pick],["Ngày sao kê",c.skDef?`ngày ${c.skDef} (mặc định, khách có thể khác)`:""],["Ngưỡng đổi điểm",c.redeem?cbMoney(c.redeem)+" điểm":""],["Hiệu lực",[c.from,c.to].filter(Boolean).join(" – ")]].filter(x=>x[1]);
   const th=c.tiers.length>1||c.tiers[0].n?c.tiers.map((t,i)=>`<th>${esc(t.n||"Mức "+(i+1))}</th>`).join(""):`<th>Hoàn</th>`;
   const cell=(r,cap)=>r==null?"–":`<b>${cbPct(r)}</b>${cap!=null?`<small>tối đa ${cbMoney(cap)}</small>`:""}`;
   const rows=c.groups.map((g,i)=>{
@@ -2601,7 +2601,7 @@ const K_CBCFG="kmt.cbCfg.v1";let cbCfg=load(K_CBCFG)||{};
 const cpCfg=c=>cbCfg[c.id]||{};
 const cpBasis=c=>cpCfg(c).basis||(cpCalMonth(c)?"thang":"ky");
 /* ngày sao kê do từng khách nhập (ngân hàng cho đổi ngày sao kê); chưa nhập thì theo thể lệ nếu có */
-const cpSk=(c,e)=>{const v=+(e&&e.sk);if(v>=1&&v<=31)return v;const st=cpCRule(c).cycStart;return st?(st===1?31:st-1):0};
+const cpSk=(c,e)=>{const v=+(e&&e.sk);if(v>=1&&v<=31)return v;if(c&&c.skDef)return c.skDef;const st=cpCRule(c).cycStart;return st?(st===1?31:st-1):0};
 /* thẻ theo phân khúc khách: chi tối thiểu của phân khúc thay ngưỡng chi của thẻ; ghi đè số GD tối thiểu, trần hoàn */
 function cpEff(c,e){const S=e&&e.seg!=null?(cpCfg(c).segs||[])[e.seg]:null;if(!S)return c;const o=Object.create(c);o.seg=S;o.segMin=S.min||0;
   if(S.min&&(c.tiers[0].from||0)>0)o.tiers=c.tiers.map((t,i)=>i===0?{...t,from:S.min}:t);
@@ -3094,7 +3094,7 @@ function cpCardsHtml(p,empty,q){const owned=cpOwnedOf(p),hist=cbOf(p).hist;if(!o
     const picks=pg.length?`<div class="note">Nhóm đã đăng ký ở ngân hàng (${esc(c.pick||"")}) – chưa đăng ký thì chưa được hoàn theo nhóm:</div><div class="cp-picks">${pg.map(([g,k])=>`<label><input type="checkbox" data-cp-pick="${i}" value="${k}"${(e.pick||[]).includes(k)?" checked":""}>${esc(g.g)}</label>`).join("")}</div>`:"";
     const bs=cpBasis(c),sk=cpSk(c,e),now=new Date(),cy=cpCycle(c,e,now),st=cpStmt(c,e,now),segs=cpCfg(c).segs||[];
     const segSel=segs.length?`<label class="note cp-lab">Phân khúc khách<select data-cp-seg="${i}"><option value="">Thông thường</option>${segs.map((S,k)=>`<option value="${k}"${e.seg===k?" selected":""}>${esc(S.n||"Phân khúc "+(k+1))}</option>`).join("")}</select></label>${c.seg&&c.seg.how?`<div class="note">Cách chi: ${esc(c.seg.how)}</div>`:""}`:"";
-    const cyc=segSel+`<label class="note cp-lab cp-skl">Ngày sao kê của khách (31 = cuối tháng)<input type="number" inputmode="numeric" min="1" max="31" data-cp-sk="${i}" value="${e.sk?esc(e.sk):""}" placeholder="${sk||"VD 20"}"></label>
+    const cyc=segSel+`<label class="note cp-lab cp-skl">Ngày sao kê của khách (31 = cuối tháng)${c.skDef?` <span class="fx-h">– mặc định theo danh mục: ngày ${c.skDef}, sửa nếu khách khác</span>`:""}<input type="number" inputmode="numeric" min="1" max="31" data-cp-sk="${i}" value="${e.sk?esc(e.sk):""}" placeholder="${sk||"VD 20"}"></label>
       <div class="note">${sk?"":"<b>Chưa nhập ngày sao kê.</b> "}Kỳ hoàn tiền: ${cpDM(cy.s)}–${cpDM(new Date(cy.t.getTime()-864e5))}${bs==="thang"?" (tháng dương lịch)":" (theo kỳ sao kê)"}${sk?` · sao kê ${cpDM(st.close)} · hạn thanh toán ${cpDM(st.due)}`:""} · miễn lãi ${cpFree(c)} ngày. Kiểu chu kỳ và số ngày miễn lãi do quản lý cài.</div>`;
     const rules=[c.minTxn?`cần ≥ ${c.minTxn} giao dịch/${cbPer(c)}`:"",R.minCash?`điểm từ ${cbMoney(R.minCash)}/kỳ mới ghi nhận`:"",c.capY!=null?`trần năm ${cbMoney(c.capY)}`:"",
       c.groups.some(g=>cpGRule(g).days)?"có ưu đãi theo ngày trong tuần":"",c.groups.some(g=>cpGRule(g).minAmt)?"có nhóm tính giao dịch từ "+cbMoney(Math.min(...c.groups.map(g=>cpGRule(g).minAmt).filter(Boolean))):""].filter(Boolean);
@@ -3568,7 +3568,7 @@ $("#cpNowF").addEventListener("change",()=>{cpNowAll=false;renderPlan()});
 $("#cpView").addEventListener("click",e=>{if(e.target.id==="cpNowMore"){cpNowAll=!cpNowAll;renderPlan()}});
 $("#cpOut").addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("bd-wrap")){cpBdOpen=d.open;const sm=d.querySelector("summary");if(sm)sm.textContent=sm.textContent.replace(/^(Thu gọn|Xem)/,d.open?"Thu gọn":"Xem");return}if(!d.dataset||!d.dataset.pc)return;d.open?cpOpenSet.add("pc:"+d.dataset.pc):cpOpenSet.delete("pc:"+d.dataset.pc)},true);
 $("#cpAdd").addEventListener("click",()=>{const id=$("#cpCard").value;if(!id){toast("Gõ tên thẻ hoặc ngân hàng rồi chọn thẻ");$("#cpFind").focus();return}
-  const c=cbAll().find(x=>x.id===id);cpData().cards.push({id,tier:0,pick:[]});if(c&&(c.groups.some(g=>g.pick)||(!cpSpendTier(c)&&c.tiers.length>1)))cpOpenSet.add(id);
+  const c=cbAll().find(x=>x.id===id);cpData().cards.push({id,tier:0,pick:[],...(c&&c.skDef?{sk:c.skDef}:{})});if(c&&(c.groups.some(g=>g.pick)||(!cpSpendTier(c)&&c.tiers.length>1)))cpOpenSet.add(id);
   $("#cpFind").value="";cpSave();renderPlan();toast(c&&c.groups.some(g=>g.pick)?"Đã thêm – nhớ đánh dấu nhóm đã đăng ký":"Đã thêm thẻ")});
 $("#cpView").addEventListener("click",e=>{
   const bs=e.target.closest("[data-bd-sort]");if(bs){cpBdSort=bs.dataset.bdSort;const y=scrollY;renderPlanOut();window.scrollTo(0,y);return}
@@ -3774,7 +3774,7 @@ cpCardsBind("#meCbCards",()=>me,meCbSave,full=>{if(full)meCbRender()});
 $("#meCbQ").addEventListener("input",()=>{$("#meCbCards").innerHTML=cpCardsHtml(me,"",$("#meCbQ").value)});
 $("#meCbFind").addEventListener("input",()=>cpFillSel("#meCbFind","#meCbCard",me));
 $("#meCbAdd").addEventListener("click",()=>{const id=$("#meCbCard").value;if(!id){toast("Gõ tên thẻ hoặc ngân hàng rồi chọn thẻ");$("#meCbFind").focus();return}
-  const c=cbAll().find(x=>x.id===id);cbOf(me).cards.push({id,tier:0,pick:[]});if(c&&(c.groups.some(g=>g.pick)||(!cpSpendTier(c)&&c.tiers.length>1)))cpOpenSet.add(id);
+  const c=cbAll().find(x=>x.id===id);cbOf(me).cards.push({id,tier:0,pick:[],...(c&&c.skDef?{sk:c.skDef}:{})});if(c&&(c.groups.some(g=>g.pick)||(!cpSpendTier(c)&&c.tiers.length>1)))cpOpenSet.add(id);
   $("#meCbFind").value="";meCbSave();meCbRender();toast(c&&c.groups.some(g=>g.pick)?"Đã thêm – nhớ đánh dấu nhóm đã đăng ký":"Đã thêm thẻ hoàn tiền")});
 function meChanged(full){save(K_ME,me);if(cust.isMe)cust=me;renderWho();if(full)renderMe();else{$("#meAv").innerHTML=avHtml(me);$("#meTitle").textContent=me.name||"Hồ sơ của tôi"}}
 [["#meName","name"],["#mePhone","phone"]].forEach(([sel,f])=>$(sel).addEventListener("input",e=>{me[f]=e.target.value;meChanged(false)}));
@@ -4029,6 +4029,7 @@ let cfgT=null;
 function cfgTables(){if(!cfgT){const src=cbSrc();cfgT={};CFG_TB.forEach(([k])=>cfgT[k]=csvGrid(src[k]||(CB_DEF[k]||"")));
     {const G=cfgT.the,kt=G.h.indexOf("Số GD tối thiểu"),kg=G.h.indexOf("Ghi chú");if(kt>0&&G.h.indexOf("Kỳ từ ngày")<0){G.h.splice(kt+1,0,"Kỳ từ ngày","Hoàn tối thiểu/kỳ");
       G.rows.forEach(r=>{const n=plain(r[kg]||""),cy=n.match(/ky sao ke tu ngay (\d{1,2})/),mc=n.match(/dat tu (\d+)k diem/);r.splice(kt+1,0,cy?cy[1]:"",mc?String(+mc[1]*1e3):"")})}}
+    {const G=cfgT.the,ky=G.h.indexOf("Kỳ từ ngày");if(ky>0&&G.h.indexOf("Ngày sao kê")<0){G.h.splice(ky+1,0,"Ngày sao kê");G.rows.forEach(r=>{const f=+r[ky];r.splice(ky+1,0,f>=1&&f<=31?String(f===1?31:f-1):"")})}}
     {const G=cfgT.nhom,kd=G.h.indexOf("Ngày"),kg=G.h.indexOf("Ghi chú"),kc=G.h.indexOf("Kênh");if(kd>0&&G.h.indexOf("GD tối thiểu")<0){G.h.splice(kd+1,0,"GD tối thiểu");
       G.rows.forEach(r=>{const m=plain((r[kg]||"")+" "+(r[kc]||"")).match(/giao dich tu (\d+(?:[.,]\d+)?)\s*(k|tr|trieu)/);r.splice(kd+1,0,m?String(Math.round(cbN(m[1])*(m[2]==="k"?1e3:1e6))):"")})}}
     {const G=cfgT.nhom,kn=G.h.indexOf("Nhóm");if(kn>0&&G.h.indexOf("Loại chi tiêu")<0){G.h.splice(kn+1,0,"Loại chi tiêu");G.rows.forEach(r=>r.splice(kn+1,0,""))}}
@@ -4084,6 +4085,7 @@ function fxField(t,r,k,h,v){v=String(v||"");const at=`data-t="${t}" data-r="${r}
       <div class="fx-add"><input type="text" data-fxp="in" inputmode="numeric" list="dmMccL" placeholder="Gõ hoặc dán nhiều mã: 5411 5499 5812" enterkeyhint="done"><button type="button" class="btn2" data-fxadd>+ Thêm</button></div></div>`}
   if((t==="the"&&h==="Hoàn tối thiểu/kỳ")||(t==="nhom"&&h==="GD tối thiểu")){const n=cbN(v);const L=h==="GD tối thiểu"?"Mỗi giao dịch tối thiểu":"Tiền hoàn tối thiểu mỗi kỳ mới được ghi nhận";
     return`<div class="note cp-lab fx" data-fx="money">${L}${fxHid(t,r,k,v)}<input type="text" inputmode="decimal" data-fxp="m" value="${n>0?esc(fxMoneyTxt(n)):""}" placeholder="VD 200k, 1,5tr – để trống nếu không có"><small class="fx-h" data-fxm>${n>0?"= "+n.toLocaleString("vi-VN")+"đ":""}</small></div>`}
+  if(t==="the"&&h==="Ngày sao kê")return`<label class="note cp-lab">Ngày sao kê mặc định (1–31)<input type="number" inputmode="numeric" min="1" max="31" ${at} value="${esc(v)}" placeholder="VD 20 – khách sửa được"></label>`;
   if(t==="the"&&h==="Kỳ từ ngày")return`<label class="note cp-lab">Kỳ tính hoàn bắt đầu từ ngày (theo thể lệ)<input type="number" inputmode="numeric" min="1" max="31" ${at} value="${esc(v)}" placeholder="trống = theo ngày sao kê của khách"></label>`;
   if(t==="nhom"&&h==="Được chọn")return lab(`<select ${at}>${fxOpt("","Không – nhóm luôn được hoàn",isYes(v)?"Có":"")}${fxOpt("Có","Có – khách phải chọn nhóm này",isYes(v)?"Có":"")}</select>`);
   return null}
@@ -4201,8 +4203,8 @@ function cfgBodyHtml(id){const T=cfgTables(),c=cfgCardsB().find(c=>c.id===id),g=
   const xs=(key,ic,title,sum,body)=>`<details class="xrow" data-xs="${key}"${cfgXOpen.has(id+":"+key)?" open":""}><summary><span class="xr-ic">${CFG_XIC[ic]}</span><span class="xr-t"><b>${title}${RV&&RV.keys.has(key)?`<i class="rv-dot" title="cần soát"></i>`:""}</b>${sum?`<small>${sum}</small>`:""}</span><svg class="xr-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><div class="xr-b">${body}</div></details>`;
   const s1=xs("cyc","cal","Chu kỳ &amp; miễn lãi",cfgCycSum(id),`<div class="cp-cfg"><label class="note cp-lab">Chu kỳ tính hoàn<select data-f="basis"><option value="">Chưa xác nhận – tạm tính ${def==="thang"?"Tháng dương lịch":"Kỳ sao kê"}</option><option value="ky"${g.basis==="ky"?" selected":""}>Kỳ sao kê</option><option value="thang"${g.basis==="thang"?" selected":""}>Tháng dương lịch</option></select></label>
     <label class="note cp-lab">Miễn lãi (ngày)<input type="number" inputmode="numeric" min="15" max="120" list="cpFreeL" data-f="free" value="${g.free?esc(g.free):""}" placeholder="45"></label></div>
-    <div class="cfg-g">${cfgPick("the",ri,["Kỳ từ ngày"],U)}</div>
-    <div class="note">Ngày sao kê do từng khách nhập khi chọn thẻ. Hạn thanh toán = ngày sao kê của khách + (số ngày miễn lãi − 30). Ô <b>Kỳ tính hoàn bắt đầu từ ngày</b> chỉ điền khi thể lệ quy định kỳ cố định (VD từ ngày 21).</div>`);
+    <div class="cfg-g">${cfgPick("the",ri,["Ngày sao kê","Kỳ từ ngày"],U)}</div>
+    <div class="note"><b>Ngày sao kê</b> (1–31, 31 = cuối tháng): ngày sao kê mặc định của dòng thẻ – khách thêm thẻ sẽ tự lấy ngày này, khách khác ngày thì sửa ở thẻ của khách. Hạn thanh toán = ngày sao kê của khách + (số ngày miễn lãi − 30). Ô <b>Kỳ tính hoàn bắt đầu từ ngày</b> chỉ điền khi thể lệ quy định kỳ cố định (VD từ ngày 21).</div>`);
   const s2=xs("seg","user","Phân khúc khách",segs.length?`${segs.length} phân khúc: ${esc(segs.map(S=>S.n||"chưa đặt tên").join(", "))}`:"Chưa có",`${segs.length?"":`<p class="note" style="margin:0">Chưa có – khách đều tính theo điều kiện thông thường. Chi tối thiểu, số GD, trần của phân khúc thay cho điều kiện thông thường (mỗi kỳ).</p>`}${segHtml}
     <button class="btn2" type="button" data-seg-add="1">+ Thêm phân khúc</button>`);
   const s3=xs("info","card","Thông tin thẻ",esc([tv("Ngân hàng"),tv("Trạng thái"),tv("Mức tin cậy")?"tin cậy "+tv("Mức tin cậy"):""].filter(Boolean).join(" · ")),`<div class="cfg-g">${cfgPick("the",ri,["Ngân hàng","Tên thẻ","Tổ chức thẻ","Trạng thái","Mức tin cậy","Phí thường niên","Phí ngoại tệ (%)","Hiệu lực từ","Hiệu lực đến"],U)}</div>`);
@@ -4846,7 +4848,7 @@ cpCardsBind("#cuCbCards",()=>cust,()=>saveCust(),full=>{if(full)cuCbRender()});
 $("#cuCbQ").addEventListener("input",()=>{$("#cuCbCards").innerHTML=cpCardsHtml(cust,"",$("#cuCbQ").value)});
 $("#cuCbFind").addEventListener("input",()=>cpFillSel("#cuCbFind","#cuCbCard",cust));
 $("#cuCbAdd").addEventListener("click",()=>{const id=$("#cuCbCard").value;if(!id){toast("Gõ tên thẻ hoặc ngân hàng rồi chọn thẻ");$("#cuCbFind").focus();return}
-  const c=cbAll().find(x=>x.id===id);cbOf(cust).cards.push({id,tier:0,pick:[]});if(c&&(c.groups.some(g=>g.pick)||(!cpSpendTier(c)&&c.tiers.length>1)))cpOpenSet.add(id);
+  const c=cbAll().find(x=>x.id===id);cbOf(cust).cards.push({id,tier:0,pick:[],...(c&&c.skDef?{sk:c.skDef}:{})});if(c&&(c.groups.some(g=>g.pick)||(!cpSpendTier(c)&&c.tiers.length>1)))cpOpenSet.add(id);
   $("#cuCbFind").value="";saveCust();cuCbRender();toast(c&&c.groups.some(g=>g.pick)?"Đã thêm – nhớ đánh dấu nhóm đã đăng ký":"Đã thêm thẻ hoàn tiền")});
 /* ảnh khách: cắt vuông, thu nhỏ 128px để danh sách hàng trăm khách vẫn nhẹ */
 $("#cuAvPick").addEventListener("click",()=>$("#cuAvFile").click());

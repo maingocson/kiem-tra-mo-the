@@ -29,7 +29,7 @@ H = {
     "Thẻ": ["Mã thẻ", "Ngân hàng", "Tên thẻ", "Tổ chức thẻ", "Trạng thái", "Mức tin cậy", "Phí thường niên",
             "Phí ngoại tệ (%)", "Chu kỳ", "Xếp mức theo", "Mức 1", "Mức 1 từ", "Mức 2", "Mức 2 từ", "Mức 3",
             "Mức 3 từ", "Trần thẻ M1", "Trần thẻ M2", "Trần thẻ M3", "Trần năm", "Hoàn cơ bản (%)",
-            "Số GD tối thiểu", "Kỳ từ ngày", "Hoàn tối thiểu/kỳ", "Số nhóm được chọn", "Ưu đãi mở mới",
+            "Số GD tối thiểu", "Kỳ từ ngày", "Ngày sao kê", "Hoàn tối thiểu/kỳ", "Số nhóm được chọn", "Ưu đãi mở mới",
             "Cách nhận", "Kiểu nhận", "Ngưỡng đổi điểm", "Hiệu lực từ", "Hiệu lực đến", "Loại trừ riêng",
             "Ghi chú", "Nguồn"],
     "Nhóm": ["Mã thẻ", "Nhóm", "Loại chi tiêu", "Được chọn", "MCC", "MCC loại trừ", "Đơn vị bán", "Kênh", "Ngày",

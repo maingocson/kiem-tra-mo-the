@@ -160,6 +160,10 @@ Thanh đầu trang hiện *Điều kiện ngày … · N ngân hàng* – ngày 
 1. **Người quản lý:** sửa điều kiện ở tab Điều kiện, bấm **Lưu**, rồi **Sao lưu ra file** và gửi file CSV cho mọi người (Zalo, email…).
 2. **Người dùng:** bấm avatar góc trên trái → mục **Cập nhật** → **Cập nhật điều kiện mở thẻ**, chọn file vừa nhận, bấm **Cập nhật** để xác nhận. Không cần mật khẩu. Bảng cũ vẫn giữ trong *Các bản đã lưu trên máy* (tab Điều kiện).
 
+## Ngày sao kê mặc định của dòng thẻ
+
+Danh mục thẻ hoàn có cột **Ngày sao kê** (1–31, 31 = cuối tháng) – sửa ở **✎ Sửa → Chu kỳ & miễn lãi → Ngày sao kê mặc định**. Khi thêm thẻ cho khách (hay cho mình), ngày sao kê của khách **tự lấy ngày này**; khách khác ngày thì sửa ở ô “Ngày sao kê của khách” (ô ghi “mặc định theo danh mục: ngày X”). Thẻ khách đã nhập ngày riêng thì giữ nguyên. Thẻ cũ chưa có cột này mà có “Kỳ từ ngày” thì app tự suy ra (kỳ từ ngày 21 → sao kê ngày 20). Tab Tra cứu hiện dòng “Ngày sao kê”.
+
 ## Thêm thẻ mới từ file (khi có chính sách mới)
 
 1. Gửi Claude **link thể lệ** hoặc **file PDF / ảnh chụp** thể lệ thẻ mới. Claude đọc, sắp xếp đúng cột của Danh mục thẻ hoàn (mức, tỷ lệ, trần, nhóm hoàn, loại chi tiêu, MCC, đơn vị bán, kênh, chu kỳ, loại trừ, hiệu lực, nguồn) và tạo file Excel bằng `cong-cu/tao-file-the.py` (xem hướng dẫn trong file).
