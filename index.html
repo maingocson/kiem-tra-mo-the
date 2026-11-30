@@ -3321,14 +3321,15 @@ function renderPlanOut0(){
   const tierOpts=auto?P.cards.filter(x=>!x.c.isNext&&cpSpendTier(x.c)).map(x=>{const r=x.res,c=x.c,o=[];
     for(let nt=r.below?0:r.ti+1;nt<c.tiers.length;nt++){const t=c.tiers[nt];if(!t||t.from==null)continue;const need=t.from-r.total;if(need<=0)continue;
       const sp=cpMerge(x.fix,x.sp);sp.khac=(sp.khac||0)+need;const after=cpCalc(c,x.e,sp,x.ctx).cash,gain=after-r.cash;
-      if(gain>=20000&&gain/need>=.01)o.push({c,nt,need,gain,after,before:r.cash,name:t.n||"mức "+(nt+1)})}
-    const fi=x.e.fill!=null&&x.e.fillInfo?x.e.fillInfo:null;return{x,o,fi}}).filter(y=>y.o.length||y.fi):[];
-  const lowN=auto?ups.filter(u=>u.gain/u.need<.01&&!tierOpts.some(y=>y.x.c.id===u.c.id)).length:0;
+      if(gain>=20000)o.push({c,nt,need,gain,after,before:r.cash,name:t.n||"mức "+(nt+1)})}
+    const fi=x.e.fill!=null&&x.e.fillInfo?x.e.fillInfo:null,best=Math.max(0,...o.map(u=>u.gain/u.need));return{x,o,fi,best}}).filter(y=>y.o.length||y.fi).sort((a,b)=>(b.fi?1:0)-(a.fi?1:0)||b.best-a.best):[];
+  /* thẻ mà mốc tốt nhất dưới 1% mỗi 1tr chi bù: vẫn cho chọn nhưng gom vào phần thu gọn */
+  const tHi=tierOpts.filter(y=>y.fi||y.best>=.01),tLo=tierOpts.filter(y=>!y.fi&&y.best<.01);
   const offerHtml=tierOpts.length?`<div class="cp-off"><b class="cp-off-h">Cơ hội tăng tiền hoàn</b><p>Thẻ hoàn theo tổng chi trong kỳ: chi thêm cho đủ mốc thì cả kỳ được tỷ lệ và trần cao hơn. Khoản chi bù <b>không có hoàn riêng</b> – khách chọn mốc muốn đạt, kế hoạch tính luôn; chưa chọn thì kế hoạch giữ mức hiện tại.</p>
-    ${tierOpts.map(({x,o,fi})=>`<div class="cp-off-r${fi?" on":""}"><div class="cp-off-t"><b>${esc(x.c.bank+" "+x.c.name)}</b><span>${fi?`✓ Đã chọn mốc <b>${esc(fi.name||"")}</b> (chi bù ${cbMoney(fi.need)}) · `:""}hiện hoàn <b class="mny">${cbMoney(x.res.cash)}</b>/${cbPer(x.c)}</span></div>
+    ${(()=>{const row=({x,o,fi})=>`<div class="cp-off-r${fi?" on":""}"><div class="cp-off-t"><b>${esc(x.c.bank+" "+x.c.name)}</b><span>${fi?`✓ Đã chọn mốc <b>${esc(fi.name||"")}</b> (chi bù ${cbMoney(fi.need)}) · `:""}hiện hoàn <b class="mny">${cbMoney(x.res.cash)}</b>/${cbPer(x.c)}</span></div>
       ${o.length?`<div class="cp-off-o">${o.map(u=>{const pct=u.gain/u.need*100;return`<button class="cp-mk" type="button" data-cp-fill="${esc(u.c.baseId||u.c.id)}" data-nt="${u.nt}" data-need="${u.need}" data-info="${fInfo(u)}"><b>Lên mốc ${esc(u.name)}</b><span>chi bù ${cbMoney(u.need)} → hoàn ${cbMoney(u.after)} <em>(+${cbMoney(u.gain)})</em></span><small>mỗi 1tr chi bù được ${cbMoney(u.gain/u.need*TRV)} (${cbPct(Math.round(pct*10)/10)}) · ${pct>=3?"đáng làm":pct>=1.5?"tạm được":"thấp – chỉ khi là chi tiêu bắt buộc"}</small></button>`}).join("")}</div>`:`<span class="note">Đã ở mốc cao nhất đáng chi bù.</span>`}
-      ${fi?`<div class="row-btns"><button class="btn2" type="button" data-cp-fill="${esc(x.c.baseId||x.c.id)}" data-off="1">Bỏ chi bù, về mức thường</button></div>`:""}</div>`).join("")}
-    ${lowN?`<p class="note" style="margin:0">${lowN} thẻ khác lên mốc chỉ được dưới 1% mỗi 1tr chi bù – xem ở mục <b>Chi bù</b>.</p>`:""}</div>`:"";
+      ${fi?`<div class="row-btns"><button class="btn2" type="button" data-cp-fill="${esc(x.c.baseId||x.c.id)}" data-off="1">Bỏ chi bù, về mức thường</button></div>`:""}</div>`;
+      return tHi.map(row).join("")+(tLo.length?`<details class="grp"><summary>${tLo.length} thẻ có mốc chi bù hoàn thấp (dưới 1% mỗi 1tr)</summary><div class="stack" style="margin-top:6px">${tLo.map(row).join("")}</div></details>`:"")})()}</div>`:"";
   const fBoxes=[],seen=new Set();
   P.cards.forEach(x=>{if(x.c.isNext)return;const fi=x.e.fillInfo;if(!fi)return;const on=auto?x.e.fill!=null:!!fi.added;if(!on&&ups.some(u=>u.c.id===x.c.id))return;seen.add(x.c.id);fBoxes.push([on?0:1,fillBox({...fi,c:x.c},on,!on)])});
   ups.filter(u=>!seen.has(u.c.id)).sort((a,b)=>b.gain/b.need-a.gain/a.need).slice(0,5).forEach(u=>{const x=P.cards.find(y=>y.c.id===u.c.id);fBoxes.push([2,fillBox(u,false,!!(x&&x.e.fillInfo),true)])});
