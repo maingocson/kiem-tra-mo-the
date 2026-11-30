@@ -1374,7 +1374,7 @@ input.need{border-color:var(--warn)!important;background:var(--warn-soft)!import
       <div class="panel stack">
         <div class="me-th"><span style="font-weight:600">Giao diện</span><div class="seg th2" id="meTheme" role="group" aria-label="Giao diện"><button type="button" data-th="light">Sáng</button><button type="button" data-th="dark">Tối</button></div><span class="note" id="meThNote"></span></div>
         <label class="f" for="meFont">Phông chữ<select id="meFont"><option value="">Phông hệ thống iPhone (SF) – mặc định, gần giống X nhất</option><option value="bvp">Be Vietnam Pro + Lora – kiểu sổ tay cũ</option><option value="inter">Inter – gọn, hiện đại</option></select></label>
-        <label class="switch" for="meNeedsOn"><span><span style="font-weight:600">Hiện mục “Nhu cầu chi tiêu” trong kế hoạch</span><br><span class="note">Dành cho người muốn tự chỉnh: ngân sách, số tiền từng loại chi, khoản chi biết trước, ghim thẻ. Tắt thì app tự tính theo thẻ.</span></span><input type="checkbox" id="meNeedsOn"></label>
+        <label class="switch" for="meNeedsOn" hidden><span><span style="font-weight:600">Hiện mục “Nhu cầu chi tiêu” trong kế hoạch</span><br><span class="note">Dành cho người muốn tự chỉnh: ngân sách, số tiền từng loại chi, khoản chi biết trước, ghim thẻ. Tắt thì app tự tính theo thẻ.</span></span><input type="checkbox" id="meNeedsOn"></label>
         <p class="note" style="margin:0">X dùng phông Chirp riêng, không cho dùng ngoài. Phông hệ thống iPhone (SF) có nét gần nhất và hiện nhanh vì có sẵn trên máy.</p>
       </div>
     </section>
@@ -2728,7 +2728,7 @@ function cpPlanCreate(status){const d=cpData(),owned=cpOwned(),t0=dToday(),slot=
   if(!to){toast("Chọn ngày kết thúc");return}if(!slot&&from<cpPlanMinFrom(owned)){toast(`Từ ngày không sớm hơn ${dDMY(cpPlanMinFrom(owned))}`);return}if(!slot&&from>t0){toast("Kế hoạch đầu tiên bắt đầu từ hôm nay trở về trước");return}
   const err=cpPlanCheck(d,null,from,to,status);if(err){toast(err);return}
   const prev=cpSel(d)||d.plans.slice().sort((a,b)=>b.to.localeCompare(a.to))[0];
-  const P={id:newPlanId(),from:dKey(from),to:dKey(to),status,needs:prev?clone(prev.needs||{}):{},budget:prev?prev.budget:undefined,needsSrc:prev?prev.needsSrc:"auto",known:[],pins:prev?clone(prev.pins||{}):{},created:new Date().toISOString()};
+  const P={id:newPlanId(),from:dKey(from),to:dKey(to),status,needs:prev?clone(prev.needs||{}):{},needsSrc:"auto",known:[],pins:{},created:new Date().toISOString()};
   if(!prev||!Object.keys(P.needs).length)P.needsSrc="auto";
   if(status==="active")d.plans=d.plans.filter(x=>!(x.status==="draft"&&x.from===P.from));
   d.plans.push(P);cpSelId=P.id;cpNewOpen=false;cpNewTo=null;cpNewFrom=null;cpSave();showTab("plandetail");toast(status!=="active"?"Đã lưu nháp kế hoạch":P.from>dKey(t0)?`Đã lên lịch – tự hoạt động từ ${dDMY(dParse(P.from))}`:"Đã tạo, kế hoạch đang hoạt động")}
@@ -3021,7 +3021,7 @@ function renderPlan0(){
   const all=cbAll(),d=cpData(),owned=cpOwned();
   $("#cpWho").innerHTML="";$("#cpWho").hidden=true;
   const PLx=cpSel(d),pbh=cpPBHtml(d,owned);$("#cpPB").innerHTML=pbh.list;$("#cpPB").hidden=!owned.length;$("#cpPD").innerHTML=pbh.detail;$("#cpPD").hidden=!PLx;
-  const plOn=!!PLx&&PLx.status!=="done";$("#cpStep3").hidden=!plOn||!uiOpt("needs");$("#cpMake").hidden=true;
+  const plOn=!!PLx&&PLx.status!=="done";$("#cpStep3").hidden=true;$("#cpMake").hidden=true;
   /* 1. thẻ đang có */
   const nb=new Set(owned.map(o=>o.c.bank)).size;
   $("#cpS1").textContent=owned.length?`${owned.length} thẻ · ${nb} ngân hàng`:"chưa có thẻ";
@@ -3052,10 +3052,11 @@ function renderPlan0(){
     return`<details class="grp"><summary>Tháng ${esc(cpPerTxt(p))} · ${cbMoney(sum*TRV)} · ${rows.length} giao dịch</summary><div class="note">${Object.entries(byCard).sort((a,b)=>b[1]-a[1]).map(([id,v])=>{const c=all.find(x=>x.id===id);return`${esc(c?c.bank+" "+c.name:"(thẻ đã xoá)")}: ${cbMoney(v*TRV)}`}).join(" · ")}</div><table class="ctbl cp-hist"><tbody>${rows.slice().reverse().map(([h,i])=>{const c=all.find(x=>x.id===h.card);return`<tr><td>${esc(c?c.bank+" "+c.name:"(thẻ đã xoá)")}<div class="note">${esc(CP_NAME[h.cat]||h.cat)}${h.at?" · "+esc(cpDM(new Date(h.at))):""}${cpTxChip(c,h.cat)}</div>${h.note?`<div class="tx-note">${esc(h.note)}</div>`:""}</td><td>${cbMoney(h.amt*TRV)} <button class="x" type="button" data-cp-hdel="${i}" aria-label="Xoá dòng">✕</button></td></tr>`}).join("")}</tbody></table></details>`}).join(""):`<p class="note" style="margin:0">Chưa có lịch sử. Các khoản ghi ở mục Chi tiêu tháng này sẽ tự vào đây.</p>`;
   /* 2. nhu cầu: tự tính theo thẻ đang có nếu chưa nhập tay */
   if(document.activeElement!==$("#cpBudget"))$("#cpBudget").value=d.budget?String(d.budget).replace(".",","):"";
-  const noNeeds=!Object.values(d.needs||{}).some(v=>cpTr(v)>0)&&!(PLx&&(PLx.known||[]).length);
-  if(plOn&&owned.length&&(d.needsSrc==="auto"||(noNeeds&&cpClearedId!==(PLx&&PLx.id)))){
+  /* luôn theo lịch trình thông minh: bỏ nhu cầu nhập tay, lấy theo lịch sử, ngân sách, khoản biết trước, ghim thẻ (dữ liệu cũ được xoá khi mở kế hoạch) */
+  if(plOn&&(d.budget||(PLx.known||[]).length||Object.keys(PLx.pins||{}).length)){PLx.budget=undefined;PLx.known=[];PLx.pins={};cpSave()}
+  if(plOn&&owned.length){
     /* nhu cầu tự tính cho 1 kỳ (~30 ngày) → nhân theo độ dài kế hoạch */
-    const fac=(dDiff(dParse(PLx.from),dParse(PLx.to))+1)/30,n0=cpAutoNeeds(owned,cpTr(d.budget)/fac),n=Object.fromEntries(Object.entries(n0).map(([k,v])=>[k,String(Math.round(parseFloat(v)*fac*100)/100)]));if(JSON.stringify(n)!==JSON.stringify(d.needs)||d.needsSrc!=="auto"){d.needs=n;d.needsSrc="auto";cpSave()}}
+    const fac=(dDiff(dParse(PLx.from),dParse(PLx.to))+1)/30,n0=cpAutoNeeds(owned,0),n=Object.fromEntries(Object.entries(n0).map(([k,v])=>[k,String(Math.round(parseFloat(v)*fac*100)/100)]));if(JSON.stringify(n)!==JSON.stringify(d.needs)||d.needsSrc!=="auto"){d.needs=n;d.needsSrc="auto";cpSave()}}
   const nTot=Object.values(d.needs).reduce((a,v)=>a+cpTr(v),0);
   $("#cpS3").textContent=nTot?`${cbMoney(nTot)} cả kế hoạch${d.needsSrc==="auto"?" · tự tính":""}`:"chưa nhập";
   $("#cpNeedsSrc").hidden=!(d.needsSrc==="auto"&&owned.length);
@@ -3142,14 +3143,6 @@ function renderPlanOut0(){
   if(!PL.seen){PL.seen=Object.assign({at:new Date().toISOString(),cash:cashAll,v:2},fp);cpSave()}
   else if(PL.seen.v!==2){PL.seen.cash=cashAll;PL.seen.v=2;cpSave()}/* mốc cũ tính chưa gồm kỳ chốt sau – đổi sang cách tính mới, không báo nhầm */
   else{const L=cpFpDiff(PL.seen,fp);if(L.length)chg={L,from:PL.seen.cash,at:PL.seen.at}}
-  /* nhu cầu nhập tay / theo lịch sử: app không tự thêm loại chi cho thẻ → báo thẻ nào đang bỏ phí nhóm hoàn và cho tự tính lại */
-  let ndHtml="";const nSrc=PL.needsSrc||d.needsSrc;
-  if(nSrc&&nSrc!=="auto"&&owned.length){const ND=PL.needs||{},miss=[];
-    owned.forEach(({c,e})=>{let an={};try{an=cpAutoNeeds([{c,e}],0)||{}}catch(err){}const ks=Object.keys(an).filter(k=>cpTr(an[k])>0&&!(cpTr(ND[k]||0)>0));if(!ks.length)return;
-      const sp={};for(const k in an)sp[k]=cpTr(an[k]);let cash=0;try{cash=cpCalc(c,e,sp).cash}catch(err){}if(cash<20000)return;miss.push({c,ks,cash})});
-    if(miss.length)ndHtml=`<div class="pl-nd"><b>${miss.length} thẻ chưa được tính hết nhóm hoàn</b><p>Nhu cầu chi của kế hoạch này đang ${nSrc==="hist"?"lấy theo lịch sử chi tiêu":"nhập tay"} nên app không tự thêm loại chi cho thẻ – thẻ chỉ được giao các loại chi đã có trong nhu cầu.</p>
-      <ul>${miss.map(x=>`<li><b>${esc(x.c.bank+" "+x.c.name)}</b>: chưa có ${x.ks.map(k=>esc(CP_NAME[k]||k)).join(", ")} – nếu chi theo thẻ, thẻ này hoàn được khoảng <b>${cbMoney(x.cash)}</b>/kỳ</li>`).join("")}</ul>
-      <div class="row-btns"><button class="btn2 acc" type="button" data-cp-auto="1">Tự tính lại nhu cầu theo thẻ</button>${uiOpt("needs")?`<button class="btn2" type="button" data-cp-needs="1">Xem nhu cầu chi</button>`:""}</div></div>`}
   const chgHtml=chg?`<div class="pl-chg"><b>Kế hoạch đã tự tính lại theo thay đổi</b><ul>${chg.L.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
     <div class="pl-chg-n">Dự kiến hoàn: ${cbMoney(chg.from)} → <b>${cbMoney(cashAll)}</b>${Math.abs(cashAll-chg.from)>=1000?` <span class="${cashAll>=chg.from?"up":"dn"}">(${cashAll>=chg.from?"+":"−"}${cbMoney(Math.abs(cashAll-chg.from))})</span>`:" (không đổi)"}</div>
     <p class="note" style="margin:0">So với lần xem ngày ${cpDM(new Date(chg.at))}. Phần phân bổ, Quẹt thẻ nào và Việc cần làm bên dưới đã theo số mới${cust.isMe?"":"; nếu đã gửi kế hoạch cho khách, nên gửi lại bản mới"}.</p>
@@ -3321,7 +3314,7 @@ function renderPlanOut0(){
     todo:alerts.filter(a=>!a.done).map(a=>({t:(a.t.replace(/<span class="pace[^"]*">/," (")+(a.t.includes('class="pace')?")":"")).replace(/<[^>]+>/g,""),s:a.s.replace(/<[^>]+>/g,"").replace(/ · bấm thẻ ở mục Thẻ & kỳ để đánh dấu đã trả/,"")})),
     due:owned.filter(({c,e})=>cpSk(c,e)).flatMap(({c,e})=>{const o=[];let st=cpStmt(c,e,dAdd(t0,-40));for(let i=0;i<4;i++){if(st.due>=t0&&st.due<=to&&(st.close>=t0||cpTxsIn(d.hist,c.id,st.s,st.t).length)&&!(d.paid&&d.paid[c.id+"|"+dKey(st.close)]))o.push({card:c.bank+" "+c.name,close:dDMY(st.close),due:dDMY(st.due),dt:st.due});st=cpStmt(c,e,st.t)}return o}).sort((a,b)=>a.dt-b.dt)};
   const nLeft=Object.keys(left).length;O.classList.add("multi");cpAnimLater={id:PL.id,cash:cashNow,spent};
-  O.innerHTML=(boardHtml?cpSec("cpSecBoard","sum","Thống kê","Thống kê tiền hoàn theo thẻ","Đã có / dự kiến, chia theo ngày chốt kỳ của thẻ",ndHtml+boardHtml,`<span class="cp-n">${bUse.length} thẻ dùng</span>`):"")+cpSec("cpSecSum","sum","Tổng quan","Kết quả phân bổ","Tiền hoàn dự kiến, đã chi và tiến độ",chgHtml+big+cpTLHtml(owned,from,to)+logHtml+`<details class="grp"><summary>App ước tính thế nào?</summary><p class="note" style="margin:4px 0 0">${CP_TXRULE}</p><p class="note" style="margin:6px 0 0">Ước tính theo dữ liệu tab Hoàn tiền. Kiểu chu kỳ, số ngày miễn lãi và phân khúc theo cấu hình của quản lý (Cấu hình → Danh mục thẻ hoàn); ngày sao kê theo từng khách nhập ở bước 1. Thẻ chưa đủ số giao dịch, chi tiêu tối thiểu hoặc điểm tối thiểu thì chưa được tính tiền hoàn. Kế hoạch giả định chi đều các ngày; tiền đã hoàn tính theo đúng ngày, số tiền và số giao dịch đã ghi. Phần vượt trần không được hoàn; không tính ưu đãi đối tác riêng. Luôn đối chiếu thể lệ trước khi tư vấn.</p></details>`,`<button class="btn2" type="button" data-cp-share="1">Gửi khách</button>`)
+  O.innerHTML=(boardHtml?cpSec("cpSecBoard","sum","Thống kê","Thống kê tiền hoàn theo thẻ","Đã có / dự kiến, chia theo ngày chốt kỳ của thẻ",boardHtml,`<span class="cp-n">${bUse.length} thẻ dùng</span>`):"")+cpSec("cpSecSum","sum","Tổng quan","Kết quả phân bổ","Tiền hoàn dự kiến, đã chi và tiến độ",chgHtml+big+cpTLHtml(owned,from,to)+logHtml+`<details class="grp"><summary>App ước tính thế nào?</summary><p class="note" style="margin:4px 0 0">${CP_TXRULE}</p><p class="note" style="margin:6px 0 0">Ước tính theo dữ liệu tab Hoàn tiền. Kiểu chu kỳ, số ngày miễn lãi và phân khúc theo cấu hình của quản lý (Cấu hình → Danh mục thẻ hoàn); ngày sao kê theo từng khách nhập ở bước 1. Thẻ chưa đủ số giao dịch, chi tiêu tối thiểu hoặc điểm tối thiểu thì chưa được tính tiền hoàn. Kế hoạch giả định chi đều các ngày; tiền đã hoàn tính theo đúng ngày, số tiền và số giao dịch đã ghi. Phần vượt trần không được hoàn; không tính ưu đãi đối tác riêng. Luôn đối chiếu thể lệ trước khi tư vấn.</p></details>`,`<button class="btn2" type="button" data-cp-share="1">Gửi khách</button>`)
     +(todo?cpSec("cpSecTodo","todo","Việc cần làm","Việc cần làm","Xếp theo mức gấp – làm từ trên xuống",todo,`<span class="cp-n">${nDone}/${alerts.length}</span>`):"")
 
     +(nextHtml?cpSec("cpSecGo","go","Quẹt thẻ nào","Quẹt thẻ nào cho từng nhóm","Quẹt xong bấm vào ô thẻ để ghi số tiền – kế hoạch tự cập nhật",nextHtml,`<span class="cp-n">${nLeft} nhóm</span>`):"")
@@ -3556,7 +3549,7 @@ function renderMe(){
   meCbRender();mePlanSync();$("#meFont").value=(v=>v==="sf"?"":v)(load(K_FONT)||"");$("#meNeedsOn").checked=uiOpt("needs");
 }
 const K_FONT="kmt.font.v1",K_UI="kmt.ui.v1";
-function uiOpt(k){const o=load("kmt.ui.v1")||{};return!!o[k]}
+function uiOpt(k){if(k==="needs")return false;const o=load("kmt.ui.v1")||{};return!!o[k]}
 $("#meNeedsOn").addEventListener("change",e=>{const o=load(K_UI)||{};o.needs=e.target.checked;save(K_UI,o);toast(o.needs?"Đã hiện mục Nhu cầu chi tiêu trong kế hoạch":"Đã ẩn mục Nhu cầu chi tiêu")});const fontSet=v=>{if(v==="sf")v="";if(v)document.documentElement.dataset.font=v;else delete document.documentElement.dataset.font};fontSet(load(K_FONT)||"");
 /* giao diện: Sáng / Tối. Chưa chọn lần nào thì theo cài đặt iPhone */
 const K_THEME="kmt.theme.v1",thMQ=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;

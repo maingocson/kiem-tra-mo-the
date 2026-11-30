@@ -86,7 +86,7 @@ Chống nhầm khách / nhầm kế hoạch: thanh trên cùng của cả 2 tran
 
 **Khách mẫu để thử app** (cuối trang Khách hàng): **Tạo 10 khách mẫu** – mỗi khách 5 thẻ hoàn tiền khác ngân hàng (lấy ngẫu nhiên trong Danh mục thẻ hoàn), ngày sao kê, nhóm đăng ký, kế hoạch 30 ngày đang chạy với nhu cầu chi tự tính và vài khoản chi; tên có chữ **[Mẫu]**. Nút **+ Khách 20 thẻ** / **+ Khách 30 thẻ** tạo thêm 1 khách nhiều thẻ (rải đều các ngân hàng, thẻ tín dụng gộp theo ngân hàng, nhiều khoản chi hơn) để thử khách lớn. **Xoá N khách mẫu** (bấm 2 lần) chỉ xoá khách mẫu, không đụng khách thật. Việc **Chi tiếp theo kế hoạch** ghi rõ số đã chi đúng loại và phần chi ngoài các loại trong kế hoạch.
 
-**Thẻ chưa được tính hết nhóm hoàn** (đầu khối Thống kê): khi nhu cầu chi của kế hoạch đang **nhập tay** hoặc **lấy theo lịch sử**, app không tự thêm loại chi cho thẻ – thẻ mới thêm chỉ được giao các loại chi đã có trong nhu cầu (VD MSB Family chỉ nhận siêu thị 5% → 70k, bỏ trống nhóm Gym/Spa 10–30%). Khung cam liệt kê thẻ nào còn thiếu loại chi nào và thẻ đó hoàn được khoảng bao nhiêu mỗi kỳ nếu chi theo thẻ, kèm nút **Tự tính lại nhu cầu theo thẻ**.
+**Lịch trình thông minh – luôn tự tính theo thẻ**: kế hoạch không còn nhu cầu chi nhập tay, lấy theo lịch sử, ngân sách, khoản chi biết trước hay ghim thẻ. App luôn tự tính mỗi thẻ cần chi bao nhiêu, vào loại nào để lấy hết trần hoàn và đủ ngưỡng mức (tiền hoàn cao nhất), rồi phân bổ theo kỳ của từng thẻ. Kế hoạch cũ đang dùng số nhập tay / theo lịch sử tự chuyển sang cách này khi mở lại (dữ liệu ngân sách, khoản biết trước, ghim thẻ cũ được bỏ); khung “Kế hoạch đã tự tính lại” báo dự kiến cũ → mới. Mục Nhu cầu chi tiêu và công tắc hiện mục này trong Tôi → Hiển thị đã bỏ.
 
 **Kế hoạch tự tính lại khi có thay đổi** (không cần nút làm mới): thêm/bỏ thẻ, đổi mức/hạng, đổi nhóm đăng ký, đổi ngày sao kê/chi bù, điều kiện thẻ trong Danh mục thẻ hoàn cập nhật, đổi nhu cầu chi – app so với lần xem trước và hiện khung xanh **Kế hoạch đã tự tính lại theo thay đổi** ở đầu Tổng quan (liệt kê thay đổi, dự kiến hoàn cũ → mới), kèm việc **Kế hoạch đã thay đổi – xem lại (và gửi khách)** trong Việc cần làm và Trang chủ. Bấm **Đã xem, ghi vào lịch sử** để tắt; các lần thay đổi lưu ở **Lịch sử thay đổi kế hoạch** (30 lần gần nhất). Lần đầu mở kế hoạch sau khi cập nhật app chỉ ghi mốc, không báo.
 
@@ -103,7 +103,7 @@ Dưới số dự kiến hoàn có khung **tiến độ**: thanh **Tiền hoàn*
   - **Ràng buộc**: kế hoạch nối liền nhau (kế hoạch sau bắt đầu ngay sau kế hoạch trước, ô ngày bắt đầu cố định), không chồng ngày, 7–62 ngày, ngày kết thúc từ hôm nay trở đi. Kế hoạch đầu tiên được lùi về tới ngày đầu kỳ hiện tại sớm nhất. **Đổi ngày kết thúc / Kết thúc hôm nay** thì kế hoạch kế tiếp tự dời. Hết ngày thì kế hoạch tự chuyển *Đã kết thúc*.
   - **Không reset**: giao dịch, trần đã dùng, ngưỡng, số giao dịch, mức theo kỳ trước, trần năm chạy liên tục; kế hoạch chỉ làm mới phần dự định.
 - **Phân bổ tối ưu**: mỗi kỳ tính hoàn của mỗi thẻ trong khoảng ngày được tính riêng (thẻ theo kỳ sao kê hay theo tháng đều vậy), chia nhu cầu theo thời gian từng kỳ, tôn trọng trần, ngưỡng, số giao dịch; ưu tiên không làm thẻ khác tụt mức. Kết quả theo **hạn**: "loại chi → thẻ nào, đến ngày nào / từ ngày nào". Tiền hoàn tính cho kế hoạch theo kỳ **kết thúc trong khoảng ngày**; kỳ kết thúc sau được ghi "nhận ở kế hoạch sau".
-- **Khoản chi biết trước ngày** (học phí, bảo hiểm…) và **Ghim thẻ cho loại chi** ở bước 2.
+- (Đã bỏ) Khoản chi biết trước ngày và Ghim thẻ cho loại chi – kế hoạch luôn theo lịch trình thông minh.
 - **Ghi chi tiêu**: chọn **ngày quẹt**; app hiện khoản đó thuộc kỳ tính hoàn và kỳ sao kê nào; cùng thẻ, cùng số tiền, cùng ngày thì hỏi lại (tránh trùng).
 - **Lịch kế hoạch**: dải kỳ tính hoàn của từng thẻ, ▲ ngày sao kê, ● hạn thanh toán, vạch hôm nay.
 - **Gửi khách**: bấm nút mở khung chọn 3 cách – **Tin nhắn** (chữ, dán vào Zalo/Messenger/SMS như trước), **File PDF** (bản trình bày A4: số dự kiến hoàn, bảng tóm tắt, bảng quẹt thẻ nào gom theo nhóm chi, việc cần làm, hạn thanh toán, chữ "BẢN NHÁP" nếu là nháp), **File Excel** (4 trang: Tóm tắt, Quẹt thẻ nào, Việc cần làm, Hạn thanh toán; số tiền là số để khách tự cộng/lọc). File tạo ngay trên máy, không cần mạng, rồi mở bảng chia sẻ của điện thoại để chọn Zalo hoặc ứng dụng khác (máy không chia sẻ được thì tải file về). Tên file: `ke-hoach-hoan-tien_<tên khách>_<ngày>.pdf/.xlsx`.
@@ -195,10 +195,10 @@ Xem chính sách hoàn tiền của các thẻ tín dụng: tỷ lệ và trần
 - Kết quả kế hoạch: số hoàn dự kiến lớn ở trên, các dòng Đã chi / Còn chi / Chờ đủ điều kiện / Đã được hoàn, khung **Việc cần làm** (hạn thanh toán, điều kiện còn thiếu kèm vòng tiến độ như 2/7 giao dịch, 1/3tr). Luôn có một việc chung **Chi tiếp theo kế hoạch** (còn bao nhiêu, loại chi tiêu nào): chỉ xong khi đã chi đủ mọi loại; xoá bớt khoản chi thì việc này mở lại và Trang chủ báo ngay. Nút nổi **+ Ghi chi tiêu** đưa tới ô ghi nhanh.
 
 - Hoàn tiền → Kế hoạch: nhập thẻ đang có (bước 1) và nhu cầu chi tiêu tháng (bước 3) → app lập kế hoạch: nhóm nào quẹt thẻ nào, bao nhiêu.
-- App **tự tính nhu cầu chi tiêu** theo thẻ: mỗi thẻ chi vừa đủ để lấy hết trần các nhóm hoàn cao và đủ ngưỡng mức. Mục **Nhu cầu chi tiêu** (ngân sách, số tiền từng loại chi, khoản chi biết trước, ghim thẻ) **mặc định ẩn**; bật ở **Tôi → Hiển thị → Hiện mục “Nhu cầu chi tiêu” trong kế hoạch** nếu muốn tự chỉnh. Không còn nút "Tính lại kế hoạch": kế hoạch tự tính lại mỗi khi mở, ghi chi tiêu, thêm/xoá thẻ hay sửa nhu cầu.
+- App **tự tính nhu cầu chi tiêu** theo thẻ: mỗi thẻ chi vừa đủ để lấy hết trần các nhóm hoàn cao và đủ ngưỡng mức. Không còn mục Nhu cầu chi tiêu để tự chỉnh: kế hoạch tự tính lại mỗi khi mở, ghi chi tiêu, thêm/xoá thẻ.
 - Nhanh nhất: trong kết quả kế hoạch, **bấm vào ô thẻ** (hoặc dòng nhóm, hay nút **＋ Ghi chi tiêu thẻ này** trong phần Theo từng thẻ – nút này cho chọn nhóm) → gõ số tiền hoặc chọn nhanh 100k/200k/500k/1tr/2tr/Còn lại → **Ghi chi tiêu**.
 - Nút nổi **＋ Ghi chi tiêu** (góc dưới) mở cùng khung ghi, có thêm ô **chọn thẻ** (mặc định thẻ còn nhiều tiền cần chi nhất) và nhóm chi tiêu; ở trang danh sách thì mở kế hoạch đang hoạt động trước. Gõ số tiền (`150k`, `1,5tr`, `2tr5`, `1.200.000`), thêm **ghi chú** nếu cần (mua gì, ở đâu – hiện in nghiêng dưới khoản chi trong danh sách đã ghi và lịch sử) → **Ghi chi tiêu**, kế hoạch tự tính lại phần còn lại. Mục **Chi tiêu đã ghi** trong trang chi tiết chỉ còn danh sách các khoản đã ghi.
-- Khoản đã ghi nằm chung trong lịch sử chi tiêu (cuối khối Chi tiêu đã ghi), sang tháng sau dùng "Lấy theo tháng gần nhất" để lập kế hoạch mới.
+- Khoản đã ghi nằm chung trong lịch sử chi tiêu (cuối khối Chi tiêu đã ghi). Kế hoạch mới luôn tự tính theo thẻ, không chép từ lịch sử.
 
 ## Ràng buộc được tính khi lập kế hoạch và theo dõi
 
@@ -247,7 +247,7 @@ Gắn với khách đang chọn (lưu cùng hồ sơ khách):
 
 1. **Thẻ khách đang có** – chọn ngân hàng → dòng thẻ. Thẻ xếp mức theo hạng/gói/lương thì chọn mức của khách; thẻ phải đăng ký nhóm thì tick nhóm đã đăng ký (bỏ trống để app tự chọn nhóm có lợi nhất).
 2. **Lịch sử chi tiêu** – mỗi dòng: tháng, thẻ, nhóm chi tiêu, số tiền (triệu).
-3. **Nhu cầu tháng tới** – số tiền theo 15 nhóm chi tiêu; "Lấy theo tháng gần nhất" để chép từ lịch sử.
+3. **Nhu cầu chi** – app tự tính theo thẻ (lịch trình thông minh), không nhập tay.
 
 App tính: mỗi nhóm nên quẹt thẻ nào (tối đa tiền hoàn, có tính ngưỡng mức và trần), tiền hoàn theo kế hoạch so với tháng gần nhất, thẻ nào chi thêm bao nhiêu để lên mức, và gợi ý mở thẻ mới (kèm kết quả đủ điều kiện từ tab Kiểm tra). Đây là ước tính: nhóm chi tiêu ghép theo tên nhóm của ngân hàng, phần vượt trần không được hoàn, không tính ưu đãi đối tác riêng.
 
