@@ -135,7 +135,13 @@ button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{o
 .rhead b{font-size:16px;min-width:0}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
 .chip{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap}
-.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.warn{background:var(--warn-soft);color:var(--warn)} .chip.bad{background:var(--bad-soft);color:var(--bad)} .chip.own,.chip.ch{background:var(--sunk);color:var(--muted);border:1px solid var(--line)}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.apv{background:var(--ok);color:var(--surface)}
+details.cbc.apv{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.cfg-card.apv{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)} .cfg-card.apv .cfg-bar1{background:var(--ok-soft)}
+.cfg-card.apw{border-color:var(--warn)} .cfg-card.apw .cfg-bar1{background:var(--warn-soft)}
+.btn2.apv-b{border-color:var(--ok);color:var(--ok);font-weight:700} .btn2.apv-x{color:var(--muted)}
+.cb-filter button.apf[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.cb-filter button.apw{color:var(--warn)} .cb-filter button.apw[aria-pressed="true"]{background:var(--warn);border-color:var(--warn);color:var(--surface)} .chip.warn{background:var(--warn-soft);color:var(--warn)} .chip.bad{background:var(--bad-soft);color:var(--bad)} .chip.own,.chip.ch{background:var(--sunk);color:var(--muted);border:1px solid var(--line)}
 .rcard ul{margin:0;padding-left:18px;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
 .rcard ul.why{color:var(--ink)}
 .cond{font-size:13px;display:grid;grid-template-columns:auto 1fr;gap:2px 8px;color:var(--muted)}
@@ -1228,6 +1234,7 @@ input.need{border-color:var(--warn)!important;background:var(--warn-soft)!import
         <input id="cbSearch" type="text" enterkeyhint="search"placeholder="Tìm thẻ, nhóm chi tiêu hoặc mã MCC (vd 5411)" aria-label="Tìm thẻ hoàn tiền" autocomplete="off">
         <div class="cb-filter" id="cbBanks" role="group" aria-label="Lọc theo ngân hàng"></div>
         <div class="cb-filter" id="cbLvs" role="group" aria-label="Lọc theo mức tin cậy"></div>
+        <div class="cb-filter" id="cbApvs" role="group" aria-label="Lọc theo trạng thái duyệt"></div>
         <label class="cb-opt"><input type="checkbox" id="cbHide" checked> Ẩn thẻ đã ngừng phát hành</label>
       </div>
       <p class="note" style="margin:0" id="cbCount"></p>
@@ -1297,6 +1304,7 @@ input.need{border-color:var(--warn)!important;background:var(--warn-soft)!import
           <input id="cfgQ" type="text" enterkeyhint="search" placeholder="Tìm thẻ, nhóm chi tiêu hoặc mã MCC (vd 5411)" aria-label="Tìm thẻ trong danh mục" autocomplete="off">
           <div class="cb-filter" id="cfgBanks" role="group" aria-label="Lọc theo ngân hàng"></div>
           <div class="cb-filter" id="cfgLvs" role="group" aria-label="Lọc theo mức tin cậy"></div>
+          <div class="cb-filter" id="cfgApvs" role="group" aria-label="Lọc theo trạng thái duyệt"></div>
           <label class="cb-opt"><input type="checkbox" id="cfgHide"> Ẩn thẻ đã ngừng phát hành</label>
           <label class="cb-opt"><input type="checkbox" id="cfgUnc"> Chỉ thẻ chưa xác nhận kiểu tính hoàn</label>
         </div>
@@ -2251,7 +2259,7 @@ MSB,,"Trả góp; rút tiền mặt; giao dịch hoàn, hủy; giao dịch khố
 VIB,4900;4814,"Thuế; trả góp; giao dịch không có MCC (QR, hóa đơn qua MyVIB); bất động sản; điện nước, viễn thông; bảo hiểm không đứng tên chủ thẻ; quảng cáo trực tuyến (trừ thẻ có quy định riêng); giao dịch đặc biệt (thẻ game, thẻ nạp, thẻ quà tặng, nơi làm việc) có trần riêng rất thấp",https://www.vib.com.vn/vn/the-tin-dung/diem-thuong-hoan-tien
 VietinBank,6010;6011;4111;4112;5541;5542;7311;6211;4829;6051,"Rút tiền mặt; phí và lãi; vận chuyển; xăng dầu; quảng cáo; chứng khoán, ngoại hối; chuyển tiền; giao dịch DCC; giao dịch qua VietinBank iPay; giao dịch gian lận",Thể lệ Visa Signature`};
 const K_CB="kmt.cashback.v1";
-let cbStore=load(K_CB),CB=null,cbBank="",cbQ="",cbLv="";
+let cbStore=load(K_CB),CB=null,cbBank="",cbQ="",cbLv="",cbApvF="";
 const cbSrc=()=>cbStore&&cbStore.the?cbStore:CB_DEF;
 /* số từ Excel: chấp nhận 300000, 300.000, 300,000 (phân cách nghìn) và 0,1 / 0.1 (thập phân) */
 const cbN=v=>{let s=String(v??"").replace(/[\s%đ₫]/g,"");if(!s)return null;
@@ -2338,9 +2346,15 @@ function cbImg(c,sm){const k=CB_IMG[c.id],col=cbCol(c.bank);
 function cbMcc(list){if(!list.length)return"";const nm=c=>{let n="";try{n=dmMccName(c)}catch(e){}return n?`${esc(c)} ${esc(n)}`:esc(c)};
   if(list.length<=3)return"MCC "+list.map(nm).join(", ");
   return`<details class="mccd"><summary>MCC ${esc(list.slice(0,4).join(", "))}… (${list.length} mã – xem tên)</summary><span>${list.map(nm).join(" · ")}</span></details>`}
-function cbCard(c,hit){
+/* duyệt chính sách thẻ: lưu {at,h} trong cấu hình thẻ; h = dấu vân tay điều kiện lúc duyệt – sửa điều kiện sau đó thì thành "sửa sau duyệt" */
+const cbHs=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)};
+function cbApvH(c,g){g=g||{};return cbHs(JSON.stringify([c.name,c.bank,c.tiers,c.capT,c.capY,c.base,c.minTxn,c.cycFrom,c.minCashF,c.cyc,c.by,c.nt,c.pick,c.shared,
+  c.groups.map(x=>[x.g,x.r,x.cap,x.share,x.day,x.minAmtF,x.catTxt,x.pick,x.mcc,x.mccX,x.mer,x.ch]),g.basis||"",g.free||"",g.segs||[]]))}
+function cbApv(c,D){const g=(D||{})[c.id]||{},a=g.apv;if(!a||!a.at)return{s:"",at:""};return{s:a.h===cbApvH(c,g)?"ok":"chg",at:a.at}}
+const cbApvChip=a=>a.s==="ok"?`<span class="chip apv">✓ Đã duyệt ${esc(fmtDay(a.at))}</span>`:a.s==="chg"?`<span class="chip warn">sửa sau khi duyệt – cần duyệt lại</span>`:"";
+function cbCard(c,hit,apv){
   const per=cbPer(c),nt=c.nt,capMax=Math.max(0,...c.capT.filter(v=>v!=null));
-  const chips=[c.top!=null?`<span class="chip ok">đến ${cbPct(c.top)}</span>`:"",capMax?`<span class="chip ch">trần ${cbMoney(capMax)}/${per}</span>`:"",
+  const chips=[apv?cbApvChip(apv):"",c.top!=null?`<span class="chip ok">đến ${cbPct(c.top)}</span>`:"",capMax?`<span class="chip ch">trần ${cbMoney(capMax)}/${per}</span>`:"",
     c.pick?`<span class="chip ch">khách chọn nhóm</span>`:"",c.stop?`<span class="chip bad">ngừng phát hành</span>`:"",c.exp?`<span class="chip bad">hết hạn ${esc(c.to)}</span>`:""].join("");
   const head=`<div class="cbh"><div class="cbh-l">${cbImg(c)}<div>${cbBk(c)}<b>${esc(c.name)}</b><div class="cbsub">${esc(c.net||"")}</div></div></div><span class="lv ${esc(c.lv)}" title="Mức tin cậy">${esc(c.lv)}</span></div><div class="chips">${chips}</div>`;
   const kv=[["Chu kỳ tính hoàn",(cpBasis(c)==="thang"?"Tháng dương lịch":"Kỳ sao kê")+(cpBasisOk(c)?"":" (theo thể lệ, chưa xác nhận)")],["Xếp mức theo",c.by],["Hoàn cơ bản",c.base!=null?cbPct(c.base)+" chi tiêu khác":""],["Trần năm",c.capY!=null?cbMoney(c.capY):""],
@@ -2370,7 +2384,7 @@ function cbCard(c,hit){
     <div class="cbsrc"><div class="cbk">Nguồn · mức tin cậy ${esc(lvTxt)}</div>${c.src.map(u=>/^https?:\/\//.test(u)?`<div><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></div>`:`<div class="note">${esc(u)}</div>`).join("")}</div>
   </div>`;
   const expNote=c.exp?`<p class="cbexp">Chương trình hoàn tiền đã hết hạn ngày ${esc(c.to)}. Tỷ lệ bên dưới là của bản cũ – hỏi lại ngân hàng trước khi tư vấn.</p>`:"";
-  return`<details class="panel cbc${c.exp?" exp":""}" data-id="${esc(c.id)}"${hit.size||cbOpenIds.has(c.id)?" open":""}><summary>${head}</summary>${body.replace('<div class="cbb">','<div class="cbb">'+expNote)}</details>`;
+  return`<details class="panel cbc${c.exp?" exp":""}${apv&&apv.s==="ok"?" apv":""}" data-id="${esc(c.id)}"${hit.size||cbOpenIds.has(c.id)?" open":""}><summary>${head}</summary>${body.replace('<div class="cbb">','<div class="cbb">'+expNote)}</details>`;
 }
 let cbOpenIds=new Set();
 function renderCb(){
@@ -2380,17 +2394,20 @@ function renderCb(){
   $("#cbBanks").innerHTML=["",...banks].map(b=>`<button type="button" data-b="${esc(b)}" aria-pressed="${b===cbBank}">${esc(b||"Tất cả")}</button>`).join("");
   const lvN=l=>CB.filter(c=>c.lv===l&&(!cbBank||c.bank===cbBank)&&(!$("#cbHide").checked||!c.stop)).length;
   $("#cbLvs").innerHTML=[["","Mọi mức tin cậy"],["A","A · có thể lệ"],["B","B · trang thẻ"],["C","C · quảng cáo"]].map(([v,t])=>`<button type="button" data-lv="${v}" aria-pressed="${v===cbLv}">${t}${v?` (${lvN(v)})`:""}</button>`).join("");
-  const hide=$("#cbHide").checked,q=cbQ.trim();
-  const list=CB.filter(c=>(!cbBank||c.bank===cbBank)&&(!cbLv||c.lv===cbLv)&&(!hide||!c.stop)).map(c=>[c,cbHit(c,q)]).filter(([,h])=>h.ok).sort((a,b)=>a[0].exp-b[0].exp);
+  const hide=$("#cbHide").checked,q=cbQ.trim(),AP=Object.fromEntries(CB.map(c=>[c.id,cbApv(c,cbCfg)])),apOk=c=>AP[c.id].s==="ok";
+  const apN=v=>CB.filter(c=>(!cbBank||c.bank===cbBank)&&(!hide||!c.stop)&&(v==="ok"?apOk(c):!apOk(c))).length;
+  $("#cbApvs").innerHTML=[["","Mọi trạng thái"],["ok","✓ Đã duyệt"],["no","Chưa duyệt"]].map(([v,t])=>`<button type="button" data-apf="${v}" class="${v==="ok"?"apf":""}" aria-pressed="${v===cbApvF}">${t}${v?` (${apN(v)})`:""}</button>`).join("");
+  const list=CB.filter(c=>(!cbBank||c.bank===cbBank)&&(!cbLv||c.lv===cbLv)&&(!hide||!c.stop)&&(!cbApvF||(cbApvF==="ok")===apOk(c))).map(c=>[c,cbHit(c,q)]).filter(([,h])=>h.ok).sort((a,b)=>a[0].exp-b[0].exp);
   if(q)list.sort((a,b)=>{const ra=Math.max(-1,...[...a[1].g].map(i=>Math.max(...a[0].groups[i].r.filter(v=>v!=null)))),rb=Math.max(-1,...[...b[1].g].map(i=>Math.max(...b[0].groups[i].r.filter(v=>v!=null))));return (a[0].exp-b[0].exp)||rb-ra});
   $("#cbCount").textContent=q?`${list.length} thẻ khớp “${q}”${/^\d{4}$/.test(q)?" (theo mã MCC, xếp theo tỷ lệ hoàn cao nhất)":""}`:`${list.length} thẻ`;
   if(!q){const bi=b=>banks.indexOf(b);list.sort((a,b)=>bi(a[0].bank)-bi(b[0].bank)||a[0].exp-b[0].exp)}
   let prev=null;const cnt={};list.forEach(([c])=>cnt[c.bank]=(cnt[c.bank]||0)+1);
-  $("#cbList").innerHTML=list.map(([c,h])=>{const hd=!q&&c.bank!==prev?`<div class="cb-bank" style="--c1:${cbCol(c.bank)[1]}"><i></i>${esc(c.bank)} <small>${cnt[c.bank]} thẻ</small></div>`:"";prev=c.bank;return hd+cbCard(c,q?h.g:new Set())}).join("")||`<div class="panel note">Không có thẻ nào khớp.</div>`;
+  $("#cbList").innerHTML=list.map(([c,h])=>{const hd=!q&&c.bank!==prev?`<div class="cb-bank" style="--c1:${cbCol(c.bank)[1]}"><i></i>${esc(c.bank)} <small>${cnt[c.bank]} thẻ</small></div>`:"";prev=c.bank;return hd+cbCard(c,q?h.g:new Set(),AP[c.id])}).join("")||`<div class="panel note">Không có thẻ nào khớp.</div>`;
   $("#cbReset").hidden=!(cbStore&&cbStore.the);
 }
 $("#cbSearch").addEventListener("input",e=>{cbQ=e.target.value;clearTimeout(renderCb.t);renderCb.t=setTimeout(renderCb,150)});
 $("#cbHide").addEventListener("change",renderCb);
+$("#cbApvs").addEventListener("click",e=>{const b=e.target.closest("[data-apf]");if(!b)return;cbApvF=b.dataset.apf;renderCb()});
 $("#cbLvs").addEventListener("click",e=>{const b=e.target.closest("[data-lv]");if(!b)return;cbLv=b.dataset.lv;renderCb()});
 $("#cbBanks").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b)return;cbBank=b.dataset.b;renderCb()});
 $("#cbList").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.id){d.open?cbOpenIds.add(d.dataset.id):cbOpenIds.delete(d.dataset.id)}},true);
@@ -3813,15 +3830,16 @@ function cfgCommit(){const T=cfgTables(),next={at:new Date().toISOString()};CFG_
   let n=0;try{n=cbBuild(next).length}catch(e){}if(!n){toast("Dữ liệu sau khi sửa không đọc được – chưa nhận thay đổi này");return false}
   cfgNext=next;cfgBuilt=null;cfgSave();return true}
 /* trang "Chu kỳ & phân khúc" trong file: mỗi phân khúc một dòng; thẻ chỉ có chu kỳ/miễn lãi thì một dòng trống phân khúc */
-const CFG_SEG_H=["Mã thẻ","Chu kỳ đã xác nhận","Miễn lãi (ngày)","Phân khúc","Chi tối thiểu/kỳ","Số GD tối thiểu","Trần hoàn/kỳ","Cách chi"];
-function cfgSegGrid(){const rows=[];Object.keys(cbCfg).sort().forEach(id=>{const g=cbCfg[id],b=g.basis?"Có":"",fr=g.free||"";
-  if(g.segs&&g.segs.length)g.segs.forEach(S=>rows.push([id,b,fr,S.n||"",S.min||"",S.txn!=null?S.txn:"",S.cap||"",S.how||""]));else rows.push([id,b,fr,"","","","",""])});return{h:CFG_SEG_H,rows}}
+const CFG_SEG_H=["Mã thẻ","Chu kỳ đã xác nhận","Miễn lãi (ngày)","Phân khúc","Chi tối thiểu/kỳ","Số GD tối thiểu","Trần hoàn/kỳ","Cách chi","Đã duyệt ngày","Mã duyệt"];
+function cfgSegGrid(){const rows=[];Object.keys(cbCfg).sort().forEach(id=>{const g=cbCfg[id],b=g.basis?"Có":"",fr=g.free||"",ap=g.apv&&g.apv.at?[String(g.apv.at).slice(0,10),g.apv.h||""]:["",""];
+  if(g.segs&&g.segs.length)g.segs.forEach(S=>rows.push([id,b,fr,S.n||"",S.min||"",S.txn!=null?S.txn:"",S.cap||"",S.how||"",...ap]));else rows.push([id,b,fr,"","","","","",...ap])});return{h:CFG_SEG_H,rows}}
 function cfgSegFrom(grid,the){const ix=n=>grid.h.findIndex(h=>plain(h)===plain(n)),out={};
   /* file mới: "Chu kỳ đã xác nhận" = Có → lấy chu kỳ ở cột Chu kỳ trang Thẻ; file cũ: cột "Tính hoàn theo" ghi thẳng chu kỳ */
   const tk=the?the.h.indexOf("Chu kỳ"):-1,cycOf=id=>{const r=tk>0?the.rows.find(r=>r[0]===id):null;return r?plain(r[tk]||""):""};
   grid.rows.forEach(r=>{const id=(r[ix("Mã thẻ")]||"").trim();if(!id)return;const g=out[id]=out[id]||{};const ok=ix("Chu kỳ đã xác nhận");
     const b=ok>=0?(/^(co|x|1|yes|da)/.test(plain(r[ok]||""))?cycOf(id):""):plain(r[ix("Tính hoàn theo")]||"");if(/thang/.test(b))g.basis="thang";else if(/ky|sao ke/.test(b))g.basis="ky";
-    const fr=parseInt(r[ix("Miễn lãi (ngày)")]);if(fr>=15&&fr<=120)g.free=fr;const n=(r[ix("Phân khúc")]||"").trim();
+    const fr=parseInt(r[ix("Miễn lãi (ngày)")]);if(fr>=15&&fr<=120)g.free=fr;
+    const ad=ix("Đã duyệt ngày")>=0?String(r[ix("Đã duyệt ngày")]||"").trim():"",ah=ix("Mã duyệt")>=0?String(r[ix("Mã duyệt")]||"").trim():"";if(/^\d{4}-\d\d-\d\d/.test(ad)&&ah)g.apv={at:ad,h:ah};const n=(r[ix("Phân khúc")]||"").trim();
     if(n){const S={n},m=cbN(r[ix("Chi tối thiểu/kỳ")]),t=parseInt(r[ix("Số GD tối thiểu")]),c=cbN(r[ix("Trần hoàn/kỳ")]),h=(r[ix("Cách chi")]||"").trim();
       if(m>0)S.min=m<1000?m*TRV:m;if(t>=0)S.txn=t;if(c>0)S.cap=c<1000?c*TRV:c;if(h)S.how=h;(g.segs=g.segs||[]).push(S)}
     if(!Object.keys(g).length)delete out[id]});return out}
@@ -3892,23 +3910,27 @@ function cfgQuickHtml(c){const b=cfgGuess(c),opt=(v,t,sub)=>`<button type="butto
   return`<div class="cfg-q" data-cfgq><span>Xác nhận chu kỳ tính hoàn – bấm 1 trong 2:${c.cyc?` <span class="note">(dữ liệu ghi “${esc(c.cyc)}”)</span>`:""}</span><div class="cfg-os">${opt("ky","Kỳ sao kê","từ ngày sau sao kê đến ngày sao kê kỳ sau")}${opt("thang","Tháng dương lịch","từ ngày 1 đến cuối tháng")}</div></div>`}
 function cfgChips(c){const g=cfgD()[c.id]||{},segs=g.segs||[],b=g.basis||(cpCalMonth(c)?"thang":"ky"),fr=+g.free>=15?+g.free:45;
   return[`<span class="chip ${b==="thang"?"acc":"ch"}">${b==="thang"?"Theo tháng":"Theo kỳ sao kê"}</span>`,g.basis?"":`<span class="chip warn">chưa xác nhận</span>`,`miễn lãi ${fr} ngày${g.free?"":" (tạm)"}`,c.groups.some(x=>!x.catTxt)?`<span class="chip warn">nhóm chưa gắn loại chi tiêu</span>`:"",segs.length?`${segs.length} phân khúc`:""].filter(Boolean).join(" ")}
-let cfgBank="",cfgLv="";
+let cfgBank="",cfgLv="",cfgApvF="";
 function cfgRender(){cfgInfo();cfgBarSync();const T=cfgTables(),cards=cfgCardsB(),q=($("#cfgQ").value||"").trim(),D=cfgD(),bk=T.the.h.indexOf("Ngân hàng"),nm=T.the.h.indexOf("Tên thẻ");
   const rows=T.the.rows.filter(r=>r[0]).map(r=>({id:r[0],r,c:cards.find(x=>x.id===r[0])||null,bank:String(r[bk]||"")}));
   const banks=[...new Set(rows.map(x=>x.bank))],hide=$("#cfgHide").checked,unc=$("#cfgUnc").checked;
   $("#cfgBanks").innerHTML=["",...banks].map(b=>`<button type="button" data-cb="${esc(b)}" aria-pressed="${b===cfgBank}">${esc(b||"Tất cả")}</button>`).join("");
   const lvN=l=>rows.filter(x=>x.c&&x.c.lv===l&&(!cfgBank||x.bank===cfgBank)).length;
   $("#cfgLvs").innerHTML=[["","Mọi mức tin cậy"],["A","A · có thể lệ"],["B","B · trang thẻ"],["C","C · quảng cáo"]].map(([v,t])=>`<button type="button" data-clv="${v}" aria-pressed="${v===cfgLv}">${t}${v?` (${lvN(v)})`:""}</button>`).join("");
-  const list=rows.filter(x=>(!cfgBank||x.bank===cfgBank)&&(!cfgLv||(x.c&&x.c.lv===cfgLv))&&(!hide||!(x.c&&x.c.stop))&&(!unc||!(D[x.id]&&D[x.id].basis)))
+  rows.forEach(x=>x.ap=x.c?cbApv(x.c,D):{s:"",at:""});const apMatch=(x,v)=>v==="no"?!x.ap.s:x.ap.s===v,inB=x=>(!cfgBank||x.bank===cfgBank)&&(!hide||!(x.c&&x.c.stop));
+  $("#cfgApvs").innerHTML=[["","Mọi trạng thái duyệt"],["ok","✓ Đã duyệt"],["no","Chưa duyệt"],["chg","Sửa sau khi duyệt"]].map(([v,t])=>{const k=v?rows.filter(x=>inB(x)&&apMatch(x,v)).length:0;return v==="chg"&&!k&&cfgApvF!=="chg"?"":`<button type="button" data-capf="${v}" class="${v==="ok"?"apf":v==="chg"?"apw":""}" aria-pressed="${v===cfgApvF}">${t}${v?` (${k})`:""}</button>`}).join("");
+  const list=rows.filter(x=>inB(x)&&(!cfgLv||(x.c&&x.c.lv===cfgLv))&&(!unc||!(D[x.id]&&D[x.id].basis))&&(!cfgApvF||apMatch(x,cfgApvF)))
     .map(x=>({...x,h:x.c?cbHit(x.c,q):{ok:!q||plain(x.r.join(" ")).includes(plain(q)),g:new Set()}})).filter(x=>x.h.ok||cfgEdit.has(x.id));
   list.sort((a,b)=>banks.indexOf(a.bank)-banks.indexOf(b.bank)||String(a.r[nm]).localeCompare(String(b.r[nm])));
   const nUnc=rows.filter(x=>!(D[x.id]&&D[x.id].basis)).length;
-  $("#cfgCount").textContent=`${list.length} thẻ${q?` khớp “${q}”`:""} · ${nUnc} thẻ chưa xác nhận kiểu tính hoàn`;
+  const nApv=rows.filter(x=>x.ap.s==="ok").length;
+  $("#cfgCount").textContent=`${list.length} thẻ${q?` khớp “${q}”`:""} · ${nApv}/${rows.length} thẻ đã duyệt · ${nUnc} thẻ chưa xác nhận kiểu tính hoàn`;
   const uncL=list.filter(x=>x.c&&!(D[x.id]&&D[x.id].basis)),ok=$("#cfgOkAll");ok.hidden=uncL.length<2;ok.dataset.sure="";ok.dataset.n=uncL.length;ok.textContent=`✓ Xác nhận cả ${uncL.length} thẻ đang hiện theo ô “app đang dùng”`;
   const cnt={};list.forEach(x=>cnt[x.bank]=(cnt[x.bank]||0)+1);let prev=null;
   $("#cfgList").innerHTML=list.length?list.map(x=>{const hd=x.bank!==prev?`<div class="cb-bank" style="--c1:${cbCol(x.bank)[1]}"><i></i>${esc(x.bank)} <small>${cnt[x.bank]} thẻ</small></div>`:"";prev=x.bank;const ed=cfgEdit.has(x.id);
-    return hd+`<div class="cfg-card${ed?" ed":""}" data-cfg="${esc(x.id)}">${x.c?cbCard(x.c,x.h.g):`<div class="panel"><b>${esc(x.r[nm]||x.id)}</b> <span class="bad">thiếu dữ liệu – bấm Sửa để điền</span></div>`}
-      <div class="cfg-bar1"><span class="note" data-chips>${x.c?cfgChips(x.c):""}</span><button class="btn2${ed?" acc":""}" type="button" data-cfg-edit="1">${ed?"Xong":"✎ Sửa"}</button></div>${x.c&&!(D[x.id]&&D[x.id].basis)&&!ed?cfgQuickHtml(x.c):""}${ed?`<div class="cfg-ed" data-body>${cfgBodyHtml(x.id)}</div>`:""}</div>`}).join("")
+    const ap=x.ap,apB=!x.c?"":ap.s==="ok"?`<button class="btn2 apv-x" type="button" data-apv="0">Bỏ duyệt</button>`:`<button class="btn2 apv-b" type="button" data-apv="1">✓ ${ap.s==="chg"?"Duyệt lại":"Duyệt áp dụng"}</button>`;
+    return hd+`<div class="cfg-card${ed?" ed":""}${ap.s==="ok"?" apv":ap.s==="chg"?" apw":""}" data-cfg="${esc(x.id)}">${x.c?cbCard(x.c,x.h.g,ap):`<div class="panel"><b>${esc(x.r[nm]||x.id)}</b> <span class="bad">thiếu dữ liệu – bấm Sửa để điền</span></div>`}
+      <div class="cfg-bar1"><span class="note" data-chips>${x.c?cfgChips(x.c):""}</span>${apB}<button class="btn2${ed?" acc":""}" type="button" data-cfg-edit="1">${ed?"Xong":"✎ Sửa"}</button></div>${x.c&&!(D[x.id]&&D[x.id].basis)&&!ed?cfgQuickHtml(x.c):""}${ed?`<div class="cfg-ed" data-body>${cfgBodyHtml(x.id)}</div>`:""}</div>`}).join("")
     :`<div class="panel note">Không có thẻ nào khớp.</div>`;
   document.querySelectorAll("#cfgList .cfg-card.ed").forEach(cfgRvMark)}
 const cfgIn=(t,r,k,v,ph,num)=>`<input type="text"${num?' inputmode="numeric"':""} data-t="${t}" data-r="${r}" data-k="${k}" value="${esc(v||"")}"${ph?` placeholder="${esc(ph)}"`:""}>`;
@@ -4091,7 +4113,8 @@ $("#dmLockAgain").addEventListener("click",()=>{unlocked=false;try{sessionStorag
 document.addEventListener("click",e=>{const g=e.target.closest("[data-cfg-go]");if(g)showTab(g.dataset.cfgGo)});
 $("#cfgLockAgain").addEventListener("click",()=>{unlocked=false;try{sessionStorage.removeItem("kmt.unlock")}catch(err){}cfgShow();showLock();showAdmin()});
 $("#cfgQ").addEventListener("input",()=>{clearTimeout(cfgRender.t);cfgRender.t=setTimeout(cfgRender,150)});
-$("#cfgHide").addEventListener("change",cfgRender);$("#cfgUnc").addEventListener("change",cfgRender);
+$("#cfgHide").addEventListener("change",cfgRender);
+$("#cfgApvs").addEventListener("click",e=>{const b=e.target.closest("[data-capf]");if(!b)return;cfgApvF=b.dataset.capf;cfgRender()});$("#cfgUnc").addEventListener("change",cfgRender);
 $("#cfgBanks").addEventListener("click",e=>{const b=e.target.closest("[data-cb]");if(!b)return;cfgBank=b.dataset.cb;cfgRender()});
 $("#cfgLvs").addEventListener("click",e=>{const b=e.target.closest("[data-clv]");if(!b)return;cfgLv=b.dataset.clv;cfgRender()});
 $("#cfgSaveBtn").addEventListener("click",()=>{if(!unlocked)return;cfgSaveAll();cfgRender();dmRender()});
@@ -4105,6 +4128,16 @@ $("#cfgOkAll").addEventListener("click",e=>{if(!unlocked)return;const b=e.curren
   ids.forEach(id=>{const c=cards.find(x=>x.id===id);if(!c||(D[id]&&D[id].basis))return;(D[id]=D[id]||{}).basis=cfgGuess(c);cfgCycCell(id,D[id].basis);k++});if(k){cfgSave();cfgRender();toast(`Đã xác nhận chu kỳ ${k} thẻ – bấm Lưu để áp dụng`)}});
 const cfgArm=(b,txt,orig)=>{if(b.dataset.sure==="1")return true;b.dataset.sure="1";b.textContent=txt;setTimeout(()=>{b.dataset.sure="";b.textContent=orig},3000);return false};
 $("#cfgList").addEventListener("click",e=>{if(!unlocked)return;const t=e.target,d=t.closest("[data-cfg]");if(!d)return;const id=d.dataset.cfg,T=cfgTables();
+  const av=t.closest("[data-apv]");if(av){const c=cfgCardsB().find(x=>x.id===id);if(!c)return;const D=cfgD(),g=D[id]=D[id]||{};
+    if(av.dataset.apv==="0"){if(!cfgArm(av,"Bấm lần nữa để bỏ duyệt","Bỏ duyệt"))return;delete g.apv;cfgSave();cfgRender();toast("Đã bỏ duyệt – bấm Lưu để áp dụng");return}
+    const nog=c.groups.filter(x=>!x.catTxt),orig=av.textContent;
+    if((!g.basis||nog.length)&&!cfgArm(av,`Bấm lần nữa: ${[g.basis?"":`chốt chu kỳ “${cfgBTxt(cfgGuess(c))}”`,nog.length?`nhận loại chi app đoán cho ${nog.length} nhóm`:""].filter(Boolean).join(", ")} rồi duyệt`,orig))return;
+    if(!g.basis){g.basis=cfgGuess(c);cfgCycCell(id,g.basis)}
+    if(nog.length){const G=T.nhom,kn=G.h.indexOf("Nhóm"),kc=G.h.indexOf("Loại chi tiêu"),CN=Object.fromEntries(dmNow("cat").map(x=>[x.k,x.n]));
+      if(kc>0)nog.forEach(x=>{const cur=cpGroupCats({...x,cats:null,catTxt:""}),txt=cur==="ALL"?DM_ALL:!cur||!cur.size?DM_NONE:[...cur].map(k=>CN[k]||k).join(";");
+        G.rows.forEach(r=>{if(r[0]===id&&r[kn]===x.g&&!String(r[kc]||"").trim())r[kc]=txt})});
+      if(!cfgCommit())return}
+    const c2=cfgCardsB().find(x=>x.id===id)||c;g.apv={at:new Date().toISOString(),h:cbApvH(c2,g)};cfgSave();cfgRender();toast("Đã duyệt chính sách thẻ – bấm Lưu để áp dụng");return}
   const qk=t.closest("[data-cfg-ok]");if(qk){const D=cfgD();(D[id]=D[id]||{}).basis=qk.dataset.cfgOk;cfgCycCell(id,qk.dataset.cfgOk);cfgSave();cfgRender();toast(`Đã xác nhận: ${cfgBTxt(qk.dataset.cfgOk)} – bấm Lưu để áp dụng`);return}
   if(t.closest("[data-cfg-edit]")){if(cfgEdit.has(id))cfgEdit.delete(id);else cfgEdit.add(id);cfgRender();const n=document.querySelector(`#cfgList [data-cfg="${CSS.escape(id)}"]`);if(n)n.scrollIntoView({block:"start",behavior:"smooth"});return}
   const add=t.closest("[data-seg-add]"),del=t.closest("[data-seg-del]"),ra=t.closest("[data-row-add]"),rd=t.closest("[data-row-del]"),cd=t.closest("[data-card-del]");

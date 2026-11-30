@@ -182,6 +182,11 @@ Xem chính sách hoàn tiền của các thẻ tín dụng: tỷ lệ và trần
 - Lọc theo ngân hàng; mặc định ẩn thẻ đã ngừng phát hành.
 - Thẻ có "Hiệu lực đến" đã qua ngày hôm nay được làm mờ, ghi "hết hạn" và xếp cuối danh sách.
 - Mức tin cậy: **A** có thể lệ đầy đủ · **B** theo trang thẻ · **C** chỉ có câu quảng cáo.
+- **Duyệt chính sách thẻ** (Danh mục thẻ hoàn, cần mật khẩu quản lý): mỗi thẻ có nút **✓ Duyệt áp dụng** – xác nhận chính sách thẻ đã được rà soát và chấp thuận dùng để tư vấn. Thẻ chưa chốt chu kỳ hay còn nhóm chưa gắn loại chi tiêu thì nút hỏi lại (“Bấm lần nữa: chốt chu kỳ…, nhận loại chi app đoán cho N nhóm rồi duyệt”) – bấm lần hai là app điền phần còn thiếu theo điều app đang dùng rồi duyệt. Bấm **Lưu** để áp dụng.
+  - Thẻ đã duyệt: viền và thanh dưới **màu xanh lá**, nhãn **✓ Đã duyệt dd/mm/yyyy** (hiện cả ở tab Tra cứu). Nút **Bỏ duyệt** (bấm 2 lần).
+  - Sửa điều kiện thẻ sau khi duyệt (tỷ lệ, trần, nhóm, MCC, chu kỳ, phân khúc…) → thẻ chuyển **màu cam**, nhãn “sửa sau khi duyệt – cần duyệt lại”, nút **✓ Duyệt lại**. Sửa trả về như cũ thì tự về Đã duyệt.
+  - Lọc: hàng nút **Mọi trạng thái duyệt / ✓ Đã duyệt (n) / Chưa duyệt (n) / Sửa sau khi duyệt (n)** ở Danh mục; tab Tra cứu có **Mọi trạng thái / ✓ Đã duyệt / Chưa duyệt**. Dòng đếm ghi “x/y thẻ đã duyệt”.
+  - Trạng thái duyệt đi kèm file sao lưu cấu hình (trang Chu kỳ & phân khúc, cột **Đã duyệt ngày**, **Mã duyệt**) nên máy khác nạp file cũng thấy thẻ đã duyệt.
 
 ### Theo dõi chi tiêu theo kế hoạch
 
