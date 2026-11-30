@@ -2913,6 +2913,17 @@ function cpCardMax(c,e,ti){
   const t=c.tiers[ti],tot=out.reduce((a,b)=>a+b.amt,0);
   if(cpSpendTier(c)&&t&&t.from&&tot<t.from){if(!(e&&e.fill!=null&&ti<=e.fill))return null;out.push({k:"khac",amt:t.from-tot,r:c.base||0,fill:true})}
   return out}
+/* nhu cầu cả kế hoạch theo từng kỳ thẻ: kỳ kết thúc trong kế hoạch (còn từ 10 ngày) được giao đủ mức tối ưu của 1 kỳ (không chia đều theo ngày),
+   kỳ còn chạy sau ngày kết thúc chỉ giao phần ứng với số ngày nằm trong kế hoạch. tg[mã thẻ][ngày đầu kỳ][loại chi] = số tiền (đồng) dành cho kỳ đó */
+const CP_KY_MIN=10;/* kỳ còn ít hơn 10 ngày trong kế hoạch thì không dồn đủ mức cả kỳ vào vài ngày – giao theo tỷ lệ ngày */
+function cpKyF(c,e,from,to){const to1=dAdd(to,1);return cpPeriods(c,e,from,to).map(p=>{const a0=dMax(p.s,from),b0=dMin(p.t,to1),inD=Math.max(0,dDiff(a0,b0)),len=Math.max(1,dDiff(p.s,p.t));
+  return{p,f:p.t<=to1&&inD>=CP_KY_MIN?1:Math.min(1,inD/len)}})}
+function cpAutoPlan(owned,from,to){cpAutoNeeds(owned,0);const L=cpAutoNeeds.last||[],byId=Object.fromEntries(owned.map(o=>[o.c.id,o])),needs={},tg={};let fillMax=0;
+  L.forEach(x=>{const o=byId[x.card];if(!o||!(x.amt>0))return;let F=0;
+    cpKyF(o.c,o.e,from,to).forEach(({p,f})=>{if(f<=0)return;F+=f;const T=(tg[x.card]=tg[x.card]||{}),K=(T[dKey(p.s)]=T[dKey(p.s)]||{});K[x.k]=(K[x.k]||0)+x.amt*f});
+    if(x.fill)fillMax=Math.max(fillMax,x.amt*F);else needs[x.k]=(needs[x.k]||0)+x.amt*F});
+  if(fillMax>0)needs.khac=(needs.khac||0)+fillMax;
+  return{needs:Object.fromEntries(Object.entries(needs).filter(([,v])=>v>0).map(([k,v])=>[k,String(Math.round(v/1e4)/100)])),tg}}
 function cpAutoNeeds(owned,budget){
   let all=[];
   owned.forEach(({c,e})=>{
@@ -2924,7 +2935,7 @@ function cpAutoNeeds(owned,budget){
      giữ phần chi bù ngưỡng của chính các thẻ được chọn */
   const top={};all.filter(x=>x.k!=="khac"||x.r>0).forEach(x=>{if(x.fill)return;const t=top[x.k];if(!t||x.r>t.r||(x.r===t.r&&x.amt>t.amt))top[x.k]=x});
   const pickedCards=new Set(Object.values(top).map(x=>x.card));
-  all=[...Object.values(top),...all.filter(x=>x.fill&&pickedCards.has(x.card))];
+  all=[...Object.values(top),...all.filter(x=>x.fill&&pickedCards.has(x.card))];cpAutoNeeds.last=all;
   if(budget>0){all.sort((a,b)=>b.r-a.r);let left=budget;all=all.map(x=>{const a=Math.min(x.amt,Math.max(0,left));left-=a;return{...x,amt:a}}).filter(x=>x.amt>0)}
   const needs={};all.forEach(x=>needs[x.k]=(needs[x.k]||0)+x.amt);
   if(needs.khac>0){const fills=all.filter(x=>x.fill).map(x=>x.amt);if(fills.length>1)needs.khac=needs.khac-fills.reduce((a,b)=>a+b,0)+Math.max(...fills)}
@@ -3056,7 +3067,7 @@ function renderPlan0(){
   if(plOn&&(d.budget||(PLx.known||[]).length||Object.keys(PLx.pins||{}).length)){PLx.budget=undefined;PLx.known=[];PLx.pins={};cpSave()}
   if(plOn&&owned.length){
     /* nhu cầu tự tính cho 1 kỳ (~30 ngày) → nhân theo độ dài kế hoạch */
-    const fac=(dDiff(dParse(PLx.from),dParse(PLx.to))+1)/30,n0=cpAutoNeeds(owned,0),n=Object.fromEntries(Object.entries(n0).map(([k,v])=>[k,String(Math.round(parseFloat(v)*fac*100)/100)]));if(JSON.stringify(n)!==JSON.stringify(d.needs)||d.needsSrc!=="auto"){d.needs=n;d.needsSrc="auto";cpSave()}}
+    const n=cpAutoPlan(owned,dParse(PLx.from),dParse(PLx.to)).needs;if(JSON.stringify(n)!==JSON.stringify(d.needs)||d.needsSrc!=="auto"){d.needs=n;d.needsSrc="auto";cpSave()}}
   const nTot=Object.values(d.needs).reduce((a,v)=>a+cpTr(v),0);
   $("#cpS3").textContent=nTot?`${cbMoney(nTot)} cả kế hoạch${d.needsSrc==="auto"?" · tự tính":""}`:"chưa nhập";
   $("#cpNeedsSrc").hidden=!(d.needsSrc==="auto"&&owned.length);
@@ -3119,13 +3130,13 @@ function renderPlanOut0(){
   const left={};for(const k in needs){const v=needs[k]-(spentCat[k]||0);if(v>0)left[k]=v}
   const knownRem={};known.forEach(x=>{const dt=dParse(x.d);if(dt>=ws&&dt<to1)knownRem[x.cat]=(knownRem[x.cat]||0)+cpTr(x.amt)});
   const flex={};for(const k in left)flex[k]=Math.max(0,left[k]-(knownRem[k]||0));
-  const pins=PL.pins||{};
+  const pins=PL.pins||{},TG=cpAutoPlan(owned,from,to).tg;
   owned.forEach(({c,e})=>{cpPeriods(c,e,ws,to).forEach(p=>{const cur=p.s<=t0&&t0<p.t,vc=Object.create(c);vc.id=cur?c.id:c.id+"~"+dKey(p.s);vc.baseId=c.id;vc.per=p;vc.isNext=!cur;
     const yu=A0[c.id].ctx.yearUsed;const st=cur?A0[c.id]:cpPerState(c,e,d.hist,p,yu!=null?yu+(p.s.getFullYear()===t0.getFullYear()?A0[c.id].res.cash:0):null);
     A[vc.id]=st;fix[vc.id]=st.fix;vctx[vc.id]=st.ctx;V.push({c:vc,e});
     const a0=dMax(p.s,ws),b0=dMin(p.t,to1),share=dDiff(a0,b0)/remDays,L={};
     for(const k in left){if(pins[k]){L[k]=pins[k]===c.id?Infinity:0;continue}
-      L[k]=flex[k]*share+known.filter(x=>x.cat===k&&(dt=>dt>=a0&&dt<b0)(dParse(x.d))).reduce((s,x)=>s+cpTr(x.amt),0)}
+      L[k]=Math.max(flex[k]*share,((TG[c.id]||{})[dKey(p.s)]||{})[k]||0)+known.filter(x=>x.cat===k&&(dt=>dt>=a0&&dt<b0)(dParse(x.d))).reduce((s,x)=>s+cpTr(x.amt),0)}
     lims[vc.id]=L})});
   const leftTot=Object.values(left).reduce((a,b)=>a+b,0);
   if(!tot){$("#cpTK").innerHTML=cpTKHtml(owned,A0,{});$("#cpTK").hidden=!owned.length;$("#cpSugBox").hidden=true;if(cpActivePlan(d)===PL)setPlanSum({plan:PL.id,from:PL.from,to:PL.to,cards:owned.length,cash:realized,spent,tot:0,cashNow:realized});
