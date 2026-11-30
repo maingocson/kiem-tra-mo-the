@@ -2660,6 +2660,8 @@ const cpStOf=P=>P.status==="active"&&P.from>dKey(dToday())?"next":P.status;
    Giữ mốc chi bù đã chọn (lưu theo thẻ). Không tự tạo nếu kế hoạch gần nhất của nhóm đã được người dùng Đóng. */
 function cpAutoNext(d){if(!d.plans||!d.plans.some(P=>P.grp))return false;const t0=dToday(),all=cbAll();let ch=false;
   const owned=d.cards.map(e=>({c:all.find(c=>c.id===e.id),e})).filter(x=>x.c).map(x=>({c:cpEff(x.c,x.e),e:x.e}));
+  /* kế hoạch theo nhóm còn chạy tạo theo cách cũ (thẻ tính theo tháng bị đẩy sang tháng sau) → chuyển sang cách mới: kỳ chi bắt đầu trong tháng, tính lại ngày */
+  d.plans.forEach(P=>{if(P.grp&&P.mon&&P.mv===2&&P.status!=="done"){const[y,m]=P.mon.split("-").map(Number),sp=cpGrpSpan(owned,P.grp,y,m-1);P.mv=3;if(sp){P.from=dKey(sp.from);P.to=dKey(sp.to)}ch=true}});
   ["a","b"].forEach(g=>{const L=d.plans.filter(P=>P.grp===g&&P.mon&&P.status!=="draft").sort((a,b)=>a.mon.localeCompare(b.mon)),last=L[L.length-1];if(!last||last.closed)return;
     let[y,m]=last.mon.split("-").map(Number);
     for(let i=0;i<6;i++){m++;if(m>12){m=1;y++}const sp=cpGrpSpan(owned,g,y,m-1);if(!sp||sp.from>t0)return;if(sp.minEnd<t0)continue;
