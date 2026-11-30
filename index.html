@@ -656,9 +656,13 @@ tr.cp-row{cursor:pointer} tr.cp-row td:not(:first-child){white-space:nowrap} tr.
 .pl-who .t b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pl-who .t small{font-size:12px;color:var(--muted)}
 .pl-who .go{flex:none;font-size:13px;font-weight:600;color:var(--accent)}
 .pl-ban{border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;background:var(--sunk)}.nw-st{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.nw-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nw-m{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.nw-g .pl-s,.nw-m .pl-s{width:auto;min-width:0;margin:0}.nw-m .pl-s{padding:8px}.nw-m .pl-s b{font-size:14px}.nw-m .pl-s span{font-size:12px}
+.nw-g .pl-s[disabled]{opacity:.45;cursor:default}.nw-m .pl-s.dup span:last-child{color:var(--warn);font-weight:600}
 .nw-c{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;background:var(--surface)}.nw-h{display:flex;flex-direction:column}.nw-h small{color:var(--muted);font-size:12.5px}
-.nw-o{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;border:1px solid var(--line);border-radius:10px;cursor:pointer}.nw-o.on{border-color:var(--ok);background:var(--ok-soft)}.nw-o input{margin-top:3px;flex:none}
-.nw-o span{display:flex;flex-direction:column;gap:1px;min-width:0}.nw-o b{font-size:14px}.nw-o small{font-size:12.5px;color:var(--muted)}.nw-o .nw-w{color:var(--warn);font-weight:600}
+.nw-o{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;border:1px solid var(--line);border-radius:10px;cursor:pointer}.nw-o.on{border-color:var(--ok);background:var(--ok-soft)}.nw-o input[type=radio]{-webkit-appearance:radio;appearance:auto;width:18px;height:18px;min-width:18px;padding:0;margin:2px 0 0;border:0;border-radius:50%;box-shadow:none;background:none;flex:0 0 18px;accent-color:var(--ok)}
+.nw-o>span{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}.nw-o b{font-size:14px}.nw-o small{font-size:12.5px;color:var(--muted)}.nw-o .nw-w{color:var(--warn);font-weight:600}
+.pl-new [data-nw-make][disabled]{opacity:.35;cursor:not-allowed}
 .nw-sum{font-size:14px;padding:8px 10px;border-radius:10px;background:var(--sunk)}.nw-sum .mny{color:var(--ok)}
 .cp-off{background:var(--ok-soft);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}.cp-off>p{margin:0;font-size:13px;color:var(--muted)}.cp-off-h{color:var(--ok)}
 .cp-off-o{display:flex;flex-direction:column;gap:6px}.cp-mk{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;width:100%;border:1px solid var(--ok);background:var(--surface);color:var(--ink);border-radius:10px;padding:7px 10px;font:inherit;cursor:pointer}
@@ -2673,7 +2677,7 @@ const cpMonTxt=mon=>{const[y,m]=mon.split("-");return`tháng ${+m}/${y}`};
 /* trùng kế hoạch: cùng nhóm cùng tháng (mỗi thẻ chỉ 1 kỳ nên 2 tháng liền nhau của cùng nhóm không trùng kỳ), hoặc trùng ngày với kế hoạch cũ (gồm mọi thẻ) đang chạy */
 function cpGrpDup(d,g,mon,f,t){const F=dKey(f),T=dKey(t);
   const same=d.plans.find(P=>P.grp===g&&P.mon===mon);if(same)return{P:same,msg:`Đã có kế hoạch ${CP_GRP[g]} ${cpMonTxt(mon)}`};
-  const old=d.plans.find(P=>!P.grp&&P.status==="active"&&!(P.to<F||P.from>T));if(old)return{P:old,msg:`Trùng ngày với kế hoạch cũ ${cpPlanTitle(old)} (gồm mọi thẻ) – mở kế hoạch đó bấm “Kết thúc hôm nay”, hoặc chọn tháng sau`};
+  const old=d.plans.find(P=>!P.grp&&P.status==="active"&&!(P.to<F||P.from>T));if(old)return{P:old,msg:`Trùng ngày với kế hoạch cũ ${cpPlanTitle(old)} (gồm mọi thẻ) – mở kế hoạch đó bấm “Đóng kế hoạch”, hoặc chọn tháng khác`};
   return null}
 /* các mốc chi bù của 1 thẻ cho 1 kỳ trọn (chưa tính chi tiêu đã ghi): mức thường và từng mốc cao hơn */
 function cpCardOpts(c,e){const tis=cpSpendTier(c)?c.tiers.map((t,i)=>i):[Math.min(e.tier||0,c.nt-1)];
@@ -2755,9 +2759,9 @@ function cpNewHtml(d,owned,hasList){const t0=dToday(),gs=["a","b"].map(g=>({g,L:
       ${M.dup?`<div class="pl-ban warn"><b>${esc(M.dup.msg)}.</b> <button type="button" class="btn2" data-pl-sel="${esc(M.dup.P.id)}">Mở kế hoạch đó</button></div>`:""}
       <div class="row-btns"><button class="btn2 acc" type="button" data-nw-make="1"${M.dup?" disabled":""}>Tạo kế hoạch</button>${hasList?`<button class="btn2" type="button" data-pl-new="x">Huỷ</button>`:""}</div></div>`}
   return`<div class="pl-new"><b>Kế hoạch mới</b>
-    <div class="nw-st"><b>Bước 1 · Chọn nhóm thẻ theo ngày sao kê</b><div class="pl-sug">${gs.map(gBtn).join("")}</div>
+    <div class="nw-st"><b>Bước 1 · Chọn nhóm thẻ theo ngày sao kê</b><div class="nw-g">${gs.map(gBtn).join("")}</div>
       ${noSk.length?`<p class="note" style="margin:0;color:var(--warn)">${noSk.length} thẻ chưa có ngày sao kê nên chưa vào nhóm nào: ${esc(noSk.map(o=>o.c.bank+" "+o.c.name).join(", "))} – nhập ngày sao kê ở mục Thẻ của khách.</p>`:""}
-      ${ms.length?`<div class="note">Tháng chốt kỳ:</div><div class="pl-sug">${ms.map(m=>`<button type="button" class="pl-s${m.mon===cpNwMon?" on":""}" data-nw-mon="${m.mon}"><b>${cpMonTxt(m.mon)}</b><span>${cpDM(m.sp.from)}–${cpDM(m.sp.to)}</span><span>${m.dup?"đã có kế hoạch":"chưa có"}</span></button>`).join("")}</div>`:cpNwG?`<p class="note" style="margin:0">Không còn tháng nào để lập cho nhóm này.</p>`:`<p class="note" style="margin:0">Thêm thẻ hoàn tiền và ngày sao kê để lập kế hoạch.</p>`}</div>
+      ${ms.length?`<div class="note">Tháng chốt kỳ:</div><div class="nw-m">${ms.map(m=>`<button type="button" class="pl-s${m.mon===cpNwMon?" on":""}${m.dup?" dup":""}" data-nw-mon="${m.mon}"><b>Tháng ${m.m+1}/${String(m.y).slice(2)}</b><span>${cpDM(m.sp.from)}–${cpDM(m.sp.to)}</span><span>${m.dup?(m.dup.P.grp?"đã có":"trùng KH cũ"):"chưa có"}</span></button>`).join("")}</div>`:cpNwG?`<p class="note" style="margin:0">Không còn tháng nào để lập cho nhóm này.</p>`:`<p class="note" style="margin:0">Thêm thẻ hoàn tiền và ngày sao kê để lập kế hoạch.</p>`}</div>
     ${s2}</div>`}
 function cpNewMake(){const d=cpData(),owned=cpOwned(),ms=cpNwG?cpNwMonths(d,owned,cpNwG):[],M=ms.find(m=>m.mon===cpNwMon);if(!M){toast("Chọn nhóm thẻ và tháng");return}
   const dup=cpGrpDup(d,cpNwG,M.mon,M.sp.from,M.sp.to);if(dup){toast(dup.msg);return}
