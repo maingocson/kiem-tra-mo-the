@@ -2747,9 +2747,13 @@ let cpNwMon=null,cpNwFill={};
 function cpNwMonList(){const t0=dToday();return[0,1,2].map(i=>{const x=new Date(t0.getFullYear(),t0.getMonth()+i,1),y=x.getFullYear(),m=x.getMonth();return{y,m,mon:`${y}-${String(m+1).padStart(2,"0")}`}})}
 function cpNwGroups(d,owned,M){const t0=dToday();return["a","b"].map((g,i)=>{const sp=cpGrpSpan(owned,g,M.y,M.m);if(!sp)return{g,i,sp:null};const dup=cpGrpDup(d,g,M.mon,sp.from,sp.to);return{g,i,sp,dup,past:sp.to<t0}})}
 const cpNwSel=(c,e)=>cpNwFill[c.id]!==undefined?cpNwFill[c.id]:(e.fill!=null?e.fill:null);
-function cpNewHtml(d,owned,hasList){const MS=cpNwMonList();if(!MS.find(x=>x.mon===cpNwMon))cpNwMon=MS[0].mon;const M=MS.find(x=>x.mon===cpNwMon),G=cpNwGroups(d,owned,M),noSk=owned.filter(o=>!cpGrpOf(o.c,o.e));
+/* số thẻ có kỳ đang chạy hôm nay thuộc tháng M – để chọn sẵn tháng của kỳ đang chạy */
+function cpNwRun(owned,M){const t0=dToday();return owned.filter(({c,e})=>cpGrpOf(c,e)&&(p=>p.s<=t0&&t0<p.t)(cpGrpKy(c,e,M.y,M.m))).length}
+function cpNewHtml(d,owned,hasList){const MS=cpNwMonList();MS.forEach(x=>x.run=cpNwRun(owned,x));
+  if(!MS.find(x=>x.mon===cpNwMon))cpNwMon=MS.reduce((a,x)=>x.run>a.run?x:a,MS[0]).mon;const M=MS.find(x=>x.mon===cpNwMon),G=cpNwGroups(d,owned,M),noSk=owned.filter(o=>!cpGrpOf(o.c,o.e));
   const cardHtml=({c,e},past)=>{const p=cpGrpKy(c,e,M.y,M.m),O=cpCardOpts(c,e),b=O.base,sel=cpNwSel(c,e),selO=O.opts.find(o=>o.nt===sel);
     const head=`<div class="nw-h"><b>${esc(c.bank+" "+c.name)}</b><small>kỳ ${cpDM(p.s)}–${cpDM(dAdd(p.t,-1))} · ${cpBasis(c)==="thang"?"tháng dương lịch":"sao kê ngày "+cpSk(c,e)}</small></div>`;
+    if(past==="x")return`<div class="nw-c past">${head}</div>`;
     if(past||dAdd(p.t,-1)<dToday())return`<div class="nw-c past">${head.replace("</small></div>"," · <b>đã qua</b></small></div>")}</div>`;
     const opt=(nt,t,sub,warn)=>{const on=nt===null?!selO:selO&&nt===sel;return`<label class="nw-o${on?" on":""}"><input type="radio" name="nw-${esc(c.id)}" data-nw-fill="${esc(c.id)}" value="${nt==null?"":nt}"${on?" checked":""}><span><b>${t}</b><small>${sub}</small>${warn?`<small class="nw-w">${warn}</small>`:""}</span></label>`};
     return`<div class="nw-c">${head}${b?opt(null,`Mức thường – hoàn ${cbMoney(b.cash)}`,`chi ${cbMoney(b.tot)} đúng loại`,""):`<span class="note">Thẻ chưa có nhóm hoàn phù hợp để lập kế hoạch.</span>`}
@@ -2759,17 +2763,17 @@ function cpNewHtml(d,owned,hasList){const MS=cpNwMonList();if(!MS.find(x=>x.mon=
     if(!x.sp)return`<div class="nw-k off"><b>${ttl}</b><span class="note">Không có thẻ ${x.g==="a"?"sao kê ngày 1–15":"sao kê ngày 16–31 hay thẻ tính theo tháng"}.</span></div>`;
     const rng=`${cpDM(x.sp.from)}–${dDMY(x.sp.to)} · ${x.sp.L.length} thẻ`;
     if(x.dup&&x.dup.P.grp)return`<div class="nw-k off"><b>${ttl}</b><span class="note">${rng} · <b>đã có kế hoạch</b> <button type="button" class="btn2" data-pl-sel="${esc(x.dup.P.id)}">Mở</button></span></div>`;
-    if(x.dup)return`<div class="nw-k"><b>${ttl}</b><span class="note">${rng}</span><div class="pl-ban warn"><b>${esc(x.dup.msg)}.</b> <button type="button" class="btn2" data-pl-sel="${esc(x.dup.P.id)}">Mở kế hoạch đó</button></div></div>`;
+    if(x.dup)return`<div class="nw-k"><b>${ttl}</b><span class="note">${rng}</span><div class="pl-ban warn"><b>${esc(x.dup.msg)}.</b> <button type="button" class="btn2" data-pl-sel="${esc(x.dup.P.id)}">Mở kế hoạch đó</button></div>${x.sp.L.map(o=>cardHtml(o,"x")).join("")}</div>`;
     nNew++;
     if(!x.past)x.sp.L.forEach(({c,e})=>{if(dAdd(cpGrpKy(c,e,M.y,M.m).t,-1)<dToday())return;const O=cpCardOpts(c,e),o=O.opts.find(z=>z.nt===cpNwSel(c,e))||O.base;if(o){tot.s+=o.tot;tot.h+=o.cash}});
     return`<div class="nw-k${x.past?" past":""}"><b>${ttl}${x.past?` <span class="chip ch">đã qua</span>`:""}</b><span class="note">${rng}${x.past?" – kỳ này đã kết thúc, vẫn tạo để lưu lại và đối chiếu":""}</span>${x.sp.L.map(o=>cardHtml(o,x.past)).join("")}</div>`}).join("");
   return`<div class="pl-new"><b>Kế hoạch mới</b>
-    <div class="nw-st"><b>Bước 1 · Chọn tháng</b><div class="nw-m">${MS.map(x=>`<button type="button" class="pl-s${x.mon===cpNwMon?" on":""}" data-nw-mon="${x.mon}"><b>Tháng ${x.m+1}/${x.y}</b></button>`).join("")}</div>
-      <p class="note" style="margin:0">App lập 2 kỳ của tháng: <b>Kỳ 1</b> – thẻ sao kê ngày 1–15, <b>Kỳ 2</b> – thẻ sao kê ngày 16–31 và thẻ tính hoàn theo tháng.</p>
+    <div class="nw-st"><b>Bước 1 · Chọn tháng</b><div class="nw-m">${MS.map(x=>`<button type="button" class="pl-s${x.mon===cpNwMon?" on":""}" data-nw-mon="${x.mon}"><b>Tháng ${x.m+1}/${x.y}</b><span>${x.run?`${x.run} thẻ đang chạy kỳ`:"chưa tới kỳ"}</span></button>`).join("")}</div>
+      <p class="note" style="margin:0">App lập 2 kỳ chốt trong tháng: <b>Kỳ 1</b> – thẻ sao kê ngày 1–15, <b>Kỳ 2</b> – thẻ sao kê ngày 16–31 và thẻ tính hoàn theo tháng. Tháng tính theo <b>ngày chốt kỳ</b>: VD thẻ sao kê ngày 20 đang chạy kỳ 21/11–20/12 thì thuộc tháng 12.</p>
       ${noSk.length?`<p class="note" style="margin:0;color:var(--warn)">${noSk.length} thẻ chưa có ngày sao kê nên chưa vào kỳ nào: ${esc(noSk.map(o=>o.c.bank+" "+o.c.name).join(", "))} – nhập ngày sao kê ở mục Thẻ của khách.</p>`:""}</div>
     <div class="nw-st"><b>Bước 2 · Xem thẻ và chọn mốc chi bù</b><p class="note" style="margin:0">Mỗi thẻ đúng 1 kỳ. Mốc chi bù: phần chi thêm không có hoàn riêng – mốc nào mỗi 1tr chi thêm được dưới ${cbPct(CP_TXCOST)} (chi phí giao dịch trung bình) có cảnh báo.</p>${sec}
       ${nNew?`<div class="nw-sum">Tháng ${M.m+1}/${M.y}: tạo ${nNew} kỳ · chi <b>${cbMoney(tot.s)}</b> · dự kiến hoàn <b class="mny">${cbMoney(tot.h)}</b>${G.some(x=>x.past&&x.sp&&!x.dup)?" (không tính kỳ đã qua)":""}</div>`:""}
-      <div class="row-btns"><button class="btn2 acc" type="button" data-nw-make="1"${nNew?"":" disabled"}>${nNew?`Tạo kế hoạch tháng ${M.m+1}`:"Tháng này đã có đủ kế hoạch"}</button>${hasList?`<button class="btn2" type="button" data-pl-new="x">Huỷ</button>`:""}</div></div></div>`}
+      <div class="row-btns"><button class="btn2 acc" type="button" data-nw-make="1"${nNew?"":" disabled"}>${nNew?`Tạo kế hoạch tháng ${M.m+1}`:G.some(x=>x.dup&&!x.dup.P.grp)?"Đóng kế hoạch cũ trước để tạo":"Tháng này đã có đủ kế hoạch"}</button>${hasList?`<button class="btn2" type="button" data-pl-new="x">Huỷ</button>`:""}</div></div></div>`}
 function cpNewMake(){const d=cpData(),owned=cpOwned(),M=cpNwMonList().find(x=>x.mon===cpNwMon);if(!M)return;const G=cpNwGroups(d,owned,M).filter(x=>x.sp&&!x.dup);if(!G.length){toast("Tháng này đã có đủ kế hoạch");return}
   let first=null;G.forEach(x=>{if(!x.past)x.sp.L.forEach(({c,e})=>{const en=d.cards.find(z=>z.id===e.id);if(!en||cpNwFill[c.id]===undefined)return;const nt=cpNwFill[c.id];
       if(nt==null){delete en.fill;delete en.fillInfo}else{const O=cpCardOpts(c,e),o=O.opts.find(z=>z.nt===nt);en.fill=nt;if(o)en.fillInfo={nt,need:Math.round(o.need),before:Math.round(O.base.cash),after:Math.round(o.cash),gain:Math.round(o.gain),name:o.name}}});
