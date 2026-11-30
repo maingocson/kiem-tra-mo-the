@@ -2985,6 +2985,7 @@ function cpOptimize(owned,needs,fine,fix,ctxs,lims){
    (bỏ ưu đãi chỉ áp dụng vài ngày trong tuần; không dồn chi quá nhiều chỉ để lên mức);
    nhóm không có trần thì tạm tính 3tr; có ngân sách (đồng) thì cắt phần tỷ lệ thấp trước */
 const CP_NOCAP=3*TRV,CP_AUTO_MAX=10*TRV;
+const cpQualTier=c=>c.tiers.findIndex((t,i)=>c.groups.some(g=>g.r[i]!=null&&g.r[i]<50&&g.r[i]>(c.base||0)));
 function cpCardMax(c,e,ti){
   const rate=g=>{const v=g.r[ti];return v==null?null:v*cpDayF(g)};
   let gs=c.groups.map((g,i)=>({g,i,cats:cpGroupCats(g),r:rate(g)})).filter(x=>x.r!=null&&x.r>(c.base||0)&&x.cats!=="ALL"&&x.cats.size&&cpDayF(x.g)===1);
@@ -3001,7 +3002,11 @@ function cpCardMax(c,e,ti){
     const got=Math.min(cc,amt*x.r/100);cardLeft-=got;if(x.g.share&&shLeft[x.g.share]!=null)shLeft[x.g.share]-=got;
     used.add(k);out.push({k,amt,r:x.r})}
   const t=c.tiers[ti],tot=out.reduce((a,b)=>a+b.amt,0);
-  if(cpSpendTier(c)&&t&&t.from&&tot<t.from){if(!(e&&e.fill!=null&&ti<=e.fill))return null;out.push({k:"khac",amt:t.from-tot,r:c.base||0,fill:true})}
+  if(cpSpendTier(c)&&t&&t.from&&tot<t.from){
+    if(e&&e.fill!=null&&ti<=e.fill)out.push({k:"khac",amt:t.from-tot,r:c.base||0,fill:true});
+    /* mức đầu tiên có ưu đãi (ngưỡng đủ điều kiện, VD tổng chi từ 3tr mới được 12%): tự chi thêm vào nhóm ưu đãi cao nhất cho đủ ngưỡng – không cần khách chọn chi bù */
+    else if(ti===cpQualTier(c)&&out.length)out[0]={...out[0],amt:out[0].amt+(t.from-tot)};
+    else return null}
   return out}
 /* nhu cầu cả kế hoạch theo từng kỳ thẻ: mọi kỳ có ngày nằm trong kế hoạch đều được giao đủ mức tối ưu của cả kỳ (tiền hoàn tròn theo trần),
    kể cả kỳ còn chạy sau ngày kết thúc – không tự chia theo ngày; khách chi gấp hơn trong số ngày của kế hoạch. tg[mã thẻ][ngày đầu kỳ][loại chi] = số tiền (đồng) dành cho kỳ đó */
