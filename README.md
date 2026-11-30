@@ -72,6 +72,23 @@ Khách hàng là trung tâm của app: mỗi khách có thông tin chung, phần
 
 ## Kế hoạch chi tiêu & kỳ thẻ
 
+**Kế hoạch tháng – 4 mốc chi** (cách mới, từ 30/11/2026 tối): mỗi khách mỗi tháng **1 kế hoạch** gồm mọi thẻ. Mỗi thẻ chi trong **1 mốc 13 ngày** ngay sau ngày sao kê, cả mốc nằm gọn trong 1 kỳ thẻ (đủ hoàn, miễn lãi dài):
+
+| Mốc | Thẻ sao kê ngày | Chi trong | Hạn mốc |
+|---|---|---|---|
+| Mốc 1 | 23–31 | 1 → 13 | 13 |
+| Mốc 2 | 1–7 | 8 → 20 | 20 |
+| Mốc 3 | 8–15 | 16 → 28 | 28 |
+| Mốc 4 | 16–22 | 23 → 5 tháng sau | 5 |
+
+- **Thẻ tính hoàn theo tháng** là **linh hoạt**: app xếp vào mốc 1–3 còn hạn và đang nhẹ nhất (cân áp lực chi), đổi tay được (ô “Mốc” cạnh thẻ). Thẻ chưa có ngày sao kê chưa xếp được mốc (app nhắc nhập).
+- **Tạo kế hoạch**: Bước 1 chọn tháng; Bước 2 xem thẻ theo từng mốc (số cần chi, nhịp/ngày), chọn mốc chi bù (cảnh báo dưới 1,5%). Thẻ đã qua kỳ ghi “đã qua”. Đã có kế hoạch tháng đó thì không tạo trùng; trùng ngày với kế hoạch cũ đang chạy thì nút **Đóng kế hoạch cũ và tạo** (chi tiêu đã ghi giữ nguyên).
+- **Trong kế hoạch**, khối đầu **Mốc chi**: dải lịch 4 mốc (xong / đang chạy / sắp tới / trễ / đã chốt kỳ) có vạch hôm nay; **Hôm nay nên quẹt** (tối đa 4 việc: mở khoá điều kiện → khoản lớn làm sớm → khoản thường ngày chia theo ngày → chi bù cuối, mỗi dòng có nút Ghi); mỗi mốc một khung: còn chi bao nhiêu, nhịp/ngày, từng thẻ với các loại chi còn lại (bấm để ghi).
+- **Hạn mềm / hạn cứng**: qua hạn mốc mà chưa đủ → **Trễ Mốc N – còn cứu**, hạn cứng là ngày chốt kỳ của thẻ (còn chi bù được, kèm số tiền hoàn sẽ mất); qua ngày chốt kỳ → không đạt / đã chốt kỳ.
+- **Việc cần làm** theo mốc: đang chạy (hạn mốc, nhịp/ngày, tô cam khi nặng), trễ (hạn cứng), sắp bắt đầu (trước 3 ngày), xong. Trang chủ và danh sách khách ghi mốc đang chạy, VD “Mốc 3 · hạn 30/11 (trễ)”.
+- **Tự tạo tháng sau** khi tới ngày đầu kỳ sớm nhất của tháng đó, giữ cách xếp thẻ linh hoạt và mốc chi bù; không tự tạo nếu tháng gần nhất đã bị Đóng.
+- Kế hoạch kiểu cũ (gồm mọi thẻ, hoặc theo nhóm Kỳ 1/Kỳ 2) vẫn xem được; tạo kế hoạch mới thì theo 4 mốc.
+
 **Kế hoạch theo nhóm thẻ – mỗi tháng 2 kế hoạch** (cách mới từ 30/11/2026):
 - **Nhóm 1–15**: thẻ có ngày sao kê 1–15. **Nhóm 16–31**: thẻ sao kê 16–31 và **mọi thẻ tính hoàn theo tháng dương lịch**. Thẻ chưa nhập ngày sao kê chưa vào nhóm nào (app nhắc nhập).
 - Mỗi kế hoạch đặt tên theo tháng sao kê mở kỳ chi, VD “Nhóm 1–15 · tháng 11/2026 (11/11–10/12/2026)”. **Mỗi thẻ đúng 1 kỳ** – kỳ chốt trong tháng đó; ngày bắt đầu/kết thúc app tự lấy theo kỳ các thẻ, không cần nhập. Tiền hoàn tròn theo trần, không còn phần “kỳ chốt sau”.

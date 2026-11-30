@@ -656,6 +656,14 @@ tr.cp-row{cursor:pointer} tr.cp-row td:not(:first-child){white-space:nowrap} tr.
 .pl-who .t b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pl-who .t small{font-size:12px;color:var(--muted)}
 .pl-who .go{flex:none;font-size:13px;font-weight:600;color:var(--accent)}
 .pl-ban{border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;background:var(--sunk)}.nw-st{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.mc-tl{display:flex;flex-direction:column;gap:4px}.mc-tl-r{display:grid;grid-template-columns:52px 1fr;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
+.mc-tl-b{position:relative;height:20px;background:var(--sunk);border-radius:6px}.mc-tl-b i{position:absolute;top:0;bottom:0;border-radius:6px;font-style:normal;font-size:10.5px;color:#fff;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;background:var(--muted)}
+.mc-tl-b i.mc-done{background:var(--ok)}.mc-tl-b i.mc-past{background:var(--line2,#c9d1d6)}.mc-tl-b i.mc-run{background:var(--link)}.mc-tl-b i.mc-late,.mc-tl-b i.mc-miss{background:var(--bad)}.mc-tl-b u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);text-decoration:none}
+.mc-today{background:var(--link-soft);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}.mc-today ol{margin:4px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px}.mc-today li .btn2{padding:3px 12px;font-size:13px;margin-left:4px}
+details.mc-p{border:1px solid var(--line);border-radius:12px;background:var(--surface)}details.mc-p>summary{list-style:none;cursor:pointer;padding:10px 12px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:14px}details.mc-p>summary::-webkit-details-marker{display:none}
+details.mc-p>summary small{flex-basis:100%;color:var(--muted);font-size:12.5px}details.mc-p.mc-run{border-color:var(--link)}details.mc-p.mc-late{border-color:var(--bad)}details.mc-p.mc-done,details.mc-p.mc-past{opacity:.7}
+.mc-b{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px}.mc-c{border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:5px}.mc-ch{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center}.mc-ch small{flex-basis:100%;color:var(--muted);font-size:12.5px}
+.mc-mv{font-size:12.5px;color:var(--muted)}.mc-mv select{font-size:12.5px;padding:2px 4px;width:auto}.mc-w{font-size:13px;color:var(--warn);font-weight:600}.mc-cats{display:flex;flex-wrap:wrap;gap:6px}.mc-cat{border:1px solid var(--line);background:var(--sunk);border-radius:999px;padding:4px 10px;font-size:13px;color:var(--ink);font-family:inherit;cursor:pointer}
 .nw-k{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--sunk)}.nw-k>b{font-size:15px}.nw-k.off{opacity:.6}.nw-k.past{opacity:.5}.nw-c.past{opacity:.5}
 .pl-row.past{opacity:.55}
 .nw-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nw-m{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
@@ -2658,10 +2666,15 @@ const cpStTxt={draft:["Nháp","ch"],active:["Đang hoạt động","ok"],next:["
 const cpStOf=P=>P.status==="active"&&P.from>dKey(dToday())?"next":P.status;
 /* tự tạo kế hoạch tháng sau cho nhóm thẻ đã dùng kế hoạch theo nhóm: khi tới ngày bắt đầu kỳ đầu tiên của tháng sau.
    Giữ mốc chi bù đã chọn (lưu theo thẻ). Không tự tạo nếu kế hoạch gần nhất của nhóm đã được người dùng Đóng. */
-function cpAutoNext(d){if(!d.plans||!d.plans.some(P=>P.grp))return false;const t0=dToday(),all=cbAll();let ch=false;
+function cpAutoNext(d){if(!d.plans||!d.plans.some(P=>P.grp||P.kind==="m4"))return false;const t0=dToday(),all=cbAll();let ch=false;
   const owned=d.cards.map(e=>({c:all.find(c=>c.id===e.id),e})).filter(x=>x.c).map(x=>({c:cpEff(x.c,x.e),e:x.e}));
   /* kế hoạch theo nhóm còn chạy tạo theo cách cũ (thẻ tính theo tháng bị đẩy sang tháng sau) → chuyển sang cách mới: kỳ chi bắt đầu trong tháng, tính lại ngày */
   d.plans.forEach(P=>{if(P.grp&&P.mon&&P.mv===2&&P.status!=="done"){const[y,m]=P.mon.split("-").map(Number),sp=cpGrpSpan(owned,P.grp,y,m-1);P.mv=3;if(sp){P.from=dKey(sp.from);P.to=dKey(sp.to)}ch=true}});
+  /* kế hoạch tháng 4 mốc: tự tạo tháng sau khi tới ngày đầu kỳ sớm nhất của tháng đó, giữ cách xếp thẻ linh hoạt; không tự tạo nếu tháng gần nhất đã bị Đóng */
+  {const L=d.plans.filter(P=>P.kind==="m4"&&P.mon&&P.status!=="draft").sort((a,b)=>a.mon.localeCompare(b.mon)),last=L[L.length-1];
+    if(last&&!last.closed){let[y,m]=last.mon.split("-").map(Number);
+      for(let i=0;i<6;i++){m++;if(m>12){m=1;y++}const mon=`${y}-${String(m).padStart(2,"0")}`,sp=cpM4Span(owned,mon,last.moc||{});if(!sp||sp.from>t0)break;if(d.plans.some(P=>P.kind==="m4"&&P.mon===mon))continue;
+        d.plans.push({id:newPlanId(),kind:"m4",mon,moc:{...(last.moc||{})},from:dKey(sp.from),to:dKey(sp.to),status:sp.to<t0?"done":"active",needs:{},needsSrc:"auto",known:[],pins:{},created:new Date().toISOString(),auto:1});ch=true}}}
   ["a","b"].forEach(g=>{const L=d.plans.filter(P=>P.grp===g&&P.mon&&P.status!=="draft").sort((a,b)=>a.mon.localeCompare(b.mon)),last=L[L.length-1];if(!last||last.closed)return;
     let[y,m]=last.mon.split("-").map(Number);
     for(let i=0;i<6;i++){m++;if(m>12){m=1;y++}const sp=cpGrpSpan(owned,g,y,m-1);if(!sp||sp.from>t0)return;if(sp.minEnd<t0)continue;
@@ -2682,8 +2695,19 @@ function cpGrpKy(c,e,y,m,v){if(v===2){const n=new Date(y,m+2,0).getDate(),anc=cp
 function cpGrpSpan(owned,g,y,m){const L=owned.filter(o=>cpGrpOf(o.c,o.e)===g);if(!L.length)return null;let f=null,t=null,me=null;
   L.forEach(({c,e})=>{const p=cpGrpKy(c,e,y,m),pe=dAdd(p.t,-1);if(!f||p.s<f)f=p.s;if(!t||pe>t)t=pe;if(!me||pe<me)me=pe});return{L,from:f,to:t,minEnd:me}}
 /* kỳ thuộc kế hoạch: kế hoạch theo nhóm chỉ lấy đúng kỳ chốt trong tháng của kế hoạch */
-function cpInPlan(P,c,e,p){if(!P||!P.grp||!P.mon)return true;const[y,m]=P.mon.split("-").map(Number),k=cpGrpKy(c,e,y,m-1,P.mv);return dKey(p.s)===dKey(k.s)}
-const cpPlanOwned=(P,owned)=>P&&P.grp?owned.filter(o=>cpGrpOf(o.c,o.e)===P.grp):owned;
+/* ---- kế hoạch tháng 4 mốc (P.kind="m4"): mỗi thẻ chi trong 1 mốc 13 ngày theo ngày sao kê ----
+   Mốc 1: sao kê 23–31 → chi 1–13 · Mốc 2: sao kê 1–7 → chi 8–20 · Mốc 3: sao kê 8–15 → chi 16–28 · Mốc 4: sao kê 16–22 → chi 23 → 5 tháng sau
+   thẻ tính hoàn theo tháng = linh hoạt (mốc 1–3, app chọn mốc nhẹ nhất, đổi tay được – P.moc[mã thẻ]). Hạn mốc là hạn mềm; hạn cứng là ngày chốt kỳ của thẻ */
+const CP_MOC=[null,{n:1,s:1,e:13,a:23,b:31},{n:2,s:8,e:20,a:1,b:7},{n:3,s:16,e:28,a:8,b:15},{n:4,s:23,e:5,a:16,b:22}];
+function cpMocFix(c,e){if(cpBasis(c)==="thang")return 0;const sk=cpSk(c,e);if(!sk)return-1;for(let i=1;i<=4;i++)if(sk>=CP_MOC[i].a&&sk<=CP_MOC[i].b)return i;return-1}
+const cpMocOf=(P,c,e)=>{const f=cpMocFix(c,e);return f===0?(+((P&&P.moc)||{})[c.id]||1):f};
+function cpMocWin(y,m,i){const M=CP_MOC[i];return{s:new Date(y,m,M.s),e:i===4?new Date(y,m+1,M.e):new Date(y,m,M.e)}}
+function cpMocKy(P,c,e){const[y,m]=P.mon.split("-").map(Number);return cpCycle(c,e,cpMocWin(y,m-1,cpMocOf(P,c,e)).s)}
+function cpPlanKy(P,c,e){if(P.kind==="m4")return cpMocKy(P,c,e);const[y,m]=P.mon.split("-").map(Number);return cpGrpKy(c,e,y,m-1,P.mv)}
+/* khoảng ngày của kế hoạch tháng: từ ngày đầu kỳ sớm nhất đến ngày chốt kỳ muộn nhất của các thẻ */
+function cpM4Span(owned,mon,moc){const P={kind:"m4",mon,moc};let f=null,t=null;const L=owned.filter(o=>cpMocFix(o.c,o.e)>=0).map(o=>{const k=cpMocKy(P,o.c,o.e),pe=dAdd(k.t,-1);if(!f||k.s<f)f=k.s;if(!t||pe>t)t=pe;return{...o,n:cpMocOf(P,o.c,o.e),k}});return L.length?{L,from:f,to:t}:null}
+function cpInPlan(P,c,e,p){if(!P||!P.mon||!(P.grp||P.kind==="m4"))return true;return dKey(p.s)===dKey(cpPlanKy(P,c,e).s)}
+const cpPlanOwned=(P,owned)=>P&&P.kind==="m4"?owned.filter(o=>cpMocFix(o.c,o.e)>=0):P&&P.grp?owned.filter(o=>cpGrpOf(o.c,o.e)===P.grp):owned;
 const cpActivePlans=d=>{const t=dKey(dToday());return d.plans.filter(P=>P.status==="active"&&P.from<=t&&P.to>=t)};
 const cpMonTxt=mon=>{const[y,m]=mon.split("-");return`tháng ${+m}/${y}`};
 /* trùng kế hoạch: cùng nhóm cùng tháng (mỗi thẻ chỉ 1 kỳ nên 2 tháng liền nhau của cùng nhóm không trùng kỳ), hoặc trùng ngày với kế hoạch cũ (gồm mọi thẻ) đang chạy */
@@ -2712,7 +2736,7 @@ function cpSuggestEnds(owned,from){const t0=dToday(),lo=dMax(dAdd(from,CP_PLAN_M
   const score=end=>{let dang=0;const dc=[];owned.forEach(({c,e})=>{const p=cpCycle(c,e,end),pe=dAdd(p.t,-1);if(dKey(pe)!==dKey(end)){const len=dDiff(p.s,p.t),inside=dDiff(dMax(p.s,from),dAdd(end,1));const f=Math.min(1,inside/len);dang+=f;if(f>0.05)dc.push(`${c.bank} ${c.name} (dở ${inside} ngày, hết kỳ ${cpDM(pe)})`)}});
     const L=dDiff(from,end)+1;return{dang,dc,L,sc:dang+Math.abs(L-30)/30*0.8}};
   return[...cand.values()].map(x=>({...x,...score(x.d)})).sort((a,b)=>a.sc-b.sc)}
-const cpPlanTitle=P=>P.grp&&P.mon?`${CP_GRP[P.grp]} · ${cpMonTxt(P.mon)} (${cpDM(dParse(P.from))}–${dDMY(dParse(P.to))})`:`${cpDM(dParse(P.from))}–${dDMY(dParse(P.to))}`;
+const cpPlanTitle=P=>P.kind==="m4"&&P.mon?`Tháng ${+P.mon.slice(5)}/${P.mon.slice(0,4)}`:P.grp&&P.mon?`${CP_GRP[P.grp]} · ${cpMonTxt(P.mon)} (${cpDM(dParse(P.from))}–${dDMY(dParse(P.to))})`:`${cpDM(dParse(P.from))}–${dDMY(dParse(P.to))}`;
 /* kế hoạch kế tiếp bắt đầu ngay sau ngày kết thúc mới (nối liền) */
 function cpShiftNext(d,oldTo,newTo){const of=dKey(dAdd(dParse(oldTo),1)),nf=dKey(dAdd(dParse(newTo),1));
   d.plans.forEach(P=>{if(P.from===of&&(P.status==="draft"||P.status==="active")){P.from=nf;const L=dDiff(dParse(P.from),dParse(P.to))+1;if(L<CP_PLAN_MIN||L>CP_PLAN_MAX)P.to=dKey(dAdd(dParse(nf),29))}})}
@@ -2746,7 +2770,7 @@ function cpPlanReal(P,owned,d){const t0=dToday(),f=dParse(P.from),to=dParse(P.to
   owned.forEach(({c,e})=>cpPeriods(c,e,f,dMin(to,t0)).forEach(p=>{const end=dAdd(p.t,-1);if(end>=t0||end>to||end<f||!cpInPlan(P,c,e,p))return;const st=cpPerState(c,e,d.hist,p,null);cash+=st.res.cash;n++;const rv=d.recv[c.id+"|"+dKey(p.s)];if(rv!=null){rcv+=rv;nR++}}));
   return{cash,rcv,nR,n}}
 function cpPlanRow(P,d,owned,sel){owned=cpPlanOwned(P,owned);const t0=dToday(),st=cpStOf(P),S=cpStTxt[st],f=dParse(P.from),to=dParse(P.to),L=dDiff(f,to)+1,ps=(cust.planSums&&cust.planSums[P.id])||(cust.planSum&&cust.planSum.plan===P.id?cust.planSum:null);let sub="";
-  if(st==="active")sub=`${P.auto?"tự tạo · ":""}còn ${dDiff(t0,to)+1}/${L} ngày${ps&&ps.tot?` · dự kiến hoàn <b>${cbMoney(ps.cash)}</b> · đã chi ${cbMoney(ps.spent)}/${cbMoney(ps.tot)}${ps.todo?` · việc ${ps.done||0}/${ps.todo}`:""}`:""}`;
+  if(st==="active")sub=`${P.auto?"tự tạo · ":""}${P.kind==="m4"&&ps&&ps.moc?`<b>${esc(ps.moc)}</b>`:P.kind==="m4"?"":`còn ${dDiff(t0,to)+1}/${L} ngày`}${ps&&ps.tot?` · dự kiến hoàn <b>${cbMoney(ps.cash)}</b> · đã chi ${cbMoney(ps.spent)}/${cbMoney(ps.tot)}${ps.todo?` · việc ${ps.done||0}/${ps.todo}`:""}`:""}`;
   else if(st==="next")sub=`${L} ngày · bắt đầu sau ${dDiff(t0,f)} ngày, tự chuyển sang đang hoạt động`;
   else if(st==="draft")sub=`${L} ngày · phương án chưa chốt`;
   else{const r=cpPlanReal(P,owned,d);sub=`${L} ngày${P.snap?` · dự kiến ${cbMoney(P.snap.cash)}`:""} · app tính <b>${cbMoney(r.cash)}</b>${r.nR?` · NH trả ${cbMoney(r.rcv)}`:""}`}
@@ -2759,37 +2783,43 @@ function cpNwGroups(d,owned,M){const t0=dToday();return["a","b"].map((g,i)=>{con
 const cpNwSel=(c,e)=>cpNwFill[c.id]!==undefined?cpNwFill[c.id]:(e.fill!=null?e.fill:null);
 /* số thẻ có kỳ đang chạy hôm nay thuộc tháng M – để chọn sẵn tháng của kỳ đang chạy */
 function cpNwRun(owned,M){const t0=dToday();return owned.filter(({c,e})=>cpGrpOf(c,e)&&(p=>p.s<=t0&&t0<p.t)(cpGrpKy(c,e,M.y,M.m))).length}
-function cpNewHtml(d,owned,hasList){const MS=cpNwMonList();MS.forEach(x=>x.run=cpNwRun(owned,x));
-  if(!MS.find(x=>x.mon===cpNwMon))cpNwMon=MS.reduce((a,x)=>x.run>a.run?x:a,MS[0]).mon;const M=MS.find(x=>x.mon===cpNwMon),G=cpNwGroups(d,owned,M),noSk=owned.filter(o=>!cpGrpOf(o.c,o.e));
-  const cardHtml=({c,e},past)=>{const p=cpGrpKy(c,e,M.y,M.m),O=cpCardOpts(c,e),b=O.base,sel=cpNwSel(c,e),selO=O.opts.find(o=>o.nt===sel);
-    const head=`<div class="nw-h"><b>${esc(c.bank+" "+c.name)}</b><small>chi ${cpDM(p.s)}–${cpDM(dAdd(p.t,-1))} · ${cpSk(c,e)?"sao kê ngày "+cpSk(c,e):"tính hoàn theo tháng"}</small></div>`;
-    if(past==="x")return`<div class="nw-c past">${head}</div>`;
-    if(past||dAdd(p.t,-1)<dToday())return`<div class="nw-c past">${head.replace("</small></div>"," · <b>đã qua</b></small></div>")}</div>`;
+let cpNwMoc={};
+/* trùng: đã có kế hoạch tháng này; kế hoạch cũ (gồm mọi thẻ / theo nhóm) đang chạy trùng ngày */
+function cpM4Dup(d,mon,sp){const same=d.plans.find(P=>P.kind==="m4"&&P.mon===mon);const F=dKey(sp.from),T=dKey(sp.to);
+  const old=d.plans.filter(P=>P.kind!=="m4"&&P.status==="active"&&!(P.to<F||P.from>T));return{same,old}}
+/* xếp thẻ linh hoạt (tính theo tháng) vào mốc 1–3 đang nhẹ nhất theo số tiền phải chi */
+function cpNwBal(owned,M){const load={1:0,2:0,3:0,4:0},val=({c,e})=>{const O=cpCardOpts(c,e),o=O.opts.find(z=>z.nt===cpNwSel(c,e))||O.base;return o?o.tot:0},flex=[],moc={};
+  owned.forEach(o=>{const f=cpMocFix(o.c,o.e);if(f>0)load[f]+=val(o);else if(f===0)flex.push(o)});
+  const t0=dToday(),okM=[1,2,3].filter(i=>!M||cpMocWin(M.y,M.m,i).e>=t0),cand=okM.length?okM:[3];/* chỉ xếp vào mốc còn hạn */
+  flex.sort((a,b)=>val(b)-val(a)).forEach(o=>{const i=cpNwMoc[o.c.id]||cand.reduce((a,b)=>load[b]<load[a]?b:a,cand[0]);moc[o.c.id]=i;load[i]+=val(o)});return{moc,load}}
+function cpNewHtml(d,owned,hasList){const t0=dToday(),MS=cpNwMonList();if(!MS.find(x=>x.mon===cpNwMon))cpNwMon=MS[0].mon;const M=MS.find(x=>x.mon===cpNwMon);
+  const{moc,load}=cpNwBal(owned,M),sp=cpM4Span(owned,M.mon,moc),bad=owned.filter(o=>cpMocFix(o.c,o.e)<0);
+  const head=`<div class="pl-new"><b>Kế hoạch tháng mới</b><div class="nw-st"><b>Bước 1 · Chọn tháng</b><div class="nw-m">${MS.map(x=>`<button type="button" class="pl-s${x.mon===cpNwMon?" on":""}" data-nw-mon="${x.mon}"><b>Tháng ${x.m+1}/${x.y}</b></button>`).join("")}</div>
+    <p class="note" style="margin:0">Mỗi thẻ chi trong <b>1 mốc 13 ngày</b> ngay sau ngày sao kê: <b>Mốc 1</b> chi 1–13 (sao kê 23–31) · <b>Mốc 2</b> chi 8–20 (sao kê 1–7) · <b>Mốc 3</b> chi 16–28 (sao kê 8–15) · <b>Mốc 4</b> chi 23 → 5 tháng sau (sao kê 16–22). Thẻ tính hoàn theo tháng là <b>linh hoạt</b>: app xếp vào mốc nhẹ nhất, đổi được.</p>
+    ${bad.length?`<p class="note" style="margin:0;color:var(--warn)">${bad.length} thẻ chưa có ngày sao kê nên chưa xếp được mốc: ${esc(bad.map(o=>o.c.bank+" "+o.c.name).join(", "))} – nhập ngày sao kê ở mục Thẻ của khách.</p>`:""}</div>`;
+  if(!sp)return head+`<p class="note">Thêm thẻ hoàn tiền (và ngày sao kê) để lập kế hoạch.</p></div>`;
+  const{same,old}=cpM4Dup(d,M.mon,sp);
+  const cardHtml=o=>{const{c,e,k}=o,O=cpCardOpts(c,e),b=O.base,sel=cpNwSel(c,e),selO=O.opts.find(z=>z.nt===sel),past=dAdd(k.t,-1)<t0,flex=cpMocFix(c,e)===0;
+    const hd=`<div class="nw-h"><b>${esc(c.bank+" "+c.name)}</b>${flex?` <label class="mc-mv">linh hoạt · <select data-nw-moc="${esc(c.id)}">${[1,2,3].map(i=>`<option value="${i}"${moc[c.id]===i?" selected":""}>Mốc ${i}</option>`).join("")}</select></label>`:""}<small>kỳ thẻ ${cpDM(k.s)}–${cpDM(dAdd(k.t,-1))} · ${cpSk(c,e)&&!flex?"sao kê ngày "+cpSk(c,e):"tính hoàn theo tháng"}${past?" · <b>đã qua</b>":""}</small></div>`;
+    if(past)return`<div class="nw-c past">${hd}</div>`;
     const opt=(nt,t,sub,warn)=>{const on=nt===null?!selO:selO&&nt===sel;return`<label class="nw-o${on?" on":""}"><input type="radio" name="nw-${esc(c.id)}" data-nw-fill="${esc(c.id)}" value="${nt==null?"":nt}"${on?" checked":""}><span><b>${t}</b><small>${sub}</small>${warn?`<small class="nw-w">${warn}</small>`:""}</span></label>`};
-    return`<div class="nw-c">${head}${b?opt(null,`Mức thường – hoàn ${cbMoney(b.cash)}`,`chi ${cbMoney(b.tot)} đúng loại`,""):`<span class="note">Thẻ chưa có nhóm hoàn phù hợp để lập kế hoạch.</span>`}
-      ${O.opts.map(o=>{const pct=o.gain/o.need*100;return opt(o.nt,`Lên mốc ${esc(o.name)} – hoàn ${cbMoney(o.cash)}`,`chi thêm ${cbMoney(o.need)} · hoàn thêm +${cbMoney(o.gain)} · mỗi 1tr chi thêm được ${cbMoney(o.gain/o.need*TRV)} (${cbPct(Math.round(pct*10)/10)})`,pct<CP_TXCOST?`⚠️ Thấp hơn chi phí giao dịch trung bình ~${cbPct(CP_TXCOST)} – cân nhắc kẻo lỗ`:"")}).join("")}</div>`};
-  let tot={s:0,h:0},nNew=0;
-  const sec=G.map(x=>{const ttl=`Kỳ ${x.i+1} · ${CP_GRP[x.g]}`;
-    if(!x.sp)return`<div class="nw-k off"><b>${ttl}</b><span class="note">Không có thẻ ${x.g==="a"?"sao kê ngày 1–15":"sao kê ngày 16–31 hay thẻ tính theo tháng"}.</span></div>`;
-    const rng=`${cpDM(x.sp.from)}–${dDMY(x.sp.to)} · ${x.sp.L.length} thẻ`;
-    if(x.dup&&x.dup.P.grp)return`<div class="nw-k off"><b>${ttl}</b><span class="note">${rng} · <b>đã có kế hoạch</b> <button type="button" class="btn2" data-pl-sel="${esc(x.dup.P.id)}">Mở</button></span></div>`;
-    if(x.dup)return`<div class="nw-k"><b>${ttl}</b><span class="note">${rng}</span><div class="pl-ban warn"><b>${esc(x.dup.msg)}.</b> <button type="button" class="btn2" data-pl-sel="${esc(x.dup.P.id)}">Mở kế hoạch đó</button></div>${x.sp.L.map(o=>cardHtml(o,"x")).join("")}</div>`;
-    nNew++;
-    if(!x.past)x.sp.L.forEach(({c,e})=>{if(dAdd(cpGrpKy(c,e,M.y,M.m).t,-1)<dToday())return;const O=cpCardOpts(c,e),o=O.opts.find(z=>z.nt===cpNwSel(c,e))||O.base;if(o){tot.s+=o.tot;tot.h+=o.cash}});
-    return`<div class="nw-k${x.past?" past":""}"><b>${ttl}${x.past?` <span class="chip ch">đã qua</span>`:""}</b><span class="note">${rng}${x.past?" – kỳ này đã kết thúc, vẫn tạo để lưu lại và đối chiếu":""}</span>${x.sp.L.map(o=>cardHtml(o,x.past)).join("")}</div>`}).join("");
-  return`<div class="pl-new"><b>Kế hoạch mới</b>
-    <div class="nw-st"><b>Bước 1 · Chọn tháng</b><div class="nw-m">${MS.map(x=>`<button type="button" class="pl-s${x.mon===cpNwMon?" on":""}" data-nw-mon="${x.mon}"><b>Tháng ${x.m+1}/${x.y}</b><span>${x.run?`${x.run} thẻ đang chi`:"chưa tới"}</span></button>`).join("")}</div>
-      <p class="note" style="margin:0">App lập 2 kỳ chi tiêu của tháng, gom thẻ theo <b>ngày sao kê</b>: <b>Kỳ 1</b> – thẻ sao kê ngày 1–15, <b>Kỳ 2</b> – thẻ sao kê ngày 16–31 (và thẻ tính hoàn theo tháng). Kế hoạch tháng gồm các kỳ chi <b>bắt đầu trong tháng</b>: thẻ sao kê ngày 20 → chi 21/11–20/12; thẻ tính hoàn theo tháng (chưa nhập ngày sao kê) → chi 01/11–30/11. Tiền hoàn app tính theo thể lệ từng thẻ.</p>
-      ${noSk.length?`<p class="note" style="margin:0;color:var(--warn)">${noSk.length} thẻ chưa có ngày sao kê nên chưa vào kỳ nào: ${esc(noSk.map(o=>o.c.bank+" "+o.c.name).join(", "))} – nhập ngày sao kê ở mục Thẻ của khách.</p>`:""}</div>
-    <div class="nw-st"><b>Bước 2 · Xem thẻ và chọn mốc chi bù</b><p class="note" style="margin:0">Mỗi thẻ đúng 1 kỳ chi. Mốc chi bù: phần chi thêm không có hoàn riêng – mốc nào mỗi 1tr chi thêm được dưới ${cbPct(CP_TXCOST)} (chi phí giao dịch trung bình) có cảnh báo.</p>${sec}
-      ${nNew?`<div class="nw-sum">Tháng ${M.m+1}/${M.y}: tạo ${nNew} kỳ · chi <b>${cbMoney(tot.s)}</b> · dự kiến hoàn <b class="mny">${cbMoney(tot.h)}</b>${G.some(x=>x.past&&x.sp&&!x.dup)?" (không tính kỳ đã qua)":""}</div>`:""}
-      <div class="row-btns"><button class="btn2 acc" type="button" data-nw-make="1"${nNew?"":" disabled"}>${nNew?`Tạo kế hoạch tháng ${M.m+1}`:G.some(x=>x.dup&&!x.dup.P.grp)?"Đóng kế hoạch cũ trước để tạo":"Tháng này đã có đủ kế hoạch"}</button>${hasList?`<button class="btn2" type="button" data-pl-new="x">Huỷ</button>`:""}</div></div></div>`}
-function cpNewMake(){const d=cpData(),owned=cpOwned(),M=cpNwMonList().find(x=>x.mon===cpNwMon);if(!M)return;const G=cpNwGroups(d,owned,M).filter(x=>x.sp&&!x.dup);if(!G.length){toast("Tháng này đã có đủ kế hoạch");return}
-  let first=null;G.forEach(x=>{if(!x.past)x.sp.L.forEach(({c,e})=>{const en=d.cards.find(z=>z.id===e.id);if(!en||cpNwFill[c.id]===undefined)return;const nt=cpNwFill[c.id];
-      if(nt==null){delete en.fill;delete en.fillInfo}else{const O=cpCardOpts(c,e),o=O.opts.find(z=>z.nt===nt);en.fill=nt;if(o)en.fillInfo={nt,need:Math.round(o.need),before:Math.round(O.base.cash),after:Math.round(o.cash),gain:Math.round(o.gain),name:o.name}}});
-    const P={id:newPlanId(),mv:3,grp:x.g,mon:M.mon,from:dKey(x.sp.from),to:dKey(x.sp.to),status:x.past?"done":"active",needs:{},needsSrc:"auto",known:[],pins:{},created:new Date().toISOString()};if(x.past)P.past=1;
-    d.plans.push(P);if(!x.past&&!first)first=P});
-  cpSelId=(first||d.plans[d.plans.length-1]).id;cpNewOpen=false;cpNwFill={};cpSave();showTab("plandetail");toast(`Đã tạo ${G.length} kỳ của tháng ${M.m+1}/${M.y}${G.some(x=>x.past)?" (kỳ đã qua được ghi “đã qua”)":""}`)}
+    return`<div class="nw-c">${hd}${b?opt(null,`Mức thường – hoàn ${cbMoney(b.cash)}`,`chi ${cbMoney(b.tot)} đúng loại`,""):`<span class="note">Thẻ chưa có nhóm hoàn phù hợp để lập kế hoạch.</span>`}
+      ${O.opts.map(z=>{const pct=z.gain/z.need*100;return opt(z.nt,`Lên mốc ${esc(z.name)} – hoàn ${cbMoney(z.cash)}`,`chi thêm ${cbMoney(z.need)} · hoàn thêm +${cbMoney(z.gain)} · mỗi 1tr chi thêm được ${cbMoney(z.gain/z.need*TRV)} (${cbPct(Math.round(pct*10)/10)})`,pct<CP_TXCOST?`⚠️ Thấp hơn chi phí giao dịch trung bình ~${cbPct(CP_TXCOST)} – cân nhắc kẻo lỗ`:"")}).join("")}</div>`};
+  let tot={s:0,h:0};sp.L.forEach(o=>{if(dAdd(o.k.t,-1)<t0)return;const O=cpCardOpts(o.c,o.e),z=O.opts.find(q=>q.nt===cpNwSel(o.c,o.e))||O.base;if(z){tot.s+=z.tot;tot.h+=z.cash}});
+  const secs=[1,2,3,4].map(i=>{const L=sp.L.filter(o=>o.n===i);if(!L.length)return"";const w=cpMocWin(M.y,M.m,i),wp=w.e<t0;
+    return`<div class="nw-k${wp?" past":""}"><b>Mốc ${i} · chi ${cpDM(w.s)}–${cpDM(w.e)}${wp?` <span class="chip ch">đã qua hạn mốc</span>`:""}</b><span class="note">${L.length} thẻ · cần chi ~${cbMoney(load[i])} · ~${cbMoney(load[i]/13)}/ngày</span>${L.map(cardHtml).join("")}</div>`}).join("");
+  const blk=same?`<div class="pl-ban warn"><b>Đã có kế hoạch tháng ${M.m+1}/${M.y}.</b> <button type="button" class="btn2" data-pl-sel="${esc(same.id)}">Mở</button></div>`
+    :old.length?`<div class="pl-ban warn"><b>Trùng ngày với ${old.length} kế hoạch cũ đang chạy</b> (${esc(old.map(cpPlanTitle).join("; "))}). Tạo kế hoạch tháng sẽ <b>đóng các kế hoạch cũ</b> từ hôm nay – chi tiêu đã ghi giữ nguyên.</div>`:"";
+  return head+`<div class="nw-st"><b>Bước 2 · Xem thẻ theo mốc và chọn mốc chi bù</b>${secs}
+    <div class="nw-sum">Tháng ${M.m+1}/${M.y}: ${sp.L.length} thẻ · chi <b>${cbMoney(tot.s)}</b> · dự kiến hoàn <b class="mny">${cbMoney(tot.h)}</b>${sp.L.some(o=>dAdd(o.k.t,-1)<t0)?" (không tính thẻ đã qua kỳ)":""}</div>${blk}
+    <div class="row-btns"><button class="btn2 acc" type="button" data-nw-make="${old.length?"close":"1"}"${same?" disabled":""}>${same?"Tháng này đã có kế hoạch":old.length?`Đóng kế hoạch cũ và tạo tháng ${M.m+1}`:`Tạo kế hoạch tháng ${M.m+1}`}</button>${hasList?`<button class="btn2" type="button" data-pl-new="x">Huỷ</button>`:""}</div></div></div>`}
+function cpNewMake(){const d=cpData(),owned=cpOwned(),t0=dToday(),M=cpNwMonList().find(x=>x.mon===cpNwMon);if(!M)return;const{moc}=cpNwBal(owned,M),sp=cpM4Span(owned,M.mon,moc);if(!sp){toast("Chưa có thẻ xếp được mốc");return}
+  const{same,old}=cpM4Dup(d,M.mon,sp);if(same){toast("Tháng này đã có kế hoạch");return}
+  old.forEach(P=>{P.status="done";P.closed=dKey(t0);if(P.to>dKey(t0))P.to=dKey(dMax(t0,dParse(P.from)));if(cust.planSums)delete cust.planSums[P.id]});
+  sp.L.forEach(({c,e})=>{const en=d.cards.find(z=>z.id===e.id);if(!en||cpNwFill[c.id]===undefined)return;const nt=cpNwFill[c.id];
+    if(nt==null){delete en.fill;delete en.fillInfo}else{const O=cpCardOpts(c,e),o=O.opts.find(z=>z.nt===nt);en.fill=nt;if(o)en.fillInfo={nt,need:Math.round(o.need),before:Math.round(O.base.cash),after:Math.round(o.cash),gain:Math.round(o.gain),name:o.name}}});
+  const P={id:newPlanId(),kind:"m4",mon:M.mon,moc,from:dKey(sp.from),to:dKey(sp.to),status:sp.to<t0?"done":"active",needs:{},needsSrc:"auto",known:[],pins:{},created:new Date().toISOString()};
+  d.plans.push(P);cpSelId=P.id;cpNewOpen=false;cpNwFill={};cpNwMoc={};cust.planSum=cpSumAgg(cust);cpSave();showTab("plandetail");toast(`Đã tạo kế hoạch tháng ${M.m+1}/${M.y}${old.length?` · đã đóng ${old.length} kế hoạch cũ`:""}`)}
 /* ---- thanh kế hoạch: chọn kế hoạch, tạo mới (đề xuất ngày), áp dụng, sửa ngày kết thúc ---- */
 function cpPBHtml(d,owned){const t0=dToday(),P=cpSel(d),list=d.plans.slice().sort((a,b)=>a.from.localeCompare(b.from));
   const ord={active:0,next:1,draft:2,done:3},grp=list.slice().sort((a,b)=>ord[cpStOf(a)]-ord[cpStOf(b)]||(cpStOf(a)==="done"?b.from.localeCompare(a.from):a.from.localeCompare(b.from)));
@@ -2801,7 +2831,7 @@ function cpPBHtml(d,owned){const t0=dToday(),P=cpSel(d),list=d.plans.slice().sor
     const sk=cpStOf(P),act=d.plans.find(x=>cpStOf(x)==="active"&&x!==P);
     const ban=sk==="draft"?`<div class="pl-ban warn"><b>Đây là bản nháp, chưa áp dụng.</b> App chưa nhắc việc theo kế hoạch này.${act?` Kế hoạch đang hoạt động: <b>${cpPlanTitle(act)}</b>.`:""}</div>`:sk==="done"?`<div class="pl-ban"><b>Kế hoạch đã kết thúc</b> – chỉ để xem lại và đối chiếu.${act?` Đang hoạt động: <b>${cpPlanTitle(act)}</b>.`:""}</div>`:sk==="next"?`<div class="pl-ban warn"><b>Kế hoạch sắp tới</b> – bắt đầu ${dDMY(f)}, chưa tính chi tiêu hiện tại.</div>`:"";
     info=`${ban}<div class="pl-i"><div><span class="chip ${st[1]}">${st[0]}</span> <span class="note">${L} ngày${P.status==="active"?(f>t0?` · bắt đầu sau ${dDiff(t0,f)} ngày`:` · còn ${dl} ngày`):""}</span>${P.status!=="done"&&uiOpt("needs")?`<div class="note" style="margin-top:4px">Sửa nhu cầu chi tiêu, khoản chi biết trước, ghim thẻ ở mục “Nhu cầu chi tiêu” cuối trang.</div>`:""}</div></div>
-      ${!P.grp&&P.status==="active"&&!cpEditEnd?`<div class="row-btns"><button class="btn2" type="button" data-pl-act="edit">Đổi ngày kết thúc</button>${f>t0?`<button class="btn2" type="button" data-pl-act="unapply">Đưa về nháp</button>`:""}</div>`:""}
+      ${!P.grp&&!P.kind&&P.status==="active"&&!cpEditEnd?`<div class="row-btns"><button class="btn2" type="button" data-pl-act="edit">Đổi ngày kết thúc</button>${f>t0?`<button class="btn2" type="button" data-pl-act="unapply">Đưa về nháp</button>`:""}</div>`:""}
       ${!cpEditEnd?`<div class="row-btns">${P.status==="active"?`<button class="btn2" type="button" data-pl-act="close">Đóng kế hoạch</button>`:""}<button class="btn2 danger" type="button" data-pl-act="del">Xoá kế hoạch</button></div>
       <p class="note" style="margin:0"><b>Đóng</b>: kết thúc từ hôm nay, giữ lại để xem và đối chiếu. <b>Xoá</b>: bỏ hẳn kế hoạch (bấm 2 lần). Cả hai đều giữ nguyên các khoản chi đã ghi của khách.</p>`:""}
       ${P.status==="active"&&cpEditEnd?`<div class="cp-add"><input type="date" id="cpPlEnd" value="${P.to}" min="${dKey(dMax(t0,dAdd(f,CP_PLAN_MIN-1)))}" max="${dKey(dAdd(f,CP_PLAN_MAX-1))}"><button class="btn2 acc" type="button" data-pl-act="saveend">Lưu</button><button class="btn2" type="button" data-pl-act="canceledit">Huỷ</button></div><p class="note" style="margin:0">Kế hoạch kế tiếp (nếu có) tự dời ngày bắt đầu để nối liền.</p>`:""}
@@ -2934,7 +2964,7 @@ function cpAmt(v){v=String(v||"").trim().toLowerCase().replace(/\s|đ|vnd/g,"");
 /* phân bổ nhu cầu chi tiêu vào các thẻ để tổng tiền hoàn lớn nhất.
    fix = {mã thẻ: {nhóm: đồng}} đã quẹt trong kỳ – tính vào mức/trần nhưng không dời; ctxs = {mã thẻ: ctx của cpCalc} (kỳ trước, trần năm).
    Tối ưu cho nhiều thẻ: chỉ xét thẻ có nhóm hợp với từng loại chi tiêu, lưu sẵn mức lợi của từng ô và chỉ tính lại thẻ vừa đổi. */
-function cpOptimize(owned,needs,fine,fix,ctxs,lims){
+function cpOptimize(owned,needs,fine,fix,ctxs,lims,strict){
   const LM=(i,k)=>{const l=lims&&lims[cards[i].c.id];return l&&l[k]!=null?l[k]:Infinity};
   const cards=owned.map(o=>({c:o.c,e:o.e,sp:{},fix:{...(fix&&fix[o.c.id]||{})},ctx:{...(ctxs&&ctxs[o.c.id]||{}),txs:null}}));
   const val=x=>cpCalc(x.c,x.e,cpMerge(x.fix,x.sp),x.ctx).cash;
@@ -2954,7 +2984,7 @@ function cpOptimize(owned,needs,fine,fix,ctxs,lims){
     const x=cards[best.i],a=Math.min(step,left[best.k],LM(best.i,best.k)-(cards[best.i].sp[best.k]||0));x.sp[best.k]=(x.sp[best.k]||0)+a;left[best.k]-=a;cur[best.i]=val(x);ver[best.i]++;
   }
   /* phần chưa xếp được (các thẻ đã hết giới hạn thời gian): xếp vào thẻ còn chỗ, cuối cùng là thẻ đầu tiên */
-  if(lims)for(const k in left){let g=0;while(left[k]>1&&g++<200){let bi=-1,br=0;cards.forEach((x,i)=>{const r=LM(i,k)-(x.sp[k]||0);if(r>br){br=r;bi=i}});if(bi<0)bi=0;const a=Math.min(left[k],br>0?br:left[k]);cards[bi].sp[k]=(cards[bi].sp[k]||0)+a;left[k]-=a;cur[bi]=val(cards[bi]);ver[bi]++}}
+  if(lims)for(const k in left){let g=0;while(left[k]>1&&g++<200){let bi=-1,br=0;cards.forEach((x,i)=>{const r=LM(i,k)-(x.sp[k]||0);if(r>br){br=r;bi=i}});if(bi<0){if(strict)break;bi=0}const a=Math.min(left[k],br>0?br:left[k]);cards[bi].sp[k]=(cards[bi].sp[k]||0)+a;left[k]-=a;cur[bi]=val(cards[bi]);ver[bi]++}}
   const total=()=>cur.reduce((a,b)=>a+b,0);
   /* dồn chi tiêu để thẻ chạm ngưỡng mức tiếp theo nếu tổng tiền hoàn tăng */
   for(let round=0;round<3;round++){let moved=false;
@@ -3148,8 +3178,8 @@ function renderPlan0(){
   if(!$("#cpPer").value){const t=new Date();t.setMonth(t.getMonth()-1);$("#cpPer").value=t.toISOString().slice(0,7)}
   /* 3. chi tiêu tháng này: lọc theo thẻ, mặc định 10 khoản mới nhất */
   /* chỉ chi tiêu của kế hoạch đang xem: kế hoạch theo nhóm = thẻ của nhóm, trong đúng kỳ của thẻ */
-  const KYx={};if(PLx&&PLx.grp&&PLx.mon){const[y,m]=PLx.mon.split("-").map(Number);cpPlanOwned(PLx,owned).forEach(({c,e})=>KYx[c.id]=cpGrpKy(c,e,y,m-1,PLx.mv))}
-  const inPl=h=>{const x=cpTxDate(h);if(PLx&&PLx.grp){const k=KYx[h.card];return!!k&&x>=k.s&&x<k.t}return x>=rf&&x<rt};
+  const KYx={},grpX=PLx&&PLx.mon&&(PLx.grp||PLx.kind==="m4");if(grpX)cpPlanOwned(PLx,owned).forEach(({c,e})=>KYx[c.id]=cpPlanKy(PLx,c,e));
+  const inPl=h=>{const x=cpTxDate(h);if(grpX){const k=KYx[h.card];return!!k&&x>=k.s&&x<k.t}return x>=rf&&x<rt};
   const rf=PLx?dParse(PLx.from):null,rt=PLx?dAdd(dParse(PLx.to),1):null,per=cpNowPer(),nowRows=d.hist.map((h,i)=>[h,i]).filter(([h])=>rf?inPl(h):h.p===per);
   const fSel=$("#cpNowF"),fv=fSel.value,used=[...new Set(nowRows.map(([h])=>h.card))];
   fSel.innerHTML=`<option value="">Tất cả thẻ (${nowRows.length} giao dịch)</option>`+used.map(id=>{const c=all.find(x=>x.id===id);const n=nowRows.filter(([h])=>h.card===id).length;return`<option value="${esc(id)}">${esc(c?c.bank+" "+c.name:"(thẻ đã xoá)")} (${n})</option>`}).join("");
@@ -3219,10 +3249,14 @@ function renderPlanOut0(){
   if(!PL){$("#cpTK").innerHTML=cpTKHtml(owned,A0,{});$("#cpTK").hidden=!owned.length;O.innerHTML=owned.length?`<p class="note" style="margin:0">Tạo kế hoạch chi tiêu ở trên để app phân bổ chi tiêu tối ưu theo kỳ của từng thẻ.</p>`:`<p class="note" style="margin:0">Thêm thẻ đang có để app lập kế hoạch.</p>`;$("#cpSugBox").hidden=true;$("#cpNowTitle").textContent="Chi tiêu đã ghi";return}
   const from=dParse(PL.from),to=dParse(PL.to),to1=dAdd(to,1),ws=dMax(t0,from),daysLeft=Math.max(0,dDiff(t0,to1)),plTo=to;
   const needs={};CP_CATS.forEach(([k])=>{const v=cpTr(PL.needs&&PL.needs[k]);if(v>0)needs[k]=v});
+  /* kế hoạch theo mốc / theo nhóm: nhu cầu tính riêng từng thẻ – kỳ đã chốt lấy đúng số đã chi, kỳ còn chạy lấy mức tối ưu (không dồn phần của thẻ đã chốt sang thẻ khác) */
+  if(PL.grp||PL.kind==="m4"){const TG0=cpAutoPlan(owned,from,to,PL).tg;for(const k in needs)delete needs[k];
+    owned.forEach(({c,e})=>{const kk=cpPlanKy(PL,c,e);if(dAdd(kk.t,-1)<t0)d.hist.forEach(h=>{if(h.card!==c.id)return;const dt=cpTxDate(h);if(dt>=kk.s&&dt<kk.t)needs[h.cat]=(needs[h.cat]||0)+h.amt*TRV});
+      else{const T=(TG0[c.id]||{})[dKey(kk.s)]||{};for(const k in T)needs[k]=(needs[k]||0)+T[k]}})}
   const known=(PL.known||[]).filter(x=>x&&dParse(x.d)&&cpTr(x.amt)>0);known.forEach(x=>needs[x.cat]=(needs[x.cat]||0)+cpTr(x.amt));
   const tot=Object.values(needs).reduce((a,b)=>a+b,0);
-  const KY={};if(PL.grp&&PL.mon){const[y,m]=PL.mon.split("-").map(Number);owned.forEach(({c,e})=>KY[c.id]=cpGrpKy(c,e,y,m-1,PL.mv))}
-  const spentCat={};let spent=0;d.hist.forEach(h=>{const dt=cpTxDate(h);if(dt<from||dt>=to1)return;if(PL.grp){const k=KY[h.card];if(!k||dt<k.s||dt>=k.t)return}const a=h.amt*TRV;spentCat[h.cat]=(spentCat[h.cat]||0)+a;spent+=a});
+  const KY={},grpP=PL.mon&&(PL.grp||PL.kind==="m4");if(grpP)owned.forEach(({c,e})=>KY[c.id]=cpPlanKy(PL,c,e));
+  const spentCat={};let spent=0;d.hist.forEach(h=>{const dt=cpTxDate(h);if(dt<from||dt>=to1)return;if(grpP){const k=KY[h.card];if(!k||dt<k.s||dt>=k.t)return}const a=h.amt*TRV;spentCat[h.cat]=(spentCat[h.cat]||0)+a;spent+=a});
   $("#cpNowTitle").textContent=`Trong kế hoạch ${cpDM(from)}–${cpDM(to)}${PL.status==="done"||to<t0?" · đã kết thúc":daysLeft?` · còn ${daysLeft} ngày`:""}`;
   /* kỳ thẻ đã chốt trong kế hoạch (kết thúc trong khoảng ngày, trước hôm nay) */
   let realized=0;const closed=[];owned.forEach(({c,e})=>cpPeriods(c,e,from,dMin(to,t0)).forEach(p=>{const end=dAdd(p.t,-1);if(end>=t0||end>to||end<from||!cpInPlan(PL,c,e,p))return;const st=cpPerState(c,e,d.hist,p,A0[c.id].ctx.yearUsed);realized+=st.res.cash;closed.push({c,e,p,st})}));
@@ -3239,12 +3273,12 @@ function renderPlanOut0(){
     const a0=dMax(p.s,ws),b0=dMin(p.t,to1),share=dDiff(a0,b0)/remDays,L={};
     for(const k in left){if(pins[k]){L[k]=pins[k]===c.id?Infinity:0;continue}
       const tgk=((TG[c.id]||{})[dKey(p.s)]||{})[k]||0;/* chi bù ("khác") chỉ đi đúng kỳ thẻ đã chọn mốc, không chia sang thẻ khác */
-      L[k]=(k==="khac"?tgk:Math.max(flex[k]*share,tgk))+known.filter(x=>x.cat===k&&(dt=>dt>=a0&&dt<b0)(dParse(x.d))).reduce((s,x)=>s+cpTr(x.amt),0)}
+      L[k]=(k==="khac"||PL.grp||PL.kind==="m4"?tgk:Math.max(flex[k]*share,tgk))+known.filter(x=>x.cat===k&&(dt=>dt>=a0&&dt<b0)(dParse(x.d))).reduce((s,x)=>s+cpTr(x.amt),0)}
     lims[vc.id]=L})});
   const leftTot=Object.values(left).reduce((a,b)=>a+b,0);
   if(!tot){$("#cpTK").innerHTML=cpTKHtml(owned,A0,{});$("#cpTK").hidden=!owned.length;$("#cpSugBox").hidden=true;if(cpActivePlans(d).includes(PL))setPlanSum({plan:PL.id,from:PL.from,to:PL.to,cards:owned.length,cash:realized,spent,tot:0,cashNow:realized});
     O.innerHTML=`<div class="cbk">Kế hoạch ${cpPlanTitle(PL)}</div>${spent?`<p style="margin:0">Đã chi <b>${cbMoney(spent)}</b> trong kế hoạch.</p>`:""}<p class="note" style="margin:0">Kế hoạch chưa có nhu cầu chi tiêu.</p><div class="row-btns"><button class="btn2 acc" type="button" data-cp-auto="1">Tự tính theo thẻ</button>${uiOpt("needs")?`<button class="btn2" type="button" data-cp-needs="1">Tự nhập nhu cầu</button>`:""}</div>${cpTLHtml(owned,from,to)}`;return}
-  const P=cpOptimize(V,left,true,fix,vctx,lims);
+  const P=cpOptimize(V,left,true,fix,vctx,lims,!!(PL.grp||PL.kind==="m4"));
   qsLeft={};P.cards.forEach(x=>{if(x.c.isNext)return;for(const k in x.sp)if(x.sp[k]>0)qsLeft[x.c.baseId+"|"+k]=(qsLeft[x.c.baseId+"|"+k]||0)+x.sp[k]});
   const planned={};P.cards.forEach(x=>{if(!x.c.isNext)planned[x.c.baseId]=Object.values(x.sp).reduce((s,v)=>s+v,0)});
   $("#cpTK").innerHTML=cpTKHtml(owned,A0,planned);$("#cpTK").hidden=!owned.length;
@@ -3278,7 +3312,7 @@ function renderPlanOut0(){
   if(chg)alerts.push({dl:2,m:0,ic:"warn",t:`Kế hoạch đã thay đổi – xem lại${cust.isMe?"":" và gửi khách"}`,s:esc(chg.L.slice(0,2).join("; ")+(chg.L.length>2?` và ${chg.L.length-2} thay đổi khác`:""))+` · bấm “Đã xem” ở đầu Tổng quan`});
   custAlerts(cust).filter(u=>u.type!=="cond").forEach(u=>alerts.push({dl:u.type==="over"?-99:u.dl,m:u.amt,ic:"due",t:`${u.type==="over"?'<b class="bad">Quá hạn</b> ':""}Thanh toán sao kê <b>${esc(u.c.bank+" "+u.c.name)}</b> ${cbMoney(u.amt)}`,s:`sao kê ${cpDM(u.close)} · hạn ${cpDM(u.due)} · ${u.dl<0?`quá ${-u.dl} ngày`:u.dl?`còn ${u.dl} ngày`:"hôm nay"} · bấm thẻ ở mục Thẻ & kỳ để đánh dấu đã trả`}));
   /* việc chung của kế hoạch: chi đủ số tiền từng loại – xoá bớt khoản chi thì việc này mở lại */
-  if(tot>0){const lt=leftTot>=1000?leftTot:0,cats=Object.keys(left).filter(k=>left[k]>=1000).map(k=>CP_NAME[k]||k),inN=Math.max(0,tot-leftTot),offN=spent-inN;
+  if(tot>0&&PL.kind!=="m4"){const lt=leftTot>=1000?leftTot:0,cats=Object.keys(left).filter(k=>left[k]>=1000).map(k=>CP_NAME[k]||k),inN=Math.max(0,tot-leftTot),offN=spent-inN;
     alerts.push(lt?{dl:Math.max(3,daysLeft),m:0,ic:"warn",ring:cpRing(inN,tot,`${Math.min(99,Math.floor(inN/tot*100))}%`,40),t:`Chi tiếp theo kế hoạch <b>${cbMoney(lt)}</b>`,s:`đã chi đúng loại ${cbMoney(inN)}/${cbMoney(tot)}${offN>=1000?` (thêm ${cbMoney(offN)} ngoài các loại trong kế hoạch)`:""}${cats.length?` · còn: ${esc(cats.slice(0,3).join(", "))}${cats.length>3?"…":""}`:""}${daysLeft?` · còn ${daysLeft} ngày`:""}`}
       :{ic:"ok",done:1,ring:cpRing(1,1,"100%",40),t:"Đã chi đủ theo kế hoạch",s:`đã chi ${cbMoney(spent)}/${cbMoney(tot)}`})}
   P.cards.forEach(x=>{if(x.c.isNext)return;const c=x.c,a=A[c.id],plan=Object.values(x.sp).reduce((s,v)=>s+v,0),nm=esc(c.bank+" "+c.name),u=U[c.id],dlE=dDiff(t0,dAdd(c.per.t,-1));
@@ -3294,14 +3328,50 @@ function renderPlanOut0(){
     else if(cpCRule(c).pickReg&&x.e.pick&&x.e.pick.length&&(plan>0||a.n>0))alerts.push({ic:"ok",done:1,t:`Đã đăng ký nhóm hoàn tiền <b>${nm}</b>`,s:esc(x.e.pick.map(i=>c.groups[i]&&c.groups[i].g).filter(Boolean).join(", "))});
     if(c.capY!=null&&a.ctx.yearUsed!=null&&a.ctx.yearUsed>=c.capY*0.9)alerts.push({dl:60,m:0,ic:"warn",t:`<b>${nm}</b> sắp chạm trần năm`,s:`đã nhận ${cbMoney(a.ctx.yearUsed)} / ${cbMoney(c.capY)}`})});
   /* xếp theo mức gấp: quá hạn → còn ít ngày nhất → tiền bị ảnh hưởng nhiều hơn; việc đã xong xuống cuối */
+  /* ---- kế hoạch tháng 4 mốc: khung mốc, việc theo mốc (hạn mềm/hạn cứng), gợi ý hôm nay nên quẹt ---- */
+  let mocHtml="",cpMocNow="";
+  if(PL.kind==="m4"&&PL.mon){const[yy,mm]=PL.mon.split("-").map(Number),M0=mm-1,BIG=new Set(["cong_nghe","giao_duc","bao_hiem","y_te","du_lich"]);
+    const R={};owned.forEach(o=>{const i=cpMocOf(PL,o.c,o.e),k=cpMocKy(PL,o.c,o.e),x=P.cards.find(y=>(y.c.baseId||y.c.id)===o.c.id&&dKey(y.c.per.s)===dKey(k.s));
+      const cl=closed.find(z=>z.c.id===o.c.id&&dKey(z.p.s)===dKey(k.s)),st=x?A[x.c.id]:cl?cl.st:null;
+      (R[i]=R[i]||[]).push({o,k,x,rem:x?Object.values(x.sp).reduce((s,v)=>s+v,0):0,spentK:st?st.res.total:0,cash:x?x.res.cash:cl?cl.st.res.cash:0,u:x?U[x.c.id]:{any:false},flex:cpMocFix(o.c,o.e)===0,end:dAdd(k.t,-1)})});
+    const MS=[1,2,3,4].filter(i=>R[i]).map(i=>{const w=cpMocWin(yy,M0,i),L=R[i],rem=L.reduce((s,r)=>s+r.rem,0),done=L.reduce((s,r)=>s+r.spentK,0),cash=L.reduce((s,r)=>s+r.cash,0),LO=L.filter(r=>r.x&&(r.rem>=1000||r.u.any)),hard=(LO.length?LO:L).reduce((m,r)=>!m||r.end<m?r.end:m,null);/* hạn cứng theo thẻ còn phải chi */
+      const unmet=L.some(r=>r.u.any),need=rem>=1000||unmet,allPast=L.every(r=>!r.x),st=allPast?"past":!need?"done":t0<w.s?"next":t0<=w.e?"run":t0<=hard?"late":"miss";
+      const dLeft=Math.max(1,dDiff(t0,st==="late"?hard:w.e)+1);return{i,w,L,rem,done,cash,hard,st,dLeft}});
+    const N0=new Date(yy,M0,1),N1=dAdd(new Date(yy,M0+1,5),1),NN=dDiff(N0,N1),pos=d=>Math.max(0,Math.min(100,dDiff(N0,d)/NN*100));
+    const stT={past:["đã chốt kỳ","ch"],done:["xong","ok"],next:["sắp tới","ch"],run:["đang chạy","acc"],late:["trễ – còn cứu","bad"],miss:["không đạt","bad"]};
+    const bar=MS.map(m=>`<div class="mc-tl-r"><span>Mốc ${m.i}</span><div class="mc-tl-b"><i class="mc-${m.st}" style="left:${pos(m.w.s)}%;width:${Math.max(3,pos(dAdd(m.w.e,1))-pos(m.w.s))}%">${cpDM(m.w.s)}–${cpDM(m.w.e)}</i>${t0>=N0&&t0<N1?`<u style="left:${pos(t0)}%"></u>`:""}</div></div>`).join("");
+    /* gợi ý hôm nay: mốc đang chạy/trễ, mốc gần hạn trước; trong mốc: mở khoá điều kiện → khoản lớn → khoản thường ngày (chia theo ngày) → chi bù cuối */
+    const act=MS.filter(m=>m.st==="run"||m.st==="late").sort((a,b)=>(a.st==="late"?-1:0)-(b.st==="late"?-1:0)||a.w.e-b.w.e);
+    const tips=[];act.forEach((m,mi)=>m.L.forEach(r=>{if(!r.x)return;const id=r.o.c.id,nm=r.o.c.bank+" "+r.o.c.name;
+      const cs=Object.entries(r.x.sp).filter(([k,v])=>v>=1000),cT=cs.reduce((s,[,v])=>s+v,0),unl=r.u.any&&!(r.u.amt&&!r.u.txn&&!r.u.pts&&cT>=r.u.amt);/* điều kiện chỉ là số tiền và đã nằm trong các khoản chi → không tách dòng riêng */
+      if(unl)tips.push({p:mi*10,a:r.u.amt||0,h:`<b>${esc(nm)}</b> – mở khoá điều kiện: ${esc(needTxt(r.x,r.u))}`,q:[id,(Object.keys(r.x.sp).find(k=>r.x.sp[k]>=1000&&k!=="khac")||"khac"),r.u.amt||0]});
+      cs.forEach(([k,v],ci)=>{const lk=r.u.any&&!unl&&ci===0?" · mở khoá điều kiện kỳ":"";const big=BIG.has(k),fill=k==="khac",amt=big||fill?v:Math.max(50000,Math.ceil(v/m.dLeft/50000)*50000);if(fill&&m.dLeft>3)return;
+        tips.push({p:mi*10+(big?1:fill?3:2),a:Math.min(v,amt),h:`<b>${esc(nm)}</b> – ${esc(CP_NAME[k]||k)} <b>${cbMoney(Math.min(v,amt))}</b>${big?" (khoản lớn, làm sớm)":fill?" (chi bù cho đủ mốc)":` (còn ${cbMoney(v)}, chia đều ${m.dLeft} ngày)`}${lk}`,q:[id,k,v],...(lk?{p:mi*10}:{})})})}));
+    tips.sort((a,b)=>a.p-b.p||b.a-a.a);
+    const tipHtml=act.length?`<div class="mc-today"><b>Hôm nay nên quẹt</b> <span class="note">${cpDM(t0)}</span>${tips.length?`<ol>${tips.slice(0,4).map(x=>`<li>${x.h} <button class="btn2" type="button" data-q-card="${esc(x.q[0])}" data-q-cat="${esc(x.q[1])}" data-q-left="${Math.round(x.q[2])}">Ghi</button></li>`).join("")}</ol>`:`<p class="note" style="margin:0">Các mốc đang chạy đã đủ – không cần quẹt thêm hôm nay.</p>`}</div>`:"";
+    const card=r=>{const nm=r.o.c.bank+" "+r.o.c.name,cats=r.x?Object.entries(r.x.sp).filter(([k,v])=>v>=1000):[];
+      return`<div class="mc-c"><div class="mc-ch"><b>${esc(nm)}</b>${r.flex?` <label class="mc-mv">linh hoạt · <select data-moc-set="${esc(r.o.c.id)}">${[1,2,3].map(i=>`<option value="${i}"${cpMocOf(PL,r.o.c,r.o.e)===i?" selected":""}>Mốc ${i}</option>`).join("")}</select></label>`:""}<small>kỳ thẻ ${cpDM(r.k.s)}–${cpDM(r.end)} · đã chi ${cbMoney(r.spentK)}${r.cash?` · hoàn ${cbMoney(r.cash)}`:""}</small></div>
+        ${r.u.any?`<div class="mc-w">Chưa đủ điều kiện: ${esc(needTxt(r.x,r.u))}</div>`:""}
+        ${cats.length?`<div class="mc-cats">${cats.map(([k,v])=>`<button type="button" class="mc-cat" data-q-card="${esc(r.o.c.id)}" data-q-cat="${esc(k)}" data-q-left="${Math.round(v)}">${esc(CP_NAME[k]||k)} <b>${cbMoney(v)}</b></button>`).join("")}</div>`:`<div class="note">${r.x?"Đã đủ theo kế hoạch":r.end<t0?"Kỳ đã chốt":"—"}</div>`}</div>`};
+    const panel=m=>`<details class="mc-p mc-${m.st}"${m.st==="run"||m.st==="late"?" open":""}><summary><b>Mốc ${m.i}</b> · chi ${cpDM(m.w.s)}–${cpDM(m.w.e)} · hạn ${cpDM(m.w.e)} <span class="chip ${stT[m.st][1]}">${stT[m.st][0]}</span>
+        <small>${m.st==="past"?`kỳ thẻ đã chốt · đã chi ${cbMoney(m.done)} · hoàn ${cbMoney(m.cash)}`:m.st==="done"?`đã chi ${cbMoney(m.done)} · hoàn ${cbMoney(m.cash)}`:m.st==="next"?`bắt đầu ${cpDM(m.w.s)} · cần chi ${cbMoney(m.rem)} · hoàn ${cbMoney(m.cash)}`:m.st==="miss"?`kỳ đã chốt – còn thiếu ${cbMoney(m.rem)}`:`còn chi <b>${cbMoney(m.rem)}</b> · ~${cbMoney(m.rem/m.dLeft)}/ngày · còn ${m.dLeft} ngày${m.st==="late"?` tới hạn cứng ${cpDM(m.hard)} (ngày chốt kỳ)`:""}`}</small></summary>
+        <div class="mc-b">${m.st==="late"?`<p class="note" style="margin:0;color:var(--bad)">Đã qua hạn mốc ${cpDM(m.w.e)}. Vẫn chi bù được tới <b>${cpDM(m.hard)}</b> (ngày chốt kỳ sớm nhất); sau đó không đủ điều kiện thì mất khoảng ${cbMoney(m.cash)}. Chi càng gần ngày sao kê thì miễn lãi càng ngắn.</p>`:""}${m.L.map(card).join("")}</div></details>`;
+    const cur=MS.find(m=>m.st==="late")||MS.find(m=>m.st==="run")||MS.find(m=>m.st==="next");cpMocNow=cur?`Mốc ${cur.i} · hạn ${cpDM(cur.st==="late"?cur.hard:cur.w.e)}${cur.st==="late"?" (trễ)":cur.st==="next"?` · bắt đầu ${cpDM(cur.w.s)}`:` · còn ${cur.dLeft} ngày`}`:"";
+    mocHtml=`<div class="mc-tl">${bar}</div><p class="note" style="margin:0">Mỗi thẻ chi trong 1 mốc 13 ngày ngay sau ngày sao kê. Hạn mốc là hạn mềm; hạn cứng là ngày chốt kỳ của thẻ. Thẻ tính hoàn theo tháng là <b>linh hoạt</b> – đổi mốc được.</p>${tipHtml}${MS.map(panel).join("")}`;
+    /* việc cần làm theo mốc */
+    MS.forEach(m=>{const nms=m.L.filter(r=>r.rem>=1000||r.u.any).map(r=>r.o.c.bank+" "+r.o.c.name);
+      if(m.st==="run")alerts.push({dl:dDiff(t0,m.w.e),m:m.cash,ic:"warn",t:`Mốc ${m.i} · hạn ${cpDM(m.w.e)} – còn chi <b>${cbMoney(m.rem)}</b> <span class="pace${m.rem/m.dLeft>=1e6?" hv":""}">nhịp ~${cbMoney(m.rem/m.dLeft)}/ngày${m.rem/m.dLeft>=1e6?" – nặng":""}</span>`,s:`${esc(nms.join(", "))} · chi trong ${cpDM(m.w.s)}–${cpDM(m.w.e)}`});
+      else if(m.st==="late")alerts.push({dl:-1,m:m.cash,ic:"warn",t:`<b class="bad">Trễ Mốc ${m.i}</b> – còn chi <b>${cbMoney(m.rem)}</b>`,s:`${esc(nms.join(", "))} · hạn cứng ${cpDM(m.hard)} (ngày chốt kỳ) – không kịp mất ~${cbMoney(m.cash)}`});
+      else if(m.st==="next"&&dDiff(t0,m.w.s)<=3)alerts.push({dl:dDiff(t0,m.w.s)+3,m:m.cash,ic:"due",t:`Sắp bắt đầu Mốc ${m.i} từ ${cpDM(m.w.s)}`,s:`${esc(m.L.map(r=>r.o.c.bank+" "+r.o.c.name).join(", "))} · cần chi ${cbMoney(m.rem)} trước ${cpDM(m.w.e)}`});
+      else if(m.st==="done")alerts.push({done:1,ic:"ok",t:`Mốc ${m.i} đã đủ`,s:`đã chi ${cbMoney(m.done)} · hoàn ${cbMoney(m.cash)}`})})}
   alerts.sort((a,b)=>(a.done?1:0)-(b.done?1:0)||(a.dl??999)-(b.dl??999)||(b.m||0)-(a.m||0));
   alerts.forEach(a=>{if(a.done||a.dl==null)return;a.tag=a.dl<0?'<span class="pr-tag bad">Quá hạn</span>':a.dl<=3?'<span class="pr-tag w">Gấp</span>':a.dl<=7?'<span class="pr-tag">Trong tuần</span>':""});
   const nDone=alerts.filter(a=>a.done).length;
-  if(cpActivePlans(d).includes(PL))setPlanSum({plan:PL.id,from:PL.from,to:PL.to,cards:owned.length,cash:cashAll,spent,tot,cashNow,todo:alerts.length,done:nDone});
+  if(cpActivePlans(d).includes(PL))setPlanSum({plan:PL.id,from:PL.from,to:PL.to,cards:owned.length,cash:cashAll,spent,tot,cashNow,todo:alerts.length,done:nDone,...(cpMocNow?{moc:cpMocNow}:{})});
   const tdRow=a=>`<div class="td${a.done?" done":""}"><span class="ic">${IC[a.ic]}</span><span class="t">${a.tag||""}${a.t}<br><span class="note">${a.s}</span></span>${a.ring||""}</div>`;
   const todo=alerts.length?`<div class="cp-todo"><div class="cp-todo-p" title="${nDone}/${alerts.length} việc hoàn tất"><i style="width:${Math.round(nDone/alerts.length*100)}%"></i></div>${alerts.some(a=>!a.done&&a.t.includes("pace"))?`<p class="note pace-note">Xếp theo số ngày còn lại của <b>kỳ từng thẻ</b> (mỗi thẻ một chu kỳ riêng: theo sao kê hoặc tháng dương lịch). <b>Nhịp</b> là số tiền / giao dịch cần làm mỗi ngày đến hết kỳ – việc có nhịp <b>nặng</b> có thể nên làm trước dù còn nhiều ngày, bạn tự cân nhắc thứ tự.</p>`:""}${alerts.slice(0,4).map(tdRow).join("")}${alerts.length>4?`<details class="grp"><summary>Xem thêm ${alerts.length-4} việc</summary>${alerts.slice(4).map(tdRow).join("")}</details>`:""}</div>`:"";
   /* khoản đã quẹt nhưng thẻ không hoàn cho nhóm đó */
-  const zr={};d.hist.forEach(h=>{const dt=cpTxDate(h);if(dt<from||dt>=to1)return;if(PL.grp){const k=KY[h.card];if(!k||dt<k.s||dt>=k.t)return}const c=all.find(x=>x.id===h.card),t=cpTxKind(c,h.cat);if(t!=="none"&&t!=="base")return;const key=h.card+"|"+h.cat;(zr[key]=zr[key]||{c,k:h.cat,t,amt:0,n:0}).amt+=h.amt*TRV;zr[key].n++});
+  const zr={};d.hist.forEach(h=>{const dt=cpTxDate(h);if(dt<from||dt>=to1)return;if(grpP){const k=KY[h.card];if(!k||dt<k.s||dt>=k.t)return}const c=all.find(x=>x.id===h.card),t=cpTxKind(c,h.cat);if(t!=="none"&&t!=="base")return;const key=h.card+"|"+h.cat;(zr[key]=zr[key]||{c,k:h.cat,t,amt:0,n:0}).amt+=h.amt*TRV;zr[key].n++});
   const zAlt=z=>{const r=P.cards.filter(x=>(x.sp[z.k]||0)>0&&x.c.baseId!==z.c.id&&x.c.id!==z.c.id).map(x=>{const l=x.res.lines.find(l=>l.k===z.k);return{x,r:l?l.r:0}}).sort((a,b)=>b.r-a.r||b.x.sp[z.k]-a.x.sp[z.k])[0];return r};
   const zl=Object.values(zr).map(z=>({...z,alt:zAlt(z)})).filter(z=>z.t==="none"||(z.alt&&z.alt.r>=(z.c.base||0)+1)).sort((a,b)=>(a.t==="none"?0:1)-(b.t==="none"?0:1)||b.amt-a.amt);
   const z0=zl.filter(z=>z.t==="none").reduce((s,z)=>s+z.amt,0),zb=zl.filter(z=>z.t==="base").reduce((s,z)=>s+z.amt,0);
@@ -3446,7 +3516,7 @@ function renderPlanOut0(){
     todo:alerts.filter(a=>!a.done).map(a=>({t:(a.t.replace(/<span class="pace[^"]*">/," (")+(a.t.includes('class="pace')?")":"")).replace(/<[^>]+>/g,""),s:a.s.replace(/<[^>]+>/g,"").replace(/ · bấm thẻ ở mục Thẻ & kỳ để đánh dấu đã trả/,"")})),
     due:owned.filter(({c,e})=>cpSk(c,e)).flatMap(({c,e})=>{const o=[];let st=cpStmt(c,e,dAdd(t0,-40));for(let i=0;i<4;i++){if(st.due>=t0&&st.due<=to&&(st.close>=t0||cpTxsIn(d.hist,c.id,st.s,st.t).length)&&!(d.paid&&d.paid[c.id+"|"+dKey(st.close)]))o.push({card:c.bank+" "+c.name,close:dDMY(st.close),due:dDMY(st.due),dt:st.due});st=cpStmt(c,e,st.t)}return o}).sort((a,b)=>a.dt-b.dt)};
   const nLeft=Object.keys(left).length;O.classList.add("multi");cpAnimLater={id:PL.id,cash:cashNow,spent};
-  O.innerHTML=(boardHtml?cpSec("cpSecBoard","sum","Thống kê","Thống kê tiền hoàn theo thẻ","Đã có / dự kiến, chia theo ngày chốt kỳ của thẻ",offerHtml+boardHtml,`<span class="cp-n">${bUse.length} thẻ dùng</span>`):"")+cpSec("cpSecSum","sum","Tổng quan","Kết quả phân bổ","Tiền hoàn dự kiến, đã chi và tiến độ",chgHtml+(boardHtml?"":offerHtml)+big+cpTLHtml(owned,from,to)+logHtml+`<details class="grp"><summary>App ước tính thế nào?</summary><p class="note" style="margin:4px 0 0">${CP_TXRULE}</p><p class="note" style="margin:6px 0 0">Ước tính theo dữ liệu tab Hoàn tiền. Kiểu chu kỳ, số ngày miễn lãi và phân khúc theo cấu hình của quản lý (Cấu hình → Danh mục thẻ hoàn); ngày sao kê theo từng khách nhập ở bước 1. Thẻ chưa đủ số giao dịch, chi tiêu tối thiểu hoặc điểm tối thiểu thì chưa được tính tiền hoàn. Kế hoạch giả định chi đều các ngày; tiền đã hoàn tính theo đúng ngày, số tiền và số giao dịch đã ghi. Phần vượt trần không được hoàn; không tính ưu đãi đối tác riêng. Luôn đối chiếu thể lệ trước khi tư vấn.</p></details>`,`<button class="btn2" type="button" data-cp-share="1">Gửi khách</button>`)
+  O.innerHTML=(mocHtml?cpSec("cpSecMoc","sum","Mốc chi","Các mốc chi trong tháng","Mỗi thẻ chi trong 1 mốc · hạn mềm và hạn cứng",mocHtml,""):"")+(boardHtml?cpSec("cpSecBoard","sum","Thống kê","Thống kê tiền hoàn theo thẻ","Đã có / dự kiến, chia theo ngày chốt kỳ của thẻ",offerHtml+boardHtml,`<span class="cp-n">${bUse.length} thẻ dùng</span>`):"")+cpSec("cpSecSum","sum","Tổng quan","Kết quả phân bổ","Tiền hoàn dự kiến, đã chi và tiến độ",chgHtml+(boardHtml?"":offerHtml)+big+cpTLHtml(owned,from,to)+logHtml+`<details class="grp"><summary>App ước tính thế nào?</summary><p class="note" style="margin:4px 0 0">${CP_TXRULE}</p><p class="note" style="margin:6px 0 0">Ước tính theo dữ liệu tab Hoàn tiền. Kiểu chu kỳ, số ngày miễn lãi và phân khúc theo cấu hình của quản lý (Cấu hình → Danh mục thẻ hoàn); ngày sao kê theo từng khách nhập ở bước 1. Thẻ chưa đủ số giao dịch, chi tiêu tối thiểu hoặc điểm tối thiểu thì chưa được tính tiền hoàn. Kế hoạch giả định chi đều các ngày; tiền đã hoàn tính theo đúng ngày, số tiền và số giao dịch đã ghi. Phần vượt trần không được hoàn; không tính ưu đãi đối tác riêng. Luôn đối chiếu thể lệ trước khi tư vấn.</p></details>`,`<button class="btn2" type="button" data-cp-share="1">Gửi khách</button>`)
     +(todo?cpSec("cpSecTodo","todo","Việc cần làm","Việc cần làm","Xếp theo mức gấp – làm từ trên xuống",todo,`<span class="cp-n">${nDone}/${alerts.length}</span>`):"")
 
     +(nextHtml?cpSec("cpSecGo","go","Quẹt thẻ nào","Quẹt thẻ nào cho từng nhóm","Quẹt xong bấm vào ô thẻ để ghi số tiền – kế hoạch tự cập nhật",nextHtml,`<span class="cp-n">${nLeft} nhóm</span>`):"")
@@ -3474,6 +3544,7 @@ $("#cbSeg").addEventListener("click",e=>{const b=e.target.closest("[data-seg]");
 function cpFabSync(){$("#cpFab").hidden=$("#v-cb").hidden||$("#cpView").hidden||!cbOk}
 $("#cpFab").addEventListener("click",()=>{if(curView==="plan"){const d=cpData(),a=cpActivePlan(d);if(!a){toast("Chưa có kế hoạch đang hoạt động – tạo kế hoạch trước");return}cpSelId=a.id;showTab("plandetail");setTimeout(qsOpenPick,150);return}
   qsOpenPick()});
+$("#cpOut").addEventListener("change",e=>{const s=e.target.closest("[data-moc-set]");if(!s)return;const d=cpData(),P=cpSel(d);if(!P||P.kind!=="m4")return;P.moc=P.moc||{};P.moc[s.dataset.mocSet]=+s.value;cpSave();renderPlan();toast("Đã chuyển thẻ sang Mốc "+s.value)});
 $("#cpOut").addEventListener("click",e=>{const b=e.target.closest("[data-cp-fno]");if(!b)return;const d=cpData(),en=d.cards.find(x=>x.id===b.dataset.cpFno);if(!en)return;
   en.fillNo=+b.dataset.nt;cpSave();renderPlan();toast("Đã ghi: không chi bù – xem lại ở mục Chi bù nếu đổi ý")});
 $("#cpOut").addEventListener("click",e=>{const b=e.target.closest("[data-cp-fill]");if(!b)return;const d=cpData(),en=d.cards.find(x=>x.id===b.dataset.cpFill);if(!en)return;
@@ -3577,7 +3648,7 @@ $("#cpPB").addEventListener("click",e=>{const s=e.target.closest("[data-pl-sel]"
   const nm=e.target.closest("[data-nw-mon]");if(nm){cpNwMon=nm.dataset.nwMon;renderPlan();return}
   if(e.target.closest("[data-nw-make]")){cpNewMake();return}
   const a=e.target.closest("[data-pl-act]");if(a)cpPlanAct(a.dataset.plAct)});
-$("#cpPB").addEventListener("change",e=>{const nf=e.target.closest("[data-nw-fill]");if(nf){cpNwFill[nf.dataset.nwFill]=nf.value===""?null:+nf.value;renderPlan();return}
+$("#cpPB").addEventListener("change",e=>{const nm=e.target.closest("[data-nw-moc]");if(nm){cpNwMoc[nm.dataset.nwMoc]=+nm.value;renderPlan();return}const nf=e.target.closest("[data-nw-fill]");if(nf){cpNwFill[nf.dataset.nwFill]=nf.value===""?null:+nf.value;renderPlan();return}
   if(e.target.id==="cpPlTo"){cpNewTo=e.target.value;const f=$("#cpPlFrom");if(f)cpNewFrom=f.value;renderPlan()}else if(e.target.id==="cpPlFrom"){cpNewFrom=e.target.value;cpNewTo=null;renderPlan()}});
 $("#cpTK").addEventListener("toggle",e=>{const d=e.target;if(!d.dataset||!d.dataset.tk)return;d.open?cpOpenSet.add("tk:"+d.dataset.tk):cpOpenSet.delete("tk:"+d.dataset.tk)},true);
 $("#cpTK").addEventListener("click",e=>{const b=e.target.closest("[data-tk-paid]");if(!b)return;const d=cpData();d.paid=d.paid||{};const k=b.dataset.tkPaid;
@@ -4594,8 +4665,8 @@ function saveCustomer(){
 /* tóm tắt kế hoạch tháng để hiện ở danh sách và trang khách */
 /* mỗi kế hoạch đang chạy một tóm tắt (planSums); planSum = cộng các kế hoạch đang chạy (2 nhóm thẻ chạy song song) */
 function cpSumAgg(c){let aps=[];try{aps=cpActivePlans(cbOf(c))}catch(e){}const S=c.planSums||{},L=aps.map(P=>S[P.id]).filter(Boolean);if(!L.length)return null;if(aps.length===1)return L[0];
-  const o={plan:aps.map(P=>P.id).sort().join("+"),from:aps.map(P=>P.from).sort()[0],to:aps.map(P=>P.to).sort().pop()};["cards","cash","spent","tot","cashNow","todo","done"].forEach(k=>o[k]=L.reduce((a,x)=>a+(+x[k]||0),0));return o}
-function setPlanSum(o){const S=cust.planSums||{},old=S[o.plan]||{},same=Object.keys(o).every(k=>old[k]===o[k])&&Object.keys(old).every(k=>k==="at"||k in o);if(same&&cust.planSum)return;
+  const o={plan:aps.map(P=>P.id).sort().join("+"),from:aps.map(P=>P.from).sort()[0],to:aps.map(P=>P.to).sort().pop()};["cards","cash","spent","tot","cashNow","todo","done"].forEach(k=>o[k]=L.reduce((a,x)=>a+(+x[k]||0),0));const mz=L.map(x=>x.moc).filter(Boolean);if(mz.length)o.moc=mz.sort((a,b)=>(/trễ/.test(b)?1:0)-(/trễ/.test(a)?1:0))[0];return o}
+function setPlanSum(o){const S=cust.planSums||{},old=S[o.plan]||{},same=Object.keys(o).every(k=>old[k]===o[k])&&Object.keys(old).every(k=>k==="at"||k in o);if(same&&cust.planSum){const ag=cpSumAgg(cust);if(!ag||JSON.stringify(ag)===JSON.stringify(cust.planSum))return;cust.planSum=ag;if(cust.isMe){me=cust;save(K_ME,me)}else{save(K_CUST,cust);custSync()}return}
   cust.planSums=Object.fromEntries(Object.entries({...S,[o.plan]:Object.assign({at:new Date().toISOString()},o)}).slice(-12));cust.planSum=cpSumAgg(cust)||cust.planSums[o.plan];if(cust.isMe){me=cust;save(K_ME,me)}else{save(K_CUST,cust);custSync()}}
 const CS_ST={moi:["Mới","ch"],tuvan:["Đang tư vấn","warn"],damo:["Đã mở thẻ","ok"],theodoi:["Theo dõi chi tiêu","acc"]};
 const custHasCredit=c=>!!(c.cic||(c.rows||[]).some(r=>String(r.bank||"").trim()));
@@ -4656,7 +4727,7 @@ const givenName=n=>{const w=String(n||"").trim().split(/\s+/);return w[w.length-
 function chkShort(c,sm){if(!custHasCredit(c))return"Chưa nhập thẻ/CIC";sm=sm||{ok:[],warn:[]};
   return sm.ok.length?`Mở được ${sm.ok.length} NH: ${sm.ok.join(", ")}`:sm.warn.length?`Cần giảm dư nợ: ${sm.warn.join(", ")}`:"Chưa có ngân hàng phù hợp"}
 function planShort(c){const n=c.cb&&c.cb.cards?c.cb.cards.length:0;if(!n)return"";const{ap,ps}=psCur(c);
-  if(ap&&ps&&ps.tot)return`KH ${cpDM(dParse(ap.from))}–${cpDM(dParse(ap.to))}: hoàn ${cbMoney(ps.cash)} · chi ${cbMoney(ps.spent)}/${cbMoney(ps.tot)}${ps.todo?` · ${ps.done||0}/${ps.todo} việc`:""}`;
+  if(ap&&ps&&ps.tot)return`${ps.moc?esc(ps.moc):`KH ${cpDM(dParse(ap.from))}–${cpDM(dParse(ap.to))}`}: hoàn ${cbMoney(ps.cash)} · chi ${cbMoney(ps.spent)}/${cbMoney(ps.tot)}${ps.todo?` · ${ps.done||0}/${ps.todo} việc`:""}`;
   return`${n} thẻ hoàn tiền · ${ap?"kế hoạch chưa có nhu cầu":"chưa có kế hoạch đang áp dụng"}`}
 function csRowHtml(x,isMe){const c=x.cust,st=CS_ST[custSt(c)],sm=isMe?(()=>{try{return summaryOf(me)}catch(e){return null}})():csSum(x),pl=planShort(c);
   const cur=isMe?!!cust.isMe:(!cust.isMe&&x.id===cust.id);
@@ -4683,7 +4754,7 @@ function homeItems(){const all=custRecs(),G={due:[],cond:[],plan:[],check:[]};le
       else G.due.push({id:x.id,go:"plan",ic:"due",k:u.dl,nm,t:`${u.type==="over"?'<b class="bad">Quá hạn</b> ':""}Thanh toán sao kê ${esc(u.c.bank+" "+u.c.name)} ${cbMoney(u.amt)}`,s:`sao kê ${cpDM(u.close)} · hạn ${cpDM(u.due)} · ${u.dl<0?`quá ${-u.dl} ngày`:u.dl?`còn ${u.dl} ngày`:"hôm nay"}`})});
     const{ap,ps}=psCur(c);if(ps)cash+=ps.cash||0;
     if(n&&!ap)G.plan.push({id:x.id,go:"plan",ic:"warn",k:1,nm,t:"Chưa có kế hoạch chi tiêu đang áp dụng",s:`${n} thẻ hoàn tiền · bấm để lập kế hoạch`});
-    else if(ps&&ps.todo>(ps.done||0))G.plan.push({id:x.id,go:"plandetail",ic:"warn",k:0,nm,t:`${ps.todo-(ps.done||0)} việc chưa xong trong kế hoạch ${cpDM(dParse(ap.from))}–${cpDM(dParse(ap.to))}`,s:`${ps.done||0}/${ps.todo} việc hoàn tất${ps.tot?` · đã chi ${cbMoney(ps.spent)}/${cbMoney(ps.tot)}`:""}`});
+    else if(ps&&ps.todo>(ps.done||0))G.plan.push({id:x.id,go:"plandetail",ic:"warn",k:0,nm,t:ps.moc?`${esc(ps.moc)} · ${ps.todo-(ps.done||0)} việc chưa xong`:`${ps.todo-(ps.done||0)} việc chưa xong trong kế hoạch ${cpDM(dParse(ap.from))}–${cpDM(dParse(ap.to))}`,s:`${ps.done||0}/${ps.todo} việc hoàn tất${ps.tot?` · đã chi ${cbMoney(ps.spent)}/${cbMoney(ps.tot)}`:""}`});
     if(!isMe&&!custHasCredit(c)&&custSt(c)!=="damo")G.check.push({id:x.id,go:"check",ic:"warn",k:0,nm,t:"Chưa nhập thẻ tín dụng / CIC",s:"nhập để kiểm tra ngân hàng mở được"})});
   const so=(a,b)=>(a.id==="me"?0:1)-(b.id==="me"?0:1)||a.k-b.k;G.due.sort(so);G.cond.sort(so);G.plan.sort(so);return{G,all,cash}}
 /* Trang chủ: ô "Kế hoạch chi tiêu của tôi" luôn hiện khi bạn có thẻ hoàn tiền */
