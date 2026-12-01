@@ -507,7 +507,7 @@ details.cp-own>summary::-webkit-details-marker,details.pc>summary::-webkit-detai
 .cfg-lv{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:800;flex:none}
 .cfg-lv.lv1{background:var(--accent-soft);color:var(--accent)}
 .cfg-lv.lv2{background:var(--warn-soft);color:var(--warn)}
-.cfg-lv.lv3{background:var(--bad-soft);color:var(--bad)}
+.cfg-lv.lv3{background:var(--bad-soft);color:var(--bad)}.cfg-lv.lv4{background:var(--vio-soft);color:var(--vio)}
 .cfg-lvn{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;min-width:0}
 .cfg-lvn span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cfg-sum{background:var(--accent-soft);border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.5;color:var(--ink)}
@@ -2432,11 +2432,11 @@ function fxStJoin(k,d){const dm=d?d.split("-").reverse().join("/"):"";return k==
 function cbBuild(src){
   const T=parseCSV(src.the),G=parseCSV(src.nhom),S=parseCSV(src.tc||""),X=parseCSV(src.lt||"");
   const cards=T.filter(r=>r["Mã thẻ"]&&r["Tên thẻ"]).map(r=>{
-    const tiers=[1,2,3].map(i=>({n:r["Mức "+i]||"",from:cbN(r["Mức "+i+" từ"])})).filter((t,i)=>i===0||t.n);
+    const tiers=[1,2,3,4].map(i=>({n:r["Mức "+i]||"",from:cbN(r["Mức "+i+" từ"])})).filter((t,i)=>i===0||t.n);
     const nt=Math.max(1,tiers.length);
     return{id:r["Mã thẻ"],bank:r["Ngân hàng"]||"",name:r["Tên thẻ"],net:r["Tổ chức thẻ"]||"",st:r["Trạng thái"]||"",lv:(r["Mức tin cậy"]||"C").trim().toUpperCase().slice(0,1),
       fee:cbN(r["Phí thường niên"]),fx:cbN(r["Phí ngoại tệ (%)"]),cyc:cbCycTxt(r["Chu kỳ"]),by:r["Xếp mức theo"]||"",tiers,nt,
-      capT:cbFill([cbN(r["Trần thẻ M1"]),cbN(r["Trần thẻ M2"]),cbN(r["Trần thẻ M3"])],nt),capY:cbN(r["Trần năm"]),base:cbN(r["Hoàn cơ bản (%)"]),
+      capT:cbFill([cbN(r["Trần thẻ M1"]),cbN(r["Trần thẻ M2"]),cbN(r["Trần thẻ M3"]),cbN(r["Trần thẻ M4"])],nt),capY:cbN(r["Trần năm"]),base:cbN(r["Hoàn cơ bản (%)"]),
       minTxn:cbN(r["Số GD tối thiểu"]),cycFrom:cbN(r["Kỳ từ ngày"]),skDef:(v=>v>=1&&v<=31?Math.round(v):0)(cbN(r["Ngày sao kê"])),minCashF:cbN(r["Hoàn tối thiểu/kỳ"]),pick:r["Số nhóm được chọn"]||"",welcome:r["Ưu đãi mở mới"]||"",pay:r["Cách nhận"]||"",payK:r["Kiểu nhận"]||fxPayGuess(r["Cách nhận"]),redeem:cbN(r["Ngưỡng đổi điểm"]),
       from:r["Hiệu lực từ"]||"",to:r["Hiệu lực đến"]||"",excl:r["Loại trừ riêng"]||"",note:r["Ghi chú"]||"",src:cbList(r["Nguồn"]),groups:[],shared:[],
       stop:/ngừng/i.test(r["Trạng thái"]||""),exp:cbExpired(r["Hiệu lực đến"])};
@@ -2444,8 +2444,8 @@ function cbBuild(src){
   const byId=Object.fromEntries(cards.map(c=>[c.id,c]));
   G.forEach(r=>{const c=byId[r["Mã thẻ"]];if(!c||!r["Nhóm"])return;
     c.groups.push({g:r["Nhóm"],catTxt:(r["Loại chi tiêu"]||"").trim(),pick:isYes(r["Được chọn"]),mcc:cbList(r["MCC"]),mccX:cbList(r["MCC loại trừ"]),mer:cbList(r["Đơn vị bán"]),ch:r["Kênh"]||"",day:r["Ngày"]||"",minAmtF:cbN(r["GD tối thiểu"]),
-      r:cbFill([cbN(r["Tỷ lệ M1 (%)"]),cbN(r["Tỷ lệ M2 (%)"]),cbN(r["Tỷ lệ M3 (%)"])],c.nt),cap:cbFill([cbN(r["Trần M1"]),cbN(r["Trần M2"]),cbN(r["Trần M3"])],c.nt),share:r["Nhóm trần chung"]||"",note:r["Ghi chú"]||""})});
-  S.forEach(r=>{const c=byId[r["Mã thẻ"]];if(c&&r["Nhóm trần chung"])c.shared.push({n:r["Nhóm trần chung"],cap:cbFill([cbN(r["Trần M1"]),cbN(r["Trần M2"]),cbN(r["Trần M3"])],c.nt),note:r["Ghi chú"]||""})});
+      r:cbFill([cbN(r["Tỷ lệ M1 (%)"]),cbN(r["Tỷ lệ M2 (%)"]),cbN(r["Tỷ lệ M3 (%)"]),cbN(r["Tỷ lệ M4 (%)"])],c.nt),cap:cbFill([cbN(r["Trần M1"]),cbN(r["Trần M2"]),cbN(r["Trần M3"]),cbN(r["Trần M4"])],c.nt),share:r["Nhóm trần chung"]||"",note:r["Ghi chú"]||""})});
+  S.forEach(r=>{const c=byId[r["Mã thẻ"]];if(c&&r["Nhóm trần chung"])c.shared.push({n:r["Nhóm trần chung"],cap:cbFill([cbN(r["Trần M1"]),cbN(r["Trần M2"]),cbN(r["Trần M3"]),cbN(r["Trần M4"])],c.nt),note:r["Ghi chú"]||""})});
   const excl={};X.forEach(r=>{if(r["Ngân hàng"])excl[canon(r["Ngân hàng"])]={mcc:cbList(r["MCC loại trừ"]),txt:cbList(r["Loại giao dịch loại trừ"]),src:r["Nguồn"]||""}});
   cards.forEach(c=>{c.bk=canon(c.bank);c.bankX=excl[c.bk]||null;
     const rs=c.groups.flatMap(g=>g.r).filter(v=>v!=null&&v<50);c.top=rs.length?Math.max(...rs):c.base;
@@ -4317,6 +4317,9 @@ function cfgTables(){if(!cfgT){const src=cbSrc();cfgT={};CFG_TB.forEach(([k])=>c
     {const G=cfgT.nhom,kd=G.h.indexOf("Ngày"),kg=G.h.indexOf("Ghi chú"),kc=G.h.indexOf("Kênh");if(kd>0&&G.h.indexOf("GD tối thiểu")<0){G.h.splice(kd+1,0,"GD tối thiểu");
       G.rows.forEach(r=>{const m=plain((r[kg]||"")+" "+(r[kc]||"")).match(/giao dich tu (\d+(?:[.,]\d+)?)\s*(k|tr|trieu)/);r.splice(kd+1,0,m?String(Math.round(cbN(m[1])*(m[2]==="k"?1e3:1e6))):"")})}}
     {const G=cfgT.nhom,kn=G.h.indexOf("Nhóm");if(kn>0&&G.h.indexOf("Loại chi tiêu")<0){G.h.splice(kn+1,0,"Loại chi tiêu");G.rows.forEach(r=>r.splice(kn+1,0,""))}}
+    /* mức thứ 4 (VD VIB Max: Starter, Plus, Pro, Elite): thêm cột M4 ngay sau cột M3 */
+    {const add=(G,after,cols)=>{if(G.h.indexOf(cols[0])>=0)return;const k=G.h.indexOf(after);if(k<0)return;G.h.splice(k+1,0,...cols);G.rows.forEach(r=>{while(r.length<k+1)r.push("");r.splice(k+1,0,...cols.map(()=>""))})};
+      add(cfgT.the,"Mức 3 từ",["Mức 4","Mức 4 từ"]);add(cfgT.the,"Trần thẻ M3",["Trần thẻ M4"]);add(cfgT.nhom,"Tỷ lệ M3 (%)",["Tỷ lệ M4 (%)"]);add(cfgT.nhom,"Trần M3",["Trần M4"]);if(cfgT.tc)add(cfgT.tc,"Trần M3",["Trần M4"])}
     {const G=cfgT.the,kp=G.h.indexOf("Cách nhận");if(kp>0&&G.h.indexOf("Kiểu nhận")<0){G.h.splice(kp+1,0,"Kiểu nhận");G.rows.forEach(r=>r.splice(kp+1,0,fxPayGuess(r[kp])))}}Object.keys(cbCfg).forEach(id=>{if(cbCfg[id].basis)cfgCycCell(id,cbCfg[id].basis)})}return cfgT}
 const cfgBLab=b=>b==="thang"?"Tháng dương lịch":"Kỳ sao kê";
 /* ghi chu kỳ vào ô "Chu kỳ" của bảng Thẻ (bản nháp) – không tính là thay đổi riêng */
@@ -4434,7 +4437,7 @@ const cfgK=(G,h,used)=>{const i=G.h.indexOf(h);if(i>0&&used)used.add(i);return i
 function cfgPick(t,ri,names,used){const G=cfgTables()[t];return names.map(h=>{const k=cfgK(G,h,used);return k>0?cfgField(t,ri,k,h,G.rows[ri][k]):""}).join("")}
 function cfgRest(t,ri,used){const G=cfgTables()[t];return G.h.map((h,k)=>k===0||used.has(k)?"":cfgField(t,ri,k,h,G.rows[ri][k])).join("")}
 /* tên các mức của thẻ (mức trống tên = không có, trừ mức 1) */
-function cfgLvNames(id){const G=cfgTables().the,r=G.rows.find(r=>r[0]===id)||[];const out=[];for(let n=1;n<=3;n++){const k=G.h.indexOf(`Mức ${n}`),v=k>0?String(r[k]||"").trim():"";if(n===1||v)out.push([n,v||`Mức ${n}`]);else break}return out}
+function cfgLvNames(id){const G=cfgTables().the,r=G.rows.find(r=>r[0]===id)||[];const out=[];for(let n=1;n<=4;n++){const k=G.h.indexOf(`Mức ${n}`),v=k>0?String(r[k]||"").trim():"";if(n===1||v)out.push([n,v||`Mức ${n}`]);else break}return out}
 const cfgMoney=v=>{const n=cbN(v);return n==null?"":n>=1e6?cpTrS(n)+"tr":cpVnd(n)+"đ"};
 function cfgLvSum(id){const G=cfgTables().the,r=G.rows.find(r=>r[0]===id);if(!r)return"";const val=h=>{const k=G.h.indexOf(h);return k>0?String(r[k]||"").trim():""};
   const by=plain(val("Xếp mức theo")),lv=cfgLvNames(id),from=lv.map(([n])=>cbN(val(`Mức ${n} từ`)));
@@ -4452,12 +4455,12 @@ function cfgLvSum(id){const G=cfgTables().the,r=G.rows.find(r=>r[0]===id);if(!r)
 function cfgLvCard(id,ri,used){const T=cfgTables(),G=T.the,r=G.rows[ri];
   const cell=(k,ph,num)=>k>0?cfgIn("the",ri,k,r[k],ph,num):"<span></span>";
   let h=`<span></span><b>Chi từ (đồng)</b><b>Trần cả thẻ (đồng)</b>`;
-  for(let n=1;n<=3;n++){const kn=cfgK(G,`Mức ${n}`,used),kf=cfgK(G,`Mức ${n} từ`,used),kc=cfgK(G,`Trần thẻ M${n}`,used);
+  for(let n=1;n<=4;n++){const kn=cfgK(G,`Mức ${n}`,used),kf=cfgK(G,`Mức ${n} từ`,used),kc=cfgK(G,`Trần thẻ M${n}`,used);
     h+=`<span class="cfg-lv lv${n}">${n}</span><span class="cfg-lvw">${cell(kn,n===1?"Tên mức 1, VD Dưới 10tr":`Tên mức ${n} – trống = không có`,0)}</span><span></span>${cell(kf,n===1?"0":"",1)}${cell(kc,n===1?"không giới hạn":`như mức ${n-1}`,1)}`}
   return`<div class="cfg-lvt cfg-lvc">${h}</div><div class="cfg-sum" data-lvsum>${cfgLvSum(id)}</div>`}
 /* bảng theo mức cho một dòng Nhóm / Trần chung */
 function cfgLvRow(t,i,id,used){const G=cfgTables()[t],r=G.rows[i],nm=cfgLvNames(id),isN=t==="nhom";
-  for(let n=1;n<=3;n++){cfgK(G,isN?`Tỷ lệ M${n} (%)`:`Trần M${n}`,used);cfgK(G,`Trần M${n}`,used)}
+  for(let n=1;n<=4;n++){cfgK(G,isN?`Tỷ lệ M${n} (%)`:`Trần M${n}`,used);cfgK(G,`Trần M${n}`,used)}
   const cell=(h,ph,n)=>{const k=G.h.indexOf(h);return k>0?cfgIn(t,i,k,r[k],ph,1):"<span></span>"};
   let h=isN?`<b>Mức</b><b>Tỷ lệ (%)</b><b>Trần (đồng)</b>`:`<b>Mức</b><b>Trần chung (đồng)</b>`;
   nm.forEach(([n,x])=>{h+=`<span class="cfg-lvn"><span class="cfg-lv lv${n}">${n}</span><span data-lvname="${n}">${esc(x)}</span></span>`;
@@ -4677,11 +4680,11 @@ function cfgNewSync(force){const T=cfgTables(),bank=$("#cfgNewBank").value,name=
   const kb=T.the.h.indexOf("Ngân hàng"),kn=T.the.h.indexOf("Tên thẻ"),dup=bank&&name?T.the.rows.find(r=>canon(r[kb])===canon(bank)&&(nk(r[kn])===nk(name)||(base0&&r[0]===base0))):null;
   $("#cfgNewMsg").innerHTML=dup?`<span class="bad">${esc(bank)} đã có thẻ “${esc(dup[kn])}” (mã ${esc(dup[0])}) – kiểm tra lại trước khi thêm.</span>`:bank&&name?`Sẽ thêm thẻ mã <b>${esc(idIn.value)}</b>.`:"Chọn ngân hàng và nhập dòng thẻ.";return dup}
 /* sao chép từ thẻ có sẵn: thẻ cùng ngân hàng xếp trước; xem trước thẻ mẫu có những mục nào */
-const CP_NUM={the:["Phí thường niên","Phí ngoại tệ (%)","Mức 1 từ","Mức 2 từ","Mức 3 từ","Trần thẻ M1","Trần thẻ M2","Trần thẻ M3","Trần năm","Hoàn cơ bản (%)","Số GD tối thiểu","Kỳ từ ngày","Hoàn tối thiểu/kỳ","Ngưỡng đổi điểm"],
-  nhom:["Tỷ lệ M1 (%)","Tỷ lệ M2 (%)","Tỷ lệ M3 (%)","Trần M1","Trần M2","Trần M3","GD tối thiểu"],tc:["Trần M1","Trần M2","Trần M3"]};
+const CP_NUM={the:["Phí thường niên","Phí ngoại tệ (%)","Mức 1 từ","Mức 2 từ","Mức 3 từ","Mức 4 từ","Trần thẻ M1","Trần thẻ M2","Trần thẻ M3","Trần thẻ M4","Trần năm","Hoàn cơ bản (%)","Số GD tối thiểu","Kỳ từ ngày","Hoàn tối thiểu/kỳ","Ngưỡng đổi điểm"],
+  nhom:["Tỷ lệ M1 (%)","Tỷ lệ M2 (%)","Tỷ lệ M3 (%)","Tỷ lệ M4 (%)","Trần M1","Trần M2","Trần M3","Trần M4","GD tối thiểu"],tc:["Trần M1","Trần M2","Trần M3","Trần M4"]};
 const CP_CLR=["Mã thẻ","Tên thẻ","Ưu đãi mở mới","Ghi chú","Nguồn","Hiệu lực từ","Hiệu lực đến","Loại trừ riêng"];
 function cfgSrcInfo(id){const T=cfgTables(),G=T.the,r=G.rows.find(x=>x[0]===id);if(!r)return null;const v=h=>{const k=G.h.indexOf(h);return k>=0?String(r[k]||"").trim():""};
-  const nt=[1,2,3].filter(i=>v("Mức "+i)||i===1).length,gs=T.nhom.rows.filter(x=>x[0]===id).map(x=>x[1]).filter(Boolean),tc=T.tc.rows.filter(x=>x[0]===id).length;
+  const nt=[1,2,3,4].filter(i=>v("Mức "+i)||i===1).length,gs=T.nhom.rows.filter(x=>x[0]===id).map(x=>x[1]).filter(Boolean),tc=T.tc.rows.filter(x=>x[0]===id).length;
   const parts=[`${nt>1?nt+" mức hoàn theo chi tiêu":"một mức"}`,`${gs.length} nhóm${gs.length?": "+gs.slice(0,4).join(", ")+(gs.length>4?"…":""):""}`];
   [["Trần năm","trần năm"],["Số GD tối thiểu","số GD tối thiểu"],["Số nhóm được chọn","khách tự chọn nhóm"],["Hoàn tối thiểu/kỳ","tiền hoàn tối thiểu/kỳ"],["Kỳ từ ngày","kỳ cố định từ ngày "+v("Kỳ từ ngày")],["Hoàn cơ bản (%)","hoàn cơ bản"],["Ngưỡng đổi điểm","ngưỡng đổi điểm"]].forEach(([h,t])=>{if(v(h))parts.push(t)});
   if(tc)parts.push("trần chung nhiều nhóm");return{r,name:v("Tên thẻ"),bank:v("Ngân hàng"),parts,nt,gs}}
