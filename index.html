@@ -336,7 +336,7 @@ details.cp-sec:not([open]){gap:0}
 .bd-sp{grid-area:sp;font-size:11.5px;font-weight:700;color:var(--link);font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
 .bd-r:last-child{border-bottom:0}
 .bd-n{grid-area:n;min-width:0;font-size:14px;display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center}.bd-n b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
-.bd-n i{font-style:normal;font-size:11px;font-weight:700;padding:1px 6px;border-radius:99px}.bd-n i.w{background:var(--warn-soft);color:var(--warn)}.bd-n i.c{background:var(--sunk);color:var(--muted);border:1px solid var(--line2)}
+.bd-n i{font-style:normal;font-size:11px;font-weight:700;padding:1px 6px;border-radius:99px}.bd-n i.w{background:var(--vio-soft);color:var(--vio)}.bd-n i.c{background:var(--sunk);color:var(--muted);border:1px solid var(--line2)}
 .bd-v{grid-area:v;font-size:12.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}.bd-v b{color:var(--accent);font-size:14px}
 .bd-bar{grid-area:b;display:block;height:8px;width:var(--w);border-radius:99px;background:var(--accent-soft);overflow:hidden}
 .bd-bar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
@@ -530,8 +530,11 @@ details.cp-own>summary::-webkit-details-marker,details.pc>summary::-webkit-detai
 #cfgOkAll{align-self:flex-start}
 .cfg-ed{border-top:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
 .cfg-rs{background:var(--warn-soft);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;font-size:14px}
-.pc-c.wait{color:var(--warn);font-weight:700;font-size:12px;text-align:right}
-.cp-need{background:var(--bad-soft,#fde8e8);color:var(--bad);border-radius:8px;padding:6px 8px;font-size:13px}
+.pc-c.wait{color:var(--vio);font-weight:700;font-size:12px;text-align:right}
+/* lưu ý điều kiện (ngưỡng chi, số giao dịch tối thiểu, chưa đủ thì 0đ): một màu tím riêng cho dễ nhận */
+.dk{color:var(--vio);background:var(--vio-soft);border-radius:6px;padding:0 5px;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.dk-b{color:var(--vio);background:var(--vio-soft);border-left:3px solid var(--vio);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:600}
+.cp-need{background:var(--vio-soft);color:var(--vio);border-left:3px solid var(--vio);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:600}
 .cp-alerts{background:var(--warn-soft);border-radius:10px;padding:8px 10px}
 .today .grp>summary,.cp-todo .grp>summary{font-size:13px;color:var(--accent);font-weight:600;padding:8px 0 2px}
 .cp-alerts .cbl{margin:0}
@@ -666,7 +669,7 @@ tr.cp-row{cursor:pointer} tr.cp-row td:not(:first-child){white-space:nowrap} tr.
 details.mc-p{border:1px solid var(--line);border-radius:12px;background:var(--surface)}details.mc-p>summary{list-style:none;cursor:pointer;padding:10px 12px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:14px}details.mc-p>summary::-webkit-details-marker{display:none}
 details.mc-p>summary small{flex-basis:100%;color:var(--muted);font-size:12.5px}details.mc-p.mc-run{border-color:var(--link)}details.mc-p.mc-late{border-color:var(--bad)}details.mc-p.mc-done,details.mc-p.mc-past{opacity:.7}
 .mc-b{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px}.mc-c{border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:5px}.mc-ch{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center}.mc-ch small{flex-basis:100%;color:var(--muted);font-size:12.5px}
-.mc-mv{font-size:12.5px;color:var(--muted)}.mc-mv select{font-size:12.5px;padding:2px 4px;width:auto}.mc-w{font-size:13px;color:var(--warn);font-weight:600}.mc-cats{display:flex;flex-wrap:wrap;gap:6px}.mc-cat{border:1px solid var(--line);background:var(--sunk);border-radius:999px;padding:4px 10px;font-size:13px;color:var(--ink);font-family:inherit;cursor:pointer}
+.mc-mv{font-size:12.5px;color:var(--muted)}.mc-mv select{font-size:12.5px;padding:2px 4px;width:auto}.mc-w{font-size:13px;color:var(--vio);background:var(--vio-soft);border-left:3px solid var(--vio);border-radius:8px;padding:5px 8px;font-weight:600}.mc-cats{display:flex;flex-wrap:wrap;gap:6px}.mc-cat{border:1px solid var(--line);background:var(--sunk);border-radius:999px;padding:4px 10px;font-size:13px;color:var(--ink);font-family:inherit;cursor:pointer}
 .nw-k{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--sunk)}.nw-k>b{font-size:15px}.nw-k.off{opacity:.6}.nw-k.past{opacity:.5}.nw-c.past{opacity:.5}
 .pl-row.past{opacity:.55}
 .nw-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nw-m{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
@@ -3366,7 +3369,7 @@ function renderPlanOut0(){
       pace=u.any?[u.amt?`~${cbMoney(u.amt/nD)}/ngày`:"",u.txn?(u.txn/nD>=1?`~${Math.ceil(u.txn/nD)} GD/ngày`:`1 GD mỗi ${Math.floor(nD/u.txn)} ngày`):""].filter(Boolean).join(" · "):"",
       heavy=u.any&&((u.amt&&u.amt/nD>=1e6)||(u.txn&&u.txn/nD>=1)),paceH=pace?`<span class="pace${heavy?" hv":""}">nhịp ${pace}${heavy?" – nặng":""}</span>`:"";
     if(u.any&&(plan>0||a.n>0)){const parts=[u.amt?`chi thêm <b>${cbMoney(u.amt)}</b>`:"",u.txn?`quẹt thêm <b>${u.txn} giao dịch</b>`:"",u.pts?"chi thêm cho đủ điểm tối thiểu":""].filter(Boolean).join(" và ");
-      alerts.push(plan>0?{dl:dlE+1,m:x.res.cash,ic:"warn",ring:ringFor(x,40),t:cap1(parts)+paceH,s:`${nm} · ${kyT} · còn ${dlE+1} ngày · chưa đủ thì cả kỳ 0đ${x.res.cash?` (đang chờ ${cbMoney(x.res.cash)})`:""}${u.txn?" · chia nhỏ khoản chi":""}`}
+      alerts.push(plan>0?{dl:dlE+1,m:x.res.cash,ic:"warn",ring:ringFor(x,40),t:cap1(parts)+paceH,s:`${nm} · ${kyT} · còn ${dlE+1} ngày · <span class="dk">chưa đủ thì cả kỳ 0đ${x.res.cash?` (đang chờ ${cbMoney(x.res.cash)})`:""}</span>${u.txn?" · chia nhỏ khoản chi":""}`}
         :{dl:dlE+40,m:0,ic:"warn",ring:ringFor(x,40),t:`Đã quẹt <b>${cbMoney(a.res.total)}</b> chưa được hoàn`,s:`${nm} · ${kyT} · muốn được hoàn cần ${parts}; kế hoạch đang ưu tiên thẻ khác lợi hơn`})}
     else if(!u.any&&a.n>0&&(u.f>0||c.minTxn||cpCRule(c).minCash))alerts.push({ic:"ok",done:1,ring:ringFor(x,40,1),t:`Đã đủ điều kiện <b>${nm}</b>`,s:[u.f?`đã chi ${cbMoney(a.res.total)}/${cbMoney(u.f)}`:"",c.minTxn?`${a.n}/${c.minTxn} giao dịch`:"",a.res.cash?`được hoàn ${cbMoney(a.res.cash)}`:""].filter(Boolean).join(" · ")});
     if(cpCRule(c).pickReg&&!(x.e.pick&&x.e.pick.length)&&(plan>0||a.n>0))alerts.push({dl:Math.min(dlE+1,3),m:x.res.cash,ic:"warn",t:`Đăng ký nhóm hoàn tiền <b>${nm}</b>`,s:`${kyT} · `+`${x.res.chosen.length?`nên chọn: ${esc(x.res.chosen.map(i=>c.groups[i].g).join(", "))} · `:""}đăng ký ở app ngân hàng rồi tick ở bước 1`});
@@ -3392,8 +3395,8 @@ function renderPlanOut0(){
     const act=MS.filter(m=>m.st==="run"||m.st==="late").sort((a,b)=>(a.st==="late"?-1:0)-(b.st==="late"?-1:0)||a.w.e-b.w.e);
     const tips=[];act.forEach((m,mi)=>m.L.forEach(r=>{if(!r.x||!r.pl)return;const id=r.o.c.id,nm=r.o.c.bank+" "+r.o.c.name;
       const cs=Object.entries(r.x.sp).filter(([k,v])=>v>=1000),cT=cs.reduce((s,[,v])=>s+v,0),unl=r.u.any&&!(r.u.amt&&!r.u.txn&&!r.u.pts&&cT>=r.u.amt);/* điều kiện chỉ là số tiền và đã nằm trong các khoản chi → không tách dòng riêng */
-      if(unl)tips.push({p:mi*10,a:r.u.amt||0,h:`<b>${esc(nm)}</b> – mở khoá điều kiện: ${esc(needTxt(r.x,r.u))}`,q:[id,(Object.keys(r.x.sp).find(k=>r.x.sp[k]>=1000&&k!=="khac")||"khac"),r.u.amt||0]});
-      cs.forEach(([k,v],ci)=>{const lk=r.u.any&&!unl&&ci===0?" · mở khoá điều kiện kỳ":"";const big=BIG.has(k),fill=k==="khac",amt=big||fill?v:Math.max(50000,Math.ceil(v/m.dLeft/50000)*50000);if(fill&&m.dLeft>3)return;
+      if(unl)tips.push({p:mi*10,a:r.u.amt||0,h:`<b>${esc(nm)}</b> – <span class="dk">mở khoá điều kiện: ${esc(needTxt(r.x,r.u))}</span>`,q:[id,(Object.keys(r.x.sp).find(k=>r.x.sp[k]>=1000&&k!=="khac")||"khac"),r.u.amt||0]});
+      cs.forEach(([k,v],ci)=>{const lk=r.u.any&&!unl&&ci===0?` · <span class="dk">mở khoá điều kiện kỳ</span>`:"";const big=BIG.has(k),fill=k==="khac",amt=big||fill?v:Math.max(50000,Math.ceil(v/m.dLeft/50000)*50000);if(fill&&m.dLeft>3)return;
         tips.push({p:mi*10+(big?1:fill?3:2),a:Math.min(v,amt),h:`<b>${esc(nm)}</b> – ${esc(CP_NAME[k]||k)} <b>${cbMoney(Math.min(v,amt))}</b>${big?" (khoản lớn, làm sớm)":fill?" (chi bù cho đủ mốc)":` (còn ${cbMoney(v)}, chia đều ${m.dLeft} ngày)`}${lk}`,q:[id,k,v],...(lk?{p:mi*10}:{})})})}));
     tips.sort((a,b)=>a.p-b.p||b.a-a.a);
     const tipHtml=act.length?`<div class="mc-today"><b>Hôm nay nên quẹt</b> <span class="note">${cpDM(t0)}</span>${tips.length?`<ol>${tips.slice(0,4).map(x=>`<li>${x.h} <button class="btn2" type="button" data-q-card="${esc(x.q[0])}" data-q-cat="${esc(x.q[1])}" data-q-left="${Math.round(x.q[2])}">Ghi</button></li>`).join("")}</ol>`:`<p class="note" style="margin:0">Các mốc đang chạy đã đủ – không cần quẹt thêm hôm nay.</p>`}</div>`:"";
@@ -3445,7 +3448,7 @@ function renderPlanOut0(){
   const acts=[];
   P.cards.forEach(x=>{if(x.c.isNext)return;const u=U[x.c.id];if(!u.any||!(x.res.cash>0))return;const dl=dDiff(t0,dAdd(x.c.per.t,-1))+1;
     acts.push({lock:1,sc:1e12-dl,card:x.c.baseId||x.c.id,cat:Object.keys(x.sp).find(k=>x.sp[k]>0)||"",any:1,left:0,img:cbImg(x.c,1),
-      t:u.txn?`Quẹt thêm ${u.txn} giao dịch`:u.amt?`Chi thêm ${cbMoney(u.amt)}`:"Chi thêm cho đủ điểm",s:`${esc(x.c.bank+" "+x.c.name)} · trước ${cpDM(dAdd(x.c.per.t,-1))}${dl<=7?` (còn ${dl} ngày)`:""} · chưa đủ thì cả kỳ 0đ`,g:x.res.cash,gl:"nhận khi đủ điều kiện"})});
+      t:u.txn?`Quẹt thêm ${u.txn} giao dịch`:u.amt?`Chi thêm ${cbMoney(u.amt)}`:"Chi thêm cho đủ điểm",s:`${esc(x.c.bank+" "+x.c.name)} · trước ${cpDM(dAdd(x.c.per.t,-1))}${dl<=7?` (còn ${dl} ngày)`:""} · <span class="dk">chưa đủ thì cả kỳ 0đ</span>`,g:x.res.cash,gl:"nhận khi đủ điều kiện"})});
   P.cards.forEach(x=>{if(x.c.isNext)return;for(const k in x.sp){const a=x.sp[k];if(!(a>0))continue;const l=x.res.lines.find(l=>l.k===k);if(!l)continue;const sp0={...x.sp};delete sp0[k];let g=0;const g1=a*l.r/100;try{g=Math.min(g1,x.res.cash-cpCalc(x.c,x.e,cpMerge(x.fix,sp0),x.ctx).cash)}catch(err){g=g1}if(g<1000)continue;
     acts.push({sc:g,card:x.c.baseId||x.c.id,cat:k,left:a,img:cbImg(x.c,1),t:`Chi ${cbMoney(a)} ${esc(CP_NAME[k]||k)}`,s:`${esc(x.c.bank+" "+x.c.name)} · ${cbPct(Math.round(l.r*100)/100)}${dAdd(x.c.per.t,-1)<to?` · đến ${cpDM(dAdd(x.c.per.t,-1))}`:""}`,g,gl:"hoàn thêm (ước tính)"})}});
   acts.sort((a,b)=>b.sc-a.sc);const top=acts.slice(0,3);
@@ -3485,7 +3488,8 @@ function renderPlanOut0(){
     return`<details class="pc"${cpOpenSet.has("pc:"+c.id)?" open":""} data-pc="${esc(c.id)}"><summary>${cbImg(c,1)}<span class="pc-t">${cbBk(c)}<b>${esc(c.name)}</b>${c.per?`<small class="pc-k">kỳ ${cpDM(c.per.s)}–${cpDM(dAdd(c.per.t,-1))}${c.isNext?" (kỳ sau)":""}</small>`:""}<small>${done?`đã quẹt ${cbMoney(done)} · `:""}${plan>0?`nên quẹt thêm ${cbMoney(plan)}`:"không cần quẹt thêm"}${bad&&!(u.any&&(plan>0||a.n>0))?` · <span class="bad">cần lưu ý</span>`:""}</small></span>${u.any&&(plan>0||a.n>0)?ringFor(x,36):""}${u.any&&r.cash?`<b class="pc-c wait">chờ ĐK<br>+${cbMoney(r.cash)}</b>`:`<b class="pc-c">+${cbMoney(r.cash)}</b>`}</summary>
       <div class="pc-b"><div class="note">${esc(cyc)}${tierTxt?` · ${esc(tierTxt)}`:""}${done?` · hoàn trên số đã chi ${cbMoney(a.res.cash)}`:""}</div>${seg}${stTxt}${needBox}
       ${ls.length?`<table class="ctbl"><tbody>${ls.map(k=>{const l=r.lines.find(l=>l.k===k);return`<tr class="cp-row" data-q-card="${esc(c.baseId||c.id)}" data-q-cat="${k}" data-q-left="${x.sp[k]}" title="Bấm để ghi chi tiêu"><td>${esc(CP_NAME[k])}<div class="note">${l&&l.g?esc(l.g.g):"Hoàn cơ bản"}</div></td><td>${cbMoney(x.sp[k])}</td><td>${l?cbPct(Math.round(l.r*100)/100):""}</td></tr>`}).join("")}</tbody></table>`:""}
-      ${tierProg}${txnProg}${a.res.warn.filter(w=>!/0đ|chưa được ghi nhận/.test(w)||!needBox).length?`<div class="note" style="color:var(--bad)">${esc(a.res.warn.filter(w=>!/0đ|chưa được ghi nhận/.test(w)||!needBox).join(" · "))}</div>`:""}
+      ${tierProg}${txnProg}${(()=>{const ws=a.res.warn.filter(w=>!/0đ|chưa được ghi nhận/.test(w)||!needBox),dk=ws.filter(w=>/chưa đủ thì|mới được hoàn|tối thiểu/.test(w)),ot=ws.filter(w=>!dk.includes(w));
+        return(dk.length?`<div class="dk-b">${esc(dk.join(" · "))}</div>`:"")+(ot.length?`<div class="note" style="color:var(--bad)">${esc(ot.join(" · "))}</div>`:"")})()}
       ${capNow.length?`<div class="note" style="color:var(--warn)">Đã chạm trần (theo số đã chi): ${esc([...new Set(capNow)].join(", "))} – chi thêm nhóm này ở thẻ khác.</div>`:r.capHit.length?`<div class="note" style="color:var(--warn)">Sẽ chạm trần: ${esc([...new Set(r.capHit)].join(", "))}</div>`:""}
       ${c.exp?`<div class="note" style="color:var(--bad)">Chương trình đã hết hạn ${esc(c.to)} – tỷ lệ có thể đã đổi.</div>`:""}
       <button class="cp-log" type="button" data-q-card="${esc(c.baseId||c.id)}" data-q-cat="${ls[0]||""}" data-q-any="1">＋ Ghi chi tiêu thẻ này</button></div></details>`};
@@ -4802,7 +4806,7 @@ const psCur=c=>{let aps=[];try{aps=cpActivePlans(cbOf(c))}catch(e){}if(!aps.leng
   const ps=c.planSum&&c.planSum.plan===ap.id?c.planSum:aps.length>1?cpSumAgg(c):null;return{ap,ps}};
 function homeItems(){const all=custRecs(),G={due:[],cond:[],plan:[],check:[]};let cash=0;
   [{id:"me",cust:me},...all].forEach(x=>{const c=x.cust,isMe=x.id==="me",nm=isMe?"Hồ sơ của tôi":(c.name||"Khách chưa đặt tên"),n=c.cb&&c.cb.cards?c.cb.cards.length:0;
-    custAlerts(c,isMe?null:x.id+"|"+x.at).forEach(u=>{if(u.type==="cond")G.cond.push({id:x.id,go:"plan",ic:"warn",k:u.dl,nm,t:`${esc(u.c.bank+" "+u.c.name)}: ${esc(cpCondTxt(u.u))}`,s:`kỳ tính hoàn hết ${cpDM(u.end)} · ${u.dl>0?`còn ${u.dl+1} ngày`:"hôm nay"} · chưa đủ thì kỳ này 0đ`});
+    custAlerts(c,isMe?null:x.id+"|"+x.at).forEach(u=>{if(u.type==="cond")G.cond.push({id:x.id,go:"plan",ic:"warn",k:u.dl,nm,t:`${esc(u.c.bank+" "+u.c.name)}: ${esc(cpCondTxt(u.u))}`,s:`kỳ tính hoàn hết ${cpDM(u.end)} · ${u.dl>0?`còn ${u.dl+1} ngày`:"hôm nay"} · <span class="dk">chưa đủ thì kỳ này 0đ</span>`});
       else G.due.push({id:x.id,go:"plan",ic:"due",k:u.dl,nm,t:`${u.type==="over"?'<b class="bad">Quá hạn</b> ':""}Thanh toán sao kê ${esc(u.c.bank+" "+u.c.name)} ${cbMoney(u.amt)}`,s:`sao kê ${cpDM(u.close)} · hạn ${cpDM(u.due)} · ${u.dl<0?`quá ${-u.dl} ngày`:u.dl?`còn ${u.dl} ngày`:"hôm nay"}`})});
     const{ap,ps}=psCur(c);if(ps)cash+=ps.cash||0;
     if(n&&!ap)G.plan.push({id:x.id,go:"plan",ic:"warn",k:1,nm,t:"Chưa có kế hoạch chi tiêu đang áp dụng",s:`${n} thẻ hoàn tiền · bấm để lập kế hoạch`});
