@@ -2468,8 +2468,8 @@ function cbHit(c,q){
 }
 const cbPer=c=>cpBasis(c)==="thang"?"tháng":"kỳ";
 /* hình thẻ: ảnh chính thức lấy từ web ngân hàng (du-lieu-hoan-tien/hinh-the/<mã thẻ>.webp); 2 = thẻ dọc/nhiều thẻ, hiển thị đủ cả ảnh */
-const CB_IMG={"ctg-mccb":1,"ctg-sig":1,"ctg-visacb":1,"msb-elite":1,"msb-family":1,"msb-green":1,"msb-mwave":1,"msb-online":1,"msb-sig":1,"msb-travel":1,"sh-365":2,"sh-baemin":2,"sh-cb-bk":1,"sh-cb-chuan":1,"sh-cb-vang":1,"sh-ecard":1,"sh-hipoint":1,"sh-mylife":2,"sh-pwm":1,"sh-tiki":2,"shb-cb":1,"tcb-everyday":1,"tcb-private":1,"tcb-sig":1,"tcb-spark":1,"vib-cb":1,"vib-family":1,"vib-laz":2,"vib-one":1,"vib-online":1,"vib-super":1,"vpb-diamond-lady":1,"vpb-lady":1,"vpb-stepup":1,"vpb-z":2};
-const CB_COL=[[/shinhan/i,"#1d4ed8","#0b2a7a"],[/msb/i,"#ef4123","#a3180a"],[/vib/i,"#0a3d91","#f7931e"],[/shb/i,"#f26f21","#b9470c"],[/ocb/i,"#00a651","#00602e"],[/vietin/i,"#005b9f","#00335c"],[/techcom/i,"#2b2b2b","#e2231a"],[/vpbank/i,"#00873e","#00512a"]];
+const CB_IMG={"ctg-mccb":1,"ctg-sig":1,"ctg-visacb":1,"msb-elite":1,"msb-family":1,"msb-green":1,"msb-mwave":1,"msb-online":1,"msb-sig":1,"msb-travel":1,"sh-365":2,"sh-baemin":2,"sh-cb-bk":1,"sh-cb-chuan":1,"sh-cb-vang":1,"sh-ecard":1,"sh-hipoint":1,"acb-plat":2,"sh-mylife":2,"sh-pwm":1,"sh-tiki":2,"shb-cb":1,"tcb-everyday":1,"tcb-private":1,"tcb-sig":1,"tcb-spark":1,"vib-cb":1,"vib-family":1,"vib-laz":2,"vib-one":1,"vib-online":1,"vib-super":1,"vpb-diamond-lady":1,"vpb-lady":1,"vpb-stepup":1,"vpb-z":2};
+const CB_COL=[[/shinhan/i,"#1d4ed8","#0b2a7a"],[/msb/i,"#ef4123","#a3180a"],[/vib/i,"#0a3d91","#f7931e"],[/shb/i,"#f26f21","#b9470c"],[/ocb/i,"#00a651","#00602e"],[/vietin/i,"#005b9f","#00335c"],[/techcom/i,"#2b2b2b","#e2231a"],[/vpbank/i,"#00873e","#00512a"],[/acb/i,"#1f4e9c","#0d2b63"]];
 const cbCol=bank=>CB_COL.find(x=>x[0].test(bank))||[0,"#5a6b67","#2c3533"];
 const cbBk=c=>`<span class="bk" style="--c1:${cbCol(c.bank)[1]}">${esc(c.bank)}</span>`;
 function cbImg(c,sm){const k=CB_IMG[c.id],col=cbCol(c.bank);
