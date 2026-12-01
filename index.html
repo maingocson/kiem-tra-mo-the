@@ -2982,7 +2982,9 @@ async function cpShareBlob(blob,name){try{const file=new File([blob],name,{type:
 /* Excel: 4 trang – Tóm tắt, Quẹt thẻ nào, Việc cần làm, Hạn thanh toán; số tiền là số (đồng) */
 function cpXlsx(){const D=cpShareData,info=[["Kế hoạch",D.plan+(D.draft?" (bản nháp – chưa áp dụng)":"")],...(D.cust?[["Khách",D.cust]]:[]),...(D.phone?[["Điện thoại",D.phone]]:[]),["Ngày lập",dDMY(D.made)],["Số ngày còn lại",D.daysLeft]];
   return xlsxBlob([["Tóm tắt",{h:["Mục","Giá trị"],w:[44,22],rows:[...info,...D.sum.map(([a,b])=>[a+" (đ)",Math.round(b)])]}],
-    ["Quẹt thẻ nào",{h:["Nhóm chi tiêu","Thẻ nên quẹt","Thời gian","Số tiền nên chi (đ)","Tỷ lệ hoàn (%)"],w:[28,34,16,20,15],rows:D.rows.map(r=>[r.cat,r.card,r.when,r.amt,r.r])}],
+    D.moc?["Chi theo mốc",{h:["Mốc","Thời gian chi","Trạng thái","Thẻ nên quẹt","Nhóm chi tiêu","Số tiền nên chi (đ)","Tỷ lệ hoàn (%)","Chậm nhất","Ghi chú"],w:[8,15,16,34,28,20,15,12,34],
+      rows:D.moc.flatMap(m=>m.rows.length?m.rows.map(r=>["Mốc "+m.i,cpDM(m.s)+"–"+cpDM(m.e),m.st,r.card,r.cat,r.amt,r.r,cpDM(r.end),r.note]):[["Mốc "+m.i,cpDM(m.s)+"–"+cpDM(m.e),m.st,"Không cần chi thêm","","","","",""]])}]
+    :["Quẹt thẻ nào",{h:["Nhóm chi tiêu","Thẻ nên quẹt","Thời gian","Số tiền nên chi (đ)","Tỷ lệ hoàn (%)"],w:[28,34,16,20,15],rows:D.rows.map(r=>[r.cat,r.card,r.when,r.amt,r.r])}],
     ["Việc cần làm",{h:["Việc","Chi tiết"],w:[42,70],rows:D.todo.length?D.todo.map(a=>[a.t,a.s]):[["Không có việc cần làm",""]]}],
     ["Hạn thanh toán",{h:["Thẻ","Ngày sao kê","Hạn thanh toán"],w:[36,16,18],rows:D.due.length?D.due.map(x=>[x.card,x.close,x.due]):[["Chưa có hạn thanh toán trong kế hoạch (hoặc chưa nhập ngày sao kê)","",""]]}]])}
 /* PDF: vẽ từng trang A4 lên canvas (giữ đúng chữ tiếng Việt), ghép thành file PDF ảnh – không cần mạng */
@@ -3014,9 +3016,13 @@ function cpPdf(){const D=cpShareData,W=1240,H=1754,M=84,CW=W-2*M,pages=[];let cv
   need(170);x.fillStyle=C.soft;x.strokeStyle=C.line;x.beginPath();x.roundRect?x.roundRect(M,y,CW,150,18):x.rect(M,y,CW,150);x.fill();x.stroke();
   x.font=F(500,24);x.fillStyle=C.mu;x.fillText("Nếu chi đúng kế hoạch, dự kiến được hoàn",M+28,y+24);x.font=F(800,64);x.fillStyle=C.ac;x.fillText(cpVnd(D.sum[0][1])+" đ",M+28,y+60);y+=172;
   table([{h:"Mục",w:.66},{h:"Số tiền",w:.34,r:1,b:1}],D.sum.slice(1).map(([a,b])=>[a,cbMoney(b)]));
-  head("Quẹt thẻ nào cho từng nhóm chi tiêu");
+  if(D.moc){head("Chi theo từng mốc");para("Mỗi thẻ chi trong mốc của nó (13 ngày ngay sau ngày sao kê). Cột \"Chậm nhất\" là ngày chốt kỳ của thẻ – quá ngày này phần chưa chi không còn được tính.",20,C.mu,400,6);
+    D.moc.forEach(m=>{need(140);y+=6;x.font=F(800,26);x.fillStyle=C.ac;x.fillText(`Mốc ${m.i} · chi ${cpDM(m.s)}–${cpDM(m.e)}`,M,y);x.font=F(500,20);x.fillStyle=C.mu;x.textAlign="right";x.fillText(m.st+(m.rows.length?` · dự kiến hoàn ${cbMoney(m.cash)}`:""),W-M,y+5);x.textAlign="left";y+=42;
+      if(m.rows.length)table([{h:"Thẻ nên quẹt",w:.31,b:1},{h:"Nhóm chi tiêu",w:.25},{h:"Số tiền",w:.13,r:1,b:1},{h:"Hoàn",w:.09,r:1,c:C.ac},{h:"Chậm nhất · ghi chú",w:.22}],m.rows.map(r=>[r.card,r.cat,cbMoney(r.amt),cbPct(r.r),cpDM(r.end)+(r.note?" · "+r.note:"")]),{grp:1});
+      else para("Không cần chi thêm.",22,C.mu,400,8)})}
+  else{head("Quẹt thẻ nào cho từng nhóm chi tiêu");
   if(D.rows.length)table([{h:"Nhóm chi tiêu",w:.27,b:1},{h:"Thẻ nên quẹt",w:.33},{h:"Thời gian",w:.15},{h:"Số tiền",w:.14,r:1,b:1},{h:"Hoàn",w:.11,r:1,c:C.ac}],D.rows.map(r=>[r.cat,r.card,r.when,cbMoney(r.amt),cbPct(r.r)]),{grp:1});
-  else para("Đã chi đủ kế hoạch.",24,C.mu);
+  else para("Đã chi đủ kế hoạch.",24,C.mu)}
   if(D.todo.length){head("Việc cần làm");table([{h:"Việc",w:.38,b:1,c:C.warn},{h:"Chi tiết",w:.62}],D.todo.map(a=>[a.t,a.s]))}
   if(D.due.length){head("Hạn thanh toán trong kế hoạch");table([{h:"Thẻ",w:.5,b:1},{h:"Ngày sao kê",w:.25},{h:"Hạn thanh toán",w:.25,b:1,c:"#BE3328"}],D.due.map(d=>[d.card,d.close,d.due]))}
   y+=10;para("Số liệu là ước tính theo thể lệ hoàn tiền hiện có và giả định chi đều các ngày. Thẻ chưa đủ số giao dịch hoặc chi tiêu tối thiểu thì chưa được hoàn; phần vượt trần không được hoàn. Vui lòng đối chiếu thể lệ của ngân hàng.",19,C.mu);
@@ -3425,7 +3431,7 @@ function renderPlanOut0(){
     if(c.capY!=null&&a.ctx.yearUsed!=null&&a.ctx.yearUsed>=c.capY*0.9)alerts.push({dl:60,m:0,ic:"warn",t:`<b>${nm}</b> sắp chạm trần năm`,s:`đã nhận ${cbMoney(a.ctx.yearUsed)} / ${cbMoney(c.capY)}`})});
   /* xếp theo mức gấp: quá hạn → còn ít ngày nhất → tiền bị ảnh hưởng nhiều hơn; việc đã xong xuống cuối */
   /* ---- kế hoạch tháng 4 mốc: khung mốc, việc theo mốc (hạn mềm/hạn cứng), gợi ý hôm nay nên quẹt ---- */
-  let mocHtml="",cpMocNow="",dayHtml="";
+  let mocHtml="",cpMocNow="",dayHtml="",shMoc=null;
   if(PL.kind==="m4"&&PL.mon){const[yy,mm]=PL.mon.split("-").map(Number),M0=mm-1,BIG=new Set(["cong_nghe","giao_duc","bao_hiem","y_te","du_lich"]);
     const R={};owned.forEach(o=>{const i=cpMocOf(PL,o.c,o.e),k=cpMocKy(PL,o.c,o.e),x=P.cards.find(y=>(y.c.baseId||y.c.id)===o.c.id&&dKey(y.c.per.s)===dKey(k.s));
       const cl=closed.find(z=>z.c.id===o.c.id&&dKey(z.p.s)===dKey(k.s)),st=x?A[x.c.id]:cl?cl.st:null;
@@ -3454,6 +3460,12 @@ function renderPlanOut0(){
         tips.push({p:mi*10+(big?1:fill?3:2),a:Math.min(v,amt),h:`<b>${esc(nm)}</b> – ${esc(CP_NAME[k]||k)} <b>${cbMoney(Math.min(v,amt))}</b>${big?" (khoản lớn, làm sớm)":fill?" (chi bù cho đủ mốc)":` (còn ${cbMoney(v)}, chia đều ${dl} ngày${dTx})`}${lk}`,q:[id,k,v],...(lk?{p:mi*10}:{})})})}));
     tips.sort((a,b)=>a.p-b.p||b.a-a.a);
     const tipHtml=act.length?`<div class="mc-today"><b>Hôm nay nên quẹt</b> <span class="note">${cpDM(t0)}</span>${tips.length?`<ol>${tips.slice(0,4).map(x=>`<li>${x.h} <button class="btn2" type="button" data-q-card="${esc(x.q[0])}" data-q-cat="${esc(x.q[1])}" data-q-left="${Math.round(x.q[2])}">Ghi</button></li>`).join("")}</ol>`:`<p class="note" style="margin:0">Các mốc đang chạy đã đủ – không cần quẹt thêm hôm nay.</p>`}</div>`:"";
+    /* dữ liệu gửi khách theo mốc: mỗi mốc – thời gian chi, trạng thái, thẻ nào quẹt nhóm nào bao nhiêu */
+    {const ST={past:"đã chốt kỳ",done:"đã đủ",next:"sắp tới",run:"đang chạy",late:"trễ – còn kịp tới hạn cứng",miss:"không đạt"};
+      shMoc=MS.map(m=>({i:m.i,s:m.w.s,e:m.w.e,hard:m.hard,st:ST[m.st]||"",cash:m.cash,rows:m.L.filter(r=>r.x&&r.pl).flatMap(r=>Object.entries(r.x.sp).filter(([,v])=>v>=1000).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{
+        const l=r.x.res.lines.find(l=>l.k===k),S=k==="khac"?null:kDays(r.o.c,r.o.e,k);
+        return{card:r.o.c.bank+" "+r.o.c.name,cat:CP_NAME[k]||k,amt:Math.round(v),r:l?Math.round(l.r*100)/100:0,end:r.end,
+          note:[BIG.has(k)?"khoản lớn, làm sớm":"",k==="khac"?"chi bù cho đủ mốc":"",S?"chỉ "+[...S].sort().map(x=>DN[x]).join(", "):""].filter(Boolean).join(" · ")}}))}))}
     /* Lịch từng ngày: 14 ngày tới – mỗi ngày quẹt thẻ nào, bao nhiêu (chia đều số còn phải chi trong mốc, nhóm theo ngày chỉ vào đúng ngày,
        khoản lớn làm ngày đầu, chi bù để ngày cuối) + ngày sao kê, hạn thanh toán, hết kỳ tính hoàn; vài ngày đã qua: số đã ghi */
     {const H=14,DY=[...Array(H)].map((_,i)=>({d:dAdd(t0,i),it:[],ev:[]})),at=d=>{const i=dDiff(t0,d);return i>=0&&i<H?DY[i]:null},endSeen=new Set();
@@ -3648,11 +3660,11 @@ function renderPlanOut0(){
   const upHtml=fBoxes.length?`<p class="note lead">Khoản chi bù là chi tiêu <b>không có hoàn riêng</b>, chỉ để tổng chi đủ ngưỡng mức. Kế hoạch ở trên chỉ gồm khoản nào bạn đã chọn. Đáng làm khi đó là khoản bạn vẫn phải chi (hoá đơn, mua sắm thường ngày); nếu chi chỉ để lên mức thì cân nhắc theo tỷ lệ bên dưới.</p>
     ${fBoxes.map(f=>f[1]).join("")}`:"";
   cpShareTxt=[`KẾ HOẠCH CHI TIÊU HOÀN TIỀN ${cpPlanTitle(PL)}${PL.status==="draft"?" (BẢN NHÁP – CHƯA ÁP DỤNG)":""}`,cust.isMe?"":`Khách: ${custTitle()}`,`Dự kiến hoàn: ${cbMoney(cashAll)}${carry?` (trong đó ${cbMoney(carry)} của kỳ thẻ chốt sau ${cpDM(to)}, ngân hàng trả sau)`:""}`,"",
-    "QUẸT THẺ NÀO:",...Object.keys(left).map(k=>{const use=P.cards.filter(x=>(x.sp[k]||0)>0).sort((a,b)=>a.c.per.s-b.c.per.s);return use.length?`- ${CP_NAME[k]}: `+use.map(x=>`${x.c.bank} ${x.c.name}${cpMocTxt(PL,owned,x)||(x.c.isNext?` từ ${cpDM(x.c.per.s)}`:dAdd(x.c.per.t,-1)<to?` đến ${cpDM(dAdd(x.c.per.t,-1))}`:"")} (${cbMoney(x.sp[k])})`).join("; "):""}).filter(Boolean),
+    ...(shMoc?shMoc.flatMap(m=>[`MỐC ${m.i} · chi ${cpDM(m.s)}–${cpDM(m.e)} (${m.st})${m.rows.length?` · dự kiến hoàn ${cbMoney(m.cash)}`:""}:`,...(m.rows.length?m.rows.map(r=>`- ${r.card}: ${r.cat} ${cbMoney(r.amt)} (hoàn ${cbPct(r.r)}, chậm nhất ${cpDM(r.end)})${r.note?" – "+r.note:""}`):["- Không cần chi thêm"]),""]).slice(0,-1):["QUẸT THẺ NÀO:",...Object.keys(left).map(k=>{const use=P.cards.filter(x=>(x.sp[k]||0)>0).sort((a,b)=>a.c.per.s-b.c.per.s);return use.length?`- ${CP_NAME[k]}: `+use.map(x=>`${x.c.bank} ${x.c.name}${cpMocTxt(PL,owned,x)||(x.c.isNext?` từ ${cpDM(x.c.per.s)}`:dAdd(x.c.per.t,-1)<to?` đến ${cpDM(dAdd(x.c.per.t,-1))}`:"")} (${cbMoney(x.sp[k])})`).join("; "):""}).filter(Boolean)]),
     ...(alerts.some(a=>!a.done)?["","VIỆC CẦN LÀM:",...alerts.filter(a=>!a.done).map(a=>"- "+(a.t.replace(/<span class="pace[^"]*">/," (")+(a.t.includes('class="pace')?")":"")+" – "+a.s).replace(/<[^>]+>/g,"").replace(/\( \(/,"(").replace(/\)\)$/,")").replace(/ · bấm thẻ ở mục Thẻ & kỳ để đánh dấu đã trả/,""))]:[]),
     ...(()=>{const L=owned.filter(({c,e})=>cpSk(c,e)).flatMap(({c,e})=>{const o=[];let st=cpStmt(c,e,dAdd(t0,-40));for(let i=0;i<4;i++){if(st.due>=t0&&st.due<=to&&(st.close>=t0||cpTxsIn(d.hist,c.id,st.s,st.t).length)&&!(d.paid&&d.paid[c.id+"|"+dKey(st.close)]))o.push(`- ${c.bank} ${c.name}: sao kê ${cpDM(st.close)}, hạn ${cpDM(st.due)}`);st=cpStmt(c,e,st.t)}return o});return L.length?["","HẠN THANH TOÁN TRONG KẾ HOẠCH:",...L]:[]})(),
     ...(tierOpts.some(y=>y.o.length)?["","LỰA CHỌN TĂNG TIỀN HOÀN – chọn mốc muốn đạt (anh/chị báo lại mốc chọn):",...tierOpts.filter(y=>y.o.length).flatMap(({x,o})=>[`- ${x.c.bank} ${x.c.name} (hiện hoàn ${cbMoney(x.res.cash)}/${cbPer(x.c)}):`,...o.map(u=>`   + Mốc ${u.name}: chi thêm ${cbMoney(u.need)} (không có hoàn riêng) → hoàn ${cbMoney(u.after)}/${cbPer(u.c)}`)])]:[])].join("\n");
-  cpShareData={plan:cpPlanTitle(PL),draft:PL.status==="draft",cust:cust.isMe?"":custTitle(),phone:cust.isMe?"":(cust.phone||""),made:new Date(),daysLeft,
+  cpShareData={moc:shMoc,plan:cpPlanTitle(PL),draft:PL.status==="draft",cust:cust.isMe?"":custTitle(),phone:cust.isMe?"":(cust.phone||""),made:new Date(),daysLeft,
     sum:[["Tiền hoàn dự kiến (nếu chi đúng kế hoạch)",cashAll],...(carry?[[`– trong đó của kỳ thẻ chốt sau ${cpDM(to)}`,carry]]:[]),["Tổng chi theo kế hoạch",tot],["Đã chi",spent],["Còn chi theo kế hoạch",leftTot],["Đã có (hoàn tính trên số đã chi)",cashNow]],
     rows:Object.keys(left).sort((a,b)=>left[b]-left[a]).flatMap(k=>P.cards.filter(x=>(x.sp[k]||0)>0).sort((a,b)=>(a.c.per.s-b.c.per.s)||(b.sp[k]-a.sp[k])).map(x=>{const l=x.res.lines.find(l=>l.k===k);
       return{cat:CP_NAME[k]||k,card:x.c.bank+" "+x.c.name,when:x.c.isNext?"từ "+cpDM(x.c.per.s):dAdd(x.c.per.t,-1)<to?"đến "+cpDM(dAdd(x.c.per.t,-1)):"cả kế hoạch",amt:Math.round(x.sp[k]),r:l?Math.round(l.r*100)/100:0}})),
