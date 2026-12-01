@@ -543,6 +543,12 @@ details.cp-own>summary::-webkit-details-marker,details.pc>summary::-webkit-detai
 /* Bảng ghi chi tiêu nhanh khi bấm vào mục kế hoạch */
 .qs-bg{z-index:44}
 .qs{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--surface);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;box-shadow:0 -6px 30px rgba(0,0,0,.2);max-width:640px;margin:0 auto}
+.cal-sum{font-size:14px;line-height:1.5;background:var(--sunk);border-radius:12px;padding:10px 12px}
+.cal-sum .w{color:var(--warn);font-weight:700}
+.cal-st{display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.45;border-left:3px solid var(--accent);padding-left:10px}
+.cal-ck{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--muted)}
+.cal-ck input{width:18px;height:18px;margin:1px 0 0;flex:none}
+.dr-bd.w{background:var(--warn-soft);color:var(--warn)}
 .qs-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start} .qs-h b{font-size:17px}
 .qs-h .x{font:inherit;font-size:18px;background:none;border:0;color:var(--muted);padding:2px 6px;cursor:pointer}
 .qs input{font:inherit;font-size:20px;font-weight:700;padding:12px;border:1.5px solid var(--accent);border-radius:12px;background:var(--surface);color:var(--ink)}
@@ -1442,6 +1448,16 @@ input.need{border-color:var(--warn)!important;background:var(--warn-soft)!import
   <button type="button" class="sh-o" data-sh="xlsx"><span class="sh-i k-xls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg></span><span class="t"><b>File Excel</b><small>Bảng số liệu (số tiền là số) – khách tự cộng, lọc, sửa.</small></span><span class="go">›</span></button>
   <p class="note" style="margin:0;font-size:12.5px">Bấm một cách → điện thoại mở bảng chia sẻ, chọn Zalo hoặc ứng dụng muốn gửi. File được tạo ngay trên máy, không đưa lên mạng.</p>
 </div>
+<div class="qs" id="cal" role="dialog" aria-modal="true" aria-labelledby="calTitle" hidden>
+  <div class="qs-h"><div><b id="calTitle">Đồng bộ lịch iPhone</b><div class="note" id="calSub"></div></div><button class="x" type="button" id="calX" aria-label="Đóng">✕</button></div>
+  <div class="cal-sum" id="calSum"></div>
+  <div class="cal-st" id="calStep1"><b>Bước 1 · Xoá lịch Smart-B cũ</b><span>Mở app <b>Lịch</b> → bấm <b>Lịch</b> ở dưới → bấm <b>ⓘ</b> cạnh <b>Smart-B</b> → <b>Xoá lịch</b>. Không xoá thì các mốc sẽ hiện trùng hai lần.</span></div>
+  <div class="cal-st"><b id="calS2t">Bước 2 · Thêm lịch mới</b><span>Bấm nút dưới → iPhone hiện danh sách mốc → <b>Thêm tất cả</b> → chọn lịch <b>Smart-B</b> (chưa có thì tạo lịch mới tên Smart-B).</span></div>
+  <label class="cal-ck"><input type="checkbox" id="calShort"> Ghi tắt tên khách (VD “Khách M.A”) – nên bật nếu Lịch đồng bộ iCloud</label>
+  <button class="primary" id="calGo" type="button">Đã xoá, tạo lịch mới</button>
+  <button class="ghost" id="calSave" type="button" style="align-self:center">Không mở được? Lưu file .ics</button>
+  <p class="note" style="margin:0;font-size:12.5px">File lịch tạo ngay trên máy, không đưa lên mạng. Lịch iPhone tự nhắc 08:00 hôm trước và 07:30 hôm đó (hết kỳ tính hoàn: nhắc trước 3 ngày). Lịch <b>không tự cập nhật</b>: khi app báo “Cần đồng bộ” thì làm lại 2 bước này.</p>
+</div>
 <div class="qs" id="qs" role="dialog" aria-modal="true" aria-labelledby="qsTitle" hidden>
   <div class="qs-h"><div><div class="qs-who" id="qsWho"></div><b id="qsTitle">Ghi chi tiêu</b><div class="note" id="qsSub"></div></div><button class="x" type="button" id="qsX" aria-label="Đóng">✕</button></div>
   <select id="qsCard" aria-label="Thẻ đã quẹt" hidden></select>
@@ -1465,6 +1481,7 @@ input.need{border-color:var(--warn)!important;background:var(--warn-soft)!import
   <button class="dr-item" type="button" data-go="dm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>Danh mục dùng chung</button>
   <hr>
   <button class="dr-item sm" type="button" data-go="upd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Cập nhật điều kiện mở thẻ</button>
+  <button class="dr-item sm" type="button" data-go="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>Đồng bộ lịch iPhone<span class="dr-bd w" id="drCalBd" hidden>Cần đồng bộ</span></button>
   <button class="dr-item sm" type="button" data-go="bk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Sao lưu toàn bộ ra file</button>
   <button class="dr-item sm" type="button" data-go="rs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Phục hồi từ file</button>
   <div class="dr-note" id="drBk"></div>
@@ -3752,7 +3769,7 @@ function drOpen(prep){
   $("#drBack").hidden=true;
   $("#drFoot").textContent=`Kiểm Tra Mở Thẻ · ${rules.length} ngân hàng có điều kiện`;
   try{const{G,all}=homeItems(),nT=G.due.length+G.cond.length+G.plan.length+G.check.length+(meT0()?1:0);$("#drStat").innerHTML=`<b>${all.length}</b> khách hàng &nbsp; <b>${nT}</b> việc cần làm`}catch(e){$("#drStat").textContent=""}
-  try{const nU=cbAll().filter(c=>!(cbCfg[c.id]&&cbCfg[c.id].basis)).length,bd=$("#drCfgBd");bd.hidden=!nU;bd.textContent=String(nU);bd.title=`${nU} thẻ chưa xác nhận chu kỳ tính hoàn`}catch(e){}}
+  try{const nU=cbAll().filter(c=>!(cbCfg[c.id]&&cbCfg[c.id].basis)).length,bd=$("#drCfgBd");bd.hidden=!nU;bd.textContent=String(nU);bd.title=`${nU} thẻ chưa xác nhận chu kỳ tính hoàn`}catch(e){}try{calBadge()}catch(e){}}
   if(prep===true)return;
   $("#drawer").classList.add("on");$("#drBg").classList.add("on");$("#drawer").setAttribute("aria-hidden","false");
 }
@@ -3783,8 +3800,66 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")drClose()});
 $("#drawer").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const g=b.dataset.go;drClose();
   if(g==="me")showTab("me");else if(g==="custs")showTab("custs");else if(g==="rules")showTab("rules");else if(g==="cbcfg")showTab("cbcfg");else if(g==="dm")showTab("dm");
   else if(g==="upd"){showTab("check");$("#pFile").click()}
-  else if(g==="bk")bkExport();else if(g==="rs")$("#bkFile").click();
+  else if(g==="cal")calOpen();else if(g==="bk")bkExport();else if(g==="rs")$("#bkFile").click();
   else if(g==="back"){useMe();showTab("home")}else if(g==="new"){showTab("custs");csNewOpen()}});
+/* Đồng bộ lịch iPhone: tạo file .ics (hạn thanh toán sao kê, hết kỳ tính hoàn chưa đủ điều kiện, hết kế hoạch chi tiêu).
+   Web app không xoá được sự kiện trong Lịch → người dùng tự xoá lịch Smart-B cũ rồi thêm bản mới.
+   Nhớ chữ ký (ngày + tiêu đề các mốc còn tới) lần đồng bộ trước để báo “Cần đồng bộ” khi dữ liệu đổi. */
+const K_CAL="kmt.calSync.v1";
+function calShortName(n){const w=String(n||"").trim().split(/\s+/).filter(Boolean);if(!w.length)return"Khách";return"Khách "+(w.length>1?w.slice(-2):w).map(x=>x[0].toUpperCase()).join(".")}
+function calEvents(short){custFlush();const t0=dToday(),ev=[];let nSmp=0;
+  const recs=[{id:"me",cust:me},...custRecs().filter(x=>{if(x.cust&&x.cust.sample){nSmp++;return false}return true})];
+  recs.forEach(x=>{const c=x.cust,isMe=x.id==="me",full=isMe?"Tôi":(c.name||"Khách chưa đặt tên"),nm=isMe?"Tôi":short?calShortName(c.name):full;let d;try{d=cbOf(c)}catch(e){return}
+    if(d.cards.length)try{const owned=cpOwnedOf(c),A=cpActual(owned,d.hist,new Date());
+      owned.forEach(({c:cd,e})=>{const card=cd.bank+" "+cd.name;
+        if(cpSk(cd,e)){const cur=cpStmt(cd,e,t0),L=[cur];let s=cur;for(let i=0;i<2;i++){s=cpStmt(cd,e,dAdd(s.s,-1));L.push(s)}
+          L.forEach(s=>{if(s.due<t0)return;const amt=cpTxsIn(d.hist,cd.id,s.s,s.t).reduce((a,q)=>a+q.a,0);if(!amt)return;
+            const k=cd.id+"|"+dKey(s.close);if(d.paid&&d.paid[k])return;const open=s===cur&&s.close>=t0;
+            ev.push({uid:`due-${x.id}-${cd.id}-${dKey(s.close)}`,date:s.due,kind:"due",
+              sum:`Thanh toán sao kê ${card}${open?"":" "+cbMoney(amt)} – ${nm}`,
+              desc:`${full}\nThẻ ${card}\nSao kê ngày ${dDMY(s.close)}, hạn thanh toán ${dDMY(s.due)}\n${open?`Đã chi tới lúc đồng bộ: ${cbMoney(amt)} (sao kê chưa chốt)`:`Số tiền sao kê: ${cbMoney(amt)}`}\nTrả xong thì đánh dấu Đã trả trong Smart-B.`})})}
+        const a=A[cd.id];if(!a)return;const u=cpUnmet(cd,a),end=dAdd(a.cur.t,-1);
+        if(a.n>0&&u.any&&end>=t0)ev.push({uid:`cond-${x.id}-${cd.id}-${dKey(end)}`,date:end,kind:"cond",
+          sum:`Hết kỳ tính hoàn ${card}, chưa đủ điều kiện – ${nm}`,
+          desc:`${full}\nThẻ ${card}\nKỳ tính hoàn hết ngày ${dDMY(end)}\nCòn thiếu (lúc đồng bộ): ${cpCondTxt(u)}\nChưa đủ thì kỳ này hoàn 0đ.`})})}catch(err){console.warn(err)}
+    try{cpActivePlans(d).forEach(P=>{const to=dParse(P.to);if(!to||to<t0)return;const{ps}=psCur(c);
+      ev.push({uid:`plan-${x.id}-${P.id}`,date:to,kind:"plan",sum:`Hết kế hoạch chi tiêu ${cpDM(dParse(P.from))}–${cpDM(to)} – ${nm}`,
+        desc:`${full}\nKế hoạch ${dDMY(dParse(P.from))} – ${dDMY(to)}`+(ps&&ps.tot?`\nĐã chi ${cbMoney(ps.spent)}/${cbMoney(ps.tot)} · dự kiến hoàn ${cbMoney(ps.cash)}`:"")+(ps&&ps.todo?`\nViệc: ${ps.done||0}/${ps.todo} hoàn tất`:"")})})}catch(e){}});
+  ev.sort((a,b)=>a.date-b.date||a.sum.localeCompare(b.sum,"vi"));return{ev,nSmp}}
+const calSig=ev=>ev.map(e=>dKey(e.date)+"|"+e.sum).sort().join("\n");
+function calIcs(ev){const z=n=>String(n).padStart(2,"0"),D=d=>`${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}`,n=new Date(),
+    stamp=`${n.getUTCFullYear()}${z(n.getUTCMonth()+1)}${z(n.getUTCDate())}T${z(n.getUTCHours())}${z(n.getUTCMinutes())}${z(n.getUTCSeconds())}Z`,
+    tx=s=>String(s).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n"),enc=new TextEncoder(),
+    fold=l=>{const out=[];let cur="",len=0;for(const ch of l){const b=enc.encode(ch).length;if(len+b>(out.length?74:75)){out.push(cur);cur="";len=0}cur+=ch;len+=b}out.push(cur);return out.join("\r\n ")},
+    al=(trig,txt)=>["BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${tx(txt)}`,`TRIGGER:${trig}`,"END:VALARM"];
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Smart-B//Lich nhac//VI","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:Smart-B","X-WR-TIMEZONE:Asia/Ho_Chi_Minh"];
+  ev.forEach(e=>{L.push("BEGIN:VEVENT",`UID:smartb-${e.uid}@smartb`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${D(e.date)}`,`DTEND;VALUE=DATE:${D(dAdd(e.date,1))}`,
+    `SUMMARY:${tx(e.sum)}`,`DESCRIPTION:${tx(e.desc)}`,"TRANSP:TRANSPARENT",
+    ...(e.kind==="cond"?al("-P2DT16H",e.sum):al("-PT16H",e.sum)),...al("PT7H30M",e.sum),"END:VEVENT")});
+  L.push("END:VCALENDAR");return L.map(fold).join("\r\n")+"\r\n"}
+function calState(){const st=load(K_CAL),{ev,nSmp}=calEvents(!!(st&&st.short)),t0=dKey(dToday());
+  let dirty=false;if(st&&st.sig!=null){const old=String(st.sig).split("\n").filter(l=>l&&l.slice(0,10)>=t0).sort().join("\n");dirty=old!==calSig(ev)}
+  return{st,ev,nSmp,dirty}}
+function calBadge(){const bd=$("#drCalBd");if(!bd)return;let s;try{s=calState()}catch(e){bd.hidden=true;return}bd.hidden=!(s.st&&s.dirty)}
+function calOpen(){const s=calState(),{st,ev,nSmp,dirty}=s,n=k=>ev.filter(e=>e.kind===k).length;
+  $("#calShort").checked=!!(st&&st.short);
+  $("#calSub").textContent=st?`Đồng bộ gần nhất: ${fmtTime(st.at)}`:"Chưa đồng bộ lần nào";
+  $("#calSum").innerHTML=(st?(dirty?`<span class="w">Dữ liệu đã đổi từ lần đồng bộ trước – nên đồng bộ lại.</span><br>`:`Lịch đang khớp với dữ liệu trong app.<br>`):"")
+    +(ev.length?`Sẽ đưa <b>${ev.length} mốc</b> vào Lịch: ${[[n("due"),"hạn thanh toán sao kê"],[n("cond"),"hết kỳ tính hoàn chưa đủ điều kiện"],[n("plan"),"hết kế hoạch chi tiêu"]].filter(a=>a[0]).map(a=>a.join(" ")).join(", ")}.`
+      +`<br><span class="note">Gần nhất: ${esc(cpDM(ev[0].date))} · ${esc(ev[0].sum)}</span>`:"Hiện chưa có mốc nào sắp tới (chưa có thẻ hoàn tiền, chi tiêu hay kế hoạch đang chạy).")
+    +(nSmp?`<br><span class="note">Bỏ qua ${nSmp} khách mẫu.</span>`:"");
+  $("#calStep1").hidden=!st;$("#calS2t").textContent=st?"Bước 2 · Thêm lịch mới":"Thêm vào Lịch iPhone";
+  $("#calGo").textContent=st?"Đã xoá, tạo lịch mới":"Tạo lịch";$("#calGo").disabled=!ev.length;$("#calSave").hidden=!ev.length;
+  $("#cal").hidden=false;$("#qsBg").classList.add("on")}
+function calClose(){$("#cal").hidden=true;if($("#qs").hidden&&$("#sh").hidden)$("#qsBg").classList.remove("on")}
+function calBuild(){const short=$("#calShort").checked,{ev}=calEvents(short);if(!ev.length){toast("Chưa có mốc nào để đưa vào Lịch");return null}
+  save(K_CAL,{at:new Date().toISOString(),short,sig:calSig(ev),n:ev.length});calBadge();return{ics:calIcs(ev),n:ev.length}}
+$("#calX").addEventListener("click",calClose);$("#qsBg").addEventListener("click",()=>{if(!$("#cal").hidden)calClose()});
+/* mở thẳng file lịch: iPhone hiện danh sách sự kiện với nút “Thêm tất cả” */
+$("#calGo").addEventListener("click",()=>{const r=calBuild();if(!r)return;const url=URL.createObjectURL(new Blob([r.ics],{type:"text/calendar;charset=utf-8"}));
+  const w=window.open(url,"_blank");if(!w){const a=document.createElement("a");a.href=url;a.download=`smart-b_lich_${stamp()}.ics`;document.body.appendChild(a);a.click();a.remove()}
+  setTimeout(()=>URL.revokeObjectURL(url),60000);calClose();toast(`Đã tạo lịch ${r.n} mốc – bấm Thêm tất cả`)});
+$("#calSave").addEventListener("click",async()=>{const r=calBuild();if(!r)return;await exportFile(r.ics,`smart-b_lich_${stamp()}.ics`,"text/calendar");calClose()});
 /* Sao lưu & phục hồi toàn bộ dữ liệu trên máy (mọi khoá kmt.*) */
 const K_LASTBK="kmt.lastBackup.v1",BK_SKIP=new Set([K_LASTBK,"kmt.ghToken.v1","kmt.shared.v1"]);
 function bkKeys(){const ks=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("kmt.")&&!BK_SKIP.has(k))ks.push(k)}}catch(e){}return ks.sort()}
