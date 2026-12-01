@@ -917,6 +917,48 @@ input.need{border-color:var(--warn)!important;background:var(--warn-soft)!import
 /* nút ghi chi tiêu: nút tròn "+" xanh dương như nút đăng bài của X */
 .cp-fab{width:56px;height:56px;padding:0;justify-content:center;border-radius:50%;background:var(--link);color:#fff;font-size:0;gap:0;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .cp-fab svg{width:26px;height:26px}
+/* ===== Máy tính (màn hình rộng) – bố cục giống X: menu trái, nội dung giữa, cột tóm tắt phải ===== */
+nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
+@media (min-width:1000px){
+  :root{--sbw:260px;--cw:620px;--rw:0px;--rg:0px;--tw:calc(var(--sbw) + var(--cw) + var(--rw) + var(--rg));--x0:max(0px,calc(50% - var(--tw)/2))}
+  .wrap{max-width:none;width:var(--cw);box-sizing:border-box;margin:0 0 0 calc(var(--x0) + var(--sbw));min-height:100vh;border-left:1px solid var(--line);border-right:1px solid var(--line);padding:0 20px 48px}
+  .topbar{grid-template-columns:1fr;margin:0 -20px 6px;padding:12px 20px}.topbar #meBtn,.topbar .tb-r{display:none}
+  .topbar .tb-mid{justify-content:flex-start}.topbar .tb-title{text-align:left}
+  nav.tabs{top:0;bottom:0;right:auto;left:var(--x0);width:var(--sbw);height:100vh;box-sizing:border-box;border-top:0;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;
+    display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:8px 16px 16px 8px;gap:4px}
+  nav.tabs .in{display:flex;flex-direction:column;gap:2px;max-width:none}
+  nav.tabs .sb-logo{display:grid;place-items:center;width:52px;height:52px;border:0;background:none;color:var(--ink);border-radius:50%;cursor:pointer;margin:4px 0 4px 2px}
+  nav.tabs .sb-logo svg{width:34px;height:34px}
+  nav.tabs button[role=tab],nav.tabs .sb-x button{font:inherit;font-size:19px;font-weight:500;color:var(--ink);flex-direction:row;justify-content:flex-start;gap:18px;padding:11px 18px 11px 12px;border-radius:99px;width:max-content;max-width:100%;background:none;border:0;cursor:pointer;display:flex;align-items:center}
+  nav.tabs button[aria-selected=true]{font-weight:800;color:var(--ink)}
+  nav.tabs button[role=tab]:hover,nav.tabs .sb-x button:hover,nav.tabs .sb-logo:hover,nav.tabs .sb-me:hover{background:var(--sunk)}
+  nav.tabs button svg,nav.tabs .sb-x svg{width:27px;height:27px;flex:none}
+  nav.tabs .sb-x{display:flex;flex-direction:column;gap:2px}
+  nav.tabs .sb-me{display:flex;flex-direction:row;font-size:15px;width:100%;align-items:center;gap:10px;margin-top:auto;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:10px 12px;border-radius:99px;cursor:pointer}
+  nav.tabs .sb-me .t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}nav.tabs .sb-me b{font-size:15px}
+  nav.tabs .sb-me b,nav.tabs .sb-me small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}nav.tabs .sb-me small{color:var(--muted);font-size:13px}
+  nav.tabs .sb-me .go{font-weight:800;color:var(--muted)}
+  .cp-fab{left:calc(var(--x0) + 8px);right:auto;bottom:auto;top:470px;width:calc(var(--sbw) - 32px);height:52px;border-radius:99px;font-size:17px;font-weight:700;gap:8px;box-shadow:none}
+  .cp-fab svg{width:22px;height:22px}
+  .toast{left:calc(var(--x0) + var(--sbw) + var(--cw)/2);bottom:28px}
+  .savebar{left:calc(var(--x0) + var(--sbw));right:auto;width:var(--cw);bottom:16px;box-sizing:border-box}
+  .qs{top:10vh;bottom:auto;max-height:80vh;overflow:auto;border-radius:20px;max-width:600px;padding-bottom:20px}
+  .drawer{width:320px}
+}
+@media (min-width:1280px){
+  :root{--rw:350px;--rg:28px}
+  .rail{display:flex;flex-direction:column;gap:14px;position:fixed;top:0;bottom:0;left:calc(var(--x0) + var(--sbw) + var(--cw) + var(--rg));width:var(--rw);overflow-y:auto;padding:10px 0 24px;box-sizing:border-box}
+  .rail .rs{position:sticky;top:0;background:var(--bg);padding:2px 0 8px;z-index:1}
+  .rail .rs input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:11px 16px;border-radius:99px;border:1px solid transparent;background:var(--sunk);color:var(--ink)}
+  .rail .rs input:focus{outline:none;border-color:var(--link);background:var(--bg)}
+  .rail .rb{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .rail .rb h3{margin:0;padding:12px 16px 6px;font-size:20px;font-weight:800}
+  .rail .ri{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;padding:10px 16px;cursor:pointer;font-size:14px;line-height:1.35}
+  .rail .ri:hover{background:var(--sunk)}.rail .ri small{display:block;color:var(--muted);font-size:13px}
+  .rail .ri .w{color:var(--warn);font-weight:700}
+  .rail .rm{display:block;padding:12px 16px;color:var(--link);font-size:14px;background:none;border:0;font:inherit;cursor:pointer;text-align:left;width:100%}.rail .rm:hover{background:var(--sunk)}
+  .rail .rf{font-size:12.5px;color:var(--muted);padding:0 16px;line-height:1.5}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -1499,12 +1541,20 @@ input.need{border-color:var(--warn)!important;background:var(--warn-soft)!import
 </aside>
 
 <button class="cp-fab" id="cpFab" type="button" aria-label="Ghi chi tiêu" title="Ghi chi tiêu" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ghi chi tiêu</button>
-<nav class="tabs"><div class="in" role="tablist">
+<nav class="tabs"><button class="sb-logo" type="button" data-sb="home" aria-label="Smart-B – Trang chủ"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="currentColor"/><path d="M63.5 30C60 24 54.5 21 47.5 21C38.5 21 32 26 32 33.5C32 41 38 44 48 47C58 50 64.5 53.5 64.5 62C64.5 70.5 57.5 76 48 76C40.5 76 34.5 73 31 67" fill="none" stroke="var(--bg)" stroke-width="10.5" stroke-linecap="round"/></svg></button><div class="in" role="tablist">
   <button role="tab" aria-selected="true" data-tab="home" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-5.5h4V20"/></svg>Trang chủ</button>
   <button role="tab" aria-selected="false" data-tab="custs" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5c1.9.8 3 2.6 3 5.5"/></svg>Khách hàng</button>
   <button role="tab" aria-selected="false" data-tab="look" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20.5 20.5-4.8-4.8"/></svg>Tra cứu</button>
   <button role="tab" aria-selected="false" data-tab="me" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Tôi</button>
-</div></nav>
+</div>
+  <div class="sb-x">
+    <button type="button" data-sb="cbcfg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Danh mục thẻ</button>
+    <button type="button" data-sb="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3.1-7 7-7M18 14v7M14.5 17.5h7"/></svg>Khách mới</button>
+    <button type="button" data-sb="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="12" r=".6" fill="currentColor"/><circle cx="12" cy="12" r=".6" fill="currentColor"/><circle cx="16" cy="12" r=".6" fill="currentColor"/></svg>Thêm</button>
+  </div>
+  <button class="sb-me" type="button" data-sb="more" aria-label="Mở menu tài khoản"><span class="av s36" id="sbAv"></span><span class="t"><b id="sbName"></b><small id="sbSub"></small></span><span class="go">···</span></button>
+</nav>
+<aside class="rail" id="rail" aria-label="Tóm tắt"></aside>
 <div class="savebar" id="saveBar" hidden><div class="in"><span id="saveText">Chưa có thay đổi</span><button id="cancelEdit" type="button" class="cancel">Huỷ</button><button id="saveRules" type="button">Lưu</button></div></div>
 <div class="toast" id="toast"></div>
 <datalist id="bankList"></datalist>
@@ -3863,6 +3913,28 @@ $("#drawer").addEventListener("click",e=>{const b=e.target.closest("[data-go]");
   else if(g==="upd"){showTab("check");$("#pFile").click()}
   else if(g==="cal")calOpen();else if(g==="bk")bkExport();else if(g==="rs")$("#bkFile").click();
   else if(g==="back"){useMe();showTab("home")}else if(g==="new"){showTab("custs");csNewOpen()}});
+/* ===== Máy tính: menu trái (logo, thêm mục, tài khoản) và cột tóm tắt bên phải ===== */
+const deskMQ=window.matchMedia?matchMedia("(min-width:1280px)"):null;
+document.querySelector("nav.tabs").addEventListener("click",e=>{const b=e.target.closest("[data-sb]");if(!b)return;const g=b.dataset.sb;
+  if(g==="home")showTab("home");else if(g==="cbcfg")showTab("cbcfg");else if(g==="new"){showTab("custs");csNewOpen()}else if(g==="more")drOpen()});
+function sbSync(){try{$("#sbAv").innerHTML=avHtml(me);$("#sbName").textContent=me.name||"Hồ sơ của tôi";$("#sbSub").textContent="Smart-B · "+custList().length+" khách"}catch(e){}}
+function railRender(){const R=$("#rail");if(!R||!(deskMQ&&deskMQ.matches))return;sbSync();let H;try{H=homeItems()}catch(e){return}const{G,all,cash}=H;
+  const row=a=>`<button class="ri" type="button" data-open="${esc(a.id)}" data-go="${a.go}"><b>${esc(a.nm)}</b> · ${a.t}<small>${a.s}</small></button>`;
+  const todo=[...G.due,...G.cond,...G.plan],q=R.querySelector("#railQ"),qv=q?q.value:"";
+  R.innerHTML=`<div class="rs"><input id="railQ" type="search" placeholder="Tìm khách hàng" aria-label="Tìm khách hàng" autocomplete="off"></div>
+    <div class="rb"><h3>Việc cần làm</h3>${todo.length?todo.slice(0,6).map(row).join("")+(todo.length>6?`<button class="rm" type="button" data-rail="todo">Xem tất cả ${todo.length} việc</button>`:""):`<p class="rf" style="padding:4px 16px 14px">Không có việc cần làm.</p>`}</div>
+    <div class="rb"><h3>Tổng quan</h3><button class="ri" type="button" data-rail="custs"><b>${all.length}</b> khách hàng<small>bấm để mở danh sách khách</small></button>
+      <button class="ri" type="button" data-rail="home"><b>${cash?cbMoney(cash):"–"}</b> dự kiến hoàn<small>các kế hoạch đang chạy</small></button>
+      <button class="ri" type="button" data-rail="todo"><b${G.due.length?' class="w"':""}>${G.due.length}</b> thanh toán sắp/quá hạn<small>sao kê chưa đánh dấu đã trả</small></button></div>
+    <div class="rb"><h3>Sao lưu</h3>${(()=>{const a=bkAgo();return`<p class="rf" style="padding:2px 16px 4px${!a||a.d>=7?";color:var(--warn)":""}">${a?`Sao lưu gần nhất: ${esc(a.txt)}`:"Chưa sao lưu lần nào"}</p>`})()}<button class="rm" type="button" data-rail="bk">Sao lưu toàn bộ ra file</button></div>
+    <p class="rf">Smart-B · dữ liệu chỉ lưu trên máy này, không gửi đi đâu.</p>`;
+  if(qv){const n=$("#railQ");n.value=qv}}
+$("#rail").addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o){openCust(o.dataset.open,o.dataset.go);return}
+  const b=e.target.closest("[data-rail]");if(!b)return;const g=b.dataset.rail;
+  if(g==="custs")showTab("custs");else if(g==="home")showTab("home");else if(g==="bk")bkExport();
+  else if(g==="todo"){showTab("home");try{hmTab="todo";hmTabSet("todo")}catch(err){}}});
+$("#rail").addEventListener("keydown",e=>{if(e.key!=="Enter"||e.target.id!=="railQ")return;const v=e.target.value;showTab("custs");const s=$("#csSearch");s.value=v;s.dispatchEvent(new Event("input",{bubbles:true}))});
+if(deskMQ)(deskMQ.addEventListener?deskMQ.addEventListener("change",railRender):deskMQ.addListener(railRender));
 /* Đồng bộ lịch iPhone: tạo file .ics (hạn thanh toán sao kê, hết kỳ tính hoàn chưa đủ điều kiện, hết kế hoạch chi tiêu).
    Web app không xoá được sự kiện trong Lịch → người dùng tự xoá lịch Smart-B cũ rồi thêm bản mới.
    Nhớ chữ ký (ngày + tiêu đề các mốc còn tới) lần đồng bộ trước để báo “Cần đồng bộ” khi dữ liệu đổi. */
@@ -5256,6 +5328,10 @@ renderVersions();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 showPolicy();
 /* chỉ để kiểm thử khi chạy trên máy (localhost) */
+/* máy tính: cột tóm tắt bên phải cập nhật mỗi khi trang chủ vẽ lại hoặc đổi trang */
+renderHome=(f=>function(){const r=f.apply(this,arguments);try{railRender()}catch(e){}return r})(renderHome);
+showTab=(f=>function(){const r=f.apply(this,arguments);try{railRender()}catch(e){}return r})(showTab);
+try{railRender()}catch(e){}
 if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))window.__kmt={cpWhere,cbBuild,cpCRule,cpGRule,cbSrc,dmGrids,dmFromGrid,cpPdf,cpXlsx,xlsxBlob,xlsxRead,cfgTables,cfgSegGrid,cfgSegFrom,cfgKindOf,csvGrid,gridCsv,cpStmt,cpCalc,cpActual,cpOptimize,cpAutoNeeds,cbAll,cpCycle,cpAmt,cpGroupCats,shareText:()=>cpShareTxt,cpOwnedOf,cpAutoPlan,cpCardMax,cbOf,cpMocFix,cpM4Span,cpPlanKy,cpCardOpts,cpNwBal,cpKyF,cpSk,cpCycle};
 })();
 </script>
