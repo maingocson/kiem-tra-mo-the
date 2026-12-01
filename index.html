@@ -1404,6 +1404,7 @@ nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
         <datalist id="dmMerL"></datalist><datalist id="dmMccL"></datalist><datalist id="dmExL"></datalist>
         <p class="note" style="margin:0">Bấm <b>✎ Sửa</b> ở từng thẻ để sửa; sửa xong bấm <b>Lưu</b> ở thanh dưới.</p>
         <div class="cfg-add"><button class="btn2 acc" id="cfgAddFileBtn" type="button">Thêm thẻ từ file</button><span class="note">File Excel/CSV chỉ chứa thẻ mới (VD file Claude soạn từ thể lệ ngân hàng) – app chỉ thêm hoặc cập nhật đúng các thẻ trong file, giữ nguyên các thẻ khác.</span></div>
+        <input type="file" id="cimgFile" accept="image/*" hidden>
         <input type="file" id="cfgAddFile" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple hidden>
         <div class="cfg-rs" id="cfgAddBox" hidden><div id="cfgAddMsg"></div><div class="row-btns"><button class="btn2 acc" id="cfgAddOk" type="button">Thêm vào danh mục</button><button class="ghost" id="cfgAddNo" type="button">Huỷ</button></div></div>
         <details class="grp" id="cfgNewBox"><summary>+ Thêm thẻ mới vào danh mục</summary>
@@ -2472,7 +2473,10 @@ const CB_IMG={"ctg-mccb":1,"ctg-sig":1,"ctg-visacb":1,"msb-elite":1,"msb-family"
 const CB_COL=[[/shinhan/i,"#1d4ed8","#0b2a7a"],[/msb/i,"#ef4123","#a3180a"],[/vib/i,"#0a3d91","#f7931e"],[/shb/i,"#f26f21","#b9470c"],[/ocb/i,"#00a651","#00602e"],[/vietin/i,"#005b9f","#00335c"],[/techcom/i,"#2b2b2b","#e2231a"],[/vpbank/i,"#00873e","#00512a"],[/acb/i,"#1f4e9c","#0d2b63"]];
 const cbCol=bank=>CB_COL.find(x=>x[0].test(bank))||[0,"#5a6b67","#2c3533"];
 const cbBk=c=>`<span class="bk" style="--c1:${cbCol(c.bank)[1]}">${esc(c.bank)}</span>`;
-function cbImg(c,sm){const k=CB_IMG[c.id],col=cbCol(c.bank);
+/* ảnh thẻ riêng do người dùng thêm (Danh mục thẻ hoàn → Sửa → Ảnh thẻ): lưu trên máy, ưu tiên hơn ảnh có sẵn */
+const K_CIMG="kmt.cardImg.v1";let cimgStore=load(K_CIMG)||{};
+function cbImg(c,sm){const u=cimgStore[c.id];if(u&&u.src){const col=cbCol(c.bank);return`<span class="cimg${sm?" sm":""}${u.v?" v":""}" style="--c1:${col[1]};--c2:${col[2]}"><img src="${esc(u.src)}" alt=""></span>`}
+  const k=CB_IMG[c.id],col=cbCol(c.bank);
   const bk=c.bank.replace(/ Bank$/i,"");
   return`<span class="cimg${sm?" sm":""}${k===2?" v":""}" style="--c1:${col[1]};--c2:${col[2]}"><span class="cf"><b>${esc(bk)}</b><i>${esc(c.net||"")}</i></span>${k?`<img src="du-lieu-hoan-tien/hinh-the/${esc(c.id)}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}</span>`}
 /* MCC ở trang Tra cứu: kèm tên mã; nhiều mã thì bấm để xem đủ */
@@ -4422,7 +4426,7 @@ function cfgRender(){cfgInfo();cfgBarSync();const T=cfgTables(),cards=cfgCardsB(
   $("#cfgList").innerHTML=list.length?list.map(x=>{const hd=x.bank!==prev?`<div class="cb-bank" style="--c1:${cbCol(x.bank)[1]}"><i></i>${esc(x.bank)} <small>${cnt[x.bank]} thẻ</small></div>`:"";prev=x.bank;const ed=cfgEdit.has(x.id);
     const ap=x.ap,apB=!x.c?"":ap.s==="ok"?`<button class="btn2 apv-x" type="button" data-apv="0">Bỏ duyệt</button>`:`<button class="btn2 apv-b" type="button" data-apv="1">✓ ${ap.s==="chg"?"Duyệt lại":"Duyệt áp dụng"}</button>`;
     return hd+`<div class="cfg-card${ed?" ed":""}${ap.s==="ok"?" apv":ap.s==="chg"?" apw":""}" data-cfg="${esc(x.id)}">${x.c?cbCard(x.c,x.h.g,ap):`<div class="panel"><b>${esc(x.r[nm]||x.id)}</b> <span class="bad">thiếu dữ liệu – bấm Sửa để điền</span></div>`}
-      <div class="cfg-bar1"><span class="note" data-chips>${x.c?cfgChips(x.c):""}</span>${apB}<button class="btn2${ed?" acc":""}" type="button" data-cfg-edit="1">${ed?"Xong":"✎ Sửa"}</button></div>${x.c&&!(D[x.id]&&D[x.id].basis)&&!ed?cfgQuickHtml(x.c):""}${ed?`<div class="cfg-ed" data-body>${cfgBodyHtml(x.id)}</div>`:""}</div>`}).join("")
+      <div class="cfg-bar1"><span class="note" data-chips>${x.c?cfgChips(x.c):""}</span>${apB}${ed?`<button class="btn2" type="button" data-cimg="pick">Ảnh thẻ</button>${cimgStore[x.id]?`<button class="btn2" type="button" data-cimg="del">Bỏ ảnh riêng</button>`:""}`:""}<button class="btn2${ed?" acc":""}" type="button" data-cfg-edit="1">${ed?"Xong":"✎ Sửa"}</button></div>${x.c&&!(D[x.id]&&D[x.id].basis)&&!ed?cfgQuickHtml(x.c):""}${ed?`<div class="cfg-ed" data-body>${cfgBodyHtml(x.id)}</div>`:""}</div>`}).join("")
     :`<div class="panel note">Không có thẻ nào khớp.</div>`;
   document.querySelectorAll("#cfgList .cfg-card.ed").forEach(cfgRvMark)}
 const cfgIn=(t,r,k,v,ph,num)=>`<input type="text"${num?' inputmode="numeric"':""} data-t="${t}" data-r="${r}" data-k="${k}" value="${esc(v||"")}"${ph?` placeholder="${esc(ph)}"`:""}>`;
@@ -4631,6 +4635,8 @@ $("#cfgList").addEventListener("click",e=>{if(!unlocked)return;const t=e.target,
       if(!cfgCommit())return}
     const c2=cfgCardsB().find(x=>x.id===id)||c;g.apv={at:new Date().toISOString(),h:cbApvH(c2,g)};cfgSave();cfgRender();toast("Đã duyệt chính sách thẻ – bấm Lưu để áp dụng");return}
   const qk=t.closest("[data-cfg-ok]");if(qk){const D=cfgD();(D[id]=D[id]||{}).basis=qk.dataset.cfgOk;cfgCycCell(id,qk.dataset.cfgOk);cfgSave();cfgRender();toast(`Đã xác nhận: ${cfgBTxt(qk.dataset.cfgOk)} – bấm Lưu để áp dụng`);return}
+  const ci=t.closest("[data-cimg]");if(ci){if(ci.dataset.cimg==="del"){delete cimgStore[id];save(K_CIMG,cimgStore);cfgRender();toast("Đã bỏ ảnh riêng – dùng lại ảnh có sẵn");return}
+    const f=$("#cimgFile");f.dataset.id=id;f.click();return}
   if(t.closest("[data-cfg-edit]")){if(cfgEdit.has(id))cfgEdit.delete(id);else cfgEdit.add(id);cfgRender();const n=document.querySelector(`#cfgList [data-cfg="${CSS.escape(id)}"]`);if(n)n.scrollIntoView({block:"start",behavior:"smooth"});return}
   const add=t.closest("[data-seg-add]"),del=t.closest("[data-seg-del]"),ra=t.closest("[data-row-add]"),rd=t.closest("[data-row-del]"),cd=t.closest("[data-card-del]");
   if(add){const g=cfgOf(t);(g.segs=g.segs||[]).push({n:""});cfgSave();cfgReopen(d);const ins=d.querySelectorAll(".cfg-seg input[data-f=n]");if(ins.length)ins[ins.length-1].focus();return}
@@ -4783,6 +4789,13 @@ async function cfgReadFiles(files){const got={},bad=[];
       else{const g=csvGrid(await f.text()),k=cfgKindOf("",g);if(k)got[k]=g;else bad.push(f.name)}}
     catch(err){bad.push(f.name);if(err&&err.message==="cu")throw err}}
   return{got,bad}}
+/* chọn ảnh thẻ: thu nhỏ còn cạnh dài 480px, nén JPEG, lưu trên máy (đi kèm khi Sao lưu toàn bộ) */
+$("#cimgFile").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0],id=e.target.dataset.id;e.target.value="";if(!f||!id)return;
+  try{const url=URL.createObjectURL(f),im=new Image();im.src=url;await im.decode();const L=480,sc=Math.min(1,L/Math.max(im.width,im.height)),w=Math.round(im.width*sc),h=Math.round(im.height*sc);
+    const cv=document.createElement("canvas");cv.width=w;cv.height=h;const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);URL.revokeObjectURL(url);
+    cimgStore[id]={src:cv.toDataURL("image/jpeg",.85),v:h>w,at:new Date().toISOString()};save(K_CIMG,cimgStore);
+    if(!load(K_CIMG)||!load(K_CIMG)[id]){delete cimgStore[id];toast("Máy hết chỗ lưu ảnh – thử ảnh nhỏ hơn");return}
+    cfgRender();toast("Đã đổi ảnh thẻ")}catch(err){toast("Không đọc được ảnh này")}});
 $("#cfgAddFileBtn").addEventListener("click",()=>{if(unlocked)$("#cfgAddFile").click()});
 $("#cfgAddFile").addEventListener("change",async e=>{const files=[...e.target.files];e.target.value="";if(!files.length)return;let r;
   try{r=await cfgReadFiles(files)}catch(err){toast("Máy này chưa đọc được file Excel đã lưu lại – hãy dùng file CSV");return}
