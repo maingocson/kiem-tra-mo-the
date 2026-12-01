@@ -3126,25 +3126,24 @@ function cpAutoNeeds(owned,budget){
     tis.forEach(ti=>{const ch=cpCardMax(c,e,ti);if(!ch)return;const sp={};ch.forEach(x=>sp[x.k]=(sp[x.k]||0)+x.amt);
       const tot=ch.reduce((a,b)=>a+b.amt,0),sc=cpCalc(c,e,sp).cash;/* hoàn nhiều nhất; hoàn bằng nhau thì chọn cách chi ít hơn */if(sc>bs+1||(sc>=bs-1&&tot<bt)){bs=sc;bt=tot;best=ch;bti=ti}});
     if(best){tiOf[c.id]=bti;all=all.concat(best.map(x=>({...x,card:c.id})))}});
-  /* một người chỉ có một nhu cầu cho mỗi loại chi tiêu: lấy thẻ hoàn cao nhất cho từng loại (nhiều thẻ cùng loại thì không cộng dồn),
-     giữ phần chi bù ngưỡng của chính các thẻ được chọn */
-  /* thẻ có ngưỡng chi (VD từ 5tr mới được hoàn) mà sau khi chia loại chi cho thẻ tốt hơn không còn đủ ngưỡng: chi bù "khác" cho đủ nếu đáng,
-     không đáng thì bỏ thẻ đó và giao loại chi cho thẻ tốt kế tiếp – không bao giờ để thẻ được giao chi mà hoàn 0đ */
-  const ban=new Set();let top={},picked=new Set(),extra=[];
-  for(let it=0;it<20;it++){top={};all.filter(x=>!ban.has(x.card)&&(x.k!=="khac"||x.r>0)).forEach(x=>{if(x.fill)return;const t=top[x.k],vx=x.amt*x.r,vt=t?t.amt*t.r:0;/* thẻ cho nhiều tiền hoàn nhất ở loại chi này (tỷ lệ × số chi tới trần); chênh dưới 10% thì chọn tỷ lệ cao hơn (chi ít hơn) */if(!t||vx>vt*1.1||(vx>=vt*0.9&&x.r>t.r))top[x.k]=x});
-    picked=new Set(Object.values(top).map(x=>x.card));extra=[];let changed=false;
+  /* mỗi thẻ độc lập: thẻ nào cũng được giao chi tới trần riêng của nó, cùng loại chi tiêu thì nhiều thẻ cộng dồn
+     (khách có tiền chi – mục tiêu là tiền hoàn nhiều nhất). Riêng phần "khác" hoàn cơ bản không trần thì chỉ lấy 1 thẻ tốt nhất.
+     Thẻ có ngưỡng chi (VD từ 5tr mới được hoàn) mà loại chi của chính nó chưa đủ ngưỡng: chi bù "khác" cho đủ nếu tiền hoàn vẫn dương,
+     không đáng thì bỏ thẻ đó – không bao giờ để thẻ được giao chi mà hoàn 0đ */
+  const ban=new Set();let sel=[],picked=new Set(),extra=[];
+  for(let it=0;it<20;it++){const base=all.filter(x=>!ban.has(x.card)&&!x.fill);let kb=null;
+    sel=base.filter(x=>{if(x.k!=="khac")return true;if(!(x.r>0))return false;if(!kb||x.r>kb.r)kb=x;return false});if(kb)sel.push(kb);
+    picked=new Set(sel.map(x=>x.card));extra=[];let changed=false;
     for(const id of picked){const{c,e}=byC[id],t=c.tiers[tiOf[id]];if(!cpSpendTier(c)||!t||!(t.from>0))continue;
-      const mine=Object.values(top).filter(x=>x.card===id),own=all.filter(x=>x.card===id&&x.fill),have=[...mine,...own],tot=have.reduce((a,b)=>a+b.amt,0);if(tot>=t.from)continue;
+      const mine=sel.filter(x=>x.card===id),own=all.filter(x=>x.card===id&&x.fill),have=[...mine,...own],tot=have.reduce((a,b)=>a+b.amt,0);if(tot>=t.from)continue;
       const def=t.from-tot,sp={khac:def};have.forEach(x=>sp[x.k]=(sp[x.k]||0)+x.amt);
-      const keep=cpCalc(c,e,sp).cash-def*CP_TXCOST/100,
-        alt=mine.reduce((s,x)=>{const y=all.filter(y=>y.k===x.k&&y.card!==id&&!ban.has(y.card)&&!y.fill).sort((a,b)=>b.r-a.r)[0];return s+(y?Math.min(x.amt,y.amt)*y.r/100:0)},0);
-      if(keep>0&&keep>=alt)extra.push({k:"khac",amt:def,r:c.base||0,fill:true,auto:true,card:id});else{ban.add(id);changed=true;break}}
+      const keep=cpCalc(c,e,sp).cash-def*CP_TXCOST/100;
+      if(keep>0)extra.push({k:"khac",amt:def,r:c.base||0,fill:true,auto:true,card:id});else{ban.add(id);changed=true;break}}
     if(!changed)break}
-  all=[...Object.values(top),...all.filter(x=>x.fill&&picked.has(x.card)),...extra];cpAutoNeeds.last=all;
+  all=[...sel,...all.filter(x=>x.fill&&picked.has(x.card)),...extra];cpAutoNeeds.last=all;
   if(budget>0){all.sort((a,b)=>b.r-a.r);let left=budget;all=all.map(x=>{const a=Math.min(x.amt,Math.max(0,left));left-=a;return{...x,amt:a}}).filter(x=>x.amt>0)}
   const needs={};all.forEach(x=>needs[x.k]=(needs[x.k]||0)+x.amt);
   if(needs.khac>0){const fills=all.filter(x=>x.fill).map(x=>x.amt);if(fills.length>1)needs.khac=needs.khac-fills.reduce((a,b)=>a+b,0)+Math.max(...fills)}
-  if(!(budget>0))for(const k in needs)if(k!=="khac")needs[k]=Math.min(needs[k],CP_AUTO_MAX);/* "khác" giữ nguyên: là phần chi bù cho đủ ngưỡng mức */
   return Object.fromEntries(Object.entries(needs).map(([k,v])=>[k,String(Math.round(v/1e4)/100)]))}
 function cbOf(p){if(!p.cb)p.cb={cards:[],hist:[]};const d=p.cb;d.cards=d.cards||[];d.hist=d.hist||[];
   if(!d.plans){d.plans=[];const nd=Object.getOwnPropertyDescriptor(d,"needs"),old=nd&&!nd.get?d.needs:null;
@@ -3453,7 +3452,7 @@ function renderPlanOut0(){
         fix=`<div class="cp-picks">${c.groups.map((g,k)=>g.pick?`<label><input type="checkbox" data-cp-outpick="${esc(c.id)}" value="${k}">${esc(g.g)}</label>`:"").join("")}</div>`}
       else if(c.exp)why=`Chương trình hoàn tiền của thẻ đã hết hạn${c.to?" ("+esc(c.to)+")":""}.`;
       else if(c.lv==="C")why="Mức tin cậy C – chưa đủ dữ liệu để tính hoàn.";
-      else why="Tháng này kế hoạch dồn chi sang thẻ khác hoàn cao hơn hoặc còn trần cho cùng loại chi tiêu, nên thẻ này không cần chi. Nếu bạn muốn dùng thẻ này, ghim thẻ cho loại chi ở mục “Khoản chi biết trước”.";
+      else why="Theo thể lệ, kỳ này chi thẻ này không ra thêm tiền hoàn (VD ngưỡng chi để được hoàn cao hơn số tiền hoàn nhận về, hoặc thẻ chưa có nhóm hoàn tiền nào). Kiểm tra lại mức và nhóm của thẻ ở mục "+whose+".";
       return`<div class="td"><span class="t"><b>${esc(c.bank+" "+c.name)}</b><br><span class="note">${why}</span>${fix}</span></div>`});
     const outHtml=outL.length?`<div class="cp-todo cp-out"><div class="cp-todo-h"><b>Thẻ chưa có trong kế hoạch</b><span>${outL.length}</span></div>${outL.join("")}</div>`:"";
     mocHtml=`<div class="mc-tl">${bar}</div><p class="note" style="margin:0">Mỗi thẻ chi trong 1 mốc 13 ngày ngay sau ngày sao kê. Hạn mốc là hạn mềm; hạn cứng là ngày chốt kỳ của thẻ. Thẻ tính hoàn theo tháng là <b>linh hoạt</b> – đổi mốc được.</p>${tipHtml}${MS.map(panel).join("")}${outHtml}`;
