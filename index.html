@@ -562,6 +562,13 @@ details.cp-own>summary::-webkit-details-marker,details.pc>summary::-webkit-detai
 .nx-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:14px} .nx-h span{font-size:12px;color:var(--muted);text-align:right}
 .cp-go{display:flex;align-items:center;gap:9px;width:100%;font:inherit;font-size:13px;text-align:left;color:var(--ink);background:var(--accent-soft);border:0;border-radius:10px;padding:7px 9px;cursor:pointer}
 .g-w{display:flex;flex-wrap:wrap;gap:3px;margin:3px 0 1px}
+.mc-lns{display:flex;flex-direction:column}
+.mc-ln{padding:8px 0 6px;border-top:1px solid var(--line)}.mc-ln:first-child{border-top:0;padding-top:4px}
+.mc-lt{display:flex;align-items:center;gap:8px}.mc-k{flex:1;min-width:0;font-weight:600;font-size:15px}
+.mc-r{font-size:12.5px;font-weight:700;color:var(--ok);background:var(--ok-soft,rgba(0,135,90,.1));padding:2px 7px;border-radius:99px}
+.mc-v{font-size:15px;white-space:nowrap}.mc-lt .btn2{padding:3px 12px;font-size:13px}
+.g-w .w-d{color:var(--vio,#6b4fd8);border-color:transparent;background:var(--vio-soft,rgba(107,79,216,.1))}
+.g-w .w-b{color:var(--warn);border-color:transparent;background:var(--warn-soft)}
 .g-w i{font-style:normal;font-size:11px;font-weight:600;line-height:1.2;padding:2px 6px;border-radius:99px;background:var(--surface);color:var(--muted);border:1px solid var(--line2)}
 .g-w .w-ch{color:var(--link);border-color:var(--link-soft);background:var(--link-soft)}
 .g-w .w-mcc{font-variant-numeric:tabular-nums}
@@ -3458,10 +3465,23 @@ function renderPlanOut0(){
         const l=r.x.res.lines.find(l=>l.k===k),S=k==="khac"?null:kDays(r.o.c,r.o.e,k);
         return{card:r.o.c.bank+" "+r.o.c.name,cat:CP_NAME[k]||k,amt:Math.round(v),r:l?Math.round(l.r*100)/100:0,end:r.end,
           note:[BIG.has(k)?"khoản lớn, làm sớm":"",k==="khac"?"chi bù cho đủ mốc":"",S?"chỉ "+[...S].sort().map(x=>DN[x]).join(", "):""].filter(Boolean).join(" · ")}}))}))}
+    /* một loại chi trong mốc: tên · tỷ lệ hoàn · số tiền · nút Ghi; dưới là ghi chú nơi chi (nhóm hoàn, kênh, đơn vị bán, MCC, ngày, giao dịch tối thiểu)
+       và phần chi tiết MCC bấm mở – để khách quẹt đúng chỗ được hoàn */
+    const catLn=(r,k,v)=>{const c=r.o.c,L=r.x.res.lines.filter(l=>l.k===k),l=L[0],g=l&&l.g,W=cpWhere(c,g),G=g?cpGRule(g):{},
+        rt=l?Math.round(l.r*100)/100:0,ex=[];
+      const more=(A,n)=>A.slice(0,n).join(", ")+(A.length>n?` +${A.length-n}`:""),pc=plain(CP_NAME[k]||k),pg=g?plain(g.g||""):"";
+      if(g&&pg&&!pc.includes(pg)&&!pg.includes(pc))ex.push(["g","nhóm "+g.g]);
+      if(g&&g.ch)ex.push(["ch",g.ch]);if(g&&g.mer.length)ex.push(["mer",more(g.mer,3)]);if(g&&g.mcc.length)ex.push(["mcc","MCC "+more(g.mcc,4)]);
+      if(G.days)ex.push(["d","chỉ "+[...G.days].sort().map(d=>DN[d]).join(", ")]);
+      if(G.minAmt)ex.push(["d","mỗi GD từ "+cbMoney(G.minAmt)]);
+      if(BIG.has(k))ex.push(["b","khoản lớn"]);if(k==="khac")ex.push(["b","chi bù cho đủ mức"]);
+      if(L.length>1&&L[1].g)ex.push(["g",`vượt trần → nhóm ${L[1].g.g} ${cbPct(Math.round(L[1].r*100)/100)}`]);
+      const exH=ex.length?`<span class="g-w">${ex.map(([t,x])=>`<i class="w-${t}">${esc(x)}</i>`).join("")}</span>`:"";
+      return`<div class="mc-ln"><div class="mc-lt"><span class="mc-k">${esc(CP_NAME[k]||k)}</span>${rt?`<span class="mc-r">${cbPct(rt)}</span>`:""}<b class="mc-v">${cbMoney(v)}</b><button class="btn2" type="button" data-q-card="${esc(c.id)}" data-q-cat="${esc(k)}" data-q-left="${Math.round(v)}">Ghi</button></div>${exH}${W.full}</div>`};
     const card=r=>{const nm=r.o.c.bank+" "+r.o.c.name,cats=r.x&&r.pl?Object.entries(r.x.sp).filter(([k,v])=>v>=1000):[];
       return`<div class="mc-c"><div class="mc-ch"><b>${esc(nm)}</b>${r.flex?` <label class="mc-mv">linh hoạt · <select data-moc-set="${esc(r.o.c.id)}">${[1,2,3].map(i=>`<option value="${i}"${cpMocOf(PL,r.o.c,r.o.e)===i?" selected":""}>Mốc ${i}</option>`).join("")}</select></label>`:""}<small>kỳ thẻ ${cpDM(r.k.s)}–${cpDM(r.end)} · đã chi ${cbMoney(r.spentK)}${r.cash?` · hoàn ${cbMoney(r.cash)}`:""}</small></div>
         ${r.u.any?`<div class="mc-w">Chưa đủ điều kiện: ${esc(needTxt(r.x,r.u))}</div>`:""}
-        ${cats.length?`<div class="mc-cats">${cats.map(([k,v])=>`<button type="button" class="mc-cat" data-q-card="${esc(r.o.c.id)}" data-q-cat="${esc(k)}" data-q-left="${Math.round(v)}">${esc(CP_NAME[k]||k)} <b>${cbMoney(v)}</b></button>`).join("")}</div>`:`<div class="note">${!r.pl?"Ngoài kế hoạch tháng này – chỉ ghi nhận số đã chi":r.x?"Đã đủ theo kế hoạch":r.end<t0?"Kỳ đã chốt":"—"}</div>`}</div>`};
+        ${cats.length?`<div class="mc-lns">${cats.sort((a,b)=>b[1]-a[1]).map(([k,v])=>catLn(r,k,v)).join("")}</div>`:`<div class="note">${!r.pl?"Ngoài kế hoạch tháng này – chỉ ghi nhận số đã chi":r.x?"Đã đủ theo kế hoạch":r.end<t0?"Kỳ đã chốt":"—"}</div>`}</div>`};
     const panel=m=>`<details class="mc-p mc-${m.st}"${m.st==="run"||m.st==="late"?" open":""}><summary><b>Mốc ${m.i}</b> · chi ${cpDM(m.w.s)}–${cpDM(m.w.e)} · hạn ${cpDM(m.w.e)} <span class="chip ${stT[m.st][1]}">${stT[m.st][0]}</span>
         <small>${m.st==="past"?`kỳ thẻ đã chốt · đã chi ${cbMoney(m.done)} · hoàn ${cbMoney(m.cash)}`:m.st==="done"?`đã chi ${cbMoney(m.done)} · hoàn ${cbMoney(m.cash)}`:m.st==="next"?`bắt đầu ${cpDM(m.w.s)} · cần chi ${cbMoney(m.rem)} · hoàn ${cbMoney(m.cash)}`:m.st==="miss"?`kỳ đã chốt – còn thiếu ${cbMoney(m.rem)}`:`còn chi <b>${cbMoney(m.rem)}</b> · còn ${m.dLeft} ngày${m.st==="late"?` tới hạn cứng ${cpDM(m.hard)} (ngày chốt kỳ)`:""}`}</small></summary>
         <div class="mc-b">${m.st==="late"?`<p class="note" style="margin:0;color:var(--bad)">Đã qua hạn mốc ${cpDM(m.w.e)}. Vẫn chi bù được tới <b>${cpDM(m.hard)}</b> (ngày chốt kỳ sớm nhất); sau đó không đủ điều kiện thì mất khoảng ${cbMoney(m.cash)}. Chi càng gần ngày sao kê thì miễn lãi càng ngắn.</p>`:""}${m.L.map(card).join("")}</div></details>`;
