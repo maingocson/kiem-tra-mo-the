@@ -3808,7 +3808,7 @@ function drOpen(prep){
   $("#drAv").innerHTML=avHtml(me);$("#drName").textContent=me.name||"Chưa đặt tên";
   $("#drNow").innerHTML=cust.isMe?"Đang dùng: <b>hồ sơ của tôi</b>":`Đang tư vấn: <b>${esc(cust.name||"khách chưa đặt tên")}</b>`;
   $("#drBack").hidden=true;
-  $("#drFoot").textContent=`Kiểm Tra Mở Thẻ · ${rules.length} ngân hàng có điều kiện`;
+  $("#drFoot").textContent=`Kiểm Tra Mở Thẻ · ${rules.length} ngân hàng có điều kiện · bản ${(()=>{const d=new Date(document.lastModified);return isNaN(d)?"?":fmtTime(d)})()}`;/* giờ cập nhật của trang (máy chủ báo) – để biết điện thoại đã nhận bản mới chưa */
   try{const{G,all}=homeItems(),nT=G.due.length+G.cond.length+G.plan.length+G.check.length+(meT0()?1:0);$("#drStat").innerHTML=`<b>${all.length}</b> khách hàng &nbsp; <b>${nT}</b> việc cần làm`}catch(e){$("#drStat").textContent=""}
   try{const nU=cbAll().filter(c=>!(cbCfg[c.id]&&cbCfg[c.id].basis)).length,bd=$("#drCfgBd");bd.hidden=!nU;bd.textContent=String(nU);bd.title=`${nU} thẻ chưa xác nhận chu kỳ tính hoàn`}catch(e){}try{calBadge()}catch(e){}}
   if(prep===true)return;
