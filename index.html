@@ -2597,7 +2597,7 @@ function cpCalc(c,e,sp,ctx){
   let ti=e&&e.tier!=null?Math.min(e.tier,c.nt-1):0,below=false;
   if(R.prevTier&&ctx.prevTotal!=null)ti=Math.max(0,cpTierBy(c,ctx.prevTotal));
   else if(cpSpendTier(c)){ti=cpTierBy(c,total);if(ti<0){below=true;ti=0}}
-  const rate=g=>{const v=g.r[ti];return v==null?null:(txs?v:v*cpDayF(g))};
+  const rate=g=>{const v=g.r[ti];return v==null?null:v};/* kế hoạch dặn quẹt đúng ngày của nhóm (VD cuối tuần) nên tính đủ tỷ lệ */
   let groups=c.groups.map((g,i)=>({g,i,cats:cpGroupCats(g)})).filter(x=>x.cats==="ALL"||x.cats.size);
   const pickG=groups.filter(x=>x.g.pick),n=cpNPick(c,ti);let chosen=null,noReg=false;
   if(pickG.length){
@@ -2611,12 +2611,15 @@ function cpCalc(c,e,sp,ctx){
   const cands=k=>below?[]:groups.filter(x=>x.cats==="ALL"||x.cats.has(k)).map(x=>({...x,r:rate(x.g)})).filter(x=>x.r!=null&&x.r>(c.base||0)).sort((a,b)=>b.r-a.r);
   for(const k in sp){const a=sp[k];if(!a)continue;const cs=cands(k);
     if(txs){const used={};let rest=0;
-      txs.filter(t=>t.k===k).forEach(t=>{const x=cs.find(x=>{const G=cpGRule(x.g);return(!G.days||(t.d&&G.days.has(t.d.getDay())))&&(!G.minAmt||t.a>=G.minAmt)});
+      const okT=(x,t)=>{const G=cpGRule(x.g);return(!G.days||(t.d&&G.days.has(t.d.getDay())))&&(!G.minAmt||t.a>=G.minAmt)},room=x=>x.g.cap[ti]==null||(gs[x.i]||0)*x.r/100<x.g.cap[ti];
+      txs.filter(t=>t.k===k).forEach(t=>{const x=cs.find(x=>okT(x,t)&&room(x))||cs.find(x=>okT(x,t));/* nhóm cao đã chạm trần thì sang nhóm kế tiếp cùng loại chi */
         if(x){gs[x.i]=(gs[x.i]||0)+t.a;used[x.i]=(used[x.i]||0)+t.a}else rest+=t.a});
       for(const i in used)lines.push({k,a:used[i],g:c.groups[i],r:c.groups[i].r[ti]});
       if(rest){baseAmt+=rest;lines.push({k,a:rest,g:null,r:c.base||0})}}
-    else{const best=cs[0];
-      if(best){gs[best.i]=(gs[best.i]||0)+a;lines.push({k,a,g:best.g,r:best.r})}else{baseAmt+=a;lines.push({k,a,g:null,r:c.base||0})}}}
+    else{/* chi theo kế hoạch: đổ vào nhóm tỷ lệ cao nhất tới trần, phần dư sang nhóm kế tiếp cùng loại chi; nhóm cuối nhận phần còn lại */
+      if(!cs.length){baseAmt+=a;lines.push({k,a,g:null,r:c.base||0})}
+      else{let rest=a;cs.forEach((x,j)=>{if(rest<=0)return;const cap=x.g.cap[ti],room=cap!=null?Math.max(0,cap/(x.r/100)-(gs[x.i]||0)):Infinity,put=j===cs.length-1?rest:Math.min(rest,room);if(put<=0)return;
+        gs[x.i]=(gs[x.i]||0)+put;lines.push({k,a:put,g:x.g,r:x.r});rest-=put})}}}
   let cash=0;const capHit=[];const gcash={};
   for(const i in gs){const g=c.groups[i];let v=gs[i]*(txs?g.r[ti]:rate(g))/100;const cap=g.cap[ti];if(cap!=null&&v>cap){v=cap;capHit.push(g.g)}gcash[i]=v}
   c.shared.forEach(s=>{const cap=s.cap[ti];if(cap==null)return;const ids=Object.keys(gcash).filter(i=>c.groups[i].share===s.n);const sum=ids.reduce((a,i)=>a+gcash[i],0);if(sum>cap){ids.forEach(i=>gcash[i]*=cap/sum);capHit.push(s.n)}});
@@ -3088,16 +3091,16 @@ function cpOptimize(owned,needs,fine,fix,ctxs,lims,strict){
 const CP_NOCAP=3*TRV,CP_AUTO_MAX=10*TRV;
 const cpQualTier=c=>c.tiers.findIndex((t,i)=>c.groups.some(g=>g.r[i]!=null&&g.r[i]<50&&g.r[i]>(c.base||0)));
 function cpCardMax(c,e,ti){
-  const rate=g=>{const v=g.r[ti];return v==null?null:v*cpDayF(g)};
-  let gs=c.groups.map((g,i)=>({g,i,cats:cpGroupCats(g),r:rate(g)})).filter(x=>x.r!=null&&x.r>(c.base||0)&&x.cats!=="ALL"&&x.cats.size&&cpDayF(x.g)===1);
+  const rate=g=>{const v=g.r[ti];return v==null?null:v};/* nhóm theo ngày (VD cuối tuần) vẫn đưa vào kế hoạch – quẹt đúng ngày là đủ tỷ lệ */
+  let gs=c.groups.map((g,i)=>({g,i,cats:cpGroupCats(g),r:rate(g)})).filter(x=>x.r!=null&&x.r>(c.base||0)&&x.cats!=="ALL"&&x.cats.size);
   const pickG=gs.filter(x=>x.g.pick);
   if(pickG.length){const n=cpNPick(c,ti)||1,w=x=>x.g.cap[ti]!=null?x.g.cap[ti]:CP_NOCAP*x.r/100;
     const ch=e&&e.pick&&e.pick.length?new Set(e.pick):new Set(pickG.slice().sort((a,b)=>w(b)-w(a)).slice(0,n).map(x=>x.i));
     gs=gs.filter(x=>!x.g.pick||ch.has(x.i))}
   gs.sort((a,b)=>b.r-a.r);
-  let cardLeft=c.capT[ti]!=null?c.capT[ti]:Infinity;const shLeft={};c.shared.forEach(s=>{if(s.cap[ti]!=null)shLeft[s.n]=s.cap[ti]});
+  let cardLeft=c.capT[ti]!=null?c.capT[ti]:Infinity;if(c.capY!=null&&e&&e.yl!=null)cardLeft=Math.min(cardLeft,e.yl);/* trần năm: chỉ phần còn lại của năm */const shLeft={};c.shared.forEach(s=>{if(s.cap[ti]!=null)shLeft[s.n]=s.cap[ti]});
   const used=new Set(),out=[];
-  for(const x of gs){const k=CP_CATS.map(z=>z[0]).find(k=>x.cats.has(k)&&!used.has(k));if(!k)continue;
+  const KS=CP_CATS.map(z=>z[0]);for(const x of gs){const k=KS.find(k=>x.cats.has(k)&&!used.has(k))||KS.find(k=>x.cats.has(k));if(!k)continue;/* cùng loại chi có nhiều nhóm (VD đối tác 5% và ẩm thực 2%): nhóm sau nhận phần vượt trần nhóm trước */
     let cc=x.g.cap[ti]!=null?x.g.cap[ti]:Infinity;if(x.g.share&&shLeft[x.g.share]!=null)cc=Math.min(cc,shLeft[x.g.share]);cc=Math.min(cc,cardLeft);
     if(cc<=0)continue;let amt=cc===Infinity?CP_NOCAP:cc/(x.r/100);amt=Math.min(CP_AUTO_MAX,Math.ceil(amt/50000)*50000);
     const got=Math.min(cc,amt*x.r/100);cardLeft-=got;if(x.g.share&&shLeft[x.g.share]!=null)shLeft[x.g.share]-=got;
@@ -3121,7 +3124,8 @@ function cpAutoPlan(owned,from,to,P){cpAutoNeeds(owned,0);const L=cpAutoNeeds.la
   return{needs:Object.fromEntries(Object.entries(needs).filter(([,v])=>v>0).map(([k,v])=>[k,String(Math.round(v/1e4)/100)])),tg}}
 function cpAutoNeeds(owned,budget){
   let all=[];const tiOf={},byC={};
-  owned.forEach(({c,e})=>{byC[c.id]={c,e};
+  owned.forEach(o=>{const c=o.c;let e=o.e;byC[c.id]={c,e};
+    if(c.capY!=null&&o.h){try{const a=cpActual([{c,e}],o.h,new Date())[c.id];e={...e,yl:Math.max(0,c.capY-((a.ctx&&a.ctx.yearUsed)||0)-a.res.cash)}}catch(err){}}
     const tis=cpSpendTier(c)?c.tiers.map((t,i)=>i):[Math.min(e.tier||0,c.nt-1)];let best=null,bs=-Infinity,bt=Infinity,bti=0;
     tis.forEach(ti=>{const ch=cpCardMax(c,e,ti);if(!ch)return;const sp={};ch.forEach(x=>sp[x.k]=(sp[x.k]||0)+x.amt);
       const tot=ch.reduce((a,b)=>a+b.amt,0),sc=cpCalc(c,e,sp).cash;/* hoàn nhiều nhất; hoàn bằng nhau thì chọn cách chi ít hơn */if(sc>bs+1||(sc>=bs-1&&tot<bt)){bs=sc;bt=tot;best=ch;bti=ti}});
@@ -3154,7 +3158,7 @@ function cbOf(p){if(!p.cb)p.cb={cards:[],hist:[]};const d=p.cb;d.cards=d.cards||
     Object.defineProperty(d,f,{configurable:true,enumerable:false,get(){const P=cpSel(d);return P?(f==="needs"?(P.needs=P.needs||{}):P[f]):(f==="needs"?{}:undefined)},set(v){const P=cpSel(d);if(P){if(v===undefined)delete P[f];else P[f]=v}}})});
   cpPlanTick(d);d.plans.forEach(P=>{if(P.grp&&P.mon&&!P.mv){const[y,m]=P.mon.split("-").map(Number),x=new Date(y,m-2,1);P.mon=`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}`;P.mv=2}});try{cpAutoNext(d)}catch(e){}return d}
 function cpData(){return cbOf(cust)}
-function cpOwnedOf(p){const all=cbAll(),d=cbOf(p);return d.cards.map(e=>({c:all.find(c=>c.id===e.id),e})).filter(x=>x.c).map(x=>({c:cpEff(x.c,x.e),e:x.e}))}
+function cpOwnedOf(p){const all=cbAll(),d=cbOf(p);return d.cards.map(e=>({c:all.find(c=>c.id===e.id),e})).filter(x=>x.c).map(x=>({c:cpEff(x.c,x.e),e:x.e,h:d.hist}))}
 function cpOwned(){return cpOwnedOf(cust)}
 /* danh sách thẻ hoàn tiền đang có (dùng chung cho tab Hoàn tiền và trang Tôi): mỗi thẻ 1 dòng gọn, bấm để mở chi tiết; nhiều thẻ thì chia theo ngân hàng và lọc được */
 const cpOpenSet=new Set();
@@ -3428,12 +3432,18 @@ function renderPlanOut0(){
     const stT={past:["đã chốt kỳ","ch"],done:["xong","ok"],next:["sắp tới","ch"],run:["đang chạy","acc"],late:["trễ – còn cứu","bad"],miss:["không đạt","bad"]};
     const bar=MS.map(m=>`<div class="mc-tl-r"><span>Mốc ${m.i}</span><div class="mc-tl-b"><i class="mc-${m.st}" style="left:${pos(m.w.s)}%;width:${Math.max(3,pos(dAdd(m.w.e,1))-pos(m.w.s))}%">${cpDM(m.w.s)}–${cpDM(m.w.e)}</i>${t0>=N0&&t0<N1?`<u style="left:${pos(t0)}%"></u>`:""}</div></div>`).join("");
     /* gợi ý hôm nay: mốc đang chạy/trễ, mốc gần hạn trước; trong mốc: mở khoá điều kiện → khoản lớn → khoản thường ngày (chia theo ngày) → chi bù cuối */
+    /* loại chi chỉ được hoàn vào vài ngày trong tuần (VD ẩm thực cuối tuần): chỉ gợi ý quẹt vào đúng ngày đó, chia theo số ngày đó còn lại */
+    const DN=["CN","T2","T3","T4","T5","T6","T7"],kDays=(c,e,k)=>{const L=c.groups.map((g,i)=>({g,i,cats:cpGroupCats(g)})).filter(x=>x.cats!=="ALL"&&x.cats.size&&x.cats.has(k)&&(!x.g.pick||((e&&e.pick)||[]).includes(x.i))&&x.g.r.some(v=>v!=null&&v>(c.base||0)));
+      if(!L.length||L.some(x=>!cpGRule(x.g).days))return null;const S=new Set();L.forEach(x=>cpGRule(x.g).days.forEach(d=>S.add(d)));return S.size>=7?null:S},
+      nDays=(S,a,b)=>{let n=0;for(let d=a;d<=b;d=dAdd(d,1))if(S.has(d.getDay()))n++;return Math.max(1,n)};
     const act=MS.filter(m=>m.st==="run"||m.st==="late").sort((a,b)=>(a.st==="late"?-1:0)-(b.st==="late"?-1:0)||a.w.e-b.w.e);
     const tips=[];act.forEach((m,mi)=>m.L.forEach(r=>{if(!r.x||!r.pl)return;const id=r.o.c.id,nm=r.o.c.bank+" "+r.o.c.name;
       const cs=Object.entries(r.x.sp).filter(([k,v])=>v>=1000),cT=cs.reduce((s,[,v])=>s+v,0),unl=r.u.any&&!(r.u.amt&&!r.u.txn&&!r.u.pts&&cT>=r.u.amt);/* điều kiện chỉ là số tiền và đã nằm trong các khoản chi → không tách dòng riêng */
       if(unl)tips.push({p:mi*10,a:r.u.amt||0,h:`<b>${esc(nm)}</b> – <span class="dk">mở khoá điều kiện: ${esc(needTxt(r.x,r.u))}</span>`,q:[id,(Object.keys(r.x.sp).find(k=>r.x.sp[k]>=1000&&k!=="khac")||"khac"),r.u.amt||0]});
-      cs.forEach(([k,v],ci)=>{const lk=r.u.any&&!unl&&ci===0?` · <span class="dk">mở khoá điều kiện kỳ</span>`:"";const big=BIG.has(k),fill=k==="khac",amt=big||fill?v:Math.max(50000,Math.ceil(v/m.dLeft/50000)*50000);if(fill&&m.dLeft>3)return;
-        tips.push({p:mi*10+(big?1:fill?3:2),a:Math.min(v,amt),h:`<b>${esc(nm)}</b> – ${esc(CP_NAME[k]||k)} <b>${cbMoney(Math.min(v,amt))}</b>${big?" (khoản lớn, làm sớm)":fill?" (chi bù cho đủ mốc)":` (còn ${cbMoney(v)}, chia đều ${m.dLeft} ngày)`}${lk}`,q:[id,k,v],...(lk?{p:mi*10}:{})})})}));
+      cs.forEach(([k,v],ci)=>{const S=k==="khac"?null:kDays(r.o.c,r.o.e,k);if(S&&!S.has(t0.getDay()))return;/* hôm nay không phải ngày được hoàn của loại chi này */
+        const dl=S?nDays(S,t0,dMin(r.end,m.st==="late"?m.hard:m.w.e)):m.dLeft,dTx=S?` · chỉ ${[...S].sort().map(d=>DN[d]).join(", ")}`:"";
+        const lk=r.u.any&&!unl&&ci===0?` · <span class="dk">mở khoá điều kiện kỳ</span>`:"";const big=BIG.has(k),fill=k==="khac",amt=big||fill?v:Math.max(50000,Math.ceil(v/dl/50000)*50000);if(fill&&m.dLeft>3)return;
+        tips.push({p:mi*10+(big?1:fill?3:2),a:Math.min(v,amt),h:`<b>${esc(nm)}</b> – ${esc(CP_NAME[k]||k)} <b>${cbMoney(Math.min(v,amt))}</b>${big?" (khoản lớn, làm sớm)":fill?" (chi bù cho đủ mốc)":` (còn ${cbMoney(v)}, chia đều ${dl} ngày${dTx})`}${lk}`,q:[id,k,v],...(lk?{p:mi*10}:{})})})}));
     tips.sort((a,b)=>a.p-b.p||b.a-a.a);
     const tipHtml=act.length?`<div class="mc-today"><b>Hôm nay nên quẹt</b> <span class="note">${cpDM(t0)}</span>${tips.length?`<ol>${tips.slice(0,4).map(x=>`<li>${x.h} <button class="btn2" type="button" data-q-card="${esc(x.q[0])}" data-q-cat="${esc(x.q[1])}" data-q-left="${Math.round(x.q[2])}">Ghi</button></li>`).join("")}</ol>`:`<p class="note" style="margin:0">Các mốc đang chạy đã đủ – không cần quẹt thêm hôm nay.</p>`}</div>`:"";
     const card=r=>{const nm=r.o.c.bank+" "+r.o.c.name,cats=r.x&&r.pl?Object.entries(r.x.sp).filter(([k,v])=>v>=1000):[];
