@@ -11,6 +11,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#FFFFFF">
 <script>/* giao diện chọn ở menu Tôi: light | dark (chưa chọn thì theo máy) */try{var _t=JSON.parse(localStorage.getItem("kmt.theme.v1")||"null");if(_t==="black")_t="dark";if(_t==="light"||_t==="dark")document.documentElement.dataset.theme=_t}catch(e){}</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=1">
 <link rel="apple-touch-icon" href="icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3922,7 +3924,7 @@ const deskMQ=window.matchMedia?matchMedia("(min-width:1280px)"):null;
 document.querySelector("nav.tabs").addEventListener("click",e=>{const b=e.target.closest("[data-sb]");if(!b)return;const g=b.dataset.sb;
   if(g==="home")showTab("home");else if(g==="cbcfg")showTab("cbcfg");else if(g==="new"){showTab("custs");csNewOpen()}else if(g==="more")drOpen()});
 function sbSync(){try{$("#sbAv").innerHTML=avHtml(me);$("#sbName").textContent=me.name||"Hồ sơ của tôi";$("#sbSub").textContent="Smart-B · "+custList().length+" khách"}catch(e){}}
-function railRender(){const R=$("#rail");if(!R||!(deskMQ&&deskMQ.matches))return;sbSync();let H;try{H=homeItems()}catch(e){return}const{G,all,cash}=H;
+function railRender(){sbSync();const R=$("#rail");if(!R||!(deskMQ&&deskMQ.matches))return;let H;try{H=homeItems()}catch(e){return}const{G,all,cash}=H;
   const row=a=>`<button class="ri" type="button" data-open="${esc(a.id)}" data-go="${a.go}"><b>${esc(a.nm)}</b> · ${a.t}<small>${a.s}</small></button>`;
   const todo=[...G.due,...G.cond,...G.plan],q=R.querySelector("#railQ"),qv=q?q.value:"";
   R.innerHTML=`<div class="rs"><input id="railQ" type="search" placeholder="Tìm khách hàng" aria-label="Tìm khách hàng" autocomplete="off"></div>
