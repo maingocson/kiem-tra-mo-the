@@ -2856,7 +2856,7 @@ function cpNewHtml(d,owned,hasList){const t0=dToday(),MS=cpNwMonList();if(!MS.fi
   const{moc,load,amt:PA,S:PS}=cpNwPlan(owned,M),sp=cpM4Span(owned,M.mon,moc),bad=owned.filter(o=>cpMocFix(o.c,o.e)<0);
   const head=`<div class="pl-new"><b>Kế hoạch tháng mới</b><div class="nw-st"><b>Bước 1 · Chọn tháng</b><div class="nw-m">${MS.map(x=>`<button type="button" class="pl-s${x.mon===cpNwMon?" on":""}" data-nw-mon="${x.mon}"><b>Tháng ${x.m+1}/${x.y}</b></button>`).join("")}</div>
     <p class="note" style="margin:0">Mỗi thẻ chi trong <b>1 mốc 13 ngày</b> ngay sau ngày sao kê: <b>Mốc 1</b> chi 1–13 (sao kê 23–31) · <b>Mốc 2</b> chi 8–20 (sao kê 1–7) · <b>Mốc 3</b> chi 16–28 (sao kê 8–15) · <b>Mốc 4</b> chi 23 → 5 tháng sau (sao kê 16–22). Thẻ tính hoàn theo tháng là <b>linh hoạt</b>: app xếp vào mốc nhẹ nhất, đổi được.</p>
-    ${bad.length?`<p class="note" style="margin:0;color:var(--warn)">${bad.length} thẻ chưa có ngày sao kê nên chưa xếp được mốc: ${esc(bad.map(o=>o.c.bank+" "+o.c.name).join(", "))} – nhập ngày sao kê ở mục Thẻ của khách.</p>`:""}</div>`;
+    ${bad.length?`<p class="note" style="margin:0;color:var(--warn)">${bad.length} thẻ chưa có ngày sao kê nên chưa xếp được mốc: ${esc(bad.map(o=>o.c.bank+" "+o.c.name).join(", "))} – nhập ngày sao kê ở mục ${cust.isMe?"Thẻ của tôi":"Thẻ của khách"}.</p>`:""}</div>`;
   if(!sp)return head+`<p class="note">Thêm thẻ hoàn tiền (và ngày sao kê) để lập kế hoạch.</p></div>`;
   const{same,old}=cpM4Dup(d,M.mon,sp);
   const cardHtml=o=>{const{c,e,k}=o,past=dAdd(k.t,-1)<t0,flex=cpMocFix(c,e)===0,S=PS[c.id];
@@ -3445,7 +3445,18 @@ function renderPlanOut0(){
         <small>${m.st==="past"?`kỳ thẻ đã chốt · đã chi ${cbMoney(m.done)} · hoàn ${cbMoney(m.cash)}`:m.st==="done"?`đã chi ${cbMoney(m.done)} · hoàn ${cbMoney(m.cash)}`:m.st==="next"?`bắt đầu ${cpDM(m.w.s)} · cần chi ${cbMoney(m.rem)} · hoàn ${cbMoney(m.cash)}`:m.st==="miss"?`kỳ đã chốt – còn thiếu ${cbMoney(m.rem)}`:`còn chi <b>${cbMoney(m.rem)}</b> · ~${cbMoney(m.rem/m.dLeft)}/ngày · còn ${m.dLeft} ngày${m.st==="late"?` tới hạn cứng ${cpDM(m.hard)} (ngày chốt kỳ)`:""}`}</small></summary>
         <div class="mc-b">${m.st==="late"?`<p class="note" style="margin:0;color:var(--bad)">Đã qua hạn mốc ${cpDM(m.w.e)}. Vẫn chi bù được tới <b>${cpDM(m.hard)}</b> (ngày chốt kỳ sớm nhất); sau đó không đủ điều kiện thì mất khoảng ${cbMoney(m.cash)}. Chi càng gần ngày sao kê thì miễn lãi càng ngắn.</p>`:""}${m.L.map(card).join("")}</div></details>`;
     const cur=MS.find(m=>m.st==="late")||MS.find(m=>m.st==="run")||MS.find(m=>m.st==="next");cpMocNow=cur?`Mốc ${cur.i} · hạn ${cpDM(cur.st==="late"?cur.hard:cur.w.e)}${cur.st==="late"?" (trễ)":cur.st==="next"?` · bắt đầu ${cpDM(cur.w.s)}`:` · còn ${cur.dLeft} ngày`}`:"";
-    mocHtml=`<div class="mc-tl">${bar}</div><p class="note" style="margin:0">Mỗi thẻ chi trong 1 mốc 13 ngày ngay sau ngày sao kê. Hạn mốc là hạn mềm; hạn cứng là ngày chốt kỳ của thẻ. Thẻ tính hoàn theo tháng là <b>linh hoạt</b> – đổi mốc được.</p>${tipHtml}${MS.map(panel).join("")}`;
+    /* thẻ đang có nhưng không có trong kế hoạch tháng này: nói rõ lý do, chưa có ngày sao kê thì cho nhập ngay */
+    const inR=new Set(Object.values(R).flat().map(r=>r.o.c.id)),whose=cust.isMe?"Thẻ của tôi":"Thẻ của khách";
+    const outL=cpOwned().filter(o=>!inR.has(o.c.id)).map(o=>{const{c,e}=o,pg=c.groups.filter(g=>g.pick).length;let why,fix="";
+      if(cpMocFix(c,e)<0){why="<b>Chưa nhập ngày sao kê</b> nên chưa xếp được vào mốc chi nào.";fix=`<label class="note cp-lab cp-skl">Ngày sao kê (1–31, 31 = cuối tháng)<input type="number" inputmode="numeric" min="1" max="31" data-cp-outsk="${esc(c.id)}" placeholder="VD 20"></label>`}
+      else if(pg&&!(e.pick||[]).length){why=`<b>Chưa chọn nhóm đã đăng ký ở ngân hàng</b> – thẻ này phải đăng ký nhóm${c.pick?" ("+esc(c.pick)+")":""} mới được hoàn. Tích nhóm đã đăng ký:`;
+        fix=`<div class="cp-picks">${c.groups.map((g,k)=>g.pick?`<label><input type="checkbox" data-cp-outpick="${esc(c.id)}" value="${k}">${esc(g.g)}</label>`:"").join("")}</div>`}
+      else if(c.exp)why=`Chương trình hoàn tiền của thẻ đã hết hạn${c.to?" ("+esc(c.to)+")":""}.`;
+      else if(c.lv==="C")why="Mức tin cậy C – chưa đủ dữ liệu để tính hoàn.";
+      else why="Tháng này kế hoạch dồn chi sang thẻ khác hoàn cao hơn hoặc còn trần cho cùng loại chi tiêu, nên thẻ này không cần chi. Nếu bạn muốn dùng thẻ này, ghim thẻ cho loại chi ở mục “Khoản chi biết trước”.";
+      return`<div class="td"><span class="t"><b>${esc(c.bank+" "+c.name)}</b><br><span class="note">${why}</span>${fix}</span></div>`});
+    const outHtml=outL.length?`<div class="cp-todo cp-out"><div class="cp-todo-h"><b>Thẻ chưa có trong kế hoạch</b><span>${outL.length}</span></div>${outL.join("")}</div>`:"";
+    mocHtml=`<div class="mc-tl">${bar}</div><p class="note" style="margin:0">Mỗi thẻ chi trong 1 mốc 13 ngày ngay sau ngày sao kê. Hạn mốc là hạn mềm; hạn cứng là ngày chốt kỳ của thẻ. Thẻ tính hoàn theo tháng là <b>linh hoạt</b> – đổi mốc được.</p>${tipHtml}${MS.map(panel).join("")}${outHtml}`;
     /* việc cần làm theo mốc */
     MS.forEach(m=>{const nms=m.L.filter(r=>r.rem>=1000||r.u.any).map(r=>r.o.c.bank+" "+r.o.c.name);
       if(m.st==="run")alerts.push({dl:dDiff(t0,m.w.e),m:m.cash,ic:"warn",t:`Mốc ${m.i} · hạn ${cpDM(m.w.e)} – còn chi <b>${cbMoney(m.rem)}</b> <span class="pace${m.rem/m.dLeft>=1e6?" hv":""}">nhịp ~${cbMoney(m.rem/m.dLeft)}/ngày${m.rem/m.dLeft>=1e6?" – nặng":""}</span>`,s:`${esc(nms.join(", "))} · chi trong ${cpDM(m.w.s)}–${cpDM(m.w.e)}`});
@@ -3635,6 +3646,10 @@ function cpFabSync(){$("#cpFab").hidden=$("#v-cb").hidden||$("#cpView").hidden||
 $("#cpFab").addEventListener("click",()=>{if(curView==="plan"){const d=cpData(),a=cpActivePlan(d);if(!a){toast("Chưa có kế hoạch đang hoạt động – tạo kế hoạch trước");return}cpSelId=a.id;showTab("plandetail");setTimeout(qsOpenPick,150);return}
   qsOpenPick()});
 $("#cpOut").addEventListener("change",e=>{const s=e.target.closest("[data-moc-set]");if(!s)return;const d=cpData(),P=cpSel(d);if(!P||P.kind!=="m4")return;P.moc=P.moc||{};P.moc[s.dataset.mocSet]=+s.value;cpSave();renderPlan();toast("Đã chuyển thẻ sang Mốc "+s.value)});
+$("#cpOut").addEventListener("change",e=>{const t=e.target.closest("[data-cp-outsk]");if(!t)return;const v=parseInt(t.value),en=cpData().cards.find(x=>x.id===t.dataset.cpOutsk);if(!en||!(v>=1&&v<=31)){toast("Nhập ngày sao kê từ 1 đến 31");return}
+  en.sk=v;cpSave();renderPlan();toast("Đã lưu ngày sao kê – thẻ được xếp vào kế hoạch")});
+$("#cpOut").addEventListener("change",e=>{const t=e.target.closest("[data-cp-outpick]");if(!t)return;const en=cpData().cards.find(x=>x.id===t.dataset.cpOutpick);if(!en)return;const v=+t.value;
+  en.pick=(en.pick||[]).filter(x=>x!==v);if(t.checked)en.pick.push(v);en.pick.sort((a,b)=>a-b);cpSave();clearTimeout(renderPlan.pk);renderPlan.pk=setTimeout(()=>{renderPlan();toast("Đã lưu nhóm đã đăng ký")},900)});
 $("#cpOut").addEventListener("click",e=>{const b=e.target.closest("[data-cp-fno]");if(!b)return;const d=cpData(),en=d.cards.find(x=>x.id===b.dataset.cpFno);if(!en)return;
   en.fillNo=+b.dataset.nt;cpSave();renderPlan();toast("Đã ghi: không chi bù – xem lại ở mục Chi bù nếu đổi ý")});
 $("#cpOut").addEventListener("click",e=>{const b=e.target.closest("[data-cp-fill]");if(!b)return;const d=cpData(),en=d.cards.find(x=>x.id===b.dataset.cpFill);if(!en)return;
