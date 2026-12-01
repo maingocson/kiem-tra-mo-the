@@ -330,7 +330,10 @@ details.cp-sec:not([open]){gap:0}
 .bd-sum span{font-size:11.5px;color:var(--muted)}.bd-sum b{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent)}
 .bd-l{display:flex;flex-direction:column}
 #cpView details.pc{scroll-margin-top:120px}
-.bd-r{display:grid;grid-template-columns:1fr auto;grid-template-areas:"n v" "b p";gap:4px 10px;align-items:center;width:100%;font:inherit;text-align:left;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:9px 2px;cursor:pointer}
+.bd-r{display:grid;grid-template-columns:1fr auto;grid-template-areas:"n v" "b p" "sl sv" "sb sp";gap:4px 10px;align-items:center;width:100%;font:inherit;text-align:left;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:9px 2px;cursor:pointer}
+.bd-sl{grid-area:sl;font-size:11.5px;color:var(--muted);margin-top:2px}.bd-sv{grid-area:sv;font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;margin-top:2px}.bd-sv b{color:var(--link)}
+.bd-sb{grid-area:sb;display:block;height:6px;border-radius:99px;background:var(--link-soft);overflow:hidden}.bd-sb i{display:block;height:100%;border-radius:99px;background:var(--link)}
+.bd-sp{grid-area:sp;font-size:11.5px;font-weight:700;color:var(--link);font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
 .bd-r:last-child{border-bottom:0}
 .bd-n{grid-area:n;min-width:0;font-size:14px;display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center}.bd-n b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .bd-n i{font-style:normal;font-size:11px;font-weight:700;padding:1px 6px;border-radius:99px}.bd-n i.w{background:var(--warn-soft);color:var(--warn)}.bd-n i.c{background:var(--sunk);color:var(--muted);border:1px solid var(--line2)}
@@ -3488,10 +3491,10 @@ function renderPlanOut0(){
       <button class="cp-log" type="button" data-q-card="${esc(c.baseId||c.id)}" data-q-cat="${ls[0]||""}" data-q-any="1">＋ Ghi chi tiêu thẻ này</button></div></details>`};
   const active=P.cards.filter(x=>x.res.total>0||A[x.c.id].n>0).sort((a,b)=>b.res.cash-a.res.cash),idle=P.cards.filter(x=>!(x.res.total>0||A[x.c.id].n>0));
   /* bảng tiền hoàn theo thẻ: mỗi thẻ một dòng – đã có (tính trên số đã chi, gồm kỳ đã chốt) / dự kiến cả kế hoạch, thanh tiến độ */
-  const BD={},bAdd=c=>BD[c.baseId||c.id]||(BD[c.baseId||c.id]={id:c.baseId||c.id,c,now:0,exp:0,aft:0,nowAft:0,wait:0,cap:0,used:0,spent:0});
+  const BD={},bAdd=c=>BD[c.baseId||c.id]||(BD[c.baseId||c.id]={id:c.baseId||c.id,c,now:0,exp:0,aft:0,nowAft:0,wait:0,cap:0,used:0,spent:0,sp:0,pl:0});
   owned.forEach(({c})=>bAdd(c));
-  closed.forEach(({c,st})=>{const b=bAdd(c);b.now+=st.res.cash;b.exp+=st.res.cash;b.used=1});
-  P.cards.forEach(x=>{const b=bAdd(x.c),a=A[x.c.id],u=U[x.c.id];const late=dAdd(x.c.per.t,-1)>to;b.exp+=x.res.cash;if(late)b.aft+=x.res.cash;if(!x.c.isNext){b.now+=a.res.cash;if(late)b.nowAft+=a.res.cash;b.spent+=a.res.total||0}
+  closed.forEach(({c,st})=>{const b=bAdd(c),t=st.res.total||0;b.now+=st.res.cash;b.exp+=st.res.cash;b.used=1;b.sp+=t;b.pl+=t});
+  P.cards.forEach(x=>{const b=bAdd(x.c),a=A[x.c.id],u=U[x.c.id];const late=dAdd(x.c.per.t,-1)>to;b.exp+=x.res.cash;if(late)b.aft+=x.res.cash;if(!x.c.isNext){b.now+=a.res.cash;if(late)b.nowAft+=a.res.cash;b.spent+=a.res.total||0;b.sp+=a.res.total||0;b.pl+=a.res.total||0}b.pl+=Object.values(x.sp).reduce((s,v)=>s+(v>0?v:0),0);
     if(u&&u.any&&x.res.cash>0&&!x.c.isNext)b.wait+=x.res.cash;if(!x.c.isNext&&b.spent&&(a.res.capHit||[]).length)b.cap=2;else if((x.res.capHit||[]).length&&!b.cap)b.cap=1;if(x.res.total>0||a.n>0)b.used=1});
   const bAll=Object.values(BD),bUse=bAll.filter(b=>b.used||b.exp>0||b.now>0),bIdle=bAll.filter(b=>!bUse.includes(b));
   const bSort={exp:(a,b)=>b.exp-a.exp,now:(a,b)=>b.now-a.now,pct:(a,b)=>(b.exp?b.now/b.exp:0)-(a.exp?a.now/a.exp:0)||b.exp-a.exp,wait:(a,b)=>b.wait-a.wait||b.exp-a.exp}[cpBdSort]||((a,b)=>b.exp-a.exp);
@@ -3499,7 +3502,8 @@ function renderPlanOut0(){
   const bRow=b=>{const pc=b.exp>0?Math.min(100,Math.round(b.now/b.exp*100)):0,w=Math.max(4,Math.round(b.exp/bMax*100));
     return`<button type="button" class="bd-r" data-bd-go="${esc(b.id)}"><span class="bd-n"><b>${esc(b.c.bank)} ${esc(b.c.name)}</b>${b.wait?`<i class="w">chờ ĐK ${cbMoney(b.wait)}</i>`:""}${b.cap===2?`<i class="c">đã chạm trần</i>`:b.cap?`<i class="c">dự kiến chạm trần</i>`:""}</span>
       <span class="bd-v"><b>${cbMoney(b.now)}</b> / ${cbMoney(b.exp)}${b.aft>=1000?`<small>${b.aft>=b.exp-999?"cả khoản thuộc kỳ chốt sau "+cpDM(to):"trong đó kỳ chốt sau "+cpDM(to)+": "+cbMoney(b.aft)}</small>`:""}</span>
-      <span class="bd-bar" style="--w:${w}%"><i style="width:${pc}%"></i></span><span class="bd-p">${b.exp?pc+"%":"–"}</span></button>`};
+      <span class="bd-bar" style="--w:${w}%"><i style="width:${pc}%"></i></span><span class="bd-p">${b.exp?pc+"%":"–"}</span>
+      ${b.pl>=1000?`<span class="bd-sl">Tiến độ chi</span><span class="bd-sv">đã chi <b>${cbMoney(b.sp)}</b> / ${cbMoney(b.pl)}</span><span class="bd-sb"><i style="width:${Math.min(100,Math.round(b.sp/b.pl*100))}%"></i></span><span class="bd-sp">${Math.min(100,Math.round(b.sp/b.pl*100))}%</span>`:""}</button>`};
   const bOpen=cpBdOpen!=null?cpBdOpen:bUse.length<=6;
   const pcT=(n,e)=>e>0?Math.min(100,Math.round(n/e*100))+"%":"–";
   const boardHtml=bAll.length>1?`<table class="bd-t"><thead><tr><th>Tiền hoàn</th><th>Đã có</th><th>Dự kiến</th></tr></thead><tbody>
