@@ -20,6 +20,8 @@
 
 ## Giao diện
 
+- **Màn hình mở app** (giống app X): nền đen, chữ S tự vẽ, ngôi sao lấp lánh rồi logo phóng to, mờ dần vào app – khoảng 1,2 giây. Máy bật “Giảm chuyển động” thì chỉ hiện logo rồi mờ nhanh.
+
 - **Giao diện kiểu X**: nền trắng, chữ đen X (#0F1419), chữ phụ xám xanh, đường kẻ mảnh thay cho khung đậm; nút chính **đen bo tròn**, nút phụ viền xám bo tròn; **xanh lá chỉ dành cho tiền** (số tiền hoàn, thanh tiến độ), **xanh dương** cho liên kết, tab đang chọn và nút "+" ghi chi tiêu (nút tròn nổi như nút đăng bài của X); cam/đỏ chỉ để báo hiệu. **Giao diện** (cuối menu Tôi hoặc Hồ sơ của tôi → Hiển thị) chỉ có 2 lựa chọn: **Sáng** / **Tối** (xanh than như bản Dim của X). Chưa bấm lần nào thì app theo cài đặt iPhone; đã chọn thì lưu trên máy, áp ngay khi mở app.
 - **Trang chủ** có 2 tab gạch dưới như X: **Tổng quan** (kế hoạch của tôi, số liệu) và **Việc cần làm** (kèm số việc; cam khi có hạn thanh toán/kỳ sắp hết), danh sách tràn viền kẻ mảnh. **Menu Tôi**: mục chính chữ to đậm (Hồ sơ, Khách hàng, Khách mới, Điều kiện mở thẻ, Danh mục thẻ hoàn – kèm số thẻ chưa xác nhận chu kỳ), nhóm phụ chữ nhỏ (Cập nhật, Sao lưu, Phục hồi), dưới cùng là Giao diện. **Trang khách / Hồ sơ** đầu trang như hồ sơ X: ảnh bên trái, nút Đổi ảnh bên phải, tên to bên dưới. **Danh mục thẻ hoàn → Sửa**: mỗi phần là một dòng như trang cài đặt X (icon · tên · tóm tắt · ›), bấm để mở; dòng đang mở vẫn mở sau khi thêm/xoá.
 - Thanh dưới (chỉ icon): **Trang chủ** (màn hình đầu, việc cần làm) · **Khách hàng** · **Tra cứu** (danh mục thẻ hoàn tiền) · **Tôi** (mở khung trượt, giống bấm avatar).
