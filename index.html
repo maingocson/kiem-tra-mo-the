@@ -1117,7 +1117,7 @@ input.need{border-color:var(--warn)!important;background:var(--warn-soft)!import
       <div class="row-btns"><button class="btn2 acc" type="submit">Mở khoá</button><span class="note" id="lockErr" hidden>Sai mật khẩu</span></div>
     </form>
     <div class="view" id="rulesBody" hidden>
-    <div class="row-btns" style="justify-content:flex-end"><button class="ghost" id="lockAgain" type="button">Khoá lại</button></div>
+    <div class="row-btns" style="justify-content:flex-end"><button class="ghost" id="lockAgain" type="button" hidden>Khoá lại</button></div>
     <section>
       <h2>Sao lưu &amp; phục hồi</h2>
       <div class="panel stack">
@@ -1297,7 +1297,7 @@ input.need{border-color:var(--warn)!important;background:var(--warn-soft)!import
       <div class="row-btns"><button class="btn2 acc" type="submit">Mở khoá</button><span class="note" id="dmErr" hidden>Sai mật khẩu</span></div>
     </form>
     <div class="stack" id="dmPage" hidden>
-      <div class="panel stack cfg-top"><div class="cfg-th"><div><h2>Danh mục dùng chung</h2><small class="note">Các ô khi thêm/sửa thẻ hoàn chọn hoặc gợi ý từ đây. Đổi tên một mục thì mọi thẻ đang dùng đổi theo. Sửa xong bấm <b>Lưu</b>.</small></div><button class="ghost" id="dmLockAgain" type="button">Khoá lại</button></div>
+      <div class="panel stack cfg-top"><div class="cfg-th"><div><h2>Danh mục dùng chung</h2><small class="note">Các ô khi thêm/sửa thẻ hoàn chọn hoặc gợi ý từ đây. Đổi tên một mục thì mọi thẻ đang dùng đổi theo. Sửa xong bấm <b>Lưu</b>.</small></div><button class="ghost" id="dmLockAgain" type="button" hidden>Khoá lại</button></div>
         <section class="dm" id="dmSec"><div id="dmBody"></div></section>
       </div>
     </div>
@@ -1311,7 +1311,7 @@ input.need{border-color:var(--warn)!important;background:var(--warn-soft)!import
     </form>
     <div class="stack" id="cfgBody" hidden>
       <div class="panel stack cfg-top">
-        <div class="cfg-th"><div><h2>Danh mục thẻ hoàn</h2><small class="note" id="cfgInfo"></small></div><button class="ghost" id="cfgLockAgain" type="button">Khoá lại</button></div>
+        <div class="cfg-th"><div><h2>Danh mục thẻ hoàn</h2><small class="note" id="cfgInfo"></small></div><button class="ghost" id="cfgLockAgain" type="button" hidden>Khoá lại</button></div>
         <div class="cfg-links">
           <button class="xlink" type="button" data-cfg-go="dm"><span class="xr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="xr-t"><b>Danh mục dùng chung</b><small>Ngân hàng, loại chi tiêu, đơn vị bán, MCC, loại trừ</small></span><svg class="xr-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
           <details class="xrow" id="cfgBk"><summary><span class="xr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></span><span class="xr-t"><b>Sao lưu &amp; phục hồi</b><small>File Excel/CSV đúng cột của app – sửa trong Excel rồi phục hồi lại được</small></span><svg class="xr-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
@@ -3864,7 +3864,7 @@ $("#meAvFile").addEventListener("change",e=>{const f=e.target.files&&e.target.fi
   im.onerror=()=>{URL.revokeObjectURL(url);toast("Không đọc được ảnh này")};im.src=url});
 /* khoá Hoàn tiền (mật khẩu riêng, hỏi lại mỗi lần mở app) */
 const CB_HASH="af93a1e927415b01268324206b0591c0b8ec8fc51dc16fc0eb5616b73aded122";
-let cbOk=false;try{cbOk=sessionStorage.getItem("kmt.cbUnlock")==="1"}catch(e){}
+let cbOk=true;/* bỏ mật khẩu (01/12/2026): mọi phần mở sẵn */
 function cbShowLock(){$("#cbLock").hidden=cbOk;$("#cbSeg").hidden=true;
   if(!cbOk){$("#cpView").hidden=true;$("#cbCatA").hidden=true;$("#cbCatB").hidden=true;setTimeout(()=>$("#cbPass").focus(),50)}
   else{const plan=$('#cbSeg [data-seg="plan"]').getAttribute("aria-pressed")==="true";$("#cpView").hidden=!plan;$("#cbCatA").hidden=plan;$("#cbCatB").hidden=plan}cpFabSync()}
@@ -3954,8 +3954,7 @@ function analyze(){
 }
 /* ---------- Gợi ý: chuyên gia có thể sửa (mật khẩu riêng) ---------- */
 const EXPERT_HASH="83fc816333d1695e4b939a90104567505be3e103560f66378171f0f81d5e0918";
-let xUnlocked=false,xState=null; /* xState: null | "pass" | "edit" */
-try{xUnlocked=sessionStorage.getItem("kmt.unlockX")==="1"}catch(e){}
+let xUnlocked=true,xState=null; /* xState: null | "pass" | "edit" */
 const tipPlain=h=>richText(h).map(x=>x.text).join("");
 const autoTips=tips=>`<div class="tips">${tips.map(t=>`<div class="tip ${t[1]}"><span class="k">${t[0]}</span><div>${t[2]}</div></div>`).join("")}</div>`;
 function tipsHtml(tips){
@@ -4027,8 +4026,7 @@ $("#results").addEventListener("submit",async e=>{
 /* ---------- Tabs ---------- */
 /* ---------- Mật khẩu tab Điều kiện ---------- */
 const PASS_HASH="d34df244fa221209ceec8a38ce6d1d64c598998aa502f6be9a88005cab83fe03";
-let unlocked=false,wantEdit=false;
-try{unlocked=sessionStorage.getItem("kmt.unlock")==="1"}catch(e){}
+let unlocked=true,wantEdit=false;
 async function hashPass(v){
   const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("kmt:"+v));
   return[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("");
