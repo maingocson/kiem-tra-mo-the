@@ -1394,13 +1394,13 @@ nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
         <div class="cfg-th"><div><h2>Danh mục thẻ hoàn</h2><small class="note" id="cfgInfo"></small></div><button class="ghost" id="cfgLockAgain" type="button" hidden>Khoá lại</button></div>
         <div class="cfg-links">
           <button class="xlink" type="button" data-cfg-go="dm"><span class="xr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="xr-t"><b>Danh mục dùng chung</b><small>Ngân hàng, loại chi tiêu, đơn vị bán, MCC, loại trừ</small></span><svg class="xr-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-          <details class="xrow" id="cfgBk"><summary><span class="xr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></span><span class="xr-t"><b>Sao lưu &amp; phục hồi</b><small>File Excel/CSV đúng cột của app – sửa trong Excel rồi phục hồi lại được</small></span><svg class="xr-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+          <details class="xrow" id="cfgBk"><summary><span class="xr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></span><span class="xr-t"><b>Sao lưu &amp; phục hồi</b><small>Một file Excel đủ mọi trang – sửa trong Excel rồi phục hồi lại được</small></span><svg class="xr-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
             <div class="xr-b bk-b">
-              <div class="bk-grid"><button class="btn2 acc" id="cfgXlsx" type="button">Sao lưu Excel</button><button class="btn2" id="cfgCsv" type="button">Sao lưu CSV</button><button class="btn2" id="cfgRs" type="button">Phục hồi từ file</button><button class="btn2 danger" id="cfgReset" type="button">Về dữ liệu gốc</button></div>
-              <p class="note" style="margin:0">Excel gồm các trang <b>Thẻ, Nhóm, Trần chung, Loại trừ, Chu kỳ &amp; phân khúc</b> và 4 trang danh mục. CSV thì mỗi trang một file – khi phục hồi chọn nhiều file một lần.</p>
+              <div class="bk-grid"><button class="btn2 acc" id="cfgXlsx" type="button">Sao lưu Excel</button><button class="btn2" id="cfgRs" type="button">Phục hồi từ file</button><button class="btn2 danger" id="cfgReset" type="button">Về dữ liệu gốc</button></div>
+              <p class="note" style="margin:0">Excel gồm các trang <b>Thẻ, Nhóm, Trần chung, Loại trừ, Chu kỳ &amp; phân khúc</b> và 4 trang danh mục. Khi chuyển sang máy khác (iPhone, máy tính), gửi nguyên file .xlsx này rồi bấm <b>Phục hồi từ file</b>.</p>
             </div></details>
         </div>
-        <input type="file" id="cfgFile" multiple hidden>
+        <input type="file" id="cfgFile" hidden>
         <div class="cfg-rs" id="cfgRsBox" hidden><span id="cfgRsMsg"></span><div class="row-btns"><button class="btn2 acc" id="cfgRsOk" type="button">Phục hồi</button><button class="ghost" id="cfgRsNo" type="button">Huỷ</button></div></div>
       </div>
       <div class="panel stack">
@@ -4797,17 +4797,19 @@ const cfgKindOf=(name,g)=>{const n=plain(name||""),hh=plain(g.h.join(","));
 $("#cfgXlsx").addEventListener("click",async()=>{const T=cfgTables();const blob=xlsxBlob([...CFG_TB.map(([k,n])=>[n,T[k]]),["Chu kỳ & phân khúc",cfgSegGrid()],...dmGrids()]);
   const name=`danh-muc-the-hoan_${stamp()}.xlsx`;try{const file=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){if(e&&e.name==="AbortError")return}
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast("Đã tải file "+name)});
-$("#cfgCsv").addEventListener("click",async()=>{const T=cfgTables(),st=stamp();for(const [n,g] of [...CFG_TB.map(([k,n])=>[n,T[k]]),["Chu kỳ & phân khúc",cfgSegGrid()],...dmGrids()]){
-  const ok=await exportCsv(gridCsv(g),`danh-muc-the-hoan_${plain(n).replace(/[^a-z0-9]+/g,"-")}_${st}.csv`);if(ok===false)break}});
 let cfgRsCand=null;
 $("#cfgRs").addEventListener("click",()=>{if(unlocked)$("#cfgFile").click()});
-$("#cfgFile").addEventListener("change",async e=>{const files=[...e.target.files];e.target.value="";if(!files.length)return;const{got,bad}=await cfgReadFiles(files);
+$("#cfgFile").addEventListener("change",async e=>{const files=[...e.target.files];e.target.value="";if(!files.length)return;
+  const f=files[0],u=new Uint8Array(await f.slice(0,4).arrayBuffer());
+  if(!(u[0]===0x50&&u[1]===0x4B)){toast(`“${f.name}” không phải file Excel sao lưu (.xlsx). Hãy chọn file danh-muc-the-hoan_….xlsx tạo bằng nút Sao lưu Excel.`);return}
+  const{got,bad}=await cfgReadFiles([f]);
   const ks=Object.keys(got);if(!ks.length){toast(cfgBadMsg(bad));return}
+  const miss=["the","nhom"].filter(k=>!got[k]);if(miss.length){toast(`File Excel thiếu trang ${miss.map(k=>k==="the"?"Thẻ":"Nhóm").join(" và ")} – chưa phục hồi. Hãy sao lưu lại bằng nút Sao lưu Excel của app.`);return}
   const next={at:new Date().toISOString()};const T=cfgTables();CFG_TB.forEach(([k])=>next[k]=gridCsv(got[k]||T[k]));let n=0;try{n=cbBuild(next).length}catch(err){}
   if(!n){toast("File Thẻ không có dòng hợp lệ – chưa phục hồi");return}
   const nm={the:"Thẻ",nhom:"Nhóm",tc:"Trần chung",lt:"Loại trừ",seg:"Chu kỳ & phân khúc",...Object.fromEntries(DM_SH.map(([k,n])=>["dm_"+k,n]))};
   const dm={};DM_SH.forEach(([k])=>{if(got["dm_"+k]){const L=dmFromGrid(k,got["dm_"+k]);if(L.length)dm[k]=L}});
-  cfgRsCand={next,seg:got.seg?cfgSegFrom(got.seg,csvGrid(next.the)):null,dm:Object.keys(dm).length?dm:null};$("#cfgRsMsg").textContent=`Đọc được: ${ks.map(k=>nm[k]).join(", ")} · ${n} thẻ${bad.length?` · bỏ qua ${bad.length} file lạ`:""}. Thay dữ liệu đang dùng?`;$("#cfgRsBox").hidden=false});
+  cfgRsCand={next,seg:got.seg?cfgSegFrom(got.seg,csvGrid(next.the)):null,dm:Object.keys(dm).length?dm:null};$("#cfgRsMsg").textContent=`Đọc được: ${ks.map(k=>nm[k]).join(", ")} · ${n} thẻ${bad.length?` · bỏ qua ${bad.length} file lạ`:""}. ${(()=>{const cur=cfgTables().the.rows.filter(r=>r[0]).length;return n<cur/2?`⚠ Máy đang có ${cur} thẻ, file chỉ có ${n} – phục hồi sẽ chỉ còn ${n} thẻ. Muốn thêm thẻ mới thì bấm Huỷ và dùng “Thêm thẻ từ file”. `:""})()}Thay dữ liệu đang dùng?`;$("#cfgRsBox").hidden=false});
 $("#cfgRsNo").addEventListener("click",()=>{cfgRsCand=null;$("#cfgRsBox").hidden=true});
 $("#cfgRsOk").addEventListener("click",()=>{if(!cfgRsCand||!unlocked)return;cbStore=cfgRsCand.next;save(K_CB,cbStore);CB=null;cfgDiscard();if(cfgRsCand.seg){cbCfg=cfgRsCand.seg;save(K_CBCFG,cbCfg)}if(cfgRsCand.dm){dmStore={...dmStore,...cfgRsCand.dm};save(K_DM,dmStore);dmApply()}
   cfgRsCand=null;$("#cfgRsBox").hidden=true;cfgRender();dmRender();toast("Đã phục hồi danh mục thẻ hoàn")});
