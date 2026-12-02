@@ -1000,7 +1000,7 @@ nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
     <button class="btn2 danger" id="pYes" type="button">Cập nhật</button><button class="btn2" id="pNo" type="button">Huỷ</button></div>
   <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
   <div id="bkConfirm" class="confirm" hidden style="margin:0 0 14px"><span id="bkMsg"></span>
-    <button class="btn2 danger" id="bkYes" type="button">Phục hồi</button><button class="btn2" id="bkNo" type="button">Huỷ</button></div>
+    <button class="btn2 danger" id="bkYes" type="button">Phục hồi toàn bộ hệ thống</button><button class="btn2" id="bkNo" type="button">Huỷ</button></div>
 
   <!-- ===== KIỂM TRA ===== -->
   <div class="view" id="v-check">
@@ -1104,12 +1104,12 @@ nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
       <div class="cs-list" id="csList"></div>
     </section>
     <details class="panel cp-step">
-      <summary><span class="cbk">Sao lưu &amp; phục hồi khách hàng</span></summary>
+      <summary><span class="cbk">Sao lưu khách hàng</span></summary>
       <div class="stack">
-        <p class="note" style="margin:0">Danh sách khách (gồm cả kiểm tra mở thẻ và kế hoạch hoàn tiền) chỉ lưu trên máy này. Nên sao lưu ra file định kỳ để không mất khi xoá app.</p>
+        <p class="note" style="margin:0"><b>Chỉ thông tin khách hàng:</b> danh sách khách, kiểm tra mở thẻ và kế hoạch hoàn tiền của từng khách. Không gồm danh mục thẻ, hồ sơ của tôi, cài đặt – muốn lưu hết thì dùng <b>Sao lưu toàn bộ hệ thống</b> ở menu trái.</p>
         <div class="row-btns">
-          <button class="btn2 acc" id="csBackup" type="button">Sao lưu ra file</button>
-          <button class="btn2" id="csRestore" type="button">Phục hồi từ file</button>
+          <button class="btn2 acc" id="csBackup" type="button">Sao lưu khách hàng</button>
+          <button class="btn2" id="csRestore" type="button">Phục hồi khách hàng</button>
           <input type="file" id="csFile" accept=".json,application/json,text/plain" hidden>
         </div>
         <div id="csConfirm" class="confirm" hidden><span id="csMsg"></span>
@@ -1198,12 +1198,13 @@ nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
     <div class="view" id="rulesBody" hidden>
     <div class="row-btns" style="justify-content:flex-end"><button class="ghost" id="lockAgain" type="button" hidden>Khoá lại</button></div>
     <section>
-      <h2>Sao lưu &amp; phục hồi</h2>
+      <h2>Sao lưu chính sách mở thẻ</h2>
       <div class="panel stack">
+        <p class="note" style="margin:0"><b>Chỉ gồm điều kiện mở thẻ</b> của các ngân hàng (file CSV). Không gồm khách hàng, danh mục thẻ hoàn.</p>
         <p class="note" style="margin:0" id="localInfo">Chính sách được lưu ngay trên máy này, mở app không cần mạng vẫn dùng được.</p>
         <div class="row-btns">
-          <button class="btn2 acc" id="backupBtn" type="button">Sao lưu ra file</button>
-          <button class="btn2" id="restoreBtn" type="button">Phục hồi từ file</button>
+          <button class="btn2 acc" id="backupBtn" type="button">Sao lưu chính sách mở thẻ</button>
+          <button class="btn2" id="restoreBtn" type="button">Phục hồi chính sách mở thẻ</button>
           <input type="file" id="restoreFile" accept=".csv,text/csv,text/plain" hidden>
         </div>
         <div id="restoreConfirm" class="confirm" hidden><span id="restoreMsg"></span>
@@ -1243,11 +1244,12 @@ nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
           <button class="btn2 acc" type="submit">+ Thêm</button>
         </form>
         <div class="row-btns">
-          <button class="btn2" id="bdBackup" type="button">Sao lưu ra file</button>
-          <button class="btn2" id="bdRestore" type="button">Phục hồi từ file</button>
+          <button class="btn2" id="bdBackup" type="button">Sao lưu danh sách ngân hàng</button>
+          <button class="btn2" id="bdRestore" type="button">Phục hồi danh sách ngân hàng</button>
           <button class="btn2" id="bdReset" type="button">Về mặc định</button>
           <input type="file" id="bdFile" accept=".csv,text/csv,text/plain" hidden>
         </div>
+        <p class="note" style="margin:0"><b>Chỉ gồm danh sách ngân hàng</b> (tên và tên gọi khác, file CSV).</p>
         <div id="bdConfirm" class="confirm" hidden><span id="bdMsg"></span>
           <button class="btn2 danger" id="bdYes" type="button">Đồng ý</button><button class="btn2" id="bdNo" type="button">Huỷ</button></div>
         <details class="grp" id="bdGrp">
@@ -1394,14 +1396,14 @@ nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
         <div class="cfg-th"><div><h2>Danh mục thẻ hoàn</h2><small class="note" id="cfgInfo"></small></div><button class="ghost" id="cfgLockAgain" type="button" hidden>Khoá lại</button></div>
         <div class="cfg-links">
           <button class="xlink" type="button" data-cfg-go="dm"><span class="xr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="xr-t"><b>Danh mục dùng chung</b><small>Ngân hàng, loại chi tiêu, đơn vị bán, MCC, loại trừ</small></span><svg class="xr-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-          <details class="xrow" id="cfgBk"><summary><span class="xr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></span><span class="xr-t"><b>Sao lưu &amp; phục hồi</b><small>Một file Excel đủ mọi trang – sửa trong Excel rồi phục hồi lại được</small></span><svg class="xr-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+          <details class="xrow" id="cfgBk"><summary><span class="xr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></span><span class="xr-t"><b>Sao lưu danh mục thẻ</b><small>Một file Excel: toàn bộ chính sách thẻ và ảnh thẻ</small></span><svg class="xr-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
             <div class="xr-b bk-b">
-              <div class="bk-grid"><button class="btn2 acc" id="cfgXlsx" type="button">Sao lưu Excel</button><button class="btn2" id="cfgRs" type="button">Phục hồi từ file</button><button class="btn2 danger" id="cfgReset" type="button">Về dữ liệu gốc</button></div>
-              <p class="note" style="margin:0">Excel gồm các trang <b>Thẻ, Nhóm, Trần chung, Loại trừ, Chu kỳ &amp; phân khúc</b> và 4 trang danh mục. Khi chuyển sang máy khác (iPhone, máy tính), gửi nguyên file .xlsx này rồi bấm <b>Phục hồi từ file</b>.</p>
+              <div class="bk-grid"><button class="btn2 acc" id="cfgXlsx" type="button">Sao lưu danh mục thẻ</button><button class="btn2" id="cfgRs" type="button">Phục hồi danh mục thẻ</button><button class="btn2 danger" id="cfgReset" type="button">Về dữ liệu gốc</button></div>
+              <p class="note" style="margin:0"><b>Danh mục thẻ gồm toàn bộ chính sách:</b> các trang Thẻ, Nhóm, Trần chung, Loại trừ, Chu kỳ &amp; phân khúc, 4 trang danh mục (loại chi tiêu, đơn vị bán, MCC, loại trừ) và <b>Ảnh thẻ</b> riêng. Không gồm khách hàng. Chuyển sang máy khác (iPhone, máy tính): gửi nguyên file .xlsx này rồi bấm <b>Phục hồi danh mục thẻ</b>.</p>
             </div></details>
         </div>
         <input type="file" id="cfgFile" hidden>
-        <div class="cfg-rs" id="cfgRsBox" hidden><span id="cfgRsMsg"></span><div class="row-btns"><button class="btn2 acc" id="cfgRsOk" type="button">Phục hồi</button><button class="ghost" id="cfgRsNo" type="button">Huỷ</button></div></div>
+        <div class="cfg-rs" id="cfgRsBox" hidden><span id="cfgRsMsg"></span><div class="row-btns"><button class="btn2 acc" id="cfgRsOk" type="button">Phục hồi danh mục thẻ</button><button class="ghost" id="cfgRsNo" type="button">Huỷ</button></div></div>
       </div>
       <div class="panel stack">
         <datalist id="dmMerL"></datalist><datalist id="dmMccL"></datalist><datalist id="dmExL"></datalist>
@@ -1496,7 +1498,7 @@ nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
       </div>
     </section>
     <button class="primary" id="meSave" type="button">Lưu trên máy</button>
-    <p class="note" style="margin:0;text-align:center">Thông tin chỉ lưu trên điện thoại này, không gửi đi đâu. Xoá app khỏi màn hình chính là mất dữ liệu – nhớ <b>Sao lưu toàn bộ ra file</b> ở menu trái.<br><span id="meBk"></span></p>
+    <p class="note" style="margin:0;text-align:center">Thông tin chỉ lưu trên điện thoại này, không gửi đi đâu. Xoá app khỏi màn hình chính là mất dữ liệu – nhớ <b>Sao lưu toàn bộ hệ thống</b> ở menu trái (gồm hồ sơ, khách hàng, danh mục thẻ, ngân hàng, chính sách mở thẻ, cài đặt).<br><span id="meBk"></span></p>
   </div>
 </div>
 
@@ -1543,8 +1545,9 @@ nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
   <hr>
   <button class="dr-item sm" type="button" data-go="upd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Cập nhật điều kiện mở thẻ</button>
   <button class="dr-item sm" type="button" data-go="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>Đồng bộ lịch iPhone<span class="dr-bd w" id="drCalBd" hidden>Cần đồng bộ</span></button>
-  <button class="dr-item sm" type="button" data-go="bk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Sao lưu toàn bộ ra file</button>
-  <button class="dr-item sm" type="button" data-go="rs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Phục hồi từ file</button>
+  <button class="dr-item sm" type="button" data-go="bk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Sao lưu toàn bộ hệ thống</button>
+  <button class="dr-item sm" type="button" data-go="rs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Phục hồi toàn bộ hệ thống</button>
+  <div class="dr-note">Toàn bộ hệ thống gồm: hồ sơ của tôi &amp; logo, khách hàng, danh mục thẻ (chính sách &amp; ảnh thẻ), danh sách ngân hàng, chính sách mở thẻ, cài đặt.</div>
   <div class="dr-note" id="drBk"></div>
   <div class="seg th2 dr-th" role="group" aria-label="Giao diện"><button type="button" data-th="light">Sáng</button><button type="button" data-th="dark">Tối</button></div>
   <div class="dr-foot" id="drFoot"></div>
@@ -1750,7 +1753,7 @@ async function exportFile(text,name,type){
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast("Đã tải file "+name);return true
 }
 $("#backupBtn").addEventListener("click",()=>{
-  exportCsv(usingSample||!cache||!cache.text?DEFAULT_CSV:cache.text,`dieu-kien-mo-the_${stamp()}.csv`);
+  exportCsv(usingSample||!cache||!cache.text?DEFAULT_CSV:cache.text,`sao-luu-chinh-sach-mo-the_${stamp()}.csv`);
 });
 let restoreCand=null;
 function askRestore(p,source,label){
@@ -1771,7 +1774,7 @@ $("#restoreFile").addEventListener("change",async e=>{
 $("#versions").addEventListener("click",e=>{
   const r=e.target.closest("[data-restore]"),x=e.target.closest("[data-export]");
   const v=versions();
-  if(x){const it=v[+x.dataset.export];exportCsv(it.text,`dieu-kien-mo-the_${fmtTime(it.at).replace(/[^\d]+/g,"-")}.csv`);return}
+  if(x){const it=v[+x.dataset.export];exportCsv(it.text,`sao-luu-chinh-sach-mo-the_${fmtTime(it.at).replace(/[^\d]+/g,"-")}.csv`);return}
   if(r){const it=v[+r.dataset.restore];askRestore({text:it.text,list:parseCSV(it.text)},"old",`Bản ${fmtTime(it.at)}`)}
 });
 $("#restoreNo").addEventListener("click",()=>{restoreCand=null;$("#restoreConfirm").hidden=true});
@@ -1866,7 +1869,7 @@ $("#saveRules").addEventListener("click",async()=>{
   if(bad){toast(`${bad.name}: các ô giới hạn chỉ nhập số`);return}
   const list=draft.map(toRaw),csv=toCSV(list);
   applyPolicy({text:csv,list},"edit");stopEdit();
-  toast("Đã lưu trên máy. Nên bấm Sao lưu ra file để dự phòng.");
+  toast("Đã lưu trên máy. Nên bấm Sao lưu chính sách mở thẻ để dự phòng.");
   if(!$("#results").hidden)runCheck(false);
 });
 
@@ -3948,7 +3951,7 @@ function railRender(){sbSync();const R=$("#rail");if(!R||!(deskMQ&&deskMQ.matche
     <div class="rb"><h3>Tổng quan</h3><button class="ri" type="button" data-rail="custs"><b>${all.length}</b> khách hàng<small>bấm để mở danh sách khách</small></button>
       <button class="ri" type="button" data-rail="home"><b>${cash?cbMoney(cash):"–"}</b> dự kiến hoàn<small>các kế hoạch đang chạy</small></button>
       <button class="ri" type="button" data-rail="todo"><b${G.due.length?' class="w"':""}>${G.due.length}</b> thanh toán sắp/quá hạn<small>sao kê chưa đánh dấu đã trả</small></button></div>
-    <div class="rb"><h3>Sao lưu</h3>${(()=>{const a=bkAgo();return`<p class="rf" style="padding:2px 16px 4px${!a||a.d>=7?";color:var(--warn)":""}">${a?`Sao lưu gần nhất: ${esc(a.txt)}`:"Chưa sao lưu lần nào"}</p>`})()}<button class="rm" type="button" data-rail="bk">Sao lưu toàn bộ ra file</button></div>
+    <div class="rb"><h3>Sao lưu</h3>${(()=>{const a=bkAgo();return`<p class="rf" style="padding:2px 16px 4px${!a||a.d>=7?";color:var(--warn)":""}">${a?`Sao lưu gần nhất: ${esc(a.txt)}`:"Chưa sao lưu lần nào"}</p>`})()}<button class="rm" type="button" data-rail="bk">Sao lưu toàn bộ hệ thống</button></div>
     <p class="rf">Smart-B · dữ liệu chỉ lưu trên máy này, không gửi đi đâu.</p>`;
   if(qv){const n=$("#railQ");n.value=qv}}
 $("#rail").addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o){openCust(o.dataset.open,o.dataset.go);return}
@@ -4022,18 +4025,19 @@ function bkAgo(){const t=load(K_LASTBK);if(!t)return null;const d=Math.floor((Da
 function bkInfo(){const a=bkAgo(),txt=a?`Sao lưu gần nhất: ${a.txt} (${fmtTime(a.t)})`:"Chưa sao lưu lần nào",warn=!a||a.d>=7;
   const el=$("#drBk");if(el){el.textContent=txt;el.classList.toggle("w",warn)}const m=$("#meBk");if(m){m.textContent=txt;m.style.color=warn?"var(--warn)":""}}
 async function bkExport(){const data={};bkKeys().forEach(k=>{try{data[k]=localStorage.getItem(k)}catch(e){}});
-  const at=new Date().toISOString(),name=`kiem-tra-mo-the_sao-luu_${stamp()}.json`;
-  if(await exportFile(JSON.stringify({app:"kiem-tra-mo-the",v:1,at,data}),name,"application/json")){save(K_LASTBK,at);bkInfo()}}
+  const at=new Date().toISOString(),name=`sao-luu-toan-bo-he-thong_${stamp()}.json`;
+  if(await exportFile(JSON.stringify({app:"kiem-tra-mo-the",type:"he-thong",v:1,at,data}),name,"application/json")){save(K_LASTBK,at);bkInfo()}}
 let bkCand=null;
 $("#bkFile").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
   try{const j=JSON.parse((await f.text()).replace(/^\uFEFF/,""));
+    if(j&&j.type==="customers"){toast("Đây là file sao lưu khách hàng – phục hồi ở trang Khách hàng › Sao lưu khách hàng");return}
     if(!j||j.app!=="kiem-tra-mo-the"||!j.data||typeof j.data!=="object")throw 0;
     const ks=Object.keys(j.data).filter(k=>k.startsWith("kmt.")&&!BK_SKIP.has(k)&&typeof j.data[k]==="string");if(!ks.length)throw 0;
     let nC=0,me2=null;try{nC=(JSON.parse(j.data["kmt.customers.v1"]||"[]")||[]).length}catch(e){}try{me2=JSON.parse(j.data["kmt.me.v1"]||"null")}catch(e){}
     bkCand={ks,data:j.data};
-    $("#bkMsg").textContent=`File sao lưu ngày ${fmtTime(j.at)}: hồ sơ ${me2&&me2.name?"“"+me2.name+"”":"của tôi"}, ${nC} khách hàng. Phục hồi sẽ thay dữ liệu hiện tại trên máy bằng dữ liệu trong file.`;
+    $("#bkMsg").textContent=`File sao lưu toàn bộ hệ thống ngày ${fmtTime(j.at)}: hồ sơ ${me2&&me2.name?"“"+me2.name+"”":"của tôi"}, ${nC} khách hàng, danh mục thẻ, ngân hàng, chính sách mở thẻ, cài đặt. Phục hồi sẽ thay toàn bộ dữ liệu hiện tại trên máy bằng dữ liệu trong file.`;
     $("#bkConfirm").hidden=false;window.scrollTo({top:0,behavior:"smooth"});
-  }catch(err){toast("File không phải bản sao lưu của app này")}});
+  }catch(err){toast("File không phải bản sao lưu toàn bộ hệ thống (sao-luu-toan-bo-he-thong_….json)")}});
 $("#bkNo").addEventListener("click",()=>{bkCand=null;$("#bkConfirm").hidden=true});
 $("#bkYes").addEventListener("click",()=>{if(!bkCand)return;const{ks,data}=bkCand;
   try{ks.forEach(k=>localStorage.setItem(k,data[k]))}catch(e){toast("Bộ nhớ trên máy đã đầy – chưa phục hồi xong");return}
@@ -4791,27 +4795,34 @@ function dmFromGrid(k,g){const ix=n=>g.h.findIndex(h=>plain(h)===plain(n)),al=v=
   if(k==="mer"){const a=ix("Đơn vị bán");return g.rows.filter(r=>r[a]).map(r=>({n:r[a],al:al(r[ix("Tên gọi khác")]),cat:dmCatKey(r[ix("Loại chi tiêu")]||"")||""}))}
   if(k==="mcc"){const a=ix("Mã MCC");return g.rows.filter(r=>r[a]&&dmMccOk(String(r[a]).replace(/\s+/g,""))).map(r=>({c:String(r[a]).replace(/\s+/g,""),n:r[ix("Tên mã")]||""}))}
   const a=ix("Loại giao dịch");return g.rows.filter(r=>r[a]).map(r=>({n:r[a],al:al(r[ix("Tên gọi khác")])}))}
-const cfgKindOf=(name,g)=>{const n=plain(name||""),hh=plain(g.h.join(","));
+const cfgKindOf=(name,g)=>{const n=plain(name||""),hh=plain(g.h.join(","));if(n===plain(IMG_SH)||hh.startsWith("ma the,chieu,ngay doi"))return"img";
   for(const [k,nm,h] of DM_SH)if(n===plain(nm)||hh===plain(h.join(",")))return"dm_"+k;if(hh.includes("phan khuc")&&(hh.includes("tinh hoan theo")||hh.includes("chu ky da xac nhan")))return"seg";
   return cbKind(g.h.join(","))||({"the":"the","nhom":"nhom","tran chung":"tc","loai tru":"lt","chu ky & phan khuc":"seg"}[n])||null};
-$("#cfgXlsx").addEventListener("click",async()=>{const T=cfgTables();const blob=xlsxBlob([...CFG_TB.map(([k,n])=>[n,T[k]]),["Chu kỳ & phân khúc",cfgSegGrid()],...dmGrids()]);
-  const name=`danh-muc-the-hoan_${stamp()}.xlsx`;try{const file=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){if(e&&e.name==="AbortError")return}
+/* ảnh thẻ riêng trong file Excel: mỗi thẻ một dòng, ảnh (data URL) chia nhiều ô vì mỗi ô Excel tối đa 32.767 ký tự */
+const IMG_SH="Ảnh thẻ",IMG_CH=30000;
+function imgGrid(){const rows=Object.entries(cimgStore).filter(([,x])=>x&&x.src).map(([id,x])=>{const p=[];for(let i=0;i<x.src.length;i+=IMG_CH)p.push(x.src.slice(i,i+IMG_CH));return[id,x.v?"Dọc":"Ngang",x.at||"",...p]});
+  const n=Math.max(1,...rows.map(r=>r.length-3));return{h:["Mã thẻ","Chiều","Ngày đổi",...Array.from({length:n},(_,i)=>"Ảnh phần "+(i+1))],rows,w:[18,8,22]}}
+function imgFromGrid(g){const ix=n=>g.h.findIndex(h=>plain(h)===plain(n)),a=ix("Mã thẻ"),v=ix("Chiều"),t=ix("Ngày đổi"),ps=g.h.map((h,i)=>/^anh phan \d+$/.test(plain(h))?i:-1).filter(i=>i>=0);const out={};
+  g.rows.forEach(r=>{const id=String(r[a]||"").trim(),src=ps.map(i=>r[i]||"").join("");if(id&&/^data:image\//.test(src))out[id]={src,v:plain(r[v]||"")==="doc",at:r[t]||new Date().toISOString()}});return out}
+$("#cfgXlsx").addEventListener("click",async()=>{const T=cfgTables();const blob=xlsxBlob([...CFG_TB.map(([k,n])=>[n,T[k]]),["Chu kỳ & phân khúc",cfgSegGrid()],...dmGrids(),[IMG_SH,imgGrid()]]);
+  const name=`sao-luu-danh-muc-the_${stamp()}.xlsx`;try{const file=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){if(e&&e.name==="AbortError")return}
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast("Đã tải file "+name)});
 let cfgRsCand=null;
 $("#cfgRs").addEventListener("click",()=>{if(unlocked)$("#cfgFile").click()});
 $("#cfgFile").addEventListener("change",async e=>{const files=[...e.target.files];e.target.value="";if(!files.length)return;
   const f=files[0],u=new Uint8Array(await f.slice(0,4).arrayBuffer());
-  if(!(u[0]===0x50&&u[1]===0x4B)){toast(`“${f.name}” không phải file Excel sao lưu (.xlsx). Hãy chọn file danh-muc-the-hoan_….xlsx tạo bằng nút Sao lưu Excel.`);return}
+  if(!(u[0]===0x50&&u[1]===0x4B)){toast(`“${f.name}” không phải file Excel sao lưu (.xlsx). Hãy chọn file sao-luu-danh-muc-the_….xlsx tạo bằng nút Sao lưu danh mục thẻ.`);return}
   const{got,bad}=await cfgReadFiles([f]);
   const ks=Object.keys(got);if(!ks.length){toast(cfgBadMsg(bad));return}
-  const miss=["the","nhom"].filter(k=>!got[k]);if(miss.length){toast(`File Excel thiếu trang ${miss.map(k=>k==="the"?"Thẻ":"Nhóm").join(" và ")} – chưa phục hồi. Hãy sao lưu lại bằng nút Sao lưu Excel của app.`);return}
+  const miss=["the","nhom"].filter(k=>!got[k]);if(miss.length){toast(`File Excel thiếu trang ${miss.map(k=>k==="the"?"Thẻ":"Nhóm").join(" và ")} – chưa phục hồi. Hãy sao lưu lại bằng nút Sao lưu danh mục thẻ của app.`);return}
   const next={at:new Date().toISOString()};const T=cfgTables();CFG_TB.forEach(([k])=>next[k]=gridCsv(got[k]||T[k]));let n=0;try{n=cbBuild(next).length}catch(err){}
   if(!n){toast("File Thẻ không có dòng hợp lệ – chưa phục hồi");return}
-  const nm={the:"Thẻ",nhom:"Nhóm",tc:"Trần chung",lt:"Loại trừ",seg:"Chu kỳ & phân khúc",...Object.fromEntries(DM_SH.map(([k,n])=>["dm_"+k,n]))};
+  const nm={the:"Thẻ",nhom:"Nhóm",tc:"Trần chung",lt:"Loại trừ",seg:"Chu kỳ & phân khúc",img:"Ảnh thẻ",...Object.fromEntries(DM_SH.map(([k,n])=>["dm_"+k,n]))};
   const dm={};DM_SH.forEach(([k])=>{if(got["dm_"+k]){const L=dmFromGrid(k,got["dm_"+k]);if(L.length)dm[k]=L}});
-  cfgRsCand={next,seg:got.seg?cfgSegFrom(got.seg,csvGrid(next.the)):null,dm:Object.keys(dm).length?dm:null};$("#cfgRsMsg").textContent=`Đọc được: ${ks.map(k=>nm[k]).join(", ")} · ${n} thẻ${bad.length?` · bỏ qua ${bad.length} file lạ`:""}. ${(()=>{const cur=cfgTables().the.rows.filter(r=>r[0]).length;return n<cur/2?`⚠ Máy đang có ${cur} thẻ, file chỉ có ${n} – phục hồi sẽ chỉ còn ${n} thẻ. Muốn thêm thẻ mới thì bấm Huỷ và dùng “Thêm thẻ từ file”. `:""})()}Thay dữ liệu đang dùng?`;$("#cfgRsBox").hidden=false});
+  cfgRsCand={next,seg:got.seg?cfgSegFrom(got.seg,csvGrid(next.the)):null,dm:Object.keys(dm).length?dm:null,img:got.img?imgFromGrid(got.img):null};$("#cfgRsMsg").textContent=`Đọc được: ${ks.map(k=>nm[k]).join(", ")} · ${n} thẻ${bad.length?` · bỏ qua ${bad.length} file lạ`:""}. ${(()=>{const cur=cfgTables().the.rows.filter(r=>r[0]).length;return n<cur/2?`⚠ Máy đang có ${cur} thẻ, file chỉ có ${n} – phục hồi sẽ chỉ còn ${n} thẻ. Muốn thêm thẻ mới thì bấm Huỷ và dùng “Thêm thẻ từ file”. `:""})()}Thay dữ liệu đang dùng?`;$("#cfgRsBox").hidden=false});
 $("#cfgRsNo").addEventListener("click",()=>{cfgRsCand=null;$("#cfgRsBox").hidden=true});
 $("#cfgRsOk").addEventListener("click",()=>{if(!cfgRsCand||!unlocked)return;cbStore=cfgRsCand.next;save(K_CB,cbStore);CB=null;cfgDiscard();if(cfgRsCand.seg){cbCfg=cfgRsCand.seg;save(K_CBCFG,cbCfg)}if(cfgRsCand.dm){dmStore={...dmStore,...cfgRsCand.dm};save(K_DM,dmStore);dmApply()}
+  if(cfgRsCand.img){const old=cimgStore;cimgStore=cfgRsCand.img;save(K_CIMG,cimgStore);if(Object.keys(cimgStore).length&&!load(K_CIMG)){cimgStore=old;save(K_CIMG,old);toast("Máy hết chỗ lưu ảnh thẻ – đã phục hồi chính sách, giữ ảnh cũ")}}
   cfgRsCand=null;$("#cfgRsBox").hidden=true;cfgRender();dmRender();toast("Đã phục hồi danh mục thẻ hoàn")});
 /* thêm/cập nhật thẻ từ file: chỉ các thẻ có trong file (theo Mã thẻ), giữ nguyên thẻ khác; cột ghép theo tên cột; thẻ thêm vào ở trạng thái chưa duyệt */
 let cfgAddCand=null;
@@ -4824,8 +4835,8 @@ async function cfgReadFiles(files){const got={},bad=[];
       else if(!(u[0]===0xD0&&u[1]===0xCF)){const g=csvGrid(new TextDecoder().decode(u)),k=cfgKindOf("",g);if(k){got[k]=g;ok=true}}}
     catch(err){}if(!ok)bad.push(f.name)}
   return{got,bad}}
-const cfgBadMsg=bad=>`Không đọc được ${bad.map(x=>"“"+x+"”").join(", ")}. Chọn đúng file .xlsx do app sao lưu (hoặc các file .csv); file .xls cũ hay .numbers thì mở bằng Excel/Numbers, xuất lại dạng .xlsx.`;
-/* chọn ảnh thẻ: thu nhỏ còn cạnh dài 480px, nén JPEG, lưu trên máy (đi kèm khi Sao lưu toàn bộ) */
+const cfgBadMsg=bad=>`Không đọc được ${bad.map(x=>"“"+x+"”").join(", ")}. Chọn đúng file .xlsx do app sao lưu; file .xls cũ hay .numbers thì mở bằng Excel/Numbers, xuất lại dạng .xlsx.`;
+/* chọn ảnh thẻ: thu nhỏ còn cạnh dài 480px, nén JPEG, lưu trên máy (đi kèm khi Sao lưu toàn bộ hệ thống và Sao lưu danh mục thẻ) */
 $("#cimgFile").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0],id=e.target.dataset.id;e.target.value="";if(!f||!id)return;
   try{const url=URL.createObjectURL(f),im=new Image();im.src=url;await im.decode();const L=480,sc=Math.min(1,L/Math.max(im.width,im.height)),w=Math.round(im.width*sc),h=Math.round(im.height*sc);
     const cv=document.createElement("canvas");cv.width=w;cv.height=h;const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);URL.revokeObjectURL(url);
@@ -4931,7 +4942,7 @@ $("#bdList").addEventListener("click",e=>{
   const list=clone(banksNow()),[b]=list.splice(+btn.dataset.bdel,1);
   setBankDir(list,`Đã xoá ${b.name}`);
 });
-$("#bdBackup").addEventListener("click",()=>exportCsv(banksCsv(banksNow()),`danh-muc-ngan-hang_${stamp()}.csv`));
+$("#bdBackup").addEventListener("click",()=>exportCsv(banksCsv(banksNow()),`sao-luu-danh-sach-ngan-hang_${stamp()}.csv`));
 let bdCand=null;
 function askBank(list,msg){bdCand=list;$("#bdMsg").textContent=msg;$("#bdConfirm").hidden=false}
 $("#bdRestore").addEventListener("click",()=>$("#bdFile").click());
@@ -4951,7 +4962,7 @@ $("#bdFile").addEventListener("change",async e=>{
 });
 $("#bdReset").addEventListener("click",()=>{
   if(!bankDir){toast("Đang dùng danh sách mặc định");return}
-  askBank(null,`Về danh sách mặc định (${DEFAULT_BANKS.length} ngân hàng)? Danh sách riêng trên máy sẽ mất – nên Sao lưu ra file trước.`);
+  askBank(null,`Về danh sách mặc định (${DEFAULT_BANKS.length} ngân hàng)? Danh sách riêng trên máy sẽ mất – nên Sao lưu danh sách ngân hàng trước.`);
 });
 $("#bdNo").addEventListener("click",()=>{bdCand=null;$("#bdConfirm").hidden=true});
 $("#bdYes").addEventListener("click",()=>{
@@ -5215,7 +5226,7 @@ $("#csFilter").addEventListener("click",e=>{const b=e.target.closest("[data-csf]
 $("#csList").addEventListener("click",e=>{if(e.target.closest("[data-cs-more]")){const y=scrollY;csShow+=40;renderCustList(true);window.scrollTo(0,y);return}const o=e.target.closest("[data-open]");if(o)openCust(o.dataset.open)});
 $("#csBackup").addEventListener("click",()=>{
   const list=custList();if(!list.length){toast("Chưa có khách nào để sao lưu");return}
-  exportFile(JSON.stringify({app:"kiem-tra-mo-the",type:"customers",at:new Date().toISOString(),list},null,1),`khach-hang_${stamp()}.json`,"application/json");
+  exportFile(JSON.stringify({app:"kiem-tra-mo-the",type:"customers",at:new Date().toISOString(),list},null,1),`sao-luu-khach-hang_${stamp()}.json`,"application/json");
 });
 let csCand=null;
 $("#csRestore").addEventListener("click",()=>$("#csFile").click());
