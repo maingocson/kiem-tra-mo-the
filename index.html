@@ -1630,7 +1630,8 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 /* số mức hoàn tối đa của một thẻ (cột Mức 1…5, Tỷ lệ M1…M5, Trần M1…M5) */
 const CB_NT=5,CB_LV=Array.from({length:CB_NT},(_,i)=>i+1);
 function load(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}
-function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let bkLock=false;/* đang phục hồi toàn bộ hệ thống: chặn mọi lần tự lưu cho tới khi tải lại trang */
+function save(k,v){if(bkLock)return;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function plain(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[đĐ]/g,"d").toLowerCase()}
 function hkey(s){return plain(s).replace(/[^a-z0-9]/g,"")}
@@ -4040,7 +4041,10 @@ $("#bkFile").addEventListener("change",async e=>{const f=e.target.files&&e.targe
   }catch(err){toast("File không phải bản sao lưu toàn bộ hệ thống (sao-luu-toan-bo-he-thong_….json)")}});
 $("#bkNo").addEventListener("click",()=>{bkCand=null;$("#bkConfirm").hidden=true});
 $("#bkYes").addEventListener("click",()=>{if(!bkCand)return;const{ks,data}=bkCand;
-  try{ks.forEach(k=>localStorage.setItem(k,data[k]))}catch(e){toast("Bộ nhớ trên máy đã đầy – chưa phục hồi xong");return}
+  /* phục hồi toàn bộ = máy trở thành đúng như file: xoá hết dữ liệu cũ (kể cả mục file không có, như hồ sơ, logo) rồi nạp file */
+  const old={};bkKeys().forEach(k=>{try{old[k]=localStorage.getItem(k)}catch(e){}});bkLock=true;
+  try{Object.keys(old).forEach(k=>localStorage.removeItem(k));ks.forEach(k=>localStorage.setItem(k,data[k]))}
+  catch(e){try{bkKeys().forEach(k=>localStorage.removeItem(k));Object.entries(old).forEach(([k,v])=>localStorage.setItem(k,v))}catch(e2){}bkLock=false;toast("Bộ nhớ trên máy đã đầy – chưa phục hồi, dữ liệu cũ giữ nguyên");return}
   try{sessionStorage.setItem("kmt.restored","1")}catch(e){}location.reload()});
 try{if(sessionStorage.getItem("kmt.restored")){sessionStorage.removeItem("kmt.restored");setTimeout(()=>toast("Đã phục hồi dữ liệu từ file sao lưu"),300)}}catch(e){}
 /* trang Tôi */
@@ -4974,7 +4978,7 @@ renderBankDir();
 /* ---------- Khách hàng đã lưu (chỉ trên máy) ---------- */
 const K_CUSTS="kmt.customers.v1";
 function custList(){const v=load(K_CUSTS);return Array.isArray(v)?v:[]}
-function setCustList(v){try{localStorage.setItem(K_CUSTS,JSON.stringify(v));return true}catch(e){toast("Bộ nhớ trên máy đã đầy – hãy sao lưu và xoá bớt khách");return false}}
+function setCustList(v){if(bkLock)return false;try{localStorage.setItem(K_CUSTS,JSON.stringify(v));return true}catch(e){toast("Bộ nhớ trên máy đã đầy – hãy sao lưu và xoá bớt khách");return false}}
 function summaryOf(c){
   const{list}=evaluate(c);
   return{ok:list.filter(x=>x.status==="ok").map(x=>x.rule.name),warn:list.filter(x=>x.status==="warn").map(x=>x.rule.name)};
