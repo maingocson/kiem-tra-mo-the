@@ -1400,7 +1400,7 @@ nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
               <p class="note" style="margin:0">Excel gồm các trang <b>Thẻ, Nhóm, Trần chung, Loại trừ, Chu kỳ &amp; phân khúc</b> và 4 trang danh mục. CSV thì mỗi trang một file – khi phục hồi chọn nhiều file một lần.</p>
             </div></details>
         </div>
-        <input type="file" id="cfgFile" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple hidden>
+        <input type="file" id="cfgFile" multiple hidden>
         <div class="cfg-rs" id="cfgRsBox" hidden><span id="cfgRsMsg"></span><div class="row-btns"><button class="btn2 acc" id="cfgRsOk" type="button">Phục hồi</button><button class="ghost" id="cfgRsNo" type="button">Huỷ</button></div></div>
       </div>
       <div class="panel stack">
@@ -1408,7 +1408,7 @@ nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
         <p class="note" style="margin:0">Bấm <b>✎ Sửa</b> ở từng thẻ để sửa; sửa xong bấm <b>Lưu</b> ở thanh dưới.</p>
         <div class="cfg-add"><button class="btn2 acc" id="cfgAddFileBtn" type="button">Thêm thẻ từ file</button><span class="note">File Excel/CSV chỉ chứa thẻ mới (VD file Claude soạn từ thể lệ ngân hàng) – app chỉ thêm hoặc cập nhật đúng các thẻ trong file, giữ nguyên các thẻ khác.</span></div>
         <input type="file" id="cimgFile" accept="image/*" hidden>
-        <input type="file" id="cfgAddFile" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple hidden>
+        <input type="file" id="cfgAddFile" multiple hidden>
         <div class="cfg-rs" id="cfgAddBox" hidden><div id="cfgAddMsg"></div><div class="row-btns"><button class="btn2 acc" id="cfgAddOk" type="button">Thêm vào danh mục</button><button class="ghost" id="cfgAddNo" type="button">Huỷ</button></div></div>
         <details class="grp" id="cfgNewBox"><summary>+ Thêm thẻ mới vào danh mục</summary>
           <div class="cfg-g" style="margin-top:8px"><label class="note cp-lab">Ngân hàng<select id="cfgNewBank"></select></label><label class="note cp-lab">Dòng thẻ (tên thẻ)<input id="cfgNewName" type="text" placeholder="VD Visa Cashback Platinum"></label>
@@ -4744,13 +4744,32 @@ function xlsxBlob(sheets){const sh=sheets.map(([name,g],si)=>[`xl/worksheets/she
     ["xl/_rels/workbook.xml.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
     ["xl/styles.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],...sh])}
 /* đọc .xlsx: zip (không nén hoặc deflate – cần trình duyệt có DecompressionStream) → các trang thành lưới */
+/* giải nén deflate bằng JS – dùng khi trình duyệt (iPhone đời cũ) không có DecompressionStream("deflate-raw") */
+function inflateRaw(d){let p=0,b=0,n=0,L=0,o=new Uint8Array(Math.max(1024,d.length*4));
+  const need=k=>{while(n<k){if(p>=d.length)throw new Error("inflate");b|=d[p++]<<n;n+=8}},bits=k=>{need(k);const v=b&((1<<k)-1);b>>>=k;n-=k;return v};
+  const put=v=>{if(L>=o.length){const t=new Uint8Array(o.length*2);t.set(o);o=t}o[L++]=v};
+  const mk=lens=>{const cnt=new Uint16Array(16),offs=new Uint16Array(16),sym=new Uint16Array(lens.length);lens.forEach(l=>cnt[l]++);cnt[0]=0;for(let i=1;i<16;i++)offs[i]=offs[i-1]+cnt[i-1];lens.forEach((l,i)=>{if(l)sym[offs[l]++]=i});return{cnt,sym}};
+  const dec=t=>{let code=0,first=0,idx=0;for(let l=1;l<16;l++){code|=bits(1);const c=t.cnt[l];if(code-c<first)return t.sym[idx+(code-first)];idx+=c;first+=c;first<<=1;code<<=1}throw new Error("inflate")};
+  const LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],LE=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0],
+    DB=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577],DE=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+  let last;do{last=bits(1);const t=bits(2);
+    if(t===0){b=0;n=0;const len=d[p]|d[p+1]<<8;p+=4;for(let i=0;i<len;i++)put(d[p++])}
+    else if(t===1||t===2){let lt,dt;
+      if(t===1){const l=[];for(let i=0;i<288;i++)l[i]=i<144?8:i<256?9:i<280?7:8;lt=mk(l);dt=mk(Array(30).fill(5))}
+      else{const hl=bits(5)+257,hd=bits(5)+1,hc=bits(4)+4,O=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15],cl=Array(19).fill(0);for(let i=0;i<hc;i++)cl[O[i]]=bits(3);const ct=mk(cl),ls=[];
+        while(ls.length<hl+hd){const sy=dec(ct);if(sy<16)ls.push(sy);else{let r,v=0;if(sy===16){v=ls[ls.length-1];r=3+bits(2)}else if(sy===17)r=3+bits(3);else r=11+bits(7);while(r--)ls.push(v)}}
+        lt=mk(ls.slice(0,hl));dt=mk(ls.slice(hl))}
+      for(;;){let sy=dec(lt);if(sy<256)put(sy);else if(sy===256)break;else{sy-=257;const len=LB[sy]+bits(LE[sy]),ds=dec(dt),dist=DB[ds]+bits(DE[ds]);for(let i=0;i<len;i++)put(o[L-dist])}}}
+    else throw new Error("inflate")}while(!last);
+  return o.subarray(0,L)}
 async function unzip(buf){const u=new Uint8Array(buf),v=new DataView(buf);let e=-1;for(let i=u.length-22;i>=Math.max(0,u.length-65557);i--)if(v.getUint32(i,true)===0x06054b50){e=i;break}
   if(e<0)throw new Error("zip");const n=v.getUint16(e+10,true);let p=v.getUint32(e+16,true);const out={},dec=new TextDecoder();
   for(let k=0;k<n;k++){const m=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),lo=v.getUint32(p+42,true);
     const name=dec.decode(u.subarray(p+46,p+46+nl));const ds=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true);
     out[name]={m,raw:u.subarray(ds,ds+cs)};p+=46+nl+xl+cl}
   const get=async name=>{const f=out[name];if(!f)return null;if(f.m===0)return dec.decode(f.raw);if(f.m!==8)throw new Error("nen");
-    if(typeof DecompressionStream==="undefined")throw new Error("cu");const st=new Blob([f.raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"));return await new Response(st).text()};
+    if(typeof DecompressionStream!=="undefined")try{const st=new Blob([f.raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"));return await new Response(st).text()}catch(e){}
+    return dec.decode(inflateRaw(f.raw))};
   return{get}}
 async function xlsxRead(buf){const z=await unzip(buf),P=new DOMParser(),X=t=>P.parseFromString(t,"application/xml");
   const wb=X(await z.get("xl/workbook.xml")),rels=X((await z.get("xl/_rels/workbook.xml.rels"))||"<r/>");
@@ -4782,11 +4801,8 @@ $("#cfgCsv").addEventListener("click",async()=>{const T=cfgTables(),st=stamp();f
   const ok=await exportCsv(gridCsv(g),`danh-muc-the-hoan_${plain(n).replace(/[^a-z0-9]+/g,"-")}_${st}.csv`);if(ok===false)break}});
 let cfgRsCand=null;
 $("#cfgRs").addEventListener("click",()=>{if(unlocked)$("#cfgFile").click()});
-$("#cfgFile").addEventListener("change",async e=>{const files=[...e.target.files];e.target.value="";if(!files.length)return;const got={},bad=[];
-  for(const f of files){try{if(/\.xlsx$/i.test(f.name)){for(const sh of await xlsxRead(await f.arrayBuffer())){const k=cfgKindOf(sh.name,sh.g);if(k)got[k]=sh.g}}
-      else{const g=csvGrid(await f.text()),k=cfgKindOf("",g);if(k)got[k]=g;else bad.push(f.name)}}
-    catch(err){bad.push(f.name);if(err&&err.message==="cu"){toast("Máy này chưa đọc được file Excel đã lưu lại – hãy dùng file CSV");return}}}
-  const ks=Object.keys(got);if(!ks.length){toast("Không nhận ra dữ liệu trong file");return}
+$("#cfgFile").addEventListener("change",async e=>{const files=[...e.target.files];e.target.value="";if(!files.length)return;const{got,bad}=await cfgReadFiles(files);
+  const ks=Object.keys(got);if(!ks.length){toast(cfgBadMsg(bad));return}
   const next={at:new Date().toISOString()};const T=cfgTables();CFG_TB.forEach(([k])=>next[k]=gridCsv(got[k]||T[k]));let n=0;try{n=cbBuild(next).length}catch(err){}
   if(!n){toast("File Thẻ không có dòng hợp lệ – chưa phục hồi");return}
   const nm={the:"Thẻ",nhom:"Nhóm",tc:"Trần chung",lt:"Loại trừ",seg:"Chu kỳ & phân khúc",...Object.fromEntries(DM_SH.map(([k,n])=>["dm_"+k,n]))};
@@ -4799,11 +4815,14 @@ $("#cfgRsOk").addEventListener("click",()=>{if(!cfgRsCand||!unlocked)return;cbSt
 let cfgAddCand=null;
 const cfgMapRow=(sh,row,dh)=>dh.map(h=>{const i=sh.findIndex(x=>plain(x)===plain(h));return i>=0?(row[i]??""):""});
 const cfgKeyIx=(G,k)=>{const i=G.h.findIndex(h=>plain(h)===plain(k==="lt"?"Ngân hàng":"Mã thẻ"));return i<0?0:i};
+/* nhận ra file theo nội dung (không theo đuôi tên): iPhone/Zalo đôi khi đổi tên hoặc bỏ đuôi .xlsx */
 async function cfgReadFiles(files){const got={},bad=[];
-  for(const f of files){try{if(/\.xlsx$/i.test(f.name)){for(const sh of await xlsxRead(await f.arrayBuffer())){const k=cfgKindOf(sh.name,sh.g);if(k)got[k]=sh.g}}
-      else{const g=csvGrid(await f.text()),k=cfgKindOf("",g);if(k)got[k]=g;else bad.push(f.name)}}
-    catch(err){bad.push(f.name);if(err&&err.message==="cu")throw err}}
+  for(const f of files){let ok=false;try{const buf=await f.arrayBuffer(),u=new Uint8Array(buf);
+      if(u[0]===0x50&&u[1]===0x4B){for(const sh of await xlsxRead(buf)){const k=cfgKindOf(sh.name,sh.g);if(k){got[k]=sh.g;ok=true}}}
+      else if(!(u[0]===0xD0&&u[1]===0xCF)){const g=csvGrid(new TextDecoder().decode(u)),k=cfgKindOf("",g);if(k){got[k]=g;ok=true}}}
+    catch(err){}if(!ok)bad.push(f.name)}
   return{got,bad}}
+const cfgBadMsg=bad=>`Không đọc được ${bad.map(x=>"“"+x+"”").join(", ")}. Chọn đúng file .xlsx do app sao lưu (hoặc các file .csv); file .xls cũ hay .numbers thì mở bằng Excel/Numbers, xuất lại dạng .xlsx.`;
 /* chọn ảnh thẻ: thu nhỏ còn cạnh dài 480px, nén JPEG, lưu trên máy (đi kèm khi Sao lưu toàn bộ) */
 $("#cimgFile").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0],id=e.target.dataset.id;e.target.value="";if(!f||!id)return;
   try{const url=URL.createObjectURL(f),im=new Image();im.src=url;await im.decode();const L=480,sc=Math.min(1,L/Math.max(im.width,im.height)),w=Math.round(im.width*sc),h=Math.round(im.height*sc);
@@ -4813,8 +4832,8 @@ $("#cimgFile").addEventListener("change",async e=>{const f=e.target.files&&e.tar
     cfgRender();toast("Đã đổi ảnh thẻ")}catch(err){toast("Không đọc được ảnh này")}});
 $("#cfgAddFileBtn").addEventListener("click",()=>{if(unlocked)$("#cfgAddFile").click()});
 $("#cfgAddFile").addEventListener("change",async e=>{const files=[...e.target.files];e.target.value="";if(!files.length)return;let r;
-  try{r=await cfgReadFiles(files)}catch(err){toast("Máy này chưa đọc được file Excel đã lưu lại – hãy dùng file CSV");return}
-  const{got,bad}=r;if(!got.the){toast("Không thấy trang Thẻ trong file – cần có trang Thẻ (cột Mã thẻ, Ngân hàng, Tên thẻ…)");return}
+  r=await cfgReadFiles(files);
+  const{got,bad}=r;if(!Object.keys(got).length&&bad.length){toast(cfgBadMsg(bad));return}if(!got.the){toast("Không thấy trang Thẻ trong file – cần có trang Thẻ (cột Mã thẻ, Ngân hàng, Tên thẻ…)");return}
   const S=got.the,ki=cfgKeyIx(S,"the"),bi=S.h.findIndex(h=>plain(h)==="ngan hang"),ni=S.h.findIndex(h=>plain(h)==="ten the"),T=cfgTables();
   const cards=S.rows.map(row=>({id:String(row[ki]||"").trim(),bank:row[bi]||"",name:row[ni]||""})).filter(x=>x.id);if(!cards.length){toast("Trang Thẻ không có dòng nào có Mã thẻ");return}
   const kn=got.nhom?cfgKeyIx(got.nhom,"nhom"):0,cnt=id=>got.nhom?got.nhom.rows.filter(r=>String(r[kn]||"").trim()===id).length:0,has=id=>T.the.rows.some(r=>r[cfgKeyIx(T.the,"the")]===id);
