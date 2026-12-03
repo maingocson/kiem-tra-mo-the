@@ -271,6 +271,9 @@ def kiem_tra():
                 raise ValueError("trang chỉ hiện nội dung khi mở bằng trình duyệt – cần xem tay")
             it["kind"] = kind
             prev = open(p, encoding="utf-8").read().splitlines() if os.path.exists(p) else None
+            if prev and len(prev) >= 6 and len(lines) < len(prev) * 0.5:
+                # trang tải thiếu (web ngân hàng chập chờn) – không coi là đổi thể lệ, giữ bản cũ
+                raise ValueError(f"trang tải thiếu nội dung ({len(lines)}/{len(prev)} dòng) – bỏ qua lần này")
             if prev is None:
                 it.setdefault("since", now())
             elif prev != lines:

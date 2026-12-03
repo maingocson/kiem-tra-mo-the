@@ -519,8 +519,27 @@ details.cp-own>summary::-webkit-details-marker,details.pc>summary::-webkit-detai
 .cfg-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .cfg-card>details.cbc{border:0;border-radius:0;box-shadow:none;background:none;margin:0}
 .cfg-card.ed{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
-.tl-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
-.tl-box>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.tl-box>summary small{flex-basis:100%}
+/* Danh mục thẻ hoàn: ô công cụ + khung mở theo ô */
+.cfg-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.cfg-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:104px;text-align:left;font:inherit;color:var(--ink);background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer}
+.cfg-tile:hover{border-color:var(--line2,var(--muted))}
+.cfg-tile[aria-pressed=true]{background:var(--surface);border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.cfg-tile .ti-ic{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--surface);color:var(--ink)}.cfg-tile .ti-ic svg{width:20px;height:20px}
+.cfg-tile .ti-t{display:flex;flex-direction:column;gap:2px;min-width:0}.cfg-tile b{font-size:15px;line-height:1.25}.cfg-tile small{font-size:12.5px;color:var(--muted);line-height:1.35}
+.cfg-tile.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}.cfg-tile.pri small{color:color-mix(in srgb,var(--bg) 75%,transparent)}.cfg-tile.pri .ti-ic{background:color-mix(in srgb,var(--bg) 16%,transparent);color:var(--bg)}
+.cfg-tile .ti-go{position:absolute;top:10px;right:12px;font-weight:800;color:var(--muted)}
+.ti-bd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:99px;background:var(--warn);color:#fff;font-size:12px;font-weight:800}
+.cfg-tile .ti-bd{position:absolute;top:10px;right:10px}
+.cfg-tiles>.cfg-tile:last-child:nth-child(odd){grid-column:1/-1;min-height:0;flex-direction:row;align-items:center}
+.cfg-pane{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface)}
+.cfg-ph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-2px 0 8px}.cfg-ph b{font-size:16px}
+.cfg-x{font:inherit;font-size:15px;width:32px;height:32px;border-radius:50%;border:0;background:var(--sunk);color:var(--muted);cursor:pointer}
+.tl-sum{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.tl-sum small{flex-basis:100%}
+.tl-sync{display:flex;flex-direction:column;gap:4px;margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:var(--info-soft);font-size:14px}.tl-sync .grp{margin-top:2px}
+.cfg-lh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}.cfg-lh h3{margin:0;font-size:18px}
+.cfg-more>summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--link);list-style:none;display:inline-flex;align-items:center;gap:6px;padding:2px 0}
+.cfg-more>summary::after{content:"▾";font-size:12px}.cfg-more[open]>summary::after{content:"▴"}
+.cfg-hint{margin:0;font-size:13px}
 .tl-bd{display:inline-block;flex:none;font:inherit;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;border:0;background:var(--warn-soft);color:var(--warn);cursor:pointer}
 .tl-it{border-top:1px solid var(--line);padding:10px 0;display:flex;flex-direction:column;gap:6px}.tl-it.seen{opacity:.75}
 .tl-h{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
@@ -957,6 +976,8 @@ nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
   .cp-fab svg{width:22px;height:22px}
   .toast{left:calc(var(--x0) + var(--sbw) + var(--cw)/2);bottom:28px}
   .savebar{left:calc(var(--x0) + var(--sbw));right:auto;width:var(--cw);bottom:16px;box-sizing:border-box}
+  .cfg-save{left:calc(var(--x0) + var(--sbw));right:auto;width:var(--cw);bottom:0;box-sizing:border-box;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  #v-cbcfg:not([hidden]){padding-bottom:24px}
   .qs{top:10vh;bottom:auto;max-height:80vh;overflow:auto;border-radius:20px;max-width:600px;padding-bottom:20px}
   .drawer{width:320px}
 }
@@ -1401,42 +1422,44 @@ nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
     <div class="stack" id="cfgBody" hidden>
       <div class="panel stack cfg-top">
         <div class="cfg-th"><div><h2>Danh mục thẻ hoàn</h2><small class="note" id="cfgInfo"></small></div><button class="ghost" id="cfgLockAgain" type="button" hidden>Khoá lại</button></div>
-        <details class="tl-box" id="tlBox" hidden><summary id="tlSum"></summary><div id="tlBody"></div></details>
-        <div class="cfg-links">
-          <button class="xlink" type="button" data-cfg-go="dm"><span class="xr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="xr-t"><b>Danh mục dùng chung</b><small>Ngân hàng, loại chi tiêu, đơn vị bán, MCC, loại trừ</small></span><svg class="xr-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-          <details class="xrow" id="cfgBk"><summary><span class="xr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></span><span class="xr-t"><b>Sao lưu danh mục thẻ</b><small>Một file Excel: toàn bộ chính sách thẻ và ảnh thẻ</small></span><svg class="xr-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-            <div class="xr-b bk-b">
-              <div class="bk-grid"><button class="btn2 acc" id="cfgXlsx" type="button">Sao lưu danh mục thẻ</button><button class="btn2" id="cfgRs" type="button">Phục hồi danh mục thẻ</button><button class="btn2 danger" id="cfgReset" type="button">Về dữ liệu gốc</button></div>
-              <p class="note" style="margin:0"><b>Danh mục thẻ gồm toàn bộ chính sách:</b> các trang Thẻ, Nhóm, Trần chung, Loại trừ, Chu kỳ &amp; phân khúc, 4 trang danh mục (loại chi tiêu, đơn vị bán, MCC, loại trừ) và <b>Ảnh thẻ</b> riêng. Không gồm khách hàng. Chuyển sang máy khác (iPhone, máy tính): gửi nguyên file .xlsx này rồi bấm <b>Phục hồi danh mục thẻ</b>.</p>
-            </div></details>
+        <div class="cfg-tiles" role="group" aria-label="Công cụ danh mục">
+          <button class="cfg-tile pri" type="button" id="cfgAddFileBtn"><span class="ti-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg></span><span class="ti-t"><b>Thêm thẻ từ file</b><small>Excel/CSV thẻ mới – giữ nguyên thẻ khác</small></span></button>
+          <button class="cfg-tile" type="button" data-cfg-pane="new" aria-pressed="false"><span class="ti-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M12 13v4M10 15h4"/></svg></span><span class="ti-t"><b>Thêm thẻ tay</b><small>Nhập mới hoặc chép từ thẻ có sẵn</small></span></button>
+          <button class="cfg-tile" type="button" data-cfg-pane="tl" aria-pressed="false"><span class="ti-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span class="ti-t"><b>Theo dõi thể lệ</b><small id="tlTileS">Báo khi ngân hàng đổi thể lệ</small></span><span class="ti-bd" id="tlTileBd" hidden></span></button>
+          <button class="cfg-tile" type="button" data-cfg-pane="bk" aria-pressed="false"><span class="ti-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></span><span class="ti-t"><b>Sao lưu · phục hồi</b><small>Một file Excel cả danh mục &amp; ảnh thẻ</small></span></button>
+          <button class="cfg-tile" type="button" data-cfg-go="dm"><span class="ti-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="ti-t"><b>Danh mục dùng chung</b><small>Ngân hàng, loại chi, đơn vị bán, MCC</small></span><span class="ti-go">›</span></button>
         </div>
-        <input type="file" id="cfgFile" hidden>
-        <div class="cfg-rs" id="cfgRsBox" hidden><span id="cfgRsMsg"></span><div class="row-btns"><button class="btn2 acc" id="cfgRsOk" type="button">Phục hồi danh mục thẻ</button><button class="ghost" id="cfgRsNo" type="button">Huỷ</button></div></div>
-      </div>
-      <div class="panel stack">
-        <datalist id="dmMerL"></datalist><datalist id="dmMccL"></datalist><datalist id="dmExL"></datalist>
-        <p class="note" style="margin:0">Bấm <b>✎ Sửa</b> ở từng thẻ để sửa; sửa xong bấm <b>Lưu</b> ở thanh dưới.</p>
-        <div class="cfg-add"><button class="btn2 acc" id="cfgAddFileBtn" type="button">Thêm thẻ từ file</button><span class="note">File Excel/CSV chỉ chứa thẻ mới (VD file Claude soạn từ thể lệ ngân hàng) – app chỉ thêm hoặc cập nhật đúng các thẻ trong file, giữ nguyên các thẻ khác.</span></div>
-        <input type="file" id="cimgFile" accept="image/*" hidden>
-        <input type="file" id="cfgAddFile" multiple hidden>
         <div class="cfg-rs" id="cfgAddBox" hidden><div id="cfgAddMsg"></div><div class="row-btns"><button class="btn2 acc" id="cfgAddOk" type="button">Thêm vào danh mục</button><button class="ghost" id="cfgAddNo" type="button">Huỷ</button></div></div>
-        <details class="grp" id="cfgNewBox"><summary>+ Thêm thẻ mới vào danh mục</summary>
+        <div class="cfg-rs" id="cfgRsBox" hidden><span id="cfgRsMsg"></span><div class="row-btns"><button class="btn2 acc" id="cfgRsOk" type="button">Phục hồi danh mục thẻ</button><button class="ghost" id="cfgRsNo" type="button">Huỷ</button></div></div>
+        <div class="cfg-pane" data-pane="new" id="cfgNewBox" hidden><div class="cfg-ph"><b>Thêm thẻ tay</b><button class="cfg-x" type="button" data-cfg-pane="new" aria-label="Đóng">✕</button></div>
           <div class="cfg-g" style="margin-top:8px"><label class="note cp-lab">Ngân hàng<select id="cfgNewBank"></select></label><label class="note cp-lab">Dòng thẻ (tên thẻ)<input id="cfgNewName" type="text" placeholder="VD Visa Cashback Platinum"></label>
             <label class="note cp-lab">Tổ chức thẻ<select id="cfgNewNet"></select></label><label class="note cp-lab">Mã thẻ (app tự tạo)<input id="cfgNewId" type="text" autocapitalize="off" placeholder="tự tạo"></label></div><p class="note" id="cfgNewMsg" style="margin:6px 0 0"></p>
           <div class="nf-cp"><label class="note cp-lab">Sao chép từ thẻ có sẵn <span class="fx-h">(không bắt buộc – nhanh và ít sót khi thẻ mới giống thẻ cũ)</span><select id="cfgNewFrom"></select></label>
           <div class="seg th2" id="cfgNewMode" role="group" aria-label="Cách sao chép" hidden><button type="button" data-nm="all" aria-pressed="true">Chép cả số liệu</button><button type="button" data-nm="frame" aria-pressed="false">Chỉ chép khung</button></div>
           <div class="nf-pv" id="cfgNewPv" hidden></div></div>
-          <button class="btn2 acc" id="cfgNewAdd" type="button" style="margin-top:8px">Thêm thẻ</button></details>
+          <button class="btn2 acc" id="cfgNewAdd" type="button" style="margin-top:8px">Thêm thẻ</button></div>
+        <div class="cfg-pane" data-pane="tl" id="tlBox" hidden><div class="cfg-ph"><b>Theo dõi thể lệ</b><button class="cfg-x" type="button" data-cfg-pane="tl" aria-label="Đóng">✕</button></div><div id="tlSum" class="tl-sum"></div><div id="tlBody"></div></div>
+        <div class="cfg-pane" data-pane="bk" hidden><div class="cfg-ph"><b>Sao lưu · phục hồi danh mục thẻ</b><button class="cfg-x" type="button" data-cfg-pane="bk" aria-label="Đóng">✕</button></div>
+          <div class="bk-grid"><button class="btn2 acc" id="cfgXlsx" type="button">Sao lưu danh mục thẻ</button><button class="btn2" id="cfgRs" type="button">Phục hồi danh mục thẻ</button><button class="btn2 danger" id="cfgReset" type="button">Về dữ liệu gốc</button></div>
+          <p class="note" style="margin:0"><b>Danh mục thẻ gồm toàn bộ chính sách:</b> các trang Thẻ, Nhóm, Trần chung, Loại trừ, Chu kỳ &amp; phân khúc, 4 trang danh mục (loại chi tiêu, đơn vị bán, MCC, loại trừ) và <b>Ảnh thẻ</b> riêng. Không gồm khách hàng. Chuyển sang máy khác (iPhone, máy tính): gửi nguyên file .xlsx này rồi bấm <b>Phục hồi danh mục thẻ</b>.</p></div>
+        <input type="file" id="cfgFile" hidden>
+        <input type="file" id="cimgFile" accept="image/*" hidden>
+        <input type="file" id="cfgAddFile" multiple hidden>
+      </div>
+      <div class="panel stack cfg-lp">
+        <datalist id="dmMerL"></datalist><datalist id="dmMccL"></datalist><datalist id="dmExL"></datalist>
+        <div class="cfg-lh"><h3>Danh sách thẻ</h3><span class="note" id="cfgCount"></span></div>
         <div class="cb-tools">
           <input id="cfgQ" type="text" enterkeyhint="search" placeholder="Tìm thẻ, nhóm chi tiêu hoặc mã MCC (vd 5411)" aria-label="Tìm thẻ trong danh mục" autocomplete="off">
           <div class="cb-filter" id="cfgBanks" role="group" aria-label="Lọc theo ngân hàng"></div>
+          <details class="cfg-more" id="cfgMore"><summary>Bộ lọc khác <span class="ti-bd" id="cfgMoreN" hidden></span></summary><div class="cb-tools" style="margin-top:8px">
           <div class="cb-filter" id="cfgLvs" role="group" aria-label="Lọc theo mức tin cậy"></div>
           <div class="cb-filter" id="cfgApvs" role="group" aria-label="Lọc theo trạng thái duyệt"></div>
           <label class="cb-opt"><input type="checkbox" id="cfgHide"> Ẩn thẻ đã ngừng phát hành</label>
           <label class="cb-opt"><input type="checkbox" id="cfgMine"> Chỉ thẻ tôi đang có <span id="cfgMineN"></span></label>
-          <label class="cb-opt"><input type="checkbox" id="cfgUnc"> Chỉ thẻ chưa xác nhận kiểu tính hoàn</label>
+          <label class="cb-opt"><input type="checkbox" id="cfgUnc"> Chỉ thẻ chưa xác nhận kiểu tính hoàn</label></div></details>
         </div>
-        <p class="note" style="margin:0" id="cfgCount"></p>
+        <p class="note cfg-hint">Bấm <b>✎ Sửa</b> ở từng thẻ để sửa; sửa xong bấm <b>Lưu</b> ở thanh dưới.</p>
         <button class="btn2" type="button" id="cfgOkAll" hidden></button>
         <div id="cfgList" class="stack"></div>
       </div>
@@ -4447,14 +4470,29 @@ const tlByCard=id=>tlNew().some(x=>(x.cards||[]).some(c=>c.id===id));
 const tlNames=x=>(x.cards||[]).map(c=>c.name||c.id);
 const tlDT=s=>{const d=new Date(s);return isNaN(d)?"":`${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")} ${d.getDate()}/${d.getMonth()+1}`};
 function tlTodo(){return tlNew().map(x=>{const n=tlNames(x);return{id:"me",go:"tlcfg",ic:"warn",k:0,nm:"Danh mục thẻ",t:`Thể lệ ${esc(n.slice(0,2).join(", "))}${n.length>2?` +${n.length-2} thẻ`:""} đã thay đổi`,s:`phát hiện ${tlDT(x.changed)} · bấm để xem phần thay đổi`}})}
-function tlGo(){showTab("cbcfg");setTimeout(()=>{const b=$("#tlBox");if(b&&!b.hidden){b.open=true;b.scrollIntoView({behavior:"smooth",block:"start"})}},80)}
-function tlRender(){const B=$("#tlBox");if(!B)return;if(!tlData){B.hidden=true;return}B.hidden=false;
+function tlGo(){showTab("cbcfg");setTimeout(()=>{cfgPaneSet("tl",true)},80)}
+/* trang Danh mục thẻ hoàn: các ô công cụ mở từng khung (mỗi lúc 1 khung) */
+function cfgPaneSet(k,scroll){document.querySelectorAll("#cfgBody .cfg-pane").forEach(p=>p.hidden=p.dataset.pane!==k);
+  document.querySelectorAll("#cfgBody .cfg-tile[data-cfg-pane]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.cfgPane===k)));
+  if(k==="new")try{cfgNewFill()}catch(e){}
+  const p=k&&document.querySelector(`#cfgBody .cfg-pane[data-pane="${k}"]`);if(p&&scroll)p.scrollIntoView({behavior:"smooth",block:"nearest"})}
+document.addEventListener("click",e=>{const b=e.target.closest("#cfgBody [data-cfg-pane]");if(!b)return;const k=b.dataset.cfgPane,p=document.querySelector(`#cfgBody .cfg-pane[data-pane="${k}"]`);cfgPaneSet(p&&p.hidden?k:null,true)});
+/* so link cột Nguồn trong danh mục với danh sách GitHub đang quét → thẻ chưa đưa lên Drive */
+function tlCatLinks(){const T=cfgTables().the,h=T.h,iB=h.indexOf("Ngân hàng"),iN=h.indexOf("Tên thẻ"),iS=h.indexOf("Nguồn"),m={};
+  T.rows.filter(r=>r[0]).forEach(r=>{m[r[0]]={nm:`${r[iB]||""} ${r[iN]||""}`.trim(),u:String(iS>=0?r[iS]||"":"").split(/[;\s]+/).filter(x=>/^https?:\/\//.test(x)).sort().join(" ")}});return m}
+function tlSync(){if(!tlData)return[];const C=tlCatLinks(),G={};tlData.items.forEach(x=>(x.cards||[]).forEach(c=>{(G[c.id]=G[c.id]||{nm:c.name,u:[]}).u.push(x.url)}));
+  const L=[];for(const id in C){const g=G[id],u=C[id].u;if(!u&&!g)continue;if(!g)L.push({nm:C[id].nm,t:"thẻ mới chưa theo dõi"});else if(g.u.sort().join(" ")!==u)L.push({nm:C[id].nm,t:u?"đổi link":"đã xoá link"})}
+  for(const id in G)if(!C[id])L.push({nm:G[id].nm,t:"không còn trong danh mục"});return L}
+function tlRender(){const B=$("#tlBox");if(!B)return;const nN=tlNew().length,bd=$("#tlTileBd");if(bd){bd.hidden=!nN;bd.textContent=nN}
+  let SY=[];try{SY=tlSync()}catch(e){}const ts=$("#tlTileS");if(ts)ts.textContent=!tlData?"Báo khi ngân hàng đổi thể lệ":nN?`${nN} thay đổi mới chưa xem`:SY.length?`${SY.length} thẻ chưa đưa lên Drive`:`${tlData.items.length} link · không có thay đổi mới`;
+  if(!tlData){$("#tlSum").innerHTML="";$("#tlBody").innerHTML=`<p class="note" style="margin:8px 0">Chưa tải được kết quả kiểm tra (cần mạng). Thử lại sau.</p>`;return}
   const N=tlNew(),err=tlData.items.filter(x=>x.status==="error"),old=tlData.items.filter(x=>x.changed&&tlSeen[x.url]===x.changed).sort((a,b)=>b.changed.localeCompare(a.changed)).slice(0,10);
-  $("#tlSum").innerHTML=`<b>Theo dõi thể lệ</b> ${N.length?`<span class="tl-bd">${N.length} thay đổi mới</span>`:`<span class="note">không có thay đổi mới</span>`}<small class="note">${tlData.items.length} link · kiểm tra lúc ${tlDT(tlData.checked)}${err.length?` · ${err.length} link không đọc được`:""}</small>`;
+  $("#tlSum").innerHTML=`${N.length?`<span class="tl-bd">${N.length} thay đổi mới</span>`:`<span class="note">không có thay đổi mới</span>`}<small class="note">${tlData.items.length} link · kiểm tra lúc ${tlDT(tlData.checked)}${err.length?` · ${err.length} link không đọc được`:""}</small>`;
   const it=(x,seen)=>`<div class="tl-it${seen?" seen":""}"><div class="tl-h"><b>${esc(tlNames(x).join(", "))}</b><small class="note">phát hiện ${tlDT(x.changed)}</small></div>
     <div class="tl-d">${(x.diff&&x.diff.del||[]).map(l=>`<p class="tl-m">− ${esc(l)}</p>`).join("")}${(x.diff&&x.diff.add||[]).map(l=>`<p class="tl-p">+ ${esc(l)}</p>`).join("")}${x.kind!=="html"&&!(x.diff&&(x.diff.del.length>1||x.diff.add.length>1))&&/mã kiểm tra/.test((x.diff&&x.diff.add||[]).join(""))?`<p class="note">File ${x.kind==="img"?"ảnh":"PDF scan"} đã đổi – mở link để xem.</p>`:""}</div>
     <div class="row-btns"><a class="btn2" href="${esc(x.url)}" target="_blank" rel="noopener">Mở thể lệ</a>${seen?"":`<button class="btn2 acc" type="button" data-tl-seen="${esc(x.url)}">Đã xem</button>`}</div></div>`;
-  $("#tlBody").innerHTML=(N.length?N.map(x=>it(x,false)).join("")+(N.length>1?`<button class="btn2" type="button" data-tl-seen="*">Đã xem tất cả</button>`:""):`<p class="note" style="margin:8px 0">Chưa thấy ngân hàng nào đổi thể lệ.</p>`)
+  const syH=SY.length?`<div class="tl-sync"><b>${SY.length} thẻ trong danh mục khác danh sách đang theo dõi</b><span>Bấm <b>Xuất danh sách link</b> rồi thay file trên thư mục Drive – sáng hôm sau quét theo danh sách mới.</span><details class="grp"><summary>Xem thẻ</summary>${SY.slice(0,40).map(x=>`<p class="note" style="margin:2px 0">${esc(x.nm)} · ${x.t}</p>`).join("")}${SY.length>40?`<p class="note">… và ${SY.length-40} thẻ khác</p>`:""}</details></div>`:"";
+  $("#tlBody").innerHTML=syH+(N.length?N.map(x=>it(x,false)).join("")+(N.length>1?`<button class="btn2" type="button" data-tl-seen="*">Đã xem tất cả</button>`:""):`<p class="note" style="margin:8px 0">Chưa thấy ngân hàng nào đổi thể lệ.</p>`)
     +(old.length?`<details class="grp"><summary>Thay đổi đã xem (${old.length})</summary>${old.map(x=>it(x,true)).join("")}</details>`:"")
     +(err.length?`<details class="grp"><summary>${err.length} link không đọc được – cần xem tay</summary>${err.map(x=>`<div class="tl-it seen"><b>${esc(tlNames(x).join(", "))}</b><br><span class="note">${esc(x.err||"")}</span><br><a href="${esc(x.url)}" target="_blank" rel="noopener">Mở link</a></div>`).join("")}</details>`:"")
     +(tlData.sheet&&tlData.sheet!=="ok"?`<p class="bad" style="margin:8px 0 0">Danh sách link trên Drive: ${esc(tlData.sheet)} – đang dùng danh sách hôm trước.</p>`:"")
@@ -4478,7 +4516,7 @@ document.addEventListener("click",e=>{const s=e.target.closest("[data-tl-seen]")
   if(e.target.closest("[data-tl-go]")){e.preventDefault();tlGo();return}
   if(e.target.closest("[data-tl-exp]")){tlExport();return}
   const sh=e.target.closest("[data-tl-sheet]");if(sh){if(sh.dataset.tlSheet==="set"||!tlSheet()){if(!tlSheetSet())return;if(sh.dataset.tlSheet==="set"){toast("Đã lưu link thư mục trên máy này");return}}window.open(tlSheet(),"_blank","noopener")}});
-function cfgRender(){try{tlRender()}catch(e){}cfgInfo();cfgBarSync();const T=cfgTables(),cards=cfgCardsB(),q=($("#cfgQ").value||"").trim(),D=cfgD(),bk=T.the.h.indexOf("Ngân hàng"),nm=T.the.h.indexOf("Tên thẻ");
+function cfgRender(){try{tlRender()}catch(e){}cfgInfo();try{const n=(cfgLv?1:0)+(cfgApvF?1:0)+["#cfgHide","#cfgMine","#cfgUnc"].filter(x=>$(x).checked).length,m=$("#cfgMoreN");m.hidden=!n;m.textContent=n}catch(e){}cfgBarSync();const T=cfgTables(),cards=cfgCardsB(),q=($("#cfgQ").value||"").trim(),D=cfgD(),bk=T.the.h.indexOf("Ngân hàng"),nm=T.the.h.indexOf("Tên thẻ");
   const rows=T.the.rows.filter(r=>r[0]).map(r=>({id:r[0],r,c:cards.find(x=>x.id===r[0])||null,bank:String(r[bk]||"")}));
   const banks=[...new Set(rows.map(x=>x.bank))],hide=$("#cfgHide").checked,unc=$("#cfgUnc").checked,MI=meCardIds(),mine=$("#cfgMine").checked;$("#cfgMineN").textContent=`(${MI.size})`;
   $("#cfgBanks").innerHTML=["",...banks].map(b=>`<button type="button" data-cb="${esc(b)}" aria-pressed="${b===cfgBank}">${esc(b||"Tất cả")}</button>`).join("");
@@ -4765,7 +4803,7 @@ function cfgNewFromPv(){const id=$("#cfgNewFrom").value,I=id?cfgSrcInfo(id):null
 function cfgNewFill(){const sb=$("#cfgNewBank");if(!sb.options.length){sb.innerHTML=fxOpt("","— chọn ngân hàng —","")+banksNow().map(b=>fxOpt(b.name,b.name,"")).join("");$("#cfgNewNet").innerHTML=fxOpt("","— chưa rõ —","")+FX_NET.map(x=>fxOpt(x,x,"")).join("")}cfgNewSync();cfgNewFromFill()}
 $("#cfgNewFrom").addEventListener("change",()=>{const id=$("#cfgNewFrom").value;if(id&&!$("#cfgNewBank").value){const I=cfgSrcInfo(id);if(I){$("#cfgNewBank").value=banksNow().some(b=>b.name===I.bank)?I.bank:"";cfgNewSync()}}cfgNewFromPv()});
 $("#cfgNewMode").addEventListener("click",e=>{const b=e.target.closest("[data-nm]");if(!b)return;$("#cfgNewMode").querySelectorAll("[data-nm]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));cfgNewFromPv()});
-$("#cfgNewBox").addEventListener("toggle",()=>{if($("#cfgNewBox").open)cfgNewFill()});
+
 $("#cfgNewBank").addEventListener("change",()=>{cfgNewSync();cfgNewFromFill()});$("#cfgNewName").addEventListener("input",()=>cfgNewSync());
 $("#cfgNewId").addEventListener("input",e=>{e.target.dataset.own=e.target.value.trim()?"1":"";cfgNewSync()});
 $("#cfgNewAdd").addEventListener("click",()=>{if(!unlocked)return;const dup=cfgNewSync(),id=fxSlug($("#cfgNewId").value),bank=$("#cfgNewBank").value,name=$("#cfgNewName").value.trim(),net=$("#cfgNewNet").value;
@@ -4779,7 +4817,7 @@ $("#cfgNewAdd").addEventListener("click",()=>{if(!unlocked)return;const dup=cfgN
   if(SI){["nhom","tc"].forEach(t=>{const G=T[t];G.rows.filter(x=>x[0]===src).forEach(x=>{const y=x.slice();y[0]=id;if(fr)CP_NUM[t].forEach(h=>{const k=G.h.indexOf(h);if(k>=0&&String(y[k]||"").trim()){rv.need.add(t+"|"+y[1]+"|"+h);y[k]=""}});G.rows.push(y)})});
     const srcCfg=cfgD()[src];if(srcCfg&&srcCfg.free)(cfgD()[id]=cfgD()[id]||{}).free=srcCfg.free;
     ["info","cyc","nhom","pay"].forEach(k=>rv.keys.add(k));if(SI.nt>1||String(SI.r[T.the.h.indexOf("Mức 1 từ")]||"").trim())rv.keys.add("lv");
-    if(["Hoàn cơ bản (%)","Số GD tối thiểu","Số nhóm được chọn","Trần năm","Hoàn tối thiểu/kỳ"].some(h=>String(SI.r[T.the.h.indexOf(h)]||"").trim()))rv.keys.add("gen");if(T.tc.rows.some(x=>x[0]===src))rv.keys.add("tc");cfgRv.set(id,rv)}if(cfgCommit()){["#cfgNewId","#cfgNewBank","#cfgNewName","#cfgNewNet","#cfgNewFrom"].forEach(x=>$(x).value="");$("#cfgNewId").dataset.own="";cfgNewFromPv();$("#cfgNewBox").open=false;cfgEdit.add(id);$("#cfgQ").value=name;cfgBank="";cfgRender();toast(rv?`Đã chép từ ${rv.from} – soát các mục có chấm cam rồi bấm Lưu`:"Đã thêm thẻ – điền điều kiện, thêm nhóm rồi bấm Lưu")}});
+    if(["Hoàn cơ bản (%)","Số GD tối thiểu","Số nhóm được chọn","Trần năm","Hoàn tối thiểu/kỳ"].some(h=>String(SI.r[T.the.h.indexOf(h)]||"").trim()))rv.keys.add("gen");if(T.tc.rows.some(x=>x[0]===src))rv.keys.add("tc");cfgRv.set(id,rv)}if(cfgCommit()){["#cfgNewId","#cfgNewBank","#cfgNewName","#cfgNewNet","#cfgNewFrom"].forEach(x=>$(x).value="");$("#cfgNewId").dataset.own="";cfgNewFromPv();cfgPaneSet(null);cfgEdit.add(id);$("#cfgQ").value=name;cfgBank="";cfgRender();toast(rv?`Đã chép từ ${rv.from} – soát các mục có chấm cam rồi bấm Lưu`:"Đã thêm thẻ – điền điều kiện, thêm nhóm rồi bấm Lưu")}});
 /* ---- file Excel (.xlsx) tự tạo, không cần thư viện: zip không nén + XML bảng tính ---- */
 const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC_T[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
