@@ -4457,11 +4457,19 @@ function tlRender(){const B=$("#tlBox");if(!B)return;if(!tlData){B.hidden=true;r
   $("#tlBody").innerHTML=(N.length?N.map(x=>it(x,false)).join("")+(N.length>1?`<button class="btn2" type="button" data-tl-seen="*">Đã xem tất cả</button>`:""):`<p class="note" style="margin:8px 0">Chưa thấy ngân hàng nào đổi thể lệ.</p>`)
     +(old.length?`<details class="grp"><summary>Thay đổi đã xem (${old.length})</summary>${old.map(x=>it(x,true)).join("")}</details>`:"")
     +(err.length?`<details class="grp"><summary>${err.length} link không đọc được – cần xem tay</summary>${err.map(x=>`<div class="tl-it seen"><b>${esc(tlNames(x).join(", "))}</b><br><span class="note">${esc(x.err||"")}</span><br><a href="${esc(x.url)}" target="_blank" rel="noopener">Mở link</a></div>`).join("")}</details>`:"")
-    +`<p class="note" style="margin:8px 0 0">Kiểm tra tự động mỗi sáng. Để cập nhật số liệu thẻ: gửi Claude phần thay đổi, rồi nhập file bằng “Thêm thẻ từ file”. Muốn thêm/sửa link theo dõi: nhờ Claude cập nhật danh sách.</p>`}
+    +(tlData.sheet&&tlData.sheet!=="ok"?`<p class="bad" style="margin:8px 0 0">Danh sách link: ${esc(tlData.sheet)} – đang dùng danh sách hôm trước.</p>`:"")
+    +`<div class="row-btns" style="margin-top:8px"><button class="btn2" type="button" data-tl-sheet="open">Sửa danh sách link</button>${tlSheet()?`<button class="ghost" type="button" data-tl-sheet="set">Đổi link Sheet</button>`:""}</div>`
+    +`<p class="note" style="margin:8px 0 0">Kiểm tra tự động mỗi sáng 7:00 theo danh sách trong Google Sheet – sửa Sheet thì sáng hôm sau áp dụng. Để cập nhật số liệu thẻ: gửi Claude phần thay đổi, rồi nhập file bằng “Thêm thẻ từ file”.</p>`}
+/* link Google Sheet danh sách: chỉ lưu trên máy này (không nằm trong code, không vào file sao lưu) */
+const TL_SH="smartb-tl-sheet",tlSheet=()=>{try{return localStorage.getItem(TL_SH)||""}catch(e){return""}};
+function tlSheetSet(){const v=prompt("Dán link Google Sheet danh sách link thể lệ (chỉ lưu trên máy này):",tlSheet());if(v==null)return false;const u=v.trim();
+  if(u&&!/^https:\/\/docs\.google\.com\/spreadsheets\//.test(u)){toast("Link phải là Google Sheet (docs.google.com/spreadsheets/…)");return false}
+  try{u?localStorage.setItem(TL_SH,u):localStorage.removeItem(TL_SH)}catch(e){}tlRender();return!!u}
 function tlRefresh(){try{tlRender()}catch(e){}try{if(curView==="home")renderHome()}catch(e){}try{if(curView==="cbcfg"&&unlocked)cfgRender()}catch(e){}try{drOpen(true)}catch(e){}}
 async function tlLoad(){try{const r=await fetch("theo-doi-the-le/ket-qua.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const d=await r.json();if(d&&Array.isArray(d.items)){tlData=d;tlRefresh()}}catch(e){}}
 document.addEventListener("click",e=>{const s=e.target.closest("[data-tl-seen]");if(s){const u=s.dataset.tlSeen;(u==="*"?tlNew():tlData.items.filter(x=>x.url===u)).forEach(x=>tlSeen[x.url]=x.changed);save(K_TL,tlSeen);tlRefresh();toast("Đã ghi nhận – bỏ nhãn thể lệ thay đổi");return}
-  if(e.target.closest("[data-tl-go]")){e.preventDefault();tlGo()}});
+  if(e.target.closest("[data-tl-go]")){e.preventDefault();tlGo();return}
+  const sh=e.target.closest("[data-tl-sheet]");if(sh){if(sh.dataset.tlSheet==="set"||!tlSheet()){if(!tlSheetSet())return;if(sh.dataset.tlSheet==="set"){toast("Đã lưu link Sheet trên máy này");return}}window.open(tlSheet(),"_blank","noopener")}});
 function cfgRender(){try{tlRender()}catch(e){}cfgInfo();cfgBarSync();const T=cfgTables(),cards=cfgCardsB(),q=($("#cfgQ").value||"").trim(),D=cfgD(),bk=T.the.h.indexOf("Ngân hàng"),nm=T.the.h.indexOf("Tên thẻ");
   const rows=T.the.rows.filter(r=>r[0]).map(r=>({id:r[0],r,c:cards.find(x=>x.id===r[0])||null,bank:String(r[bk]||"")}));
   const banks=[...new Set(rows.map(x=>x.bank))],hide=$("#cfgHide").checked,unc=$("#cfgUnc").checked,MI=meCardIds(),mine=$("#cfgMine").checked;$("#cfgMineN").textContent=`(${MI.size})`;

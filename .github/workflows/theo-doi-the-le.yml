@@ -28,6 +28,8 @@ jobs:
       - run: pip install -q pypdf truststore
       - name: Kiểm tra link thể lệ
         run: python cong-cu/theo-doi-the-le.py
+        env:
+          SHEET_URL: ${{ secrets.SHEET_URL }} # link Google Sheet danh sách – cất trong GitHub Secrets, không ghi vào code
       - name: Lưu kết quả
         run: |
           git config user.name "github-actions[bot]"

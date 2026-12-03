@@ -169,12 +169,61 @@ def text_of(url):
     return "html", clean(t.out)
 
 
+# ---------------------------------------------------------------- danh sách từ Google Sheet
+def sheet_csv_url(u):
+    """Link chia sẻ Google Sheet → link tải CSV của trang 'Link thể lệ'."""
+    m = re.search(r"/spreadsheets/d/(?:e/)?([\w-]+)", u)
+    if not m:
+        return u  # đã là link CSV / file khác
+    if "/d/e/" in u:  # link "Xuất bản lên web"
+        return f"https://docs.google.com/spreadsheets/d/e/{m.group(1)}/pub?output=csv"
+    return f"https://docs.google.com/spreadsheets/d/{m.group(1)}/gviz/tq?tqx=out:csv&sheet=" + urllib.parse.quote("Link thể lệ")
+
+
+def tu_sheet():
+    """Đọc danh sách link từ Google Sheet (link cất trong biến môi trường SHEET_URL – GitHub Secrets).
+    Trả về None nếu không có Sheet, chuỗi lỗi nếu đọc hỏng (khi đó giữ danh sách cũ)."""
+    u = os.environ.get("SHEET_URL", "").strip()
+    if not u:
+        return None
+    try:
+        b, ct, st = fetch(sheet_csv_url(u))
+        t = b.decode("utf-8-sig", "replace")
+        if t.lstrip().startswith("<"):
+            return "Sheet chưa mở chia sẻ công khai (Bất kỳ ai có đường liên kết → Người xem)"
+        rows = list(csv.reader(io.StringIO(t)))
+        h = [x.strip().lower() for x in rows[0]] if rows else []
+        ci = lambda *ks: next((i for i, x in enumerate(h) if any(k in x for k in ks)), -1)
+        im, it, il = ci("mã thẻ", "ma the"), ci("tên thẻ", "ten the"), ci("link")
+        if im < 0 or il < 0:
+            return "Sheet thiếu cột 'Mã thẻ' hoặc 'Link thể lệ' ở dòng 1"
+        by = {}
+        for r in rows[1:]:
+            g = lambda i: (r[i].strip() if 0 <= i < len(r) else "")
+            cid = g(im)
+            if not cid:
+                continue
+            for link in urls_of(g(il)):
+                by.setdefault(link, {"url": link, "cards": []})["cards"].append({"id": cid, "name": g(it) or cid})
+        if not by:
+            return "Sheet không có dòng nào có link"
+        links = sorted(by.values(), key=lambda l: (l["cards"][0]["name"], l["url"]))
+        wr(DS, {"ghi_chu": "Lấy từ Google Sheet (link Sheet cất trong GitHub Secrets) – sửa trong Sheet, không sửa file này.", "links": links})
+        print(f"Đọc Sheet: {len(links)} link, {sum(len(l['cards']) for l in links)} thẻ")
+        return ""
+    except Exception as e:
+        return "Không đọc được Sheet: " + (f"HTTP {e.code}" if isinstance(e, urllib.error.HTTPError) else str(e)[:120])
+
+
 # ---------------------------------------------------------------- kiểm tra
 def key(url):
     return hashlib.sha1(url.encode()).hexdigest()[:12]
 
 
 def kiem_tra():
+    se = tu_sheet()
+    if se:
+        print(se)
     ds = rd(DS, {"links": []})["links"]
     old = {x["url"]: x for x in rd(KQ, {"items": []}).get("items", [])}
     os.makedirs(BL, exist_ok=True)
@@ -215,7 +264,7 @@ def kiem_tra():
             n_err += 1
         print(f'{it["status"]:6} {"ĐỔI " if it.get("changed") == it["checked"] else "    "}{u[:90]}  {it.get("err", "")}')
         items.append(it)
-    wr(KQ, {"v": 1, "checked": now(), "n": len(items), "items": items})
+    wr(KQ, {"v": 1, "checked": now(), "n": len(items), "sheet": None if se is None else (se or "ok"), "items": items})
     keep = {key(l["url"]) + ".txt" for l in ds}
     for f in os.listdir(BL):
         if f not in keep:
