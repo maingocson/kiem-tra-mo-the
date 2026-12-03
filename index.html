@@ -519,6 +519,13 @@ details.cp-own>summary::-webkit-details-marker,details.pc>summary::-webkit-detai
 .cfg-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .cfg-card>details.cbc{border:0;border-radius:0;box-shadow:none;background:none;margin:0}
 .cfg-card.ed{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.tl-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.tl-box>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.tl-box>summary small{flex-basis:100%}
+.tl-bd{display:inline-block;flex:none;font:inherit;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;border:0;background:var(--warn-soft);color:var(--warn);cursor:pointer}
+.tl-it{border-top:1px solid var(--line);padding:10px 0;display:flex;flex-direction:column;gap:6px}.tl-it.seen{opacity:.75}
+.tl-h{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.tl-d{background:var(--sunk);border-radius:10px;padding:6px 10px;font-size:13px;overflow-wrap:anywhere}.tl-d p{margin:2px 0}
+.tl-d .tl-m{color:var(--bad);text-decoration:line-through}.tl-d .tl-p{color:var(--ok);font-weight:600}
 .cfg-bar1{display:flex;align-items:center;gap:8px;padding:8px 14px 10px;border-top:1px solid var(--line)}.cfg-bar1 .note{flex:1;min-width:0}
 .cfg-bar1 .btn2{padding:7px 14px;font-size:14px}
 .cfg-q{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:9px 14px 11px;border-top:1px dashed var(--line);background:var(--warn-soft);border-radius:0 0 var(--r) var(--r);font-size:14px}
@@ -1394,6 +1401,7 @@ nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
     <div class="stack" id="cfgBody" hidden>
       <div class="panel stack cfg-top">
         <div class="cfg-th"><div><h2>Danh mục thẻ hoàn</h2><small class="note" id="cfgInfo"></small></div><button class="ghost" id="cfgLockAgain" type="button" hidden>Khoá lại</button></div>
+        <details class="tl-box" id="tlBox" hidden><summary id="tlSum"></summary><div id="tlBody"></div></details>
         <div class="cfg-links">
           <button class="xlink" type="button" data-cfg-go="dm"><span class="xr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="xr-t"><b>Danh mục dùng chung</b><small>Ngân hàng, loại chi tiêu, đơn vị bán, MCC, loại trừ</small></span><svg class="xr-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
           <details class="xrow" id="cfgBk"><summary><span class="xr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></span><span class="xr-t"><b>Sao lưu danh mục thẻ</b><small>Một file Excel: toàn bộ chính sách thẻ và ảnh thẻ</small></span><svg class="xr-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
@@ -3906,8 +3914,8 @@ function drOpen(prep){
   $("#drNow").innerHTML=cust.isMe?"Đang dùng: <b>hồ sơ của tôi</b>":`Đang tư vấn: <b>${esc(cust.name||"khách chưa đặt tên")}</b>`;
   $("#drBack").hidden=true;
   $("#drFoot").textContent=`Kiểm Tra Mở Thẻ · ${rules.length} ngân hàng có điều kiện · bản ${(()=>{const d=new Date(document.lastModified);return isNaN(d)?"?":fmtTime(d)})()}`;/* giờ cập nhật của trang (máy chủ báo) – để biết điện thoại đã nhận bản mới chưa */
-  try{const{G,all}=homeItems(),nT=G.due.length+G.cond.length+G.plan.length+G.check.length+(meT0()?1:0);$("#drStat").innerHTML=`<b>${all.length}</b> khách hàng &nbsp; <b>${nT}</b> việc cần làm`}catch(e){$("#drStat").textContent=""}
-  try{const nU=cbAll().filter(c=>!(cbCfg[c.id]&&cbCfg[c.id].basis)).length,bd=$("#drCfgBd");bd.hidden=!nU;bd.textContent=String(nU);bd.title=`${nU} thẻ chưa xác nhận chu kỳ tính hoàn`}catch(e){}try{calBadge()}catch(e){}}
+  try{const{G,all}=homeItems(),nT=G.due.length+G.cond.length+G.plan.length+G.check.length+G.tl.length+(meT0()?1:0);$("#drStat").innerHTML=`<b>${all.length}</b> khách hàng &nbsp; <b>${nT}</b> việc cần làm`}catch(e){$("#drStat").textContent=""}
+  try{const nU=cbAll().filter(c=>!(cbCfg[c.id]&&cbCfg[c.id].basis)).length,nL=tlNew().length,bd=$("#drCfgBd");bd.hidden=!(nU+nL);bd.textContent=String(nU+nL);bd.title=[nL?`${nL} link thể lệ thay đổi`:"",nU?`${nU} thẻ chưa xác nhận chu kỳ tính hoàn`:""].filter(Boolean).join(" · ")}catch(e){}try{calBadge()}catch(e){}}
   if(prep===true)return;
   $("#drawer").classList.add("on");$("#drBg").classList.add("on");$("#drawer").setAttribute("aria-hidden","false");
 }
@@ -4431,7 +4439,30 @@ function cfgQuickHtml(c){const b=cfgGuess(c),opt=(v,t,sub)=>`<button type="butto
 function cfgChips(c){const g=cfgD()[c.id]||{},segs=g.segs||[],b=g.basis||(cpCalMonth(c)?"thang":"ky"),fr=+g.free>=15?+g.free:45;
   return[`<span class="chip ${b==="thang"?"acc":"ch"}">${b==="thang"?"Theo tháng":"Theo kỳ sao kê"}</span>`,g.basis?"":`<span class="chip warn">chưa xác nhận</span>`,`miễn lãi ${fr} ngày${g.free?"":" (tạm)"}`,c.groups.some(x=>!x.catTxt)?`<span class="chip warn">nhóm chưa gắn loại chi tiêu</span>`:"",segs.length?`${segs.length} phân khúc`:""].filter(Boolean).join(" ")}
 let cfgBank="",cfgLv="",cfgApvF="";
-function cfgRender(){cfgInfo();cfgBarSync();const T=cfgTables(),cards=cfgCardsB(),q=($("#cfgQ").value||"").trim(),D=cfgD(),bk=T.the.h.indexOf("Ngân hàng"),nm=T.the.h.indexOf("Tên thẻ");
+/* ===== Theo dõi thể lệ: GitHub Actions (cong-cu/theo-doi-the-le.py) tải link thể lệ mỗi sáng, ghi theo-doi-the-le/ket-qua.json.
+   App chỉ đọc file đó và báo thẻ nào có thể lệ thay đổi – không tự sửa số liệu. "Đã xem" lưu trên máy (kmt.tlSeen). */
+const K_TL="kmt.tlSeen";let tlData=null,tlSeen=load(K_TL)||{};
+const tlNew=()=>tlData?tlData.items.filter(x=>x.changed&&tlSeen[x.url]!==x.changed):[];
+const tlByCard=id=>tlNew().some(x=>(x.cards||[]).some(c=>c.id===id));
+const tlNames=x=>(x.cards||[]).map(c=>c.name||c.id);
+const tlDT=s=>{const d=new Date(s);return isNaN(d)?"":`${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")} ${d.getDate()}/${d.getMonth()+1}`};
+function tlTodo(){return tlNew().map(x=>{const n=tlNames(x);return{id:"me",go:"tlcfg",ic:"warn",k:0,nm:"Danh mục thẻ",t:`Thể lệ ${esc(n.slice(0,2).join(", "))}${n.length>2?` +${n.length-2} thẻ`:""} đã thay đổi`,s:`phát hiện ${tlDT(x.changed)} · bấm để xem phần thay đổi`}})}
+function tlGo(){showTab("cbcfg");setTimeout(()=>{const b=$("#tlBox");if(b&&!b.hidden){b.open=true;b.scrollIntoView({behavior:"smooth",block:"start"})}},80)}
+function tlRender(){const B=$("#tlBox");if(!B)return;if(!tlData){B.hidden=true;return}B.hidden=false;
+  const N=tlNew(),err=tlData.items.filter(x=>x.status==="error"),old=tlData.items.filter(x=>x.changed&&tlSeen[x.url]===x.changed).sort((a,b)=>b.changed.localeCompare(a.changed)).slice(0,10);
+  $("#tlSum").innerHTML=`<b>Theo dõi thể lệ</b> ${N.length?`<span class="tl-bd">${N.length} thay đổi mới</span>`:`<span class="note">không có thay đổi mới</span>`}<small class="note">${tlData.items.length} link · kiểm tra lúc ${tlDT(tlData.checked)}${err.length?` · ${err.length} link không đọc được`:""}</small>`;
+  const it=(x,seen)=>`<div class="tl-it${seen?" seen":""}"><div class="tl-h"><b>${esc(tlNames(x).join(", "))}</b><small class="note">phát hiện ${tlDT(x.changed)}</small></div>
+    <div class="tl-d">${(x.diff&&x.diff.del||[]).map(l=>`<p class="tl-m">− ${esc(l)}</p>`).join("")}${(x.diff&&x.diff.add||[]).map(l=>`<p class="tl-p">+ ${esc(l)}</p>`).join("")}${x.kind!=="html"&&!(x.diff&&(x.diff.del.length>1||x.diff.add.length>1))&&/mã kiểm tra/.test((x.diff&&x.diff.add||[]).join(""))?`<p class="note">File ${x.kind==="img"?"ảnh":"PDF scan"} đã đổi – mở link để xem.</p>`:""}</div>
+    <div class="row-btns"><a class="btn2" href="${esc(x.url)}" target="_blank" rel="noopener">Mở thể lệ</a>${seen?"":`<button class="btn2 acc" type="button" data-tl-seen="${esc(x.url)}">Đã xem</button>`}</div></div>`;
+  $("#tlBody").innerHTML=(N.length?N.map(x=>it(x,false)).join("")+(N.length>1?`<button class="btn2" type="button" data-tl-seen="*">Đã xem tất cả</button>`:""):`<p class="note" style="margin:8px 0">Chưa thấy ngân hàng nào đổi thể lệ.</p>`)
+    +(old.length?`<details class="grp"><summary>Thay đổi đã xem (${old.length})</summary>${old.map(x=>it(x,true)).join("")}</details>`:"")
+    +(err.length?`<details class="grp"><summary>${err.length} link không đọc được – cần xem tay</summary>${err.map(x=>`<div class="tl-it seen"><b>${esc(tlNames(x).join(", "))}</b><br><span class="note">${esc(x.err||"")}</span><br><a href="${esc(x.url)}" target="_blank" rel="noopener">Mở link</a></div>`).join("")}</details>`:"")
+    +`<p class="note" style="margin:8px 0 0">Kiểm tra tự động mỗi sáng. Để cập nhật số liệu thẻ: gửi Claude phần thay đổi, rồi nhập file bằng “Thêm thẻ từ file”. Muốn thêm/sửa link theo dõi: nhờ Claude cập nhật danh sách.</p>`}
+function tlRefresh(){try{tlRender()}catch(e){}try{if(curView==="home")renderHome()}catch(e){}try{if(curView==="cbcfg"&&unlocked)cfgRender()}catch(e){}try{drOpen(true)}catch(e){}}
+async function tlLoad(){try{const r=await fetch("theo-doi-the-le/ket-qua.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const d=await r.json();if(d&&Array.isArray(d.items)){tlData=d;tlRefresh()}}catch(e){}}
+document.addEventListener("click",e=>{const s=e.target.closest("[data-tl-seen]");if(s){const u=s.dataset.tlSeen;(u==="*"?tlNew():tlData.items.filter(x=>x.url===u)).forEach(x=>tlSeen[x.url]=x.changed);save(K_TL,tlSeen);tlRefresh();toast("Đã ghi nhận – bỏ nhãn thể lệ thay đổi");return}
+  if(e.target.closest("[data-tl-go]")){e.preventDefault();tlGo()}});
+function cfgRender(){try{tlRender()}catch(e){}cfgInfo();cfgBarSync();const T=cfgTables(),cards=cfgCardsB(),q=($("#cfgQ").value||"").trim(),D=cfgD(),bk=T.the.h.indexOf("Ngân hàng"),nm=T.the.h.indexOf("Tên thẻ");
   const rows=T.the.rows.filter(r=>r[0]).map(r=>({id:r[0],r,c:cards.find(x=>x.id===r[0])||null,bank:String(r[bk]||"")}));
   const banks=[...new Set(rows.map(x=>x.bank))],hide=$("#cfgHide").checked,unc=$("#cfgUnc").checked,MI=meCardIds(),mine=$("#cfgMine").checked;$("#cfgMineN").textContent=`(${MI.size})`;
   $("#cfgBanks").innerHTML=["",...banks].map(b=>`<button type="button" data-cb="${esc(b)}" aria-pressed="${b===cfgBank}">${esc(b||"Tất cả")}</button>`).join("");
@@ -4450,7 +4481,7 @@ function cfgRender(){cfgInfo();cfgBarSync();const T=cfgTables(),cards=cfgCardsB(
   $("#cfgList").innerHTML=list.length?list.map(x=>{const hd=x.bank!==prev?`<div class="cb-bank" style="--c1:${cbCol(x.bank)[1]}"><i></i>${esc(x.bank)} <small>${cnt[x.bank]} thẻ</small></div>`:"";prev=x.bank;const ed=cfgEdit.has(x.id);
     const ap=x.ap,apB=!x.c?"":ap.s==="ok"?`<button class="btn2 apv-x" type="button" data-apv="0">Bỏ duyệt</button>`:`<button class="btn2 apv-b" type="button" data-apv="1">✓ ${ap.s==="chg"?"Duyệt lại":"Duyệt áp dụng"}</button>`;
     return hd+`<div class="cfg-card${ed?" ed":""}${ap.s==="ok"?" apv":ap.s==="chg"?" apw":""}" data-cfg="${esc(x.id)}">${x.c?cbCard(x.c,x.h.g,ap):`<div class="panel"><b>${esc(x.r[nm]||x.id)}</b> <span class="bad">thiếu dữ liệu – bấm Sửa để điền</span></div>`}
-      <div class="cfg-bar1"><span class="note" data-chips>${x.c?cfgChips(x.c):""}</span>${apB}${ed?`<button class="btn2" type="button" data-cimg="pick">Ảnh thẻ</button>${cimgStore[x.id]?`<button class="btn2" type="button" data-cimg="del">Bỏ ảnh riêng</button>`:""}`:""}<button class="btn2${ed?" acc":""}" type="button" data-cfg-edit="1">${ed?"Xong":"✎ Sửa"}</button></div>${x.c&&!(D[x.id]&&D[x.id].basis)&&!ed?cfgQuickHtml(x.c):""}${ed?`<div class="cfg-ed" data-body>${cfgBodyHtml(x.id)}</div>`:""}</div>`}).join("")
+      <div class="cfg-bar1">${tlByCard(x.id)?`<button class="tl-bd" type="button" data-tl-go="1">Thể lệ thay đổi</button>`:""}<span class="note" data-chips>${x.c?cfgChips(x.c):""}</span>${apB}${ed?`<button class="btn2" type="button" data-cimg="pick">Ảnh thẻ</button>${cimgStore[x.id]?`<button class="btn2" type="button" data-cimg="del">Bỏ ảnh riêng</button>`:""}`:""}<button class="btn2${ed?" acc":""}" type="button" data-cfg-edit="1">${ed?"Xong":"✎ Sửa"}</button></div>${x.c&&!(D[x.id]&&D[x.id].basis)&&!ed?cfgQuickHtml(x.c):""}${ed?`<div class="cfg-ed" data-body>${cfgBodyHtml(x.id)}</div>`:""}</div>`}).join("")
     :`<div class="panel note">Không có thẻ nào khớp.</div>`;
   document.querySelectorAll("#cfgList .cfg-card.ed").forEach(cfgRvMark)}
 const cfgIn=(t,r,k,v,ph,num)=>`<input type="text"${num?' inputmode="numeric"':""} data-t="${t}" data-r="${r}" data-k="${k}" value="${esc(v||"")}"${ph?` placeholder="${esc(ph)}"`:""}>`;
@@ -4998,7 +5029,8 @@ function custSync(now){if(cust.isMe||!cust.id)return;clearTimeout(recT);recT=nul
     if(i>=0)list[i]=rec;else list.unshift(rec);setCustList(list)};
   if(now)run();else recT=setTimeout(run,400)}
 function custFlush(){if(recT){clearTimeout(recT);recT=null;custSync(true)}}
-document.addEventListener("visibilitychange",()=>{if(document.hidden)custFlush()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)custFlush();else if(!tlData||Date.now()-(tlLoad.at||0)>36e5){tlLoad.at=Date.now();tlLoad()}});
+setTimeout(()=>{tlLoad.at=Date.now();tlLoad()},800);
 window.addEventListener("pagehide",custFlush);
 /* dữ liệu cũ: khách đang mở dở chưa lưu thì đưa vào danh sách */
 function custMigrate(){if(cust.isMe)return;
@@ -5096,7 +5128,7 @@ function renderCustList(keep){custFlush();if(!keep)csShow=40;const q=plain($("#c
 const psCur=c=>{let aps=[];try{aps=cpActivePlans(cbOf(c))}catch(e){}if(!aps.length)return{ap:null,ps:null};
   const ap=aps.length===1?aps[0]:{id:aps.map(P=>P.id).sort().join("+"),from:aps.map(P=>P.from).sort()[0],to:aps.map(P=>P.to).sort().pop(),multi:aps.length};
   const ps=c.planSum&&c.planSum.plan===ap.id?c.planSum:aps.length>1?cpSumAgg(c):null;return{ap,ps}};
-function homeItems(){const all=custRecs(),G={due:[],cond:[],plan:[],check:[]};let cash=0;
+function homeItems(){const all=custRecs(),G={due:[],cond:[],plan:[],check:[],tl:tlTodo()};let cash=0;
   [{id:"me",cust:me},...all].forEach(x=>{const c=x.cust,isMe=x.id==="me",nm=isMe?"Hồ sơ của tôi":(c.name||"Khách chưa đặt tên"),n=c.cb&&c.cb.cards?c.cb.cards.length:0;
     custAlerts(c,isMe?null:x.id+"|"+x.at).forEach(u=>{if(u.type==="cond")G.cond.push({id:x.id,go:"plan",ic:"warn",k:u.dl,nm,t:`${esc(u.c.bank+" "+u.c.name)}: ${esc(cpCondTxt(u.u))}`,s:`kỳ tính hoàn hết ${cpDM(u.end)} · ${u.dl>0?`còn ${u.dl+1} ngày`:"hôm nay"} · <span class="dk">chưa đủ thì kỳ này 0đ</span>`});
       else G.due.push({id:x.id,go:"plan",ic:"due",k:u.dl,nm,t:`${u.type==="over"?'<b class="bad">Quá hạn</b> ':""}Thanh toán sao kê ${esc(u.c.bank+" "+u.c.name)} ${cbMoney(u.amt)}`,s:`sao kê ${cpDM(u.close)} · hạn ${cpDM(u.due)} · ${u.dl<0?`quá ${-u.dl} ngày`:u.dl?`còn ${u.dl} ngày`:"hôm nay"}`})});
@@ -5119,7 +5151,7 @@ function renderHome(){custFlush();const{G,all,cash}=homeItems(),now=new Date(),p
   $("#hmHi").textContent=`${h<11?"Chào buổi sáng":h<14?"Chào buổi trưa":h<18?"Chào buổi chiều":"Chào buổi tối"}${me.name?", "+me.name.trim().split(/\s+/).pop():""}`;
   $("#hmDate").textContent=now.toLocaleDateString("vi-VN",{weekday:"long",day:"numeric",month:"numeric",year:"numeric"});
   $("#hmMe").innerHTML=hmMeHtml();
-  const nTodo=G.due.length+G.cond.length+G.plan.length+G.check.length,allT=[...G.due,...G.cond,...G.plan,...G.check],
+  const nTodo=G.due.length+G.cond.length+G.plan.length+G.check.length+G.tl.length,allT=[...G.due,...G.cond,...G.plan,...G.check,...G.tl],
     nMe=allT.filter(a=>a.id==="me").length,nCu=nTodo-nMe,nCuP=new Set(allT.filter(a=>a.id!=="me").map(a=>a.id)).size;
   $("#hmStats").innerHTML=`<button type="button" class="hm-st${nTodo?" w":""}" data-hm="todo"><span>Việc cần làm</span><b>${nTodo}</b><small class="hm-split"><i data-hmf="me">Của tôi <em>${nMe}</em></i><i data-hmf="cu">Khách <em>${nCu}</em>${nCuP?` (${nCuP} khách)`:""}</i></small></button>
     <button type="button" class="hm-st${G.due.length?" w":""}" data-hm="due"><span>Thanh toán sắp/quá hạn</span><b>${G.due.length}</b></button>
@@ -5130,7 +5162,7 @@ function renderHome(){custFlush();const{G,all,cash}=homeItems(),now=new Date(),p
   const grp=(id,title,L)=>L.length?`<div class="today hm-g" id="hm-${id}"><div class="cp-todo-h"><span class="cbk" style="margin:0">${title}</span><span>${L.length}</span></div>${L.slice(0,6).map(row).join("")}${L.length>6?`<details class="grp"><summary>Xem thêm ${L.length-6}</summary>${L.slice(6).map(row).join("")}</details>`:""}</div>`:"";
   const tn=$("#hmTodoN");tn.hidden=!nTodo;tn.textContent=nTodo;tn.classList.toggle("w",G.due.length+G.cond.length>0);hmTabSet(hmTab);
   const pills=`<div class="cs-filter hm-f" role="group" aria-label="Lọc việc">${[["all","Tất cả",nTodo],["me","Của tôi",nMe],["cu","Của khách",nCu]].map(([k,t,n])=>`<button type="button" data-hmf="${k}" aria-pressed="${hmF===k}">${t} ${n}</button>`).join("")}</div>`;
-  $("#hmTodo").innerHTML=nTodo?pills+(nF?grp("due","Thanh toán sao kê",fl(G.due))+grp("cond","Sắp hết kỳ tính hoàn, chưa đủ điều kiện",fl(G.cond))+grp("plan","Kế hoạch chi tiêu",fl(G.plan))+grp("check","Kiểm tra mở thẻ",fl(G.check))
+  $("#hmTodo").innerHTML=nTodo?pills+(nF?grp("due","Thanh toán sao kê",fl(G.due))+grp("cond","Sắp hết kỳ tính hoàn, chưa đủ điều kiện",fl(G.cond))+grp("plan","Kế hoạch chi tiêu",fl(G.plan))+grp("check","Kiểm tra mở thẻ",fl(G.check))+grp("tl","Thể lệ thẻ thay đổi",fl(G.tl))
       :`<div class="today hm-empty"><b>${hmF==="me"?"Bạn không còn việc nào":"Khách không còn việc nào"}</b><span class="note">${hmF==="me"?`Khách còn ${nCu} việc.`:`Bạn còn ${nMe} việc.`}</span></div>`)
     :`<div class="today hm-empty"><b>Không có việc cần làm</b><span class="note">Hạn thanh toán, kỳ tính hoàn sắp hết, kế hoạch chưa xong và khách chưa kiểm tra sẽ hiện ở đây.</span><button class="btn2 acc" type="button" data-hm="custs">Mở danh sách khách</button></div>`}
 /* lọc việc cần làm: Tất cả / Của tôi / Của khách – không nhớ, mỗi lần vào trang chủ lại là Tất cả */
@@ -5144,7 +5176,7 @@ $("#v-home").addEventListener("click",e=>{if(e.target.closest("summary"))return;
   const s=e.target.closest("[data-hm]");
   if(s){const k=s.dataset.hm;if(k==="me"){meGoPlan(true);return}if(k==="custs")showTab("custs");else{let el;if(k!=="due"&&meT0())el=$("#hmMe");else{hmTabSet("todo");el=k==="due"?$("#hm-due"):$("#hmTodo .today")}if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),30)}return}
   const o=e.target.closest("[data-open]");if(o)openCust(o.dataset.open,o.dataset.go)});
-function openCust(id,go){custFlush();cpSelId=null;cpNewOpen=false;cpEditEnd=false;
+function openCust(id,go){if(go==="tlcfg"){tlGo();return}custFlush();cpSelId=null;cpNewOpen=false;cpEditEnd=false;
   if(id==="me")cust=me;else{const rec=custList().find(x=>x.id===id);if(!rec)return;cust=clone(rec.cust);cust.id=rec.id;cust.example=false}
   cicFiles={};xState=null;$("#results").hidden=true;cpStep1Init=null;save(K_CUST,cust.isMe?{isMe:true}:cust);renderWho();showTab("cust");
   if(go==="plan"||go==="plandetail"){if(go==="plandetail")cpSelId=null;showTab(go);if(!cbOk)toast("Nhập mật khẩu Hoàn tiền để xem kế hoạch")}else if(go==="check"){showTab("check");if(custHasCredit(cust))runCheck(false);else $("#results").hidden=true}}

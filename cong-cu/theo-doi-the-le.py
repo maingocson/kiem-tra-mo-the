@@ -1,0 +1,227 @@
+#!/usr/bin/env python3
+"""Theo dõi thể lệ thẻ: tải các link thể lệ, so với bản đã lưu, ghi kết quả cho app.
+
+  python3 cong-cu/theo-doi-the-le.py nap      # lập/cập nhật danh sách link từ du-lieu-hoan-tien (cột Nguồn)
+  python3 cong-cu/theo-doi-the-le.py          # kiểm tra tất cả link, ghi theo-doi-the-le/ket-qua.json
+
+Chạy tự động mỗi sáng bằng GitHub Actions (.github/workflows/theo-doi-the-le.yml).
+Chỉ phát hiện thay đổi – không sửa danh mục thẻ.
+"""
+import csv, difflib, glob, hashlib, html.parser, io, json, os, re, ssl, sys, time, urllib.parse, urllib.request
+from datetime import datetime, timezone, timedelta
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DIR = os.path.join(ROOT, "theo-doi-the-le")
+DS = os.path.join(DIR, "danh-sach.json")
+KQ = os.path.join(DIR, "ket-qua.json")
+BL = os.path.join(DIR, "ban-luu")
+VN = timezone(timedelta(hours=7))
+UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+
+
+def now():
+    return datetime.now(VN).isoformat(timespec="seconds")
+
+
+def rd(p, d):
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return d
+
+
+def wr(p, o):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f:
+        json.dump(o, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+
+# ---------------------------------------------------------------- lập danh sách link
+def urls_of(s):
+    return [u.strip() for u in re.split(r"[;\s]+", s or "") if u.strip().startswith("http")]
+
+
+def nap():
+    found = {}  # url -> {id: name}
+
+    def add(cid, name, src):
+        for u in urls_of(src):
+            found.setdefault(u, {})[cid] = name
+
+    with open(os.path.join(ROOT, "du-lieu-hoan-tien", "1-the.csv"), encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            add(r["Mã thẻ"], f'{r["Ngân hàng"]} {r["Tên thẻ"]}'.strip(), r.get("Nguồn"))
+    try:
+        import openpyxl
+        for x in sorted(glob.glob(os.path.join(ROOT, "du-lieu-hoan-tien", "*.xlsx"))):
+            wb = openpyxl.load_workbook(x, read_only=True)
+            if "Thẻ" not in wb.sheetnames:
+                continue
+            rows = list(wb["Thẻ"].iter_rows(values_only=True))
+            if not rows or "Nguồn" not in rows[0]:
+                continue
+            h = list(rows[0])
+            for r in rows[1:]:
+                if not r or not r[0]:
+                    continue
+                g = lambda k: (r[h.index(k)] if k in h and r[h.index(k)] else "")
+                add(str(r[0]), f'{g("Ngân hàng")} {g("Tên thẻ")}'.strip(), str(g("Nguồn")))
+    except ImportError:
+        print("Thiếu openpyxl – chỉ đọc 1-the.csv")
+    old = rd(DS, {"links": []})
+    by = {l["url"]: l for l in old["links"]}
+    for u, cards in found.items():
+        l = by.setdefault(u, {"url": u, "cards": []})
+        have = {c["id"] for c in l["cards"]}
+        l["cards"] += [{"id": i, "name": n} for i, n in cards.items() if i not in have]
+    links = sorted(by.values(), key=lambda l: (l["cards"][0]["name"] if l["cards"] else "", l["url"]))
+    wr(DS, {"ghi_chu": "Link thể lệ cần theo dõi. Thêm/sửa tay được; lệnh 'nap' chỉ thêm link mới từ cột Nguồn.", "links": links})
+    print(f"{len(links)} link, {sum(len(l['cards']) for l in links)} thẻ")
+
+
+# ---------------------------------------------------------------- tải & lấy chữ
+SKIP = {"script", "style", "noscript", "svg", "head", "nav", "footer", "header", "iframe", "template", "form", "button", "select"}
+BLOCK = {"p", "div", "li", "tr", "td", "th", "h1", "h2", "h3", "h4", "h5", "h6", "br", "section", "article", "table", "ul", "ol", "dt", "dd"}
+
+
+class TextOf(html.parser.HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out, self.skip = [""], 0
+
+    def handle_starttag(self, t, a):
+        if t in SKIP:
+            self.skip += 1
+        elif t in BLOCK:
+            self.out.append("")
+
+    def handle_endtag(self, t):
+        if t in SKIP:
+            self.skip = max(0, self.skip - 1)
+        elif t in BLOCK:
+            self.out.append("")
+
+    def handle_startendtag(self, t, a):
+        if t in BLOCK:
+            self.out.append("")
+
+    def handle_data(self, d):
+        if not self.skip:
+            self.out[-1] += d
+
+
+def clean(lines):
+    res, prev = [], None
+    for s in lines:
+        s = re.sub(r"\s+", " ", s.replace(" ", " ")).strip()
+        if len(s) < 3 or s == prev:
+            continue
+        res.append(s)
+        prev = s
+    return res
+
+
+def pdf_lines(b):
+    from pypdf import PdfReader
+    r = PdfReader(io.BytesIO(b))
+    out = []
+    for p in r.pages:
+        out += (p.extract_text() or "").splitlines()
+    return clean(out)
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*", "Accept-Language": "vi,en;q=0.8"})
+    try:  # dùng kho chứng chỉ của hệ điều hành (vẫn kiểm chứng chỉ đầy đủ)
+        import truststore
+        ctx = truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    except ImportError:
+        ctx = ssl.create_default_context()
+    last = None
+    for i in range(2):
+        try:
+            with urllib.request.urlopen(req, timeout=45, context=ctx) as r:
+                return r.read(), (r.headers.get("Content-Type") or "").lower(), r.status
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code in (403, 404, 410):
+                break
+        except Exception as e:  # mạng chập chờn: thử lại một lần
+            last = e
+            if "nodename" in str(e) or "Name or service not known" in str(e):
+                break  # tên miền không tồn tại
+        time.sleep(3)
+    raise last
+
+
+def text_of(url):
+    b, ct, st = fetch(url)
+    if b[:4] == b"%PDF" or "pdf" in ct:
+        L = pdf_lines(b)
+        # PDF scan (toàn ảnh, không có chữ): so bằng mã kiểm tra của cả file
+        return "pdf", L or ["PDF dạng ảnh scan, mã kiểm tra " + hashlib.sha256(b).hexdigest()[:16]]
+    if b[:3] == b"\xff\xd8\xff" or b[:8] == b"\x89PNG\r\n\x1a\n" or b[:4] == b"RIFF" or ct.startswith("image/"):
+        return "img", ["Ảnh thể lệ, mã kiểm tra " + hashlib.sha256(b).hexdigest()[:16]]
+    t = TextOf()
+    t.feed(b.decode("utf-8", "replace"))
+    return "html", clean(t.out)
+
+
+# ---------------------------------------------------------------- kiểm tra
+def key(url):
+    return hashlib.sha1(url.encode()).hexdigest()[:12]
+
+
+def kiem_tra():
+    ds = rd(DS, {"links": []})["links"]
+    old = {x["url"]: x for x in rd(KQ, {"items": []}).get("items", [])}
+    os.makedirs(BL, exist_ok=True)
+    items, n_chg, n_err = [], 0, 0
+    for l in ds:
+        u = l["url"]
+        it = dict(old.get(u, {}))
+        it.update(url=u, cards=l["cards"], checked=now())
+        p = os.path.join(BL, key(u) + ".txt")
+        try:
+            kind, lines = text_of(u)
+            if not lines:
+                raise ValueError("trang chỉ hiện nội dung khi mở bằng trình duyệt – cần xem tay")
+            it["kind"] = kind
+            prev = open(p, encoding="utf-8").read().splitlines() if os.path.exists(p) else None
+            if prev is None:
+                it.setdefault("since", now())
+            elif prev != lines:
+                d = [x for x in difflib.unified_diff(prev, lines, lineterm="", n=0) if not x.startswith(("---", "+++", "@@"))]
+                it["changed"] = now()
+                it["diff"] = {"del": [x[1:][:300] for x in d if x.startswith("-")][:40],
+                              "add": [x[1:][:300] for x in d if x.startswith("+")][:40]}
+                n_chg += 1
+            with open(p, "w", encoding="utf-8") as f:
+                f.write("\n".join(lines) + "\n")
+            it["status"] = "ok"
+            it["lines"] = len(lines)
+            for k in ("err", "errSince", "errN"):
+                it.pop(k, None)
+        except Exception as e:
+            msg = getattr(e, "reason", None) or str(e)
+            if isinstance(e, urllib.error.HTTPError):
+                msg = f"HTTP {e.code}" + (" – link không còn (ngân hàng đổi link?)" if e.code in (404, 410) else "")
+            it["status"] = "error"
+            it["err"] = str(msg)[:200]
+            it.setdefault("errSince", now())
+            it["errN"] = it.get("errN", 0) + 1
+            n_err += 1
+        print(f'{it["status"]:6} {"ĐỔI " if it.get("changed") == it["checked"] else "    "}{u[:90]}  {it.get("err", "")}')
+        items.append(it)
+    wr(KQ, {"v": 1, "checked": now(), "n": len(items), "items": items})
+    keep = {key(l["url"]) + ".txt" for l in ds}
+    for f in os.listdir(BL):
+        if f not in keep:
+            os.remove(os.path.join(BL, f))
+    print(f"Xong: {len(items)} link, {n_chg} thay đổi, {n_err} lỗi")
+
+
+if __name__ == "__main__":
+    (nap if sys.argv[1:2] == ["nap"] else kiem_tra)()

@@ -1,0 +1,38 @@
+# Theo dõi thể lệ thẻ: mỗi sáng tải các link thể lệ (theo-doi-the-le/danh-sach.json),
+# so với bản đã lưu và ghi theo-doi-the-le/ket-qua.json để app Smart-B báo thẻ nào có thể lệ thay đổi.
+name: Theo dõi thể lệ thẻ
+on:
+  schedule:
+    - cron: "0 0 * * *" # 7:00 sáng giờ Việt Nam
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - theo-doi-the-le/danh-sach.json
+      - cong-cu/theo-doi-the-le.py
+      - .github/workflows/theo-doi-the-le.yml
+permissions:
+  contents: write
+concurrency:
+  group: theo-doi-the-le
+  cancel-in-progress: false
+jobs:
+  kiem-tra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pypdf truststore
+      - name: Kiểm tra link thể lệ
+        run: python cong-cu/theo-doi-the-le.py
+      - name: Lưu kết quả
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add theo-doi-the-le
+          if git diff --cached --quiet; then echo "Không có gì mới"; exit 0; fi
+          git commit -q -m "Theo dõi thể lệ: kết quả $(TZ=Asia/Ho_Chi_Minh date '+%d/%m %H:%M')"
+          git pull -q --rebase && git push -q
