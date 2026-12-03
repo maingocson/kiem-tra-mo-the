@@ -304,6 +304,17 @@ def kiem_tra():
             if prev is None:
                 it.setdefault("since", now())
             elif prev != lines:
+                # web ngân hàng hay tải lúc đủ lúc thiếu: tải lại 2 lần, có lần nào khớp bản cũ thì không coi là đổi
+                for _ in range(2):
+                    time.sleep(15)
+                    try:
+                        k2, l2 = text_of(u)
+                    except Exception:
+                        continue
+                    if l2 == prev:
+                        lines = prev
+                        break
+            if prev is not None and prev != lines:
                 d = [x for x in difflib.unified_diff(prev, lines, lineterm="", n=0) if not x.startswith(("---", "+++", "@@"))]
                 it["changed"] = now()
                 it["diff"] = {"del": [x[1:][:300] for x in d if x.startswith("-")][:40],
