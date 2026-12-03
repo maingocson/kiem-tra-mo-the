@@ -169,50 +169,82 @@ def text_of(url):
     return "html", clean(t.out)
 
 
-# ---------------------------------------------------------------- danh sách từ Google Sheet
-def sheet_csv_url(u):
-    """Link chia sẻ Google Sheet → link tải CSV của trang 'Link thể lệ'."""
-    m = re.search(r"/spreadsheets/d/(?:e/)?([\w-]+)", u)
-    if not m:
-        return u  # đã là link CSV / file khác
-    if "/d/e/" in u:  # link "Xuất bản lên web"
-        return f"https://docs.google.com/spreadsheets/d/e/{m.group(1)}/pub?output=csv"
-    return f"https://docs.google.com/spreadsheets/d/{m.group(1)}/gviz/tq?tqx=out:csv&sheet=" + urllib.parse.quote("Link thể lệ")
+# ---------------------------------------------------------------- danh sách từ Google Drive
+# Link cất trong GitHub Secrets (DANH_SACH_URL), không ghi vào code. Nhận:
+#  - thư mục Drive công khai: lấy file "danh-sach-link-the-le*" mới nhất (tên có ngày giờ do app xuất)
+#  - link 1 file Drive, link Google Sheet, hoặc link CSV bất kỳ
+def drive_files(folder_id):
+    b, ct, st = fetch(f"https://drive.google.com/embeddedfolderview?id={folder_id}#list")
+    t = b.decode("utf-8", "replace")
+    out = []
+    for m in re.finditer(r'href="https://drive\.google\.com/file/d/([\w-]+)/[^"]*".*?class="flip-entry-title">([^<]+)<', t, re.S):
+        out.append((html.unescape(m.group(2)).strip(), m.group(1)))
+    return out
 
 
-def tu_sheet():
-    """Đọc danh sách link từ Google Sheet (link cất trong biến môi trường SHEET_URL – GitHub Secrets).
-    Trả về None nếu không có Sheet, chuỗi lỗi nếu đọc hỏng (khi đó giữ danh sách cũ)."""
-    u = os.environ.get("SHEET_URL", "").strip()
+def nguon_url(u):
+    m = re.search(r"/folders/([\w-]+)", u) or (re.search(r"[?&]id=([\w-]+)", u) if "folder" in u else None)
+    if m:
+        fs = drive_files(m.group(1))
+        if not fs:
+            raise ValueError("thư mục Drive trống hoặc chưa chia sẻ công khai (Bất kỳ ai có đường liên kết → Người xem)")
+        ok = [f for f in fs if re.search(r"danh.?s[aá]ch.?link", f[0], re.I)] or [f for f in fs if f[0].lower().endswith((".csv", ".xlsx"))]
+        if not ok:
+            raise ValueError("thư mục không có file danh-sach-link-the-le…csv")
+        name, fid = max(ok)  # tên có ngày giờ → lớn nhất là mới nhất
+        print("Dùng file trên Drive:", name)
+        return f"https://drive.google.com/uc?export=download&id={fid}", name
+    m = re.search(r"/file/d/([\w-]+)", u)
+    if m:
+        return f"https://drive.google.com/uc?export=download&id={m.group(1)}", ""
+    m = re.search(r"/spreadsheets/d/(e/)?([\w-]+)", u)
+    if m:
+        return (f"https://docs.google.com/spreadsheets/d/e/{m.group(2)}/pub?output=csv" if m.group(1)
+                else f"https://docs.google.com/spreadsheets/d/{m.group(2)}/export?format=csv"), ""
+    return u, ""
+
+
+def bang_of(b):
+    if b[:2] == b"PK":  # file Excel
+        import openpyxl
+        wb = openpyxl.load_workbook(io.BytesIO(b), read_only=True)
+        ws = wb["Link thể lệ"] if "Link thể lệ" in wb.sheetnames else wb.worksheets[0]
+        return [["" if x is None else str(x) for x in r] for r in ws.iter_rows(values_only=True)]
+    t = b.decode("utf-8-sig", "replace")
+    if t.lstrip()[:1] == "<":
+        raise ValueError("file chưa chia sẻ công khai hoặc không phải CSV/Excel")
+    return list(csv.reader(io.StringIO(t)))
+
+
+def tu_drive():
+    """Trả về None nếu chưa cài link, "" nếu đọc được, chuỗi lỗi nếu hỏng (khi đó giữ danh sách cũ)."""
+    u = (os.environ.get("DANH_SACH_URL") or os.environ.get("SHEET_URL") or "").strip()
     if not u:
         return None
     try:
-        b, ct, st = fetch(sheet_csv_url(u))
-        t = b.decode("utf-8-sig", "replace")
-        if t.lstrip().startswith("<"):
-            return "Sheet chưa mở chia sẻ công khai (Bất kỳ ai có đường liên kết → Người xem)"
-        rows = list(csv.reader(io.StringIO(t)))
+        url, name = nguon_url(u)
+        b, ct, st = fetch(url)
+        rows = bang_of(b)
         h = [x.strip().lower() for x in rows[0]] if rows else []
         ci = lambda *ks: next((i for i, x in enumerate(h) if any(k in x for k in ks)), -1)
         im, it, il = ci("mã thẻ", "ma the"), ci("tên thẻ", "ten the"), ci("link")
         if im < 0 or il < 0:
-            return "Sheet thiếu cột 'Mã thẻ' hoặc 'Link thể lệ' ở dòng 1"
+            return "file thiếu cột 'Mã thẻ' hoặc 'Link thể lệ' ở dòng 1"
         by = {}
         for r in rows[1:]:
             g = lambda i: (r[i].strip() if 0 <= i < len(r) else "")
-            cid = g(im)
-            if not cid:
+            if not g(im):
                 continue
             for link in urls_of(g(il)):
-                by.setdefault(link, {"url": link, "cards": []})["cards"].append({"id": cid, "name": g(it) or cid})
+                by.setdefault(link, {"url": link, "cards": []})["cards"].append({"id": g(im), "name": g(it) or g(im)})
         if not by:
-            return "Sheet không có dòng nào có link"
+            return "file không có dòng nào có link"
         links = sorted(by.values(), key=lambda l: (l["cards"][0]["name"], l["url"]))
-        wr(DS, {"ghi_chu": "Lấy từ Google Sheet (link Sheet cất trong GitHub Secrets) – sửa trong Sheet, không sửa file này.", "links": links})
-        print(f"Đọc Sheet: {len(links)} link, {sum(len(l['cards']) for l in links)} thẻ")
+        wr(DS, {"ghi_chu": "Lấy từ file danh sách trên Google Drive" + (f" ({name})" if name else "") + " – thay file trên Drive, không sửa file này.", "links": links})
+        print(f"Danh sách từ Drive: {len(links)} link, {sum(len(l['cards']) for l in links)} thẻ")
         return ""
     except Exception as e:
-        return "Không đọc được Sheet: " + (f"HTTP {e.code}" if isinstance(e, urllib.error.HTTPError) else str(e)[:120])
+        return "không đọc được: " + (f"HTTP {e.code}" if isinstance(e, urllib.error.HTTPError) else str(e)[:150])
 
 
 # ---------------------------------------------------------------- kiểm tra
@@ -221,7 +253,7 @@ def key(url):
 
 
 def kiem_tra():
-    se = tu_sheet()
+    se = tu_drive()
     if se:
         print(se)
     ds = rd(DS, {"links": []})["links"]
