@@ -173,12 +173,38 @@ def text_of(url):
 # Link cất trong GitHub Secrets (DANH_SACH_URL), không ghi vào code. Nhận:
 #  - thư mục Drive công khai: lấy file "danh-sach-link-the-le*" mới nhất (tên có ngày giờ do app xuất)
 #  - link 1 file Drive, link Google Sheet, hoặc link CSV bất kỳ
+MON = {m: i + 1 for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split())}
+
+
+def mod_key(t):
+    """Ngày sửa Drive hiện ("9:52 pm" = hôm nay, "Dec 3" = năm nay, "12/3/25" = năm trước) → khoá để so mới/cũ."""
+    t = (t or "").strip().lower()
+    m = re.match(r"(\d{1,2}):(\d{2})\s*([ap]m)?", t)
+    if m:
+        h = int(m.group(1)) if not m.group(3) else int(m.group(1)) % 12 + (12 if m.group(3) == "pm" else 0)
+        return (3, 0, 0, h * 60 + int(m.group(2)))
+    m = re.match(r"([a-z]{3})\w*\s+(\d{1,2})", t)
+    if m and m.group(1) in MON:
+        return (2, MON[m.group(1)], int(m.group(2)), 0)
+    m = re.match(r"(\d{1,2})\s+([a-z]{3})", t)  # kiểu "3 Dec"
+    if m and m.group(2) in MON:
+        return (2, MON[m.group(2)], int(m.group(1)), 0)
+    m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{2,4})", t)
+    if m:
+        return (1, int(m.group(3)) % 100 * 10000 + int(m.group(1)) * 100 + int(m.group(2)), 0, 0)
+    return (0, 0, 0, 0)
+
+
 def drive_files(folder_id):
-    b, ct, st = fetch(f"https://drive.google.com/embeddedfolderview?id={folder_id}#list")
+    b, ct, st = fetch(f"https://drive.google.com/embeddedfolderview?id={folder_id}&hl=en")
     t = b.decode("utf-8", "replace")
     out = []
-    for m in re.finditer(r'href="https://drive\.google\.com/file/d/([\w-]+)/[^"]*".*?class="flip-entry-title">([^<]+)<', t, re.S):
-        out.append((html.unescape(m.group(2)).strip(), m.group(1)))
+    for e in re.split(r'<div class="flip-entry"', t)[1:]:
+        fid = re.search(r"/file/d/([\w-]+)", e)
+        nm = re.search(r'class="flip-entry-title">([^<]+)<', e)
+        md = re.search(r'class="flip-entry-last-modified"><div>([^<]*)<', e)
+        if fid and nm:
+            out.append((html.unescape(nm.group(1)).strip(), fid.group(1), md.group(1) if md else ""))
     return out
 
 
@@ -191,8 +217,9 @@ def nguon_url(u):
         ok = [f for f in fs if re.search(r"danh.?s[aá]ch.?link", f[0], re.I)] or [f for f in fs if f[0].lower().endswith((".csv", ".xlsx"))]
         if not ok:
             raise ValueError("thư mục không có file danh-sach-link-the-le…csv")
-        name, fid = max(ok)  # tên có ngày giờ → lớn nhất là mới nhất
-        print("Dùng file trên Drive:", name)
+        # file sửa gần nhất (kể cả khi trùng tên); cùng lúc thì lấy tên lớn nhất (tên app xuất có ngày giờ)
+        name, fid, md = max(ok, key=lambda f: (mod_key(f[2]), f[0]))
+        print("Dùng file trên Drive:", name, "· sửa", md)
         return f"https://drive.google.com/uc?export=download&id={fid}", name
     m = re.search(r"/file/d/([\w-]+)", u)
     if m:
