@@ -4505,12 +4505,15 @@ function tlRender(){const B=$("#tlBox");if(!B)return;const nN=tlNew().length,bd=
     +(tlData.sheet&&tlData.sheet!=="ok"?`<p class="bad" style="margin:8px 0 0">Danh sách link trên Drive: ${esc(tlData.sheet)} – đang dùng danh sách hôm trước.</p>`:"")
     +`<p class="note" style="margin:8px 0 0">Kiểm tra tự động mỗi sáng 7:00. Đổi danh sách theo dõi: sửa cột <b>Nguồn</b> của thẻ (✎ Sửa) → <b>Xuất danh sách link</b> → bỏ file vào thư mục Drive, thay file cũ – sáng hôm sau quét theo file mới. Để cập nhật số liệu thẻ: gửi Claude phần thay đổi, rồi nhập file bằng “Thêm thẻ từ file”.</p>`}
 /* xuất danh sách link thể lệ từ danh mục (cột Nguồn) – file bỏ vào thư mục Drive để GitHub quét */
-function tlExport(){const T=cfgTables().the,h=T.h,ix=k=>h.indexOf(k),iB=ix("Ngân hàng"),iN=ix("Tên thẻ"),iS=ix("Nguồn"),q=v=>/[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v;
-  const L=[["Mã thẻ","Tên thẻ","Link thể lệ"]];let nL=0,n0=0;
+async function tlExport(){const T=cfgTables().the,h=T.h,ix=k=>h.indexOf(k),iB=ix("Ngân hàng"),iN=ix("Tên thẻ"),iS=ix("Nguồn");
+  const rows=[];let nL=0,n0=0;
   T.rows.filter(r=>r[0]).forEach(r=>{const nm=`${r[iB]||""} ${r[iN]||""}`.trim(),u=String(iS>=0?r[iS]||"":"").split(/[;\s]+/).filter(x=>/^https?:\/\//.test(x));
-    if(u.length)u.forEach(x=>{L.push([r[0],nm,x]);nL++});else{L.push([r[0],nm,""]);n0++}});
-  exportCsv(L.map(r=>r.map(x=>q(String(x))).join(",")).join("\n"),`danh-sach-link-the-le_${stamp()}.csv`);
-  toast(`Đã xuất ${nL} link${n0?` · ${n0} thẻ chưa có link (cột Nguồn trống)`:""}`)}
+    if(u.length)u.forEach(x=>{rows.push([r[0],nm,x]);nL++});else{rows.push([r[0],nm,""]);n0++}});
+  /* file Excel: trang "Link thể lệ" (GitHub đọc trang này) – tên có ngày giờ, GitHub lấy file sửa gần nhất trong thư mục Drive */
+  const blob=xlsxBlob([["Link thể lệ",{h:["Mã thẻ","Tên thẻ","Link thể lệ"],rows}]]),name=`danh-sach-link-the-le_${stamp()}.xlsx`;
+  const msg=`Đã xuất ${nL} link${n0?` · ${n0} thẻ chưa có link (cột Nguồn trống)`:""}`;
+  try{const file=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});toast(msg);return}}catch(e){if(e&&e.name==="AbortError")return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast(msg)}
 /* link thư mục Drive chứa danh sách: chỉ lưu trên máy này (không nằm trong code, không vào file sao lưu) */
 const TL_SH="smartb-tl-drive",tlSheet=()=>{try{return localStorage.getItem(TL_SH)||""}catch(e){return""}};
 function tlSheetSet(){const v=prompt("Dán link thư mục Google Drive chứa file danh sách link (chỉ lưu trên máy này):",tlSheet());if(v==null)return false;const u=v.trim();
