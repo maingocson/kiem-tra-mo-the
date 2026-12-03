@@ -4,3 +4,7 @@ kiem-tra-mo-the.html
 cic-mau/
 hoan-tien-mau/
 nhap-the-le/
+# công cụ đọc thể lệ: chỉ dùng trên máy, không đưa lên GitHub
+cong-cu/doc-the-le.py
+cong-cu/doc-chu.swift
+cong-cu/Đọc thể lệ.command
