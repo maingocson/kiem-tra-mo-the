@@ -314,6 +314,18 @@ def kiem_tra():
                     if l2 == prev:
                         lines = prev
                         break
+            if prev is not None and prev != lines and kind == "html":
+                # trang web chỉ mất bớt chữ, không có chữ mới (phần hỏi đáp/khối phụ không tải) → coi là tải thiếu, giữ bản đầy đủ
+                ps = set(prev)
+                if all(x in ps or any(x in y for y in prev) for x in lines):
+                    it["status"] = "ok"
+                    it["lines"] = len(prev)
+                    it["checked"] = now()
+                    for k in ("err", "errSince", "errN"):
+                        it.pop(k, None)
+                    print(f'ok     (tải thiếu, bỏ qua) {u[:80]}')
+                    items.append(it)
+                    continue
             if prev is not None and prev != lines:
                 d = [x for x in difflib.unified_diff(prev, lines, lineterm="", n=0) if not x.startswith(("---", "+++", "@@"))]
                 it["changed"] = now()
