@@ -691,7 +691,13 @@ tr.cp-row{cursor:pointer} tr.cp-row td:not(:first-child){white-space:nowrap} tr.
 .lv{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;padding:1px 7px;margin-right:4px}
 .lv.ok{background:var(--ok-soft);color:var(--ok)}.lv.warn{background:var(--warn-soft);color:var(--warn)}.lv.bad{background:var(--bad-soft);color:var(--bad)}.lv.ch{background:var(--sunk);color:var(--muted)}
 #cpView[data-page=list] [data-pg=detail],#cpView[data-page=detail] [data-pg=list]{display:none!important}
-.hm-me{margin-bottom:12px}.hm-me .av{width:44px;height:44px;font-size:17px}
+.hm-me{margin-bottom:12px}
+.hm-tl{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);border-radius:14px;padding:11px 14px;margin-bottom:12px;cursor:pointer}
+.hm-tl .ic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--warn);color:#fff}.hm-tl .ic svg{width:18px;height:18px}
+.hm-tl .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.35}.hm-tl b{font-size:15px}.hm-tl small{font-size:13px;color:var(--muted)}.hm-tl small b{font-size:13px;color:var(--warn)}
+.hm-tl .go{font-weight:800;color:var(--muted)}
+.hm-tl.lo{background:var(--sunk);border-color:var(--line)}.hm-tl.lo .ic{background:var(--muted)}
+.hm-me .av{width:44px;height:44px;font-size:17px}
 .hm-bar{display:block;height:6px;border-radius:3px;background:var(--sunk);overflow:hidden;margin-top:6px}.hm-bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
 .tx-note{font-size:13px;color:var(--ink);font-style:italic;overflow-wrap:anywhere}
 #qsNote{font:inherit;font-size:16px;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
@@ -1111,7 +1117,7 @@ nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
   <div class="view" id="v-home" hidden>
     <section class="hm-head"><b id="hmHi"></b><small id="hmDate"></small></section>
     <div class="xtabs" id="hmTabs" role="tablist"><button type="button" role="tab" data-hmtab="sum" aria-selected="true">Tổng quan</button><button type="button" role="tab" data-hmtab="todo" aria-selected="false">Việc cần làm<span class="xn" id="hmTodoN" hidden></span></button></div>
-    <div id="hmSum" class="stack"><div id="hmMe"></div><div class="hm-stats" id="hmStats"></div></div>
+    <div id="hmSum" class="stack"><div id="hmTl"></div><div id="hmMe"></div><div class="hm-stats" id="hmStats"></div></div>
     <div id="hmTodo" class="stack" hidden></div>
   </div>
 
@@ -5191,6 +5197,11 @@ function homeItems(){const all=custRecs(),G={due:[],cond:[],plan:[],check:[],tl:
     else if(ps&&ps.todo>(ps.done||0))G.plan.push({id:x.id,go:"plandetail",ic:"warn",k:0,nm,t:ps.moc?`${esc(ps.moc)} · ${ps.todo-(ps.done||0)} việc chưa xong`:`${ps.todo-(ps.done||0)} việc chưa xong trong kế hoạch ${cpDM(dParse(ap.from))}–${cpDM(dParse(ap.to))}`,s:`${ps.done||0}/${ps.todo} việc hoàn tất${ps.tot?` · đã chi ${cbMoney(ps.spent)}/${cbMoney(ps.tot)}`:""}`});
     if(!isMe&&!custHasCredit(c)&&custSt(c)!=="damo")G.check.push({id:x.id,go:"check",ic:"warn",k:0,nm,t:"Chưa nhập thẻ tín dụng / CIC",s:"nhập để kiểm tra ngân hàng mở được"})});
   const so=(a,b)=>(a.id==="me"?0:1)-(b.id==="me"?0:1)||a.k-b.k;G.due.sort(so);G.cond.sort(so);G.plan.sort(so);return{G,all,cash}}
+/* Trang chủ → Tổng quan: 1 dòng khi có thể lệ thẻ vừa đổi (chưa xem), kèm số khách đang có thẻ đó */
+function hmTlHtml(){const N=tlNew();if(!N.length)return"";const C=new Map();N.forEach(x=>(x.cards||[]).forEach(c=>{if(!C.has(c.id))C.set(c.id,c.name||c.id)}));
+  const ids=new Set(C.keys());let nC=0,meH=false;[{id:"me",cust:me},...custRecs()].forEach(x=>{const c=x.cust;if(!c||c.sample)return;if(((c.cb&&c.cb.cards)||[]).some(e=>ids.has(e.id))){nC++;if(x.id==="me")meH=true}});
+  const nm=[...C.values()],who=nC?`ảnh hưởng <b>${nC} khách</b>${meH?" (gồm bạn)":""}`:"chưa khách nào dùng các thẻ này";
+  return`<button class="hm-tl${nC?"":" lo"}" type="button" data-tl-go="1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><span class="t"><b>Thể lệ ${C.size} thẻ vừa đổi</b><small>${esc(nm.slice(0,2).join(", "))}${nm.length>2?` +${nm.length-2} thẻ`:""} · ${who}</small></span><span class="go">›</span></button>`}
 /* Trang chủ: ô "Kế hoạch chi tiêu của tôi" luôn hiện khi bạn có thẻ hoàn tiền */
 function hmMeHtml(){const d=cbOf(me),n=d.cards.length;if(!n)return"";const{ap,ps}=psCur(me),t0=dToday();let t,L=[],bar="";
   if(ap){const f=dParse(ap.from),to=dParse(ap.to),Ld=dDiff(f,to)+1,left=dDiff(t0,to)+1;t=`Kế hoạch của tôi · ${cpDM(f)}–${cpDM(to)}`;
@@ -5204,7 +5215,7 @@ const meT0=()=>{const mp=psCur(me);return(mp.ap&&mp.ps&&mp.ps.todo>(mp.ps.done||
 function renderHome(){custFlush();const{G,all,cash}=homeItems(),now=new Date(),per=cpNowPer(),h=now.getHours();
   $("#hmHi").textContent=`${h<11?"Chào buổi sáng":h<14?"Chào buổi trưa":h<18?"Chào buổi chiều":"Chào buổi tối"}${me.name?", "+me.name.trim().split(/\s+/).pop():""}`;
   $("#hmDate").textContent=now.toLocaleDateString("vi-VN",{weekday:"long",day:"numeric",month:"numeric",year:"numeric"});
-  $("#hmMe").innerHTML=hmMeHtml();
+  $("#hmMe").innerHTML=hmMeHtml();try{$("#hmTl").innerHTML=hmTlHtml()}catch(e){$("#hmTl").innerHTML=""}
   const nTodo=G.due.length+G.cond.length+G.plan.length+G.check.length+G.tl.length,allT=[...G.due,...G.cond,...G.plan,...G.check,...G.tl],
     nMe=allT.filter(a=>a.id==="me").length,nCu=nTodo-nMe,nCuP=new Set(allT.filter(a=>a.id!=="me").map(a=>a.id)).size;
   $("#hmStats").innerHTML=`<button type="button" class="hm-st${nTodo?" w":""}" data-hm="todo"><span>Việc cần làm</span><b>${nTodo}</b><small class="hm-split"><i data-hmf="me">Của tôi <em>${nMe}</em></i><i data-hmf="cu">Khách <em>${nCu}</em>${nCuP?` (${nCuP} khách)`:""}</i></small></button>
