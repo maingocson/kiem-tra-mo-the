@@ -3395,14 +3395,15 @@ const cpH=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>
 function cpFp(owned,PL){const cards={};owned.forEach(({c,e})=>{const o={};for(const k in e)if(!["id","tier","pick","fillInfo","fillNo"].includes(k))o[k]=e[k];
     cards[c.id]={n:c.bank+" "+c.name,t:e.tier||0,p:(e.pick||[]).slice().sort().join(","),o:cpH(JSON.stringify(o)),
       h:cpH(JSON.stringify([c.tiers,c.capT,c.capY,c.base,c.minTxn,c.cycFrom,c.minCashF,c.cyc,c.by,c.nt,c.groups.map(g=>[g.g,g.r,g.cap,g.share,g.day,g.minAmtF,g.catTxt,g.pick])]))}});
-  return{cards,nd:cpH(JSON.stringify([PL.needs||{},PL.known||[],PL.pins||{}]))}}
+  return{cards,nd:cpH(JSON.stringify([PL.needs||{},PL.known||[],PL.pins||{}])),nd2:cpH(JSON.stringify([PL.needsSrc==="auto"?{}:PL.needs||{},PL.known||[],PL.pins||{}]))}}
 function cpFpDiff(a,b){const L=[],A=a.cards||{},B=b.cards||{};
   for(const id in B)if(!A[id])L.push("Thêm thẻ "+B[id].n);
   for(const id in A)if(!B[id])L.push("Bỏ thẻ "+A[id].n);
   for(const id in B){const x=A[id],y=B[id];if(!x)continue;
     if(x.t!==y.t)L.push("Đổi mức/hạng thẻ "+y.n);if(x.p!==y.p)L.push("Đổi nhóm đăng ký thẻ "+y.n);
     if(x.o!==y.o)L.push("Đổi thông tin thẻ "+y.n+" (ngày sao kê, chi bù…)");if(x.h!==y.h)L.push("Điều kiện hoàn tiền của "+y.n+" trong danh mục đã cập nhật")}
-  if(a.nd!==b.nd)L.push("Đổi nhu cầu chi tiêu / khoản chi đã biết");return L}
+  /* nhu cầu app tự tính (needsSrc auto) đổi theo thẻ – không báo như người dùng tự đổi; dấu vết cũ chưa có nd2 thì bỏ qua */
+  if(a.nd2!==undefined&&a.nd2!==b.nd2)L.push("Đổi nhu cầu chi tiêu / khoản chi đã biết");return L}
 let cpChgCur=null,cpBdSort="exp",cpBdOpen=null;
 function renderPlanOut0(){
   const d=cpData(),PL=cpSel(d),owned=cpPlanOwned(PL,cpOwned()),all=cbAll(),O=$("#cpOut"),now=new Date(),t0=dToday();O.classList.remove("multi");
