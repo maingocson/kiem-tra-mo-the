@@ -1,0 +1,223 @@
+THỂ LỆ CHƯƠNG TRÌNH DÀNH CHO CHỦ THẺ TÍN DỤNG ACB VISA PLATINUM
+***
+1. Tên chương trình khuyến mại: “Đặc quyền dành cho chủ thẻ tín dụng ACB Visa Platinum”
+2. Hàng hóa dịch vụ khuyến mại: Thẻ tín dụng quốc tế ACB Visa Platinum.
+3. Phạm vi (địa bàn) khuyến mại: Toàn quốc.
+4. Hình thức khuyến mại:
+Ưu đãi Nội dung khuyến mại
+Tích lũy điểm thưởng
+ACB Rewards cho giao
+dịch chi tiêu qua thẻ
+Chủ thẻ được tích lũy điểm thưởng ACB Rewards theo doanh số giao dịch
+chi tiêu qua thẻ tại 03 lĩnh vực/ hình thức sau:
+- Nhà hàng, địa điểm ăn uống;
+- Mua sắm qua ứng dụng, trang web trực tuyến;
+- Ví điện tử trên thiết bị di động bao gồm Apple Pay, Samsung Pay,
+Google Pay, Garmin Pay.
+Tỷ lệ tích điểm 5%/giao dịch: mỗi 1.000 VND chi tiêu, tích lũy 50 điểm ACB
+Rewards và tối đa 300.000 điểm/tháng, tương đương tối đa 100.000 điểm/lĩnh
+vực/tháng.
+5. Ngân sách sử dụng điểm từ 01/04/2026 – 31/12/2026: 21.500.000.000 VND.
+6. KH của chương trình khuyến mại (đối tượng hưởng khuyến mại): Áp dụng cho tất cả cá nhân người
+Việt Nam và người nước ngoài có đủ năng lực pháp luật, năng lực hành vi dân sự và là chủ thẻ tín dụng
+quốc tế ACB Visa Platinum còn hiệu lực do ACB phát hành.
+7. Nội dung và thể lệ chi tiết chương trình tích lũy điểm thưởng ACB Rewards:
+7.1. Ưu đãi: Tích lũy điểm theo doanh số giao dịch chi tiêu cho các khách hàng sở hữu thẻ tín dụng quốc
+tế ACB Visa Platinum.
+7.2. Thời gian khuyến mại: từ ngày 01/04/2026 đến ngày 31/03/2027.
+7.3. Điều kiện tham gia chương trình:
+7.3.1. Loại thẻ áp dụng:
+Tất cả các thẻ tín dụng quốc tế Visa Platinum còn hiệu lực do ACB phát hành (bao gồm thẻ chính
+và các thẻ phụ).
+7.3.2. Quy định về giao dịch hợp lệ tích điểm thưởng:
+- Giao dịch hợp lệ là giao dịch có thời gian báo nợ từ ngày 01/04/2026 – 31/03/2027.
+- Giao dịch hợp lệ là giao dịch thanh toán hàng hóa/dịch vụ nhưng không giới hạn các điều kiện sau:
+✓ Phục vụ mục đích tiêu dùng cá nhân tại các đơn vị chấp nhận thẻ;
+✓ Giao dịch thanh toán tại nước ngoài không bao gồm các giao dịch tại MCC loại trừ.
+- Không áp dụng tích điểm cho các loại hình giao dịch sau:
+✓ Giao dịch rút/ứng tiền mặt (MCC 6011, 6010…);
+✓ Giao dịch nạp tiền (topup);
+✓ Giao dịch thanh toán phí và lệ phí phát sinh từ thẻ, thanh toán hóa đơn (MCC 4900); các
+giao dịch thanh toán liên quan đến MCC Facebook, Google; Quảng cáo (MCC 7311, 5968),
+Itunes và sòng bạc;
+✓ Giao dịch tại những đơn vị chấp nhận thẻ có mã hạng mục hàng hóa dịch vụ (MCC) sau:
+MCC 6211 (chứng khoán), MCC 4829, 6051 (dịch vụ chuyển tiền), MCC 5944, 5094, 7631
+(trang sức), MCC 6513 (bất động sản);
+✓ Các giao dịch thuộc các loại hình MCC được liệt kê tại “Danh sách MCC loại trừ”.
+✓ Giao dịch hủy/hoàn trả tự động do lỗi hệ thống, từ phía KH hoặc bên thứ 3 hủy giao dịch.
+✓ Bất kỳ giao dịch nào mà ACB nghi vấn, cho rằng giao dịch thanh toán hàng hóa dịch vụ
+không đủ điều kiện tích điểm bao gồm nhưng không giới hạn những trường hợp sau:
+o KH thực hiện hành vi giao dịch thẻ gian lận, giả mạo, giao dịch thanh toán không phát
+sinh từ việc mua bán hàng hóa và cung ứng dịch vụ (giao dịch khống tại Đơn vị chấp
+nhận thẻ…);
+o KH thực hiện các giao dịch có tính chất đại lý, giao dịch trục lợi, giao dịch gian lận
+(ví dụ: thanh toán thu hộ tiền điện/ vé máy bay/ cước viễn thông,…);
+o Các giao dịch thanh toán các chi phí cho hoạt động kinh doanh – không mang tính tiêu
+dùng cá nhân;
+o Các giao dịch thanh toán tại một số điểm chấp nhận thẻ thuộc danh mục mà ACB đánh
+giá rằng có dấu hiệu trục lợi, gian lận dựa trên những bất thường về hành vi, tần suất
+và giá trị giao dịch chi tiêu của KH từng thời kỳ;
+o Các trường hợp khác theo quy định của ACB từng thời kỳ.
+- Giao dịch thực hiện không bị hủy trong thời gian diễn ra chương trình.
+7.3.3. Nguyên tắc tính điểm tích lũy:
+STT Lĩnh vực Nguyên tắc tích lũy
+1 Nhà hàng, địa điểm ăn uống - Giao dịch tại MCC 5812, 5814 - Áp dụng tất cả các hình thức thanh toán hiện hữu
+2 Mua sắm qua ứng dụng, trang web trưc tuyến - Giao dịch tại MCC 5977, 5941, 5732, 5722, 5699, 5691, 5661, 5655, 5651, 5641, 5631, 5621, 5611, 5311, 5262 - Áp dụng tất cả các hình thức thanh toán hiện hữu
+3 Ví điện tử trên thiết bị di động
+- Giao dịch tại các ví Apple Pay, Samsung Pay, Google Pay,
+Garmin Pay
+- Không bao gồm MCC Nhà hàng, địa điểm ăn uống; Mua
+sắm qua ứng dụng, trang web trưc tuyến nêu trên và MCC,
+Merchant ID loại trừ theo quy định
+7.3.4. Quy định tích lũy điểm ACB Rewards:
+- Trong vòng 10 ngày làm việc đầu tiên của tháng, điểm thưởng sẽ được tích lũy trên ACB
+Rewards.
+Ví dụ: Tất cả giao dịch báo nợ từ 01/04/2026 – 30/04/2026: thời gian tích lũy điểm ACB
+Rewards là 10 ngày làm việc kể từ ngày 01/05/2026.
+- Trường hợp thẻ tín dụng được gia hạn, điểm ACB Rewards tích lũy trên tài khoản thẻ cũ vẫn sẽ
+được tiếp tục tích lũy trên tài khoản thẻ mới.
+- Trường hợp chủ thẻ chưa có nhu cầu gia hạn thẻ nhưng không hủy tài khoản thẻ, điểm ACB
+Rewards vẫn được chuyển vào tài khoản điểm ACB Rewards của KH.
+- Trường hợp thẻ tín dụng hủy nếu:
+✓ Thẻ phụ bị hủy, thẻ chính vẫn được tiếp tục tham gia chương trình.
+✓ Thẻ chính bị hủy, thẻ chính và thẻ phụ không được tiếp tục tham gia chương trình. Toàn bộ
+số tiền hoàn tích lũy được sẽ bị vô hiệu và KH không được tích điểm.
+- ACB có quyền không xét tặng điểm và/hoặc điều chỉnh/thu hồi lại giá trị các giao dịch tích điểm
+đã tặng vào tài khoản điểm ACB Rewards của KH đối với các trường hợp sau:
+✓ Các giao dịch khiếu nại của thẻ;
+✓ Các thẻ bị chuyển nợ quá hạn;
+✓ Các thẻ phát sinh giao dịch gian lận, giả mạo hoặc có nghi ngờ gian lận, giả mạo.
+✓ Các thẻ đã hủy trước hoặc trong thời gian ACB xét và tích lũy điểm.
+✓ Các giao dịch bồi hoàn/ghi có lại vào tài khoản thẻ tín dụng.
+7.3.5. Quy định sử dụng điểm ACB Rewards:
+➢ Sử dụng điểm thưởng đổi quà tặng:
+- KH tra cứu, sử dụng điểm ACB Rewards để đổi quà theo danh mục quà tặng hiển thị trên ứng
+dụng ACB ONE và website ACB.
+- Điểm đổi quà sẽ bị trừ ngay khi thực hiện đổi quà tặng thành công.
+- Mỗi lần đổi điểm thành công, số điểm còn lại sẽ được tích lũy tiếp.
+- KH có thể chuyển điểm cho các thành viên trong Gói tài chính Gia đình Việt.
+- Điểm tích lũy có thể đổi thành nhiều quà tặng trong danh mục. Danh mục quà tặng, mệnh giá
+và điểm đổi quà theo thông báo của ACB tại từng thời kỳ, được hiển thị trên ứng dụng ACB
+ONE và website ACB.
+➢ Tỷ lệ quy đổi điểm thưởng: 01 điểm = 01 VND
+➢ Hiệu lực điểm thưởng:
+- Điểm thưởng có hiệu lực 12 tháng kể từ tháng phát sinh điểm.
+- Ngày hết hạn điểm thưởng: Ngày cuối cùng của tháng thứ 12 kể từ tháng phát sinh điểm.
+Ví dụ:
++ Điểm phát sinh từ ngày 1 đến 31/05/2026 sẽ hết hạn vào ngày 31/05/2027
++ Điểm phát sinh từ ngày 1 đến 30/06/2026 sẽ hết hạn vào ngày 30/06/2027
+- Điểm ACB Rewards hết hạn sẽ tự động bị thu hồi và giảm trừ trên tài khoản ACB Rewards
+của KH. Điểm sắp hết hạn được hiển thị tại trang quản lý điểm thưởng ACB Rewards tại
+ứng dụng ACB ONE. Đồng thời, ACB sẽ gửi thông báo cho KH về số điểm hết hạn và thời
+điểm hết hạn trên kênh truyền thông và theo tần suất quy định bởi ACB trong từng thời kỳ.
+➢ Kênh đổi điểm thành quà tặng:
+- KH đăng nhập ứng dụng ACB ONE có thể sử dụng điểm thưởng cho các tiện ích sau:
+✓ Mục ACB Rewards: lựa chọn quà tặng tương ứng với điểm thưởng tích lũy hiện có để
+thực hiện đổi điểm.
+✓ Mục ACB Rewards: Tặng điểm cho các thành viên thuộc gói Gia đình Việt.
+✓ Mục thanh toán: lựa chọn hình thức thanh toán bằng điểm ACB Rewards cho các tiện
+ích bao gồm hóa đơn, viễn thông, du lịch, giải trí,…
+➢ Ngoài ra, KH có thể tích lũy điểm thưởng từ các nguồn sau:
+- Điểm ACB tặng KH vào các dịp/ sự kiện đặc biệt.
+- Điểm KH được nhận từ KH khác chuyển điểm.
+- Điểm KH được nhận khi sử dụng sản phẩm dịch vụ khác của ACB theo “Chương trình gắn
+kết khách hàng ACB Rewards”.
+7. Quy định khác:
+- Chủ thẻ phải chịu mọi chi phí phát sinh khác (bao gồm thuế thu nhập không thường xuyên) liên
+quan đến việc trả thưởng và chịu trách nhiệm khai thuế với cơ quan nhà nước.
+- Khi ngân sách đã hết, chương trình có thể kết thúc trước hạn. Trong trường hợp chấm dứt chương
+trình trước hạn, ACB sẽ thông báo đến KH trên website www.acb.com.vn. Việc chấm dứt chương
+trình trước hạn vẫn đảm bảo đầy đủ quyền lợi của KH đã tham gia chương trình.
+- ACB sẽ không trả thưởng đối với các giao dịch của chủ thẻ thuộc nhóm ngành nghề cho phép tích
+điểm nhưng MCC của Đơn vị chấp nhận thẻ thuộc danh sách MCC không áp dụng tích điểm (MCC
+đăng ký không đúng với ngành nghề hoạt động, hoặc đại lý thay đổi MCC…).
+- ACB có quyền bổ sung danh sách trao thưởng cho KH sau thời gian kết thúc chương trình và phù
+hợp với quy định của pháp luật mà không cần phải thông báo với các bên liên quan.
+- Trường hợp ACB nghi ngờ dấu hiệu trục lợi, sử dụng thẻ sai mục đích, mua bán khống… ACB có
+quyền yêu cầu chủ thẻ cung cấp hóa đơn hàng hóa dịch vụ theo đúng quy định của pháp luật trước
+khi tích điểm theo thể lệ. Trong vòng 5 ngày làm việc kể từ ngày ACB thực hiện thông báo, nếu
+chủ thẻ không cung cấp chứng từ/ hóa đơn hàng hóa dịch vụ hợp lệ cho ACB, ACB có quyền từ
+chối tích điểm và/hoặc điều chỉnh thu hồi lại giá trị các giao dịch tích điểm/ hoàn tiền đã thanh toán
+cho KH.
+- Bằng việc tham gia chương trình này, KH đồng ý với quyết định của ACB về việc xét duyệt các
+giao dịch hợp lệ và thực hiện trao thưởng cũng như các vấn đề liên quan đến chương trình;
+- ACB không chịu trách nhiệm về việc KH không nhận được thông tin về chương trình khuyến mại.
+- ACB có quyền từ chối trao thưởng cho các trường hợp nghi ngờ gian lận hoặc gian lận của KH.
+- Các tranh chấp về thương mại của KH đối với ACB sẽ được giải quyết trên cơ sở thỏa thuận giữa
+KH và ACB, và sẽ do Bộ Công thương có quyết định giải quyết cuối cùng nếu các thỏa thuận không
+đạt kết quả.
+- ACB cam kết thực hiện đúng các quy định của Bộ Công thương, các quy trình về tổ chức chương
+trình.
+- ACB được miễn trách nhiệm đối với các trường hợp bất khả kháng xảy ra trong thời gian diễn ra
+chương trình làm cho các giao dịch của chủ thẻ sai lệch.
+- Việc giả mạo hoặc lạm dụng để hưởng hoàn tiền sẽ bị hủy hoàn tiền.
+- Bằng việc tham gia chương trình này, chủ thẻ chấp nhận tất cả các Điều khoản và Điều kiện của
+chương trình được liệt kê trong Thể lệ chương trình này.
+8. Trách nhiệm thông báo:
+Trường hợp ACB sửa đổi, điều chỉnh thể lệ này và các quy định liên quan, ACB sẽ thông báo trên
+Website và/hoặc gửi thông báo cho KH qua một trong các phương tiện: thư điện tử, nhắn tin qua số
+điện thoại mà KH đã đăng ký tại ACB hoặc thông báo bằng hình thức khác mà ACB thấy phù hợp.
+9. Danh mục MCC loại trừ:
+STT
+Loại hình
+giao dịch
+(MCC)
+Diễn giải
+1 4829 Wire transfer money orders Dịch vụ/Lệnh chuyển tiền bằng điện chuyển khoản
+2 5944 Jewelry stores Cửa hàng trang sức
+3 5094 Precious stones and metals, watches, and jewelry Đá và kim loại quí, đồng hồ, trang sức
+4 7631 Electronic Repair Shop Cửa hàng sửa chữa điện tử
+5 6050 Quasi Cash-Member Financil Institutions Các hình thức ứng tiền mặt
+6 6051 Non- Finalcial Institutions - foreign currency, money orders, travelers' cheques loại hình dịch vụ phi tài chính - Ngoại tệ, lệnh chi tiền, chi phiếu của người du lịch
+7 6010 Manual Cash Disbursements
+Liên quan đến loại hình ứng tiền mặt/dịch vụ tài
+chính
+8 6011 Automated Cash Disbursements
+9 6012 Financial Institutions – Merchandise & Services
+10 6530 Remote Stored Value Load-Merchant
+11 6211 Security Brokers and Dealers Môi giới chứng khoán
+12 6538 MoneySend Funding Các lệnh chuyển tiền
+13 6540 Stored Value Card Purchase / Load Nạp tiền hoặc thẻ lưu trữ giá trị
+14 6529 Remote Stored Value Load Nạp tiền online/từ xa
+15 6532 Payment Transaction – Member Thanh toán/chuyển tiền qua định chế tài chính
+16 6533 Payment Transaction – Merchant Thanh toán hộ cho merchant qua trung gian thanh toán
+17 6536 MoneySend – Original Credit Giao dịch chuyển tiền / hoàn tiền (MoneySend)
+18 6537 MoneySend – Subsequent Debit Giao dịch ghi nợ phát sinh liên quan MoneySend
+19 7800 Government-Licensed Horse/Dog Racing Giao dịch đua ngựa / đua chó
+20 7801 Government Licensed On - Line Casinos (On-Line Gambling) Sòng bạc online đã được chính phủ cấp phép
+7802 Government - Licensed Horse/Dog racing Các loại hình Đua ngựa/đua chó
+21 7994 Video Game Arcades / Betting (non-casino)* Giao dịch trò chơi điện tử / giải trí có tính đặt cược
+22 7995
+Betting, including lottery tickets, casino
+gaming chips,
+off-track betting, and wagers at race tracks
+Cá độ/đánh cược, game casino
+23 9754 Gambling - Horse racing, Dog Racing Các loại hình Đua ngựa/đua chó
+24 5960 Direct Marketing Chạy quảng cáo/liên quan đến loại hình quảng cáo
+25 5541 Service Stations Thanh toán tại cửa hàng xăng dầu
+STT
+Loại hình
+giao dịch
+(MCC)
+Diễn giải
+26 5542 Automated Fuel Dispensers Thanh toán xăng dầu tại trụ bơm tự động
+Các loại hình giao dịch liên quan đến thanh toán facebook/Googles, Itunes và chạy quảng cáo
+27 6513 Real Estate agents and managers - rentals Môi giới BDS và cho thuê
+28 7311 Advertising service Dịch vụ Quảng cáo
+29 7999 Recreation Services (Not Elsewhere Classified) Dich vụ giải trí
+30 7399 Business Services (Not Elsewhere Classified) Dịch vụ về doanh nghiệp, quảng cáo Google
+31 7333 Business Services Dịch vụ kinh doanh
+32 5734 Record Stores Cửa hàng thu âm/dịch vụ liên quan Itunes 33 5735
+34 5815 Digital Goods - Audiovisual Media Including Books, Movies, and Music Hàng hóa Kỹ thuật số - Phương tiện Nghe nhìn Bao gồm Sách, Phim và Nhạc
+35 5816 Digital Goods - Games Dịch vụ kỹ thật số - Games
+36 5817 Digital Goods - Software Applications (Excluding Games) Dịch vụ kỹ thuật số - Phần mềm ứng dụng (không bao gồm Games)
+37 5818 Digital Goods - Multi-Category Các loại hình dịch vụ kỹ thuật số khác
+38 5968 Direct Marketing Chạy quảng cáo/liên quan đến loại hình quảng cáo 39 5969
+40 4900 Utilities, electric, gas, water Thanh toán hóa đơn (thiết bị, điện, nước, ga)
+41 4814 Telecommunication Service Thanh toán hóa đơn/Dịch vụ viễn thông
+42 4816 Computer Network/Information Mạng lưới điện tử/ Thông tin
+43 8999 Professional Services (Not Elsewhere Classified) các loại hình dịch vụ mang tính chất chuyên nghiệp
+44 5945 Hobby,toy,and Game Shops các loại hình game
+45 5999 Miscellaneous & specialty Đại lý phân phối kinh doanh hàng hóa
+46 4899 Cable, Satellite, and Other Pay Television and Radio Services Các giao dịch thanh toán hóa đơn/dịch vụ (truyền hình cáp, vệ tinh hoặc phương thức thanh toán khác và dịch vụ sóng)
+47 Các giao dịch nạp tiền (top up) tại các Đơn vị chấp nhận thẻ như: Paypal, Alipay, Google Wallet…

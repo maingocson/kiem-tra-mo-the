@@ -1,0 +1,109 @@
+THỂ LỆ CASHBACK CỦA THẺ TÍN DỤNG SEA-EASY
+I. Nội dung tính năng Cashback
+Chủ thẻ sẽ được tích lũy điểm thưởng và hoàn lại một số tiền bằng tỷ lệ phần trăm (%) giá
+trị giao dịch khi thực hiện giao dịch thanh toán hàng hóa, dịch vụ theo quy định của
+SeABank.
+II. Giao dịch hợp lệ
+- Giao dịch thanh toán hợp lệ được tích điểm: Là giao dịch mua hàng hóa/dịch vụ phục vụ
+tiêu dùng cá nhân của chủ thẻ tại các đơn vị chấp nhận thẻ (bao gồm thanh toán qua
+POS/mPOS/thanh toán trực tuyến Ecommerce), không bao gồm các giao dịch mua hàng
+hóa/dịch vụ phục vụ cho mục đích kinh doanh hoặc mục đích khác không phải là mục đích
+tiêu dùng cá nhân theo đánh giá của SeABank và các giao dịch loại trừ.
+- Giao dịch loại trừ: Là các giao dịch không được áp dụng khi xét điều kiện để hưởng quyền
+lợi thẻ (như cashback, tặng dặm bay, tặng e-Voucher/đặc quyền….), bao gồm nhưng không
+giới hạn các giao dịch sau: Giao dịch lỗi, giao dịch rút tiền/ứng tiền mặt, giao dịch xác thực
+chưa thanh toán (đặt phòng, đặt xe…), giao dịch hủy, giao dịch hoàn trả, giao dịch có khiếu
+nại/tra soát, giao dịch có dấu hiệu gian lận và các giao dịch tại các lĩnh vực sau: Xăng dầu
+(MCC: 5541,5542), Chính trị (MCC: 9211, 9222, 9311, 9399, 9402, 9405), Giao thông công
+cộng ( MCC: 4111, 4112, 4131, 4784, 4789), điện, gas, nước (MCC: 4900), Dịch vụ quảng
+cáo (7311), các giao dịch thanh toán hóa đơn dịch vụ/ nạp tiền điện thoại/ nạp tiền dịch vụ
+trên Ebank.1
+- Mã MCC do ngân hàng thanh toán tự cài trên thiết bị thanh toán thẻ của đơn vị chấp nhận
+thẻ theo quy định của Tổ chức thẻ quốc tế. Hệ thống của SeABank chỉ căn cứ trên mã MCC
+để nhận biết lĩnh vực hàng hóa/dịch vụ.
+- Tùy từng chính sách của từng sản phẩm, sẽ quy định về giao dịch loại trừ.
+- Giao dịch phải thành công và được ghi nhận trên hệ thống ngân hàng lõi T24 và hệ thống
+quản lý thẻ Way4, giao dịch hợp lệ, hợp pháp theo quy định của pháp luật.
+III. Điểm thưởng và tỷ lệ quy đổi
+1. Tên điểm thưởng: Điểm Cashback (điểm)
+2. Tỷ lệ quy đổi: 1 điểm = 1 VND
+Ví dụ:
+- Chủ thẻ thực hiện 01 giao dịch thanh toán trực tuyến có giá trị 1.500.000 VND, tỷ lệ tích
+lũy điểm thưởng cho giao dịch này là 8%.
+- Tổng số điểm thưởng Chủ thẻ tích lũy được: 1.500.000 x 8% = 120.000 (điểm), trong đó:
++ Số điểm thưởng được quy đổi hoàn tiền: 100.000 điểm = 100.000 VND (số điểm thưởng
+được hoàn là bội số của 50.000 điểm và không vượt quá tổng số điểm)
++ Số điểm thưởng bị hủy: 20.000 điểm (số điểm dư so với bội số 50.000 điểm sẽ bị hủy)
+IV. Quy định về tích lũy điểm thưởng
+1 Với các giao dịch không được nhận diện là giao dịch thẻ
+Với mỗi giá trị giao dịch thanh toán hàng hóa dịch vụ đáp ứng các điều kiện tại mục II, chủ thẻ
+sẽ nhận được điểm thưởng theo tỷ lệ do SeABank quy định. Điểm thưởng sẽ được hệ thống
+SeABank tự động ghi nhận và hoàn tiền vào tài khoản hạn mức tín dụng, hiển thị trên sao kê thẻ
+tín dụng hàng tháng gửi cho Khách hàng.
+1. Tỷ lệ tích lũy điểm thưởng:
+a) Tỷ lệ tích lũy với giao dịch thanh toán trực tuyến tại các đơn vị chấp nhận thanh toán đặc
+biệt theo thông báo của SeABank từng thời kỳ:
+Tỷ lệ tích lũy = 8% giá trị giao dịch
+b) Tỷ lệ tích lũy với giao dịch thanh toán trực tuyến khác:
+Tỷ lệ tích lũy = 0.3% giá trị giao dịch
+2. Cơ chế chung tích lũy điểm thưởng:
+- Số tiền tích lũy của chủ thẻ được cộng dồn qua các kỳ sao kê khác nhau cho đến khi chủ thẻ
+được hoàn tiền.
+- Toàn bộ số điểm tích lũy của Chủ thẻ phụ được tính cho Chủ thẻ chính
+V. Huỷ điểm thưởng
+1. Điểm thưởng tích lũy sẽ bị hủy khi xảy ra một trong các trường hợp sau:
+a) Đóng thẻ: Bao gồm đóng thẻ vật lý, đóng hạn mức và đóng các tài khoản thẻ tín dụng;
+b) Thẻ phát sinh nợ quá hạn tại SeABank;
+c) Trường hợp số điểm thưởng tích lũy vượt quá số điểm tối đa được hoàn hoặc số điểm dư so
+với bội số, số điểm vượt/dư sẽ bị hủy;
+d) Trường hợp giao dịch khiếu nại/tra soát nếu được hoàn tiền, điểm thưởng đã được tích lũy
+mà chưa được đổi điểm hoàn tiền của giao dịch đó sẽ bị hủy; trường hợp điểm thưởng đã
+được đổi điểm hoàn tiền, SeABank thu hồi số điểm tương ứng với số điểm của giao dịch đó
+nếu tài khoản của khách hàng tại thời điểm thu hồi còn điểm (trường hợp số điểm còn lại
+nhỏ hơn số điểm cần thu hồi, số điểm tích lũy của khách hàng trở về 0).
+2. Điểm thưởng bị hủy sẽ không được bảo lưu, không được quy đổi thành tiền mặt, Chủ thẻ
+không được chuyển khoản, chuyển nhượng số điểm thưởng tích lũy sang tài khoản tiền gửi
+thanh toán hoặc tài khoản bất kỳ nào khác.
+VI. Quy định về đổi điểm thưởng:
+1. Nếu thẻ đủ điều kiện đổi điểm, hệ thống sẽ tự động quy đổi điểm thưởng đã tích lũy thành
+tiền và hoàn tiền vào tài khoản hạn mức tín dụng.
+2. Số điểm thưởng được hoàn là tổng số điểm thưởng đã tích lũy tính đến ngày cuối cùng của
+kỳ sao kê.
+3. Chủ thẻ sẽ được đổi điểm thưởng khi tổng số điểm thưởng tích lũy đạt tối thiểu 50.000 điểm.
+Số điểm thưởng được hoàn là bội số của 50.000 điểm và không vượt quá tổng số điểm, số
+điểm dư so với bội số của 50.000 điểm sẽ bị hủy. Số điểm thưởng tích lũy được đổi tối đa
+được trong kỳ sao kê là: 600.000 điểm, số điểm thưởng tích lũy vượt quá số tối đa trên sẽ bị
+hủy.
+4. Trường hợp không được hoàn tiền đúng ngày hệ thống tự động hạch toán, Chủ thẻ sẽ không
+được hoàn tiền vào kỳ đó mà sẽ được hoàn vào kỳ tiếp theo khi đủ điều kiện. Trường hợp
+phát sinh số điểm tích lũy vượt quá số tiền hoàn tối đa, số điểm vượt quá sẽ bị hủy.
+5. Tình trạng điểm thưởng tích lũy, giao dịch hoàn tiền sẽ được hiển thị trên sao kê tín dụng
+của thẻ.
+VII. Điều kiện thoả thuận khác
+- Việc hoàn tiền/tích điểm đối với các loại Thẻ có tính năng hoàn tiền/tích điểm cho khách
+hàng được thực hiện theo quy định của SeABank trong từng thời kỳ và được đăng tải trên
+website chính thức của Ngân hàng tại địa chỉ www.seabank.com.vn. Tính năng hoàn
+tiền/tích điểm là một giá trị tăng thêm mà SeABank dành cho Chủ thẻ đối với loại Thẻ cụ
+thể, do dó, trong mọi thời điểm, SeABank có toàn quyền hủy bỏ, thay đổi, điều chỉnh các
+nội dung liên quan tới tính năng này. SeABank sẽ thông báo về việc hủy bỏ/thay đổi/điều
+chỉnh các nội dung liên quan tới tính năng hoàn tiền/tích điểm thông qua việc cập nhật công
+khai trên website của SeABank và/hoặc gửi thông báo cho Chủ thẻ qua một trong các các
+phương tiện: email, điện thoại cố định, tin nhắn qua điện thoại di động của Chủ thẻ, màn
+hình Dịch vụ tương ứng hoặc thông báo bằng hình thức khác mà SeABank thấy phù hợp.
+Những nội dung hủy bỏ, sửa đổi, điều chỉnh sẽ có hiệu lực vào ngày được xác định trong
+thông báo của SeABank. Khách hàng có quyền chấm dứt sử dụng thẻ, đóng thẻ trong trường
+hợp SeABank hủy bỏ, sửa đổi, điều chỉnh tính năng hoàn tiền/tích điểm. Trường hợp Khách
+hàng không có đề nghị chấm dứt sử dụng thẻ tại SeABank từ thời điểm SeABank có thông
+báo về việc hủy bỏ/thay đổi/điều chỉnh các nội dung liên quan đến tính năng hoàn tiền/tích
+điểm thì được hiểu là KH đã đồng ý với các nội dung hủy bỏ, sửa đổi, điều chỉnh của
+SeABank.
+- SeABank nghi ngờ/xác định khách hàng thực hiện giao dịch thẻ có dấu hiệu trục lợi, giao
+dịch thanh toán không hợp lệ, sử dụng thẻ sai mục đích, mua bán khống, gian lận, giả mạo,
+vi phạm thỏa thuận phát hành và sử dụng thẻ… thì toàn bộ số điểm thưởng mà KH đã tích
+lũy sẽ bị hủy. Khi đó, SeABank có quyền chủ động trích tiền từ tài khoản thanh toán/tất
+toán tiền gửi/tài khoản thẻ tín dụng của KH tại SeABank và/hoặc áp dụng các biện pháp thu
+hồi khác theo quyết định của SeABank để thu hồi toàn bộ số tiền đã hoàn cho KH.
+- Các nội dung khác được áp dụng theo Bản Điều khoản giao dịch chung về sử dụng hạn mức
+thẻ tín dụng đối với khách hàng cá nhân SeABank; Điều kiện giao dịch chung về phát hành
+và sử dụng thẻ ngân hàng dành cho Khách hàng cá nhân tại SeABank và các điều kiện, điều
+khoản khác theo quy định của SeABank từng thời kỳ.

@@ -1,0 +1,118 @@
+OCTO Preferred
+Hoàn tiền lên đến 20% cho Khách hàng Ưu tiên trên ngân hàng số
+Chương trình Đặc quyền Hoàn tiền lên đến 20% dành cho Khách hàng Ưu tiên trên ngân hàng số
+Tận hưởng ưu đãi hoàn tiền 20% cho Khách hàng Ưu tiên trên ngân hàng số là chủ sở hữu thẻ Tín dụng CIMB Revi.
+Thời gian khuyến mãi
+Chương trình được áp dụng từ ngày 01/10/2026 đến hết ngày 31/12/2026 hoặc đến khi hết ngân sách khuyến mại dành cho Chương trình, tùy theo điều kiện nào đến trước
+Sản phẩm áp dụng
+Thẻ tín dụng CIMB Revi có đầu BIN 47262600 hoặc 47262668 (“Thẻ CIMB”) do Ngân hàng TNHH MTV CIMB Việt Nam ( “CIMB” hoặc “Ngân hàng”) phát hành cho Khách hàng ưu tiên trên ngân hàng số của CIMB.
+Đối tượng áp dụng
+Khách hàng Ưu tiên trên ngân hàng số (Khách hàng được định danh là OCTO Preferred (hoặc Digital Preferred) trên hệ thống của CIMB là Chủ Thẻ CIMB đáp ứng đủ điều kiện của Chương trình.
+Thể lệ chương trình
+Điều kiện hoàn tiền
+Khách hàng đã thực hiện chi tiêu số tiền tối thiểu 10.000.000 VNĐ trong tháng bằng Thẻ CIMB cho các giao dịch thanh toán hàng hóa, dịch vụ phục vụ mục đích tiêu dùng cá nhân hợp pháp qua thiết bị chấp nhận thẻ tại điểm bán (POS) hoặc giao dịch trực tuyến (Online) tại các Đơn vị chấp nhận thẻ (ĐVCNT) và giao dịch được ghi nhận thành công trên hệ thống CIMB trong thời gian khuyến mại sẽ được hoàn tiền với tỷ lệ tương ứng tùy theo Tổng chi tiêu hàng tháng và Mã ngành hàng (MCC) mà giao dịch được đăng ký (quy định bởi Các tổ chức phát hành thẻ).
+Giao dịch thuộc nhóm danh mục chi tiêu thỏa điều kiện được hoàn tiền theo quy định của Chương trình như sau:
+Danh mục chi tiêu
+Mã ngành hàng (MCC)
+Điều kiện
+Di chuyển
+4121
+Áp dụng cho giao dịch thanh toán nội địa qua POS và Online.
+Siêu thị
+5411, 5499
+Áp dụng cho giao dịch thanh toán nội địa qua POS và Online.
+Mua sắm
+5262, 5311, 5611, 5621, 5641, 5651, 5691
+Áp dụng cho giao dịch thanh toán nội địa qua POS và Online.
+Du lịch
+4511, 4722, 7011,
+nhóm MCC từ 3000 đến 3308 và từ 3501 đến 3838
+Áp dụng cho giao dịch thanh toán nội địa, giao dịch thanh toán nước ngoài với đồng tiền giao dịch là VNĐ qua POS và Online.
+Ăn uống
+5812, 5813, 5814
+Áp dụng cho giao dịch thanh toán nội địa qua POS và Online.
+Giáo dục
+8211, 8220, 8299
+Áp dụng cho giao dịch thanh toán nội địa qua POS và Online.
+Sức khỏe
+8062, 8021, 8099
+Áp dụng cho giao dịch thanh toán nội địa qua POS và Online.
+Bảo hiểm
+6300
+Áp dụng cho giao dịch thanh toán nội địa qua POS và Online.
+Làm đẹp, Spa và Fitness
+7298, 7997
+Áp dụng cho giao dịch thanh toán nội địa qua POS và Online.
+Quy định hoàn tiền
+Tổng số tiền giao dịch mỗi tháng từ 10 triệu đồng đến dưới 50 triệu đồng:
+Danh mục chi tiêu
+Tỷ lệ hoàn tiền trên chi tiêu hợp lệ
+Số tiền hoàn tối đa/ danh mục chi tiêu
+Tổng số tiền Chi tiêu hợp lệ tối thiểu mỗi tháng/ danh mục chi tiêu
+Di chuyển
+20%
+200.000 VNĐ
+800.000 VNĐ
+Siêu thị
+20%
+200.000 VNĐ
+800.000 VNĐ
+Mua sắm
+20%
+200.000 VNĐ
+800.000 VNĐ
+Du lịch
+20%
+200.000 VNĐ
+800.000 VNĐ
+Danh mục chi tiêu tùy chọn (*)
+20%
+200.000 VNĐ
+800.000 VNĐ
+Tổng số tiền giao dịch mỗi tháng từ 50 triệu đồng trở lên:
+Danh mục chi tiêu
+Tỷ lệ hoàn tiền trên chi tiêu hợp lệ
+Số tiền hoàn tối đa/ danh mục chi tiêu
+Tổng số tiền Chi tiêu hợp lệ tối thiểu mỗi tháng/ danh mục chi tiêu
+Di chuyển
+20%
+400.000 VNĐ
+2.000.000 VNĐ
+Siêu thị
+20%
+400.000 VNĐ
+2.000.000 VNĐ
+Mua sắm
+20%
+400.000 VNĐ
+2.000.000 VNĐ
+Du lịch
+20%
+400.000 VNĐ
+2.000.000 VNĐ
+Danh mục chi tiêu tùy chọn (*)
+20%
+400.000 VNĐ
+2.000.000 VNĐ
+(*): Danh mục chi tiêu tùy chọn là danh mục được Khách hàng lựa chọn để được hưởng ưu đãi hoàn tiền bao gồm một trong những danh mục sau: Ăn uống; Giáo dục; Sức khỏe; Bảo hiểm; Làm đẹp, Spa và Fitness
+Việc lựa chọn Danh mục chi tiêu tùy chọn được thực hiện thông qua ứng dụng OCTO by CIMB tại màn hình “Danh mục hoàn tiền” trước điểm bắt đầu Chương Trình (trước ngày 01/10/2026).
+Trong trường hợp, Khách hàng không thực hiện lựa chọn bất kỳ danh mục chi tiêu tùy chọn nào trước điểm bắt đầu Chương Trình, danh mục chi tiêu tùy chọn của Khách hàng sẽ được ấn định là Ăn uống.
+Giao dịch không được ghi nhận là giao dịch thành công trên hệ thống của CIMB trong thời gian khuyến mại bao gồm:
+Các giao dịch được thực hiện tại thời điểm Khách hàng chưa được định danh là OCTO Preferred (hoặc Digital Preferred) trên hệ thống CIMB.
+Các giao dịch rút/ứng tiền mặt; thanh toán lãi, phí; kinh doanh tiền tệ.
+Các giao dịch bị hoàn/ hủy.
+Các giao dịch nghi ngờ là giao dịch rút tiền mặt, đáo hạn thẻ, giao dịch thanh toán khống, các giao dịch lừa đảo, trục lợi, hoặc giao dịch gian lận (Giao dịch không có mục đích tiêu dùng hợp pháp) dưới mọi hình thức.
+Giao dịch vi phạm các điều khoản, điều kiện về giao dịch thẻ của CIMB.
+Các trường hợp khác theo chính sách của CIMB trong từng thời kỳ.CIMB có quyền bổ sung và thay thế quy định những giao dịch không được tính vào giá trị chi tiêu này mà không cần thông báo trước.
+Các trường hợp khác theo chính sách của CIMB trong từng thời kỳ.
+Điều khoản & Điều kiện chương trình
+Tham khảo Điều khoản & Điều kiện chương trình - Q4/2026
+Tham khảo Điều khoản & Điều kiện chương trình - Q3/2026
+Tham khảo Điều khoản & Điều kiện chương trình - Q2/2026
+Hướng dẫn lựa chọn danh mục hoàn tiền
+Bạn sắp vào trang web của bên thứ ba và chính sách bảo mật của Tập đoàn CIMB sẽ ngừng áp dụng.
+Liên kết này chỉ được cung cấp để thuận tiện cho bạn và sẽ không được Ngân hàng CIMB coi hoặc hiểu là sự chứng thực hoặc xác minh của trang web được liên kết đó hoặc nội dung của nó.
+Ngân hàng CIMB không bảo đảm về trạng thái của liên kết này hoặc thông tin có trong trang web mà bạn sắp truy cập.
+Bạn có muốn tiếp tục?
+Vâng, hãy tiếp tục
+Chúng tôi sử dụng cookies nhằm mang lại cho Quý khách những trải nghiệm tốt nhất trên trang web. Bằng cách tiếp tục truy cập trang này, Quý khách đồng ý với thông báo bảo mật và chính sách cookie.

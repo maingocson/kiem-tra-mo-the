@@ -1,0 +1,1671 @@
+CHƯƠNG TRÌNH ĐIỂM THƯỞNG KHÁCH HÀNG THÂN THIẾT
+THẺ TÍN DỤNG QUỐC TẾ LPBANK VISA/JCB PLATINUM
+VÀ LPBANK VISA/JCB STANDARD
+1. Tên chương trình: Chương trình ưu đãi điểm thưởng khách hàng thân thiết thẻ tín dụng quốc tế
+LPBank Visa/JCB Platinum và LPBank Visa/JCB Standard.
+2. Phạm vi áp dụng: Trên toàn hệ thống LPBank.
+3. Thời gian áp dụng: Từ ngày 21/06/2026 đến khi có thông báo điều chỉnh hoặc thay thế.
+4. Đối tượng khách hàng:
+- Khách hàng cá nhân là chủ thẻ chính sử dụng thẻ tín dụng quốc tế do LPBank phát hành,
+bao gồm các loại thẻ sau:
+ Thẻ tín dụng quốc tế LPBank Visa Platinum;
+ Thẻ tín dụng quốc tế LPBank Visa Standard;
+ Thẻ tín dụng quốc tế LPBank JCB Platinum;
+ Thẻ tín dụng quốc tế LPBank JCB Standard.
+- Thẻ của khách hàng đang trong trạng thái hoạt động (Thẻ không trong tình trạng chưa kích
+hoạt, bị khóa do chậm thanh toán, bị tạm ngưng hoạt động, nợ xấu hoặc hủy) tại thời điểm
+chi thưởng ưu đãi.
+5. Hàng hóa, dịch vụ khuyến mại
+Tặng điểm thưởng cho khách hàng để thực hiện quy đổi ra ưu đãi Phòng chờ sân bay, Fast track,
+Nghỉ dưỡng, Dặm thưởng hàng không, dịch vụ Thể thao, Voucher mua sắm/ ẩm thực/ giải trí/
+Thương mại điện tử/ viễn thông/ Y tế - Làm đẹp/ ….
+6. Nội dung ưu đãi
+6.1 Nguyên tắc ghi nhận và tích lũy điểm thưởng
+- Chương trình điểm thưởng LP Point là chương trình tích điểm đổi quà dành cho khách hàng
+khi thực hiện giao dịch qua thẻ tín dụng, cho phép khách hàng quy đổi từ điểm thưởng ra quà
+tặng theo danh mục của LPBank cung cấp trong từng thời kỳ.
+- Hệ điểm quy đổi: 1 điểm thưởng trị giá bằng 1 VND.
+- Khách hàng được tích điểm LP Point khi sử dụng sản phẩm thẻ tín dụng LPBank như sau:
+STT Sản phẩm
+thẻ tín
+dụng
+Ưu đãi Nôi dung ưu đãi
+Thẻ LPBank
+Visa
+Platinum
+Ưu đãi điểm
+- Tích điểm 10% cho chi tiêu mua sắm, đi lại, giải trí
+trong nước và mọi giao dịch chi tiêu tại nước ngoài khi
+tổng doanh số giao dịch chi tiêu trong kỳ sao kê đạt từ
+10 triệu VND trở lên.
+- Tích điểm 5% cho chi tiêu mua sắm, đi lại, giải trí trong
+nước và mọi giao dịch chi tiêu tại nước ngoài khi tổng
+doanh số giao dịch chi tiêu trong kỳ sao kê đạt dưới 10
+STT Sản phẩm
+thẻ tín
+dụng
+Ưu đãi Nôi dung ưu đãi
+thưởng quy
+đổi trong
+quá trình
+chi tiêu
+triệu VND.
+- Giới hạn tích điểm: Tối đa 600,000 điểm thưởng/khách
+hàng/kỳ sao kê.
+Thẻ LPBank
+Visa
+Standard
+- Tích điểm 5% cho chi tiêu mua sắm trực tuyến trong
+nước.
+- Giới hạn tích điểm: Tối đa 300,000 điểm thưởng/khách
+hàng/kỳ sao kê.
+Thẻ LPBank
+JCB
+Platinum
+- Tích lũy điểm thưởng theo lĩnh vực chi tiêu:
+ Tích điểm 8% cho chi tiêu ăn uống;
+ Tích điểm 6% cho chi tiêu siêu thị (tối đa 300,000
+điểm/ khách hàng/kỳ sao kê).
+- Giới hạn tích điểm: Tối đa 600,000 điểm thưởng/khách
+hàng/kỳ sao kê.
+Thẻ LPBank
+JCB
+Standard
+- Tích điểm 0.3% cho mọi chi tiêu.
+- Giới hạn tích điểm: Tối đa 300,000 điểm thưởng/khách
+hàng/kỳ sao kê.
+Ghi chú:
+- Các lĩnh vực ưu đãi được xác định theo mã ngành (MCC) của đơn vị chấp nhận thẻ. Điểm
+thưởng chỉ áp dụng đối với các giao dịch chi tiêu hợp lệ theo quy định của LPBank từng
+thời kỳ.
+- Giao dịch chi tiêu tại nước ngoài là giao dịch tại các Đơn vị chấp nhận thẻ nước ngoài
+(được hiểu là Đơn vị chấp nhận thẻ sử dụng dịch vụ thanh toán thẻ của các tổ chức thanh
+toán thẻ ngoài lãnh thổ Việt Nam).
+- Với giao dịch tích điểm thưởng: Không áp dụng với các giao dịch thực hiện trên ứng dụng
+của LPBank.
+- Với giao dịch ghi nhận cho tổng chi tiêu kì sao kê (áp dụng với thẻ LPBank Visa
+Platinum): tất cả các chi tiêu hợp lệ bao gồm cả giao dịch thực hiện trên ứng dụng của
+LPBank.
+Quy định tích điểm trên có thể thay đổi từng thời kỳ theo thông báo của LPBank.
+- Điểm thưởng được tích luỹ từ việc chi tiêu của tất cả các thẻ (bao gồm cả thẻ chính và thẻ
+phụ) trong cùng 01 loại sản phẩm thẻ mà khách hàng đang sở hữu và được tự động chuyển
+vào Tổng điểm LP Point tích luỹ ghi nhận theo sản phẩm thẻ của Khách hàng. Chi tiêu của
+thẻ phụ được cộng dồn cho chủ thẻ chính.
+Ví dụ: Khách hàng là chủ thẻ chính thẻ LPBank JCB Platinum thì điểm thưởng được tích lũy
+từ thẻ chính thẻ LPBank JCB Platinum và thẻ phụ thẻ LPBank JCB Platinum (nếu có) sẽ được
+tự động chuyển vào Tổng điểm LP Point tích lũy ghi nhận theo thẻ LPBank JCB Platinum của
+khách hàng.
+- Mỗi sản phẩm thẻ là một giỏ điểm độc lập, điểm thưởng tích lũy không được cộng gộp từ tất
+cả các sản phẩm thẻ khách hàng sở hữu.
+Ví dụ: Khách hàng là chủ thẻ chính thẻ LPBank Visa Platinum và LPBank JCB Platinum thì
+điểm thưởng được tích lũy (bao gồm cả thẻ chính và thẻ phụ) từ thẻ LPBank Visa Platinum
+sẽ độc lập với điểm thưởng được tích lũy (bao gồm cả thẻ chính và thẻ phụ) từ thẻ LPBank
+JCB Platinum.
+- Điểm thưởng không được tích lũy đối với các giao dịch Thẻ chưa được ghi nhận, các giao
+dịch thẻ bị hủy. Trong trường hợp giao dịch Thẻ đã được ghi nhận nhưng sau đó được hoàn
+tiền một phần hoặc toàn bộ, điểm thưởng sẽ bị giảm tương ứng đối với số tiền được hoàn, bao
+gồm các khoản hoàn thuế đối với giao dịch mua sắm ở nước ngoài.
+- Việc ghi nhận điểm thưởng được thực hiện tại thời điểm xét thưởng, theo đó:
++ Trường hợp Khách hàng còn ít nhất 01 thẻ chính đang hoạt động thì toàn bộ điểm thưởng
+hợp lệ phát sinh trong kỳ được tích lũy vào LP Point.
++ Trường hợp Khách hàng không còn thẻ chính đang hoạt động tại kỳ xét thưởng, khách
+hàng sẽ không được tính điểm thưởng phát sinh mới trong kỳ xét thưởng. Khách hàng vẫn
+được ghi nhận điểm thưởng lũy kế hợp lệ đến hết kỳ xét thưởng liền kề trước đó.
+- Tổng điểm LP Point của Khách hàng sẽ tự động hết hiệu lực nếu thẻ chính của Khách hàng
+đã hết hạn, không thực hiện gia hạn kể từ thời điểm hết hạn.
+- Hàng tháng, LPBank thực hiện chốt sao kê điểm thưởng tích luỹ trong tháng từ ngày 21 tháng
+trước đến hết ngày 20 của tháng hiện tại và thực hiện cộng điểm thưởng cho khách hàng chậm
+nhất trong vòng 60 ngày kể từ ngày chốt sao kê. Điểm thưởng sẽ được LPBank gửi thông báo
+tới khách hàng theo hình thức thư điện tử/Noti app/ZNS (thời điểm chốt sao kê có thể thay
+đổi theo từng thời kỳ).
+- Hiệu lực của điểm thưởng: Điểm thưởng của khách hàng tích lũy trong năm T được sử dụng
+đến ngày 31/03 của năm kế tiếp (năm T+1) và/hoặc theo thời hạn hiệu lực điểm của chương
+trình Loyalty quy định của LPBank trong từng thời kỳ.
+- Trong trường hợp khách hàng chi tiêu bằng ngoại tệ, số tiền chi tiêu sau khi quy đổi về VND
+sẽ được dùng làm cơ sở tính điểm thưởng.
+- Điểm thưởng chỉ được sử dụng để quy đổi sang các quà tặng theo danh sách quà tặng quy đổi
+quy định tại Thể lệ và do LPBank ban hành, cập nhật theo từng thời kỳ, được đăng tải trên
+website chính thức hoặc ứng dụng LPBank.
+6.2 Điều kiện về giao dịch chi tiêu tích điểm thưởng
+6.2.1. Giao dịch chi tiêu hợp lệ để xét tích lũy điểm thưởng là các giao dịch chi tiêu thỏa mãn
+đồng thời tất cả các điều kiện sau:
+- Là giao dịch thẻ hợp lệ để thanh toán tiền hàng hóa, dịch vụ tại các đơn vị chấp nhận thẻ
+(ĐVCNT) qua hình thức POS/mPOS, Internet và được xác định theo ngày ghi nhận thành
+công vào hệ thống LPBank.
+- Là giao dịch chi tiêu thẻ được xử lý và ghi nhận thành công trên hệ thống LPBank (được hiểu
+là giao dịch đã được cập nhật lên sao kê của Chủ thẻ) trong khoảng thời gian của kỳ sao kê.
+Lưu ý: Thời gian tin nhắn xác nhận giao dịch thành công không có giá trị xác nhận thời gian
+một giao dịch thẻ đã được ghi nhận vào hệ thống của LPBank.
+- Trong trường hợp có thẻ phụ, giao dịch hợp lệ của thẻ phụ được tính là giao dịch hợp lệ của
+thẻ chính.
+- Các lĩnh vực ưu đãi xét tích lũy điểm thưởng được xác định theo mã ngành (MCC) của đơn
+vị chấp nhận thẻ. Điểm thưởng chỉ áp dụng đối với các giao dịch chi tiêu hợp lệ theo quy định
+của LPBank từng thời kỳ. Danh sách các mã MCC theo lĩnh vực ưu đãi áp dụng với từng sản
+phẩm thẻ sẽ được LPBank công bố công khai trên trang thông tin điện tử của LPBank
+(www.lpbank.com.vn) trong từng thời kỳ.
+Sản phẩm
+thẻ MCC Miêu tả Lĩnh vực
+Thẻ tín dụng
+LPBank Visa
+Platinum
+7832 MOTION PICTURE THEATERS Giải trí
+7922 THEATRICAL PRODUCERS Giải trí
+7841 VIDEO TAPE RENTAL STORES Giải trí
+7933 BOWLING ALLEYS Giải trí
+7932 BILLIARD/POOL ESTABLISHMENTS Giải trí
+7996 AMUSEMENT PARKS/CARNIVALS Giải trí
+7941 SPORTS CLUBS/FIELDS Giải trí
+7929 BANDS, ORCHESTRAS Giải trí
+7991 TOURIST ATTRACTIONS AND EXHIBITS Giải trí
+7998 AQUARIUMS Giải trí
+7994 VIDEO GAME ARCADES Giải trí
+7993 VIDEO AMUSEMENT GAME SUPPLIES Giải trí
+4899 CABLE SERVICES Giải trí
+5735 RECORD SHOPS Giải trí
+5815 DIGITAL MEDIA, BOOKS, MOVIES, MUSIC Giải trí
+5818 DIGITAL GOODS – LARGE DIGITAL GOODS MERCHANT Giải trí
+7829 MOTION PICTURE/VIDEO PRD/DIS Giải trí
+5816 DIGITAL GAMES Giải trí
+5977 COSMETIC STORES Mua sắm
+5948 LUGGAGE AND LEATHER GOODS ST Mua sắm
+5947 GIFT, CARD, NOVELTY AND SOUVEN Mua sắm
+5941 SPORTING GOODS STORES Mua sắm
+5699 MISCELLANEOUS APPAREL & ACCE Mua sắm
+5697 TAILORS, SEAMSTRESS, MENDING Mua sắm
+5691 MEN'S AND LADIES'S CLOTHING Mua sắm
+5661 SHOE STORES Mua sắm
+5655 SPORTS APPAREL, RIDING APPST Mua sắm
+5651 FAMILY CLOTHING STORES Mua sắm
+5641 CHILDREN'S AND INFANT'S WEAR Mua sắm
+5631 WOMEN'S ACCESSORY AND SPECIA Mua sắm
+5621 WOMEN'S READY-TO-WEAR STORES Mua sắm
+Sản phẩm
+thẻ MCC Miêu tả Lĩnh vực
+5611 MEN'S AND BOYS' CLOTHING Mua sắm
+5331 VARIETY STORES Mua sắm
+5311 DEPARTMENT STORES Mua sắm
+5309 DUTY FREE STORES Mua sắm
+4121 TAXICABS/LIMOUSINES Di chuyển
+4112 PASSENGER RAILWAYSX Di chuyển
+4131 BUS LINES Di chuyển
+Tất cả các
+MCC chi
+tiêu tại
+nước ngoài
+Tất cả các MCC chi tiêu tại nước ngoài hợp
+Tất cả các
+giao dịch chi
+tiêu tại nước
+ngoài hợp lệ
+Thẻ tín dụng
+LPBank JCB
+Platinum
+5812 EATING PLACES, RESTAURANTS Ăn uống
+5814 FAST FOOD RES (QUICK P S P) Ăn uống
+5411 GROCERY STORES, SUPERMARKETS Siêu thị
+Thẻ tín dụng
+LPBank Visa
+Standard
+Tất cả các
+MCC chi
+tiêu online
+trong nước
+Tất cả các MCC chi tiêu online trong nước
+hợp lệ
+Online trong
+nước
+Thẻ tín dụng
+LPBank JCB
+Standard
+Tất cả các
+MCC chi
+tiêu
+Tất cả các MCC chi tiêu hợp lệ
+Tất cả các
+giao dịch chi
+tiêu hợp lệ
+6.2.2. Giao dịch không hợp lệ:
+STT Các loại giao dịch không hợp lệ Mã ngành hàng (MCC)
+Giao dịch thanh toán lãi/phí (Bao gồm nhưng không giới hạn lãi
+suất, phí thường niên thẻ, phí chậm thanh toán và các loại phí do
+LPBank quy định tại từng thời kỳ)
+9311, 7511
+2 Các giao dịch trả góp
+3 Rút tiền mặt dưới mọi hình thức 6011, 6010
+4 Dịch vụ chuyển tiền 4829, 6051
+5 Giao dịch nạp tiền vào Ví điện tử: bao gồm nhưng không giới hạn các giao dịch qua ZaloPay, Momo, Moca, AirPay,…
+6 Giao dịch quảng cáo 7311
+7 Kinh doanh chứng khoán 6211
+8 Giao dịch cá độ, casino, game 7995
+9 Giao dịch tiền ảo 6050, 6051
+10 Khách hàng có phát sinh bất kỳ 01 giao dịch mà Ngân hàng nghi ngờ dấu hiệu trục lợi, sử dụng thẻ sai mục đích sẽ bị từ chối trả
+STT Các loại giao dịch không hợp lệ Mã ngành hàng (MCC)
+thưởng cho toàn bộ các giao dịch còn lại.
+LPBank có quyền bổ sung và thay thế những giao dịch không
+hợp lệ tùy theo quy định tại từng thời kỳ.
+6.3 Các trạng thái thẻ
+6.3.1 Các trạng thái thẻ hợp lệ
+Tại thời điểm LPBank chi thưởng ưu đãi, Thẻ của khách hàng đang trong trạng thái hoạt động
+(Thẻ không trong tình trạng chưa kích hoạt, bị khóa do chậm thanh toán, bị tạm ngưng hoạt
+động, nợ xấu hoặc hủy).
+6.3.2 Các trạng thái thẻ không hợp lệ (Trạng thái ghi nhận tại hệ thống LPBank)
+- CSTE0300 – Closed.
+- CSTS0009 – Invalid card, capture - Thẻ hết hạn (trạng thái trên FE).
+- CSTS0022 – Expiry of the card.
+- CSTS0012 – Card is not Activated: Thẻ chưa kích hoạt.
+- CSTS0015 – Credit Debts: Khóa do chậm thanh toán.
+- CSTS0021 – Temporary blocked by client: Thẻ đóng do khách hàng yêu cầu.
+- CSTS0003 – Do not honor: Thẻ nợ quá hạn.
+6.4 Cách thức quy đổi điểm thưởng thành dịch vụ/quà tặng
+6.4.1 Quy trình đổi điểm thưởng
+Khách hàng có thể thực hiện đổi điểm thưởng theo một trong hai hình thức sau:
+a. Hình thức 1: Đổi điểm trực tuyến qua website LPBank Rewards
+- Bước 1: Khách hàng truy cập website LPBank Rewards: https://lpbankrewards.c-corp.com.vn/
+- Bước 2: Khách hàng đăng nhập bằng số điện thoại đã đăng ký với LPBank và nhập mã OTP
+được gửi qua tin nhắn SMS/Zalo đến số điện thoại tương ứng.
+- Bước 3: Sau khi xác thực OTP thành công, khách hàng được đăng nhập vào website LPBank
+Rewards và thực hiện lựa chọn, quy đổi quà tặng/dịch vụ bằng điểm LPPoint.
+b. Hình thức 2: Liên hệ Tổng đài hỗ trợ đổi điểm
+- Bước 1: Khách hàng gọi điện tới số điện thoại Hotline Tổng đài dành riêng cho chủ thẻ
+LPBank qua số điện thoại: 024 7301 0336 hoặc qua email của chương trình: dacquyen.lpb@c-
+time.vn.
+- Bước 2: Khách hàng cung cấp các thông tin nhận diện theo quy định của LPBank và thông
+tin cần thiết theo yêu cầu của từng dịch vụ, bao gồm:
+ Đối với dịch vụ phòng chờ sân bay: Chủ thẻ cung cấp thông tin phòng chờ Quốc nội/
+Quốc tế muốn sử dụng.
+ Đối với dịch vụ cộng dặm thưởng hàng không (không phải dặm xét hạng): Đối với
+khách hàng (hoặc người nhận) đang là Thành viên/ Hội viên của
+VietnamAirlines/VietJetAir, cung cấp thông tin: Họ tên khách hàng, số điện thoại liên hệ,
+số CCCD/ Hộ chiếu, Mã số hội viên, Tên trên thẻ hội viên, email (nếu có).
+ Đối với dịch vụ Fast track: Họ tên, số hiệu chuyến bay, thời gian bay, Số điện thoại liên
+hệ, email, họ tên người đi kèm (nếu có).
+ Đối với dịch vụ thể thao: Các thông tin cần cung cấp: Sân thể thao muốn đặt chỗ, ngày
+chơi, giờ chơi yêu cầu, Họ tên của khách hàng, số điện thoại liên hệ (trong trường hợp
+khách hàng gửi thông tin đặt chỗ qua email), email (nếu có).
+ Đối với dịch vụ Nghỉ dưỡng: Thời gian lưu trú, khách sạn/resort sử dụng, số lượng khách
+lưu trú, tên khách nhận phòng, email (nếu có).
+ Đối với Voucher mua sắm/ ẩm thực/ giải trí/ siêu thị/ làm đẹp/ Thương mại điện tử/
+viễn thông/…: Chủ thẻ cung cấp thông tin Đơn vị cung cấp dịch vụ muốn sử dụng đổi
+điểm, số điểm quy đổi.
+o Mã code sử dụng dịch vụ mua sắm có thời hạn sử dụng trong 03 - 06 tháng kể từ thời
+điểm khách hàng đổi mã. Trong trường hợp mã quy đổi của khách hàng hết hạn sớm
+hơn thời gian quy định, Đối tác cung cấp chương trình có trách nhiệm gia hạn mã cho
+khách hàng (Lưu ý: Thời hạn sử dụng voucher theo quy định của từng thời điểm và
+được Đối tác cung cấp chương trình thông báo khi gửi voucher cho khách hàng qua
+email).
+Lưu ý: Trong trường hợp Đối tác cung cấp chương trình dừng hợp tác với các đơn vị cung
+ứng dịch vụ, Đối tác cung cấp chương trình sẽ chủ động thông báo tới khách hàng và tư vấn
+khách hàng về việc chuyển đổi các loại hình voucher khác còn hiện hữu.
+- Bước 3: Tổng đài cung cấp dịch vụ kiểm tra tình trạng cung cấp dịch vụ và các khoản phụ
+thu gia tăng (nếu có) theo quy định của từng dịch vụ.
+- Bước 4: Sau khi đặt dịch vụ thành công, Tổng đài gửi lại xác nhận tới khách hàng qua
+email/SMS.
+- Bước 5: Khách hàng sử dụng dịch vụ theo thông tin đã đặt và xác nhận.
+6.4.2 Một số lưu ý và Điều kiện áp dụng
+- Tổng đài tiếp nhận dịch vụ 24/7 tất cả các ngày trong tuần.
+- Áp dụng cho khách hàng của LPBank đặt dịch vụ qua Tổng đài hoặc email của Đối tác cung
+cấp chương trình trước thời gian sử dụng dịch vụ: 01 làm việc (đối với ngày thường) và trước
+02 ngày làm việc (đối với ngày lễ/tết).
+- Việc đặt lịch phải được thực hiện qua số hotline/email/website được nêu tại mục 6.4.1 nêu
+trên. Khách hàng sẽ không được hưởng ưu đãi của chương trình nếu đặt trực tiếp Đơn vị cung
+cấp dịch vụ.
+- Việc chấp thuận đặt lịch hay thay đổi ngày giờ sử dụng dịch vụ đều tuân theo sự sắp xếp/tình
+trạng trống của Đơn vị cung cấp dịch vụ.
+6.4.3 Hủy lịch/Vắng mặt/Thay đổi đặt dịch vụ
+Theo quy định của từng dịch vụ:
+- Đối với dịch vụ cộng dặm thưởng hàng không: Không hoãn/hủy sau khi đã xác nhận tới
+khách hàng.
+- Đối với dịch vụ Fast track:
+ Được hủy lịch trong trường hợp khách hàng thông báo huỷ lịch đã đặt qua Email hoặc
+Tổng đài trước 12 tiếng trước giờ ra sân bay. Lần đặt dịch vụ đó coi như chưa được sử
+dụng.
+ Huỷ trong vòng sau 12 tiếng trước trước giờ ra sân bay hoặc không đến, lịch đặt dịch vụ
+đó coi như đã được sử dụng.
+- Đối với dịch vụ Nghỉ dưỡng: Theo quy định hoãn/ hủy áp dụng cho đơn vị đại lý của từng
+khu nghỉ dưỡng/ khách sạn mà khách hàng lựa chọn. Đối tác có trách nhiệm thông báo điều
+kiện hoãn/ hủy cho khách hàng của LPBank trong nội dung xác nhận dịch vụ gửi tới khách
+hàng qua hình thức email.
+- Đối với dịch vụ thể thao:
+ Khách hàng được miễn phí hủy lệnh đặt chỗ theo đúng quy định của từng sân thể thao áp
+dụng theo chính sách đại lý.
+ Khi khách hàng hủy lệnh đặt chỗ theo đúng quy định và đã hoàn thành thanh toán phí dịch
+vụ thể thao, khách hàng sẽ được hoàn phí đã thanh toán vào tài khoản thẻ của khách hàng
+trong 05 ngày làm việc.
+ Trường hợp khách hàng hủy lệnh đặt chỗ không đúng quy định, khách hàng sẽ phải thanh
+toán chi phí hủy lịch chơi theo đúng quy định của chương trình.
+Chú ý: Trong trường hợp khách hàng thay đổi giờ sử dụng dịch vụ thể thao khi đã đặt lịch
+thành công qua Hotline chương trình:
+ Bước 1: Khách hàng thông báo thay đổi lịch đặt dịch vụ thể thao qua Tổng đài Hotline
+của chương trình tại mục 6.4.1 nêu trên.
+ Bước 2: Nhân viên tư vấn xác nhận lịch đặt chỗ mới với khách hàng:
+o Nhân viên tư vấn của chương trình xác nhận về tình trạng thay đổi lịch chơi cho khách
+hàng sau khi kiểm tra quyền lợi của khách hàng và xác nhận lịch đặt dịch vụ thể thao
+mới.
+o Trường hợp sân thể thao xác nhận đặt chỗ: Nhân viên tư vấn gửi lại thông tin xác nhận
+lịch đặt chỗ mới cho khách hàng bao gồm: Tên sân, Giờ chơi, khoản phí chênh lệch
+cần thanh toán theo mức ưu đãi dành cho khách hàng của LPBank.
+ Bước 3: Thanh toán chi phí theo lịch đặt chỗ mới:
+o Trường hợp chi phí lịch đặt chơi mới bằng lịch đặt chơi cũ: Khách hàng không phải
+thanh toán chi phí.
+o Trường hợp chi phí lịch đặt chơi mới lớn hơn lịch đặt chơi cũ: Khách hàng thanh toán
+phần chi phí chênh lệch theo hướng dẫn tại Bước 4 quy trình đặt dịch vụ thành công.
+o Trường hợp chi phí lịch đặt chơi mới nhỏ hơn lịch đặt chơi cũ: Phần chi phí chênh
+lệch sẽ được hoàn vào tài khoản thẻ của chủ thẻ trong vòng 05 ngày làm việc.
+6.5 Sử dụng điểm thưởng
+- Khách hàng thực hiện tra cứu điểm thưởng qua đường Hotline của LPBank *8668 (miễn phí)/
+(024) 62 668 668 hoặc truy cập website LPBank Rewards.
+- Khách hàng sử dụng điểm để đổi quà/ dịch vụ theo quy định của LPBank từng thời kỳ.
+6.6 Quy định về việc giải quyết khiếu nại
+6.6.1 Thời gian tiếp nhận các yêu cầu tra soát cộng điểm/trả quà tặng:
+- Đối với các yêu cầu tra soát điểm cộng: LPBank thực hiện tra soát theo yêu cầu của khách
+hàng trong vòng ba mươi (30) ngày kể từ ngày LPBank cộng điểm cho khách hàng.
+- Đối với yêu cầu tra soát/thắc mắc về quà tặng: LPBank thực hiện tra soát và giải quyết theo
+yêu cầu của khách hàng trong vòng ba mươi (30) ngày kể từ ngày khách hàng đăng ký/yêu
+cầu đổi điểm thành công.
+6.6.2 Quá thời gian nêu trên, LPBank có quyền từ chối giải quyết các yêu cầu tra soát của
+khách hàng.
+6.7 Các điều khoản khác
+- LPBank có quyền thay đổi mức ưu đãi hay thay đổi bất kỳ điều kiện và điều khoản nào theo
+toàn quyền quyết định của mình sau khi đã thực hiện các thủ tục cần thiết theo quy định của
+pháp luật và LPBank sẽ thông báo trên trang web chính thức của LPBank hoặc bằng cách
+khác do LPBank quy định từng thời kỳ.
+- Trong trường hợp các chương trình tích điểm đổi quà do LPBank triển khai trong từng thời
+kỳ có mâu thuẫn với bất kỳ quy định, luật lệ hay chỉ thị của bất kỳ cơ quan nhà nước nào,
+LPBank sẽ có toàn quyền thay đổi, hủy bỏ hay sửa đổi chương trình đó để phù hợp với quy
+định của pháp luật.
+- LPBank không phải là bên cung cấp hàng hóa và dịch vụ theo cơ chế tích điểm đổi quà. Nếu
+có bất cứ thắc mắc hoặc khiếu nại liên quan đến hàng hóa và dịch vụ, sau khi đã ký nhận, Chủ
+thẻ sẽ liên hệ trực tiếp cho các bên cung cấp có liên quan để được giải quyết. LPBank không
+đảm bảo hay đại diện cho chất lượng hoặc sự phù hợp về quà tặng, phiếu mua sắm được cung
+cấp qua Chương Trình.
+- LPBank có quyền yêu cầu Chủ Thẻ cung cấp hóa đơn tài chính, các thông tin, chứng từ cần
+thiết để bảo đảm rằng các giao dịch của khách hàng là hợp lệ theo quy định của luật pháp và
+theo quy định trong Các Điều Khoản và Điều Kiện chung về việc sử dụng thẻ. Các hành vi
+gian lận và lạm dụng liên quan đến tích lũy điểm thưởng và quy đổi Điểm thưởng trong các
+chương trình sẽ dẫn tới việc hủy bỏ điểm tích lũy cũng như chấm dứt việc sử dụng Thẻ của
+Chủ Thẻ.
+- Trong trường hợp LPBank cần thêm thông tin về giao dịch theo quy định tại thể lệ này thì
+LPBank sẽ thực hiện thông báo cho khách hàng cung cấp chứng từ/hóa đơn chứng minh giao
+dịch. Khách hàng bổ sung chứng từ/hóa đơn hợp lệ cho LPBank theo thời hạn ghi nhận tại
+thông báo của LPBank. Việc cung cấp chứng từ này sẽ được thực hiện tại địa điểm giao dịch
+của LPBank. Trường hợp khách hàng bổ sung chứng từ sau thời hạn nêu trên hoặc khách hàng
+không cung cấp đầy đủ chứng từ đúng theo yêu cầu của LPBank, các giao dịch có liên quan
+sẽ được xác định là giao dịch không được áp dụng chương trình điểm thưởng.
+- LPBank có quyền từ chối cung cấp ưu đãi/điểm thưởng đối với các giao dịch không đáp ứng
+điều kiện hoặc điều chỉnh/thu hồi lại giá trị ưu đãi/điểm thưởng đã cung cấp cho khách hàng
+đối với các giao dịch không hợp lệ.
+- LPBank có thể thực hiện thu hồi giá trị ưu đãi đã sử dụng thông qua bất cứ phương thức nào
+bao gồm nhưng không giới hạn phương thức tự động ghi nợ tài khoản thẻ/tài khoản thanh toán
+của khách hàng.
+- Bằng việc tham gia chương trình ưu đãi này, khách hàng chấp nhận tất cả các Điều khoản và
+Điều kiện được liệt kê trong Thể lệ và các nội dung thay đổi liên quan đến Thể lệ này (nếu
+có) đồng thời cho phép LPBank sử dụng hình ảnh của khách hàng cho mục đích quảng cáo
+thương mại.
+- Khi có sự thay đổi liên quan đến chương trình, LPBank sẽ thông báo trên các phương tiện
+truyền thông được Ngân hàng coi là hợp lệ.
+- Trong trường hợp xảy ra tranh chấp khiếu nại liên quan đến chương trình khuyến mại, quyền
+quyết định cuối cùng sẽ thuộc về LPBank trên cơ sở tuân thủ quy định của Pháp luật.
+6.8 Danh mục quà tặng chương trình LPBank Loyalty:
+6.8.1.1.1.1.1.1 Dịch vụ phòng chờ sân bay
+- Dịch vụ phòng chờ hạng thương gia quốc nội trong nước:
+STT Sân bay Tên Phòng chờ Địa chỉ
+Giá trị trừ điểm
+khách hàng (VND)
+(đã bao gồm VAT)
+1 Sân bay QT Nội Bài
+Bông Sen Quốc nội
+(Lotus Lounge)
+Tầng 3 khu D, khu vực hành khách đi Nhà ga T1 - Sân bay quốc tế Nội
+Bài, Huyện Sóc Sơn, TP.Hà Nội 500,000
+2 Sân bay QT Nội Bài
+ASG Sky Lounge
+(sảnh E – đi Vietjet
+Air)
+Tầng 2, Sảnh E, Khu cách ly nhà ga T1, Sân bay Quốc tế Nội Bài, Huyện
+Sóc Sơn, TP.Hà Nội 500,000
+3 Sân bay QT Nội Bài SH Premium Lounge Ha Noi Tầng 3 khu D, khu vực hành khách đi Nhà ga T1 - Sân bay quốc tế Nội Bài, Huyện Sóc Sơn, TP.Hà Nội 500,000
+4 Sân bay QT Tân Sơn Nhất Le Saigonnais Tại khu vực hành khách, gần cổng số 14, Ga đi Quốc nội - Sân bay quốc tế Tân Sơn Nhất, Quận Tân Bình, TP.HCM 500,000
+5 Sân bay QT Tân Sơn Nhất The SENS Business Lounge Tầng 4, Khu vực hành khách, nhà ga T3 - Sân bay quốc tế Tân Sơn Nhất, Phường Tân Sơn Hoà, TP.HCM 500,000
+6 Sân bay QT Tân Sơn Nhất SH Premium Lounge Tân Sơn Nhất Tầng 4, Khu vực hành khách, nhà ga T3 - Sân bay quốc tế Tân Sơn Nhất, Phường Tân Sơn Hoà, TP.HCM 500,000
+7 Sân bay QT Đà Nẵng SH Premium Lounge Đà Nẵng Tầng 2 Khu vực hành khách, Cảng hàng không Quốc tế Đà Nẵng, Quận Hải Châu, TP.Đà Nẵng. 400,000
+STT Sân bay Tên Phòng chờ Địa chỉ
+Giá trị trừ điểm
+khách hàng (VND)
+(đã bao gồm VAT)
+8 Sân bay QT Cam Ranh The Champ Lounge Phòng khách hạng Thương gia quốc nội The Champ Lounge – Khu vực hành khách, Sân bay Quốc tế Cam Ranh, TP.Cam Ranh, Tỉnh Khánh Hòa. 400,000
+9 Sân bay QT Cam Ranh SH Premium Lounge Cam Ranh Khu vực hành khách, Sân bay Quốc tế Cam Ranh, TP.Cam Ranh, Tỉnh Khánh Hòa. 400,000
+10 Sân bay QT Phú Quốc SH Premium Lounge Phu Quoc Phòng khách hạng Thương gia quốc nội – Khu vực hành khách, Cảng hàng không Quốc tế Phú Quốc, Huyện đảo Phú Quốc, Tỉnh Kiên Giang (Gần cửa ra tàu bay số 12) 400,000
+11 Cảng hàng không Côn Đảo SH Premium Lounge Con Dao Phòng khách Côn Đảo - Tầng 1, Khu cách ly Quốc nội, Cảng HK Côn Đảo. 500,000
+12 Cảng hàng không Cần Thơ SH Premium Lounge Can Tho Phòng khách hạng Thương gia quốc nội – Khu vực hành khách, Cảng hàng không Cần Thơ (Cạnh cửa ra tàu bay số 5) 400,000
+13 Cảng hàng không Liên Khương SH Premium Lounge Lien Khuong Phòng khách hạng Thương gia quốc nội – Khu vực hành khách, Cảng hàng không Liên Khương (Gần cửa ra tàu bay số 1 và 2) 400,000
+14 Cảng hàng không Phú Bài SH Premium Lounge Phu Bai Phòng khách hạng Thương gia quốc nội – Khu vực hành khách, Cảng hàng không Phú Bài (Gần cửa ra tàu bay số 6) 400,000
+15 Cảng hàng không Cát Bi SH Premium Lounge Cat Bi Phòng khách hạng Thương gia quốc nội – Khu vực hành khách, Cảng hàng không Cát Bi (cạnh cửa ra tàu bay số 1) 400,000
+16 Cảng hàng không Phù Cát SH Premium Lounge Phu Cat Phòng khách hạng Thương gia quốc nội – Khu vực hành khách, Cảng hàng không Phù Cát (đối diện thang máy) 400,000
+STT Sân bay Tên Phòng chờ Địa chỉ
+Giá trị trừ điểm
+khách hàng (VND)
+(đã bao gồm VAT)
+17 Cảng hàng không Phù Cát Phòng khách Bông Sen Phù Cát Khu vực hành khách, Cảng hàng không Phù Cát 400,000
+18 Cảng hàng không Vinh SH Premium Lounge Vinh Phòng khách hạng Thương gia quốc nội – Khu vực hành khách, Cảng hàng không Vinh (Gần cửa ra tàu bay số 6) 400,000
+19 Cảng hàng không Buôn Ma Thuột SH Premium Lounge Buon Ma Thuot Phòng khách hạng Thương gia quốc nội – Khu vực hành khách, Cảng hàng không Buôn Ma Thuột 400,000
+20 Cảng hàng không Pleiku SH Premium Lounge Pleiku Phòng khách hạng Thương gia quốc nội – Khu vực hành khách, Cảng hàng không Pleiku (Gần cửa ra tàu bay số 1) 400,000
+21 Cảng hàng không Chu Lai SH Premium Lounge Chu Lai Phòng khách hạng Thương gia quốc nội – Khu vực hành khách, Cảng hàng không Chu Lai (Gần cửa ra tàu bay số 1) 400,000
+22 Cảng hàng không Đồng Hới SH Premium Lounge Dong Hoi Phòng khách hạng Thương gia quốc nội – Khu vực hành khách, Cảng hàng không Đồng Hới (Gần cửa ra tàu bay số 2) 400,000
+23 Cảng hàng không Thọ Xuân SH Premium Lounge Tho Xuan Phòng khách hạng Thương gia quốc nội – Khu vực hành khách, Cảng hàng không Thọ Xuân (Gần cửa ra tàu bay số 2) 400,000
+24 Cảng hàng không Tuy Hòa SH Premium Lounge Tuy Hoa Phòng khách hạng Thương gia quốc nội – Khu vực hành khách, Cảng hàng không Tuy Hòa 400,000
+25 Cảng hàng không Điện Biên SH Premium Lounge Dien Bien Phòng khách hạng Thương gia quốc nội – Khu vực hành khách, Cảng hàng không Điện Biên 400,000
+STT Sân bay Tên Phòng chờ Địa chỉ
+Giá trị trừ điểm
+khách hàng (VND)
+(đã bao gồm VAT)
+26 Cảng hàng không Cà Mau SH Premium Lounge Ca Mau (Chưa hoạt động) Phòng khách hạng Thương gia quốc nội – Khu vực hành khách, Cảng hàng không Cà Mau 400,000
+27 Cảng hàng không Rạch Giá SH Premium Lounge Rach Gia Phòng khách hạng Thương gia quốc nội – Khu vực hành khách, Cảng hàng không Rạch Giá 400,000
+28 Cảng hàng không Vân Đồn Phòng khách hạng thương gia Nội địa Phòng khách hạng Thương gia quốc nội – Khu vực hành khách, Cảng hàng không Vân Đồn 400,000
+GHI CHÚ: Mỗi lượt sử dụng tương đương với tối đa 3 giờ sử dụng liên tục (riêng SH Premium Lounge Đà Nẵng và ASG Sky Lounge Sảnh E là
+phục vụ tối đa 2 giờ sử dụng liên tục). Đối với đơn giá áp dụng cho khách hàng khi quy đổi điểm thưởng: 1 VND = 1 điểm thưởng
+- Dịch vụ phòng chờ hạng thương gia quốc tế tại Việt Nam:
+STT Sân bay Tên Phòng chờ Địa chỉ áp dụng
+Giá trị trừ điểm
+khách hàng (VND)
+(đã bao gồm VAT)
+1 Sân bay Quốc tế Nội Bài Phòng Bông Sen Quốc tế Tầng 4, khu vực hành khách đi Nhà ga T2 - Sân bay quốc tế Nội Bài, Xã Nội Bài, TP.Hà Nội (đối diện Gate 22) 800,000
+2 Sân bay Quốc tế Nội Bài Phòng SH Premium Lounge Hanoi 2 (cánh đông) Tầng 4, khu vực cánh Đông hành khách đi Nhà ga T2 - Sân bay quốc tế Nội Bài, Xã Nội Bài, TP.Hà Nội 800,000
+3 Sân bay Quốc tế Tân Sơn Nhất Phòng Apricot Business Lounge Tầng 1, nằm giữa cửa khởi hành số 17 và 18 (Thang máy nằm trong Quầy Miễn thuế mỹ phẩm - đối diện Quầy Miễn thuế kính mắt), khu cách ly ga đi quốc tế, Sân bay Quốc tế Tân Sơn Nhất 1,000,000
+4 Sân bay Quốc tế Tân Sơn Nhất Phòng Jasmine Quốc tế Khu vực hành khách Ga đi Quốc tế - Sân bay quốc tế Tân Sơn Nhất, Phường Tân Sơn Hoà, TP.HCM (Tầng 2, Bên cạnh thang xuống Gate 10-14) 1,000,000
+5 Sân bay Quốc tế Cam Ranh Phòng Sun Coast Lounge Khu vực hành khách Ga đi Quốc tế - Sân bay quốc tế Cam Ranh, tỉnh Khánh Hòa 800,000
+6 Sân bay Quốc tế Cam Ranh SH Premium Lounge Cam Ranh (quốc tế) Khu vực hành khách Ga đi Quốc tế - Sân bay quốc tế Cam Ranh, tỉnh Khánh Hòa 800,000
+7 Sân bay Quốc tế Đà Nẵng Phòng CIP ORCHID Lounge 1 Khu vực hành khách Ga đi Quốc tế - Sân bay Quốc tế Đà Nẵng 800,000
+8 Sân bay Quốc tế Phú Quốc Phòng The SENS Leisure Lounge Khu vực hành khách Ga đi Quốc tế - Sân bay Quốc tế Phú Quốc 800,000
+9 Sân bay Quốc tế Vân Đồn Phòng CIP Van Don Khu vực hành khách Ga đi Quốc tế - Sân bay Quốc tế Vân Đồn 500,000
+GHI CHÚ: Mỗi lượt sử dụng tương đương với tối đa 3 giờ sử dụng liên tục.
+Đối với đơn giá áp dụng cho khách hàng khi quy đổi điểm thưởng: 1 VND = 1 điểm thưởng.
+6.8.1.1.1.1.1.2 Dịch vụ cộng dặm thưởng hãng hàng không (không phải dặm xét hạng):
+STT Dịch vụ Đơn vị
+tính
+Số lượng/gói Giá trị trừ điểm
+khách hàng (VND)
+(đã bao gồm VAT)
+1 Dặm thưởng Lotusmiles
+VietnamAirlines Gói 1,000 dặm thưởng 550,000
+2 Dặm thưởng VietjetAir
+(SkyPoint) Gói 1,000 SkyPoint 550,000
+Đối với đơn giá áp dụng cho khách hàng khi quy đổi điểm thưởng: 1 VND = 1 điểm thưởng.
+6.8.1.1.1.1.1.3 Dịch vụ Fast track:
+STT Dịch vụ Chuyến bay Địa điểm áp dụng Đơn vị tính
+Giá trị trừ điểm
+khách hàng
+(VND)
+(đã bao gồm VAT)
+Dịch vụ
+tiễn khách
+ưu tiên
+trong sân
+bay
+Quốc
+nội
+Áp dụng cho các chuyến bay
+Quốc nội có điểm đi/đến tại:
+- Sân bay Quốc tế Nội Bài
+- Sân bay Quốc tế Tân Sơn
+Nhất
+- Sân bay Quốc tế Đà Nẵng
+- Sân bay Quốc tế Cam Ranh
+- Sân bay Quốc tế Phú Quốc
+Lượt/
+Khách 1,000,000
+Dịch vụ
+đón/ tiễn
+khách ưu
+tiên trong
+sân bay
+Quốc tế
+Áp dụng cho các chuyến bay
+Quốc tế có điểm đi/đến tại:
+- Sân bay Quốc tế Nội Bài
+- Sân bay Quốc tế Tân Sơn
+Nhất
+- Sân bay Quốc tế Đà Nẵng
+- Sân bay Quốc tế Cam Ranh
+- Sân bay Quốc tế Phú Quốc
+Lượt/
+Khách 1,300,000
+Đối với đơn giá áp dụng cho khách hàng khi quy đổi điểm thưởng: 1 VND = 1 điểm thưởng.
+6.8.1.1.1.1.1.4 Dịch vụ Nghỉ dưỡng:
+- Áp dụng giảm trừ chi phí từ 10,000 VND hoặc bội số của 10,000 VND được quy đổi từ điểm
+thưởng của khách hàng để giảm trừ trên hóa đơn mua hàng/đặt dịch vụ tại các đơn vị cung cấp
+dịch vụ theo giá trị LPBank quy định cho khách hàng. Giảm trừ trên giá phòng của Khách sạn/
+Resort.
+- Bảng giá:
+STT Dịch vụ Đơn vị tính Giá trị trừ điểm KH (VND)
+(đã bao gồm VAT)
+1 Giảm trừ chi phí 10,000 VND Lượt 10,000
+- Địa điểm áp dụng: Áp dụng tại các khu nghỉ dưỡng/ khách sạn hàng đầu Việt Nam:
+STT Khu vực TÊN KHÁCH SẠN ĐỊA CHỈ
+1 An Giang Victoria Núi Sam Lodge Khóm Vĩnh Đông 1, Phường Núi Sam, Châu Đốc, Tỉnh An Giang
+2 TP.HCM Vias Hotel Vung Tau 179 Thùy Vân, Phường 8, Thành phố Vũng Tàu, TP.HCM
+3 TP.HCM Mường Thanh Holiday Vũng Tàu 09 Thống Nhất, Phường 1, Thành phố Vũng Tàu, TP.HCM
+4 TP.HCM Rex Hotel Vũng Tàu 01 Lê Quý Đôn, Phường 1, TP Vũng Tàu, TP.HCM
+5 TP.HCM Palace Hotel Vũng Tàu 01 Nguyễn Trãi, Phường 1, TP Vũng Tàu, TP.HCM
+6 TP.HCM Grand Hotel Vũng Tàu 02 Nguyễn Du, Tp.Vũng Tàu, TP.HCM
+7 TP.HCM Mường Thanh Holiday Vũng Tàu 09 Thống Nhất, Phường 1, Tp.Vũng Tàu, TP.HCM
+8 TP.HCM Orson Côn Đảo Bến Đầm, Côn Đảo, TP.HCM
+9 Gia Lai FLC Luxury Hotel Quy Nhơn Khu 4 Nhơn Lý - Cát Tiến, P.Quy Nhơn Đông, Gia Lai
+10 Gia Lai Crown Retreat Quy Nhơn Thôn Trung Lương, Xã Cát TIến, Gia Lai
+STT Khu vực TÊN KHÁCH SẠN ĐỊA CHỈ
+11 Gia Lai Anya Premier Quy Nhơn 44 An Dương Vương, P.Quy Nhơn Nam, Gia Lai
+12 Đà Nẵng Novotel Danang Premier Han River 36-38 Bạch Đằng, Hải Châu, Đà Nẵng
+13 Đà Nẵng Mường Thanh Luxury Đà Nẵng 270 Võ Nguyên Giáp, Phường Ngũ Hành Sơn, Đà Nẵng
+14 Đà Nẵng DLG Hotel Đà Nẵng 258 Võ Nguyên Giáp, Phường An Hải, Đà Nẵng
+15 Đà Nẵng Mikazuki Japanese Resorts & Spa Khu du lịch Xuân Thiều, Nguyễn Tất Thành, Phường Hải Vân, Đà Nẵng
+16 Đà Nẵng Royal Lotus Hotel Đà Nẵng 120A Nguyễn Văn Thoại, Phường Ngũ Hành Sơn, Đà Nẵng
+17 Đà Nẵng Belle Maison Parosand Đà Nẵng Hotel 216 Võ Nguyên Giáp, Phường An Hải, Đà Nẵng
+18 Đà Nẵng A la carte Đà Nẵng Beach 200 Võ Nguyên Giáp, Phường An Hải, Đà Nẵng
+19 Đà Nẵng Đà Nẵng Golden Bay 01 Lê Văn Duyệt, Nại Hiên Đông, Sơn Trà, Đà Nẵng
+20 Hà Nội Silk Path Hàng Bông 195 – 199 Hàng Bông, Phường Hoàn Kiếm, Hà Nội
+21 Hà Nội Diamond Westlake Suites 96 Đ. Tô Ngọc Vân, Phường Tây Hồ, Hà Nội
+22 Hà Nội Thắng Lợi Hotel 200 P. Yên Phụ, Phường Tây Hồ, Hà Nội
+23 Hà Nội Oriental Palace 33 Đ. Tây Hồ, Phường Tây Hồ, Hà Nội
+24 Hà Nội Novotel Suite Hà Nội 5 Duy Tân, Phường Cầu Giấy, Hà Nội
+25 Hải Phòng Nikko Hai Phong Vĩnh Niệm, Lê Chân, Hải Phòng
+26 Hải Phòng FLC Sam Son Beach & Resort Hồ Xuân Hương, Quảng C, Sầm Sơn, Thanh Hoá
+27 Hải Phòng Melia Vinpearl Rivera Hai Phong Đường Manhattan 9 Vinhomes Imperia, Hải Phòng
+STT Khu vực TÊN KHÁCH SẠN ĐỊA CHỈ
+28 Phú Thọ Mai Châu Ecolodge Thôn Na Chiềng, Xã Na Phòn, Huyện Mai Châu, Tỉnh Phú Thọ
+29 Khánh Hòa Vinpearl Resort Nha Trang Đảo Hòn Tre, Nha Trang, Khánh Hòa
+30 Khánh Hòa Vinpearl beach frond Nha Trang 78-80 Trần Phú, Lộc Thọ, Nha Trang, Khánh Hòa
+31 Khánh Hòa Muong Thanh Luxury Khanh Hoa 60 Trần Phú, Lộc Thọ, Nha Trang, Khánh Hòa
+32 Khánh Hòa Havana Nha Trang Hotel 38 Trần Phú, Lộc Thọ, Nha Trang, Khánh Hòa
+33 Khánh Hòa Queen Ann Nha Trang 100 Trần Phú, Lộc Thọ, Nha Trang, Khánh Hòa
+34 Khánh Hòa Citadines Bayfront Nha Trang 62 Trần Phú, Lộc Thọ, Nha Trang, Khánh Hòa
+35 Khánh Hòa Merpele Beach Hotel Nha Trang 88A Trần Phú, Lộc Thọ, Nha Trang, Khánh Hòa
+36 Khánh Hòa Ana Mandara Cam Ranh Bán đảo Cam Ranh, Cam Lâm, Khánh Hòa
+37 Khánh Hòa Boton Blue Hotel & Spa Phạm Văn Đồng, Phường Bắc Nha Trang, Khánh Hòa
+38 Khánh Hòa The Costa Nha Trang 32-34 Trần Phú, Nha Trang
+39 An Giang Seashells Phu Quoc Hotel & Spa 01 Võ Thị Sáu, Khu phố 2 Dương Đông, Đặc khu Phú Quốc, An Giang
+40 An Giang Mường Thanh Luxury Phú Quốc Khu phức hợp Bãi Trường, Ấp Đường Bào, Đặc khu Phú Quốc, An Giang
+41 An Giang
+Best Western Premier
+Sonasea Phú
+Quốc
+Khu phố Đường Bào Dương Tơ, Đặc khu Phú
+Quốc, An Giang
+42 Lâm Đồng Swiss-Belresort Tuyền Lâm số 7 và 8, KDL Hồ Tuyền Lâm, Phường Xuân Hương – Đà Lạt, Lâm Đồng
+43 Lâm Đồng Colline Hotel 10 Phan Bội Châu, Phường 1, Thành phố Đà Lạt, Lâm Đồng
+STT Khu vực TÊN KHÁCH SẠN ĐỊA CHỈ
+44 Lâm Đồng Swissbel Resort Tuyền Lâm số 7 và 8, KDL Hồ Tuyền Lâm, Phường Xuân Hương – Đà Lạt, Lâm Đồng
+45 Lào Cai SilkPath Grand Resort & Spa Sapa Đồi Quan 6, Tổ 5, Sapa, Lào Cai
+46 Lào Cai Lady Hill Sapa Resort Tổ 4, Phường Sapa, Lào Cai
+47 Lào Cai BB Sapa Resort & Spa Số 08 Cầu Mây, Phường Sapa, Lào Cai
+48 Lào Cai Sapa Jade Hill Khu du lịch nghỉ dưỡng cao cấp Cầu Mây 3, Phường Sapa, Lào Cai
+49 Quảng Trị Sam Quang Binh 118A Hữu Nghị, Phường Nam Lý, Đồng Hới – Quảng Bình
+50 Đà Nẵng Tui Blue Nam Hoi An Tam Tiến, Núi Thành, Đà Nẵng
+51 Đà Nẵng Almanity Hoi An Resort & Spa 326 Lý Thường Kiệt, Phường Minh An, Hội An, Đà Nẵng
+52 Đà Nẵng Bliss Hội An Beach Resort & Wellness Bình Minh, Thăng Bình, Đà Nẵng
+53 Quảng Ninh FLC Ha Long Nguyễn Văn Cừ, Phường Hồng Hải, Hạ Long, Quảng Ninh
+54 Quảng Ninh Muong Thanh Luxury Ha Long Residence Hạ Long, Phường Bãi Cháy, Quảng Ninh
+55 Quảng Ninh Novotel Hạ Long Bay Số 160 Hạ Long, Phường Bãi Cháy, Quảng Ninh
+56 Quảng Ninh Best Western Premier Sapphire Hạ Long Tòa nhà S2, Lô HH05, Bến Đoan, Hồng Gai, Hạ Long, Quảng Ninh
+57 TP.HCM Mường Thanh Luxury Sài Gòn 261C Nguyễn Văn Trỗi, Phường Phú Nhuận, TP. Hồ Chí Minh
+58 TP.HCM Mường Thanh Sài Gòn Centre Hotel 8A Mạc Đĩnh Chi, Phường Sài Gòn, Hồ Chí Minh
+59 TP.HCM Asian Hotel Saigon 148-150 Đ. Đồng Khởi, Phường Sài Gòn, Hồ Chí Minh
+STT Khu vực TÊN KHÁCH SẠN ĐỊA CHỈ
+60 TP.HCM La vela Sài Gòn 280 Nam Kỳ Khởi Nghĩa, Xuân Hòa, Hồ Chí Minh
+61 TP. Huế Silk Path Huế 2 Lê Lợi, Vĩnh Ninh, Thành phố Huế, Thừa Thiên Huế
+62 TP. Huế Melia Vinpearl Huế 50A Hùng Vương, Phú Nhuận, Thành phố Huế, Thừa Thiên Huế
+63 TP. Huế Alba Wellness Valley by Fusion TLB1, Phong Điền, Thừa Thiên Huế
+64 TP. Huế Mondial Hotel Huế 17 Nguyễn Huệ, Vĩnh Ninh, Thành phố Huế, Thừa Thiên Huế
+65 TP. Huế Century Riverside Huế 49 Lê Lợi, Phú Hội, Thành phố Huế, Thừa Thiên Huế
+66 TP. Huế Sankofa Village Hill Resort & Spa 08 Ngọc Hồ, Kim Long, Thành phố Huế, Thừa Thiên Huế
+67 Phú Thọ Flamingo Dai Lai Thôn Đại Quang, Phường Xuân Hòa, Phú Thọ
+68 Phú Thọ FLC Phú Thọ Resort Khu Trũng, Quốc lộ 13, Vĩnh Thịnh, Vĩnh Tường, Phú Thọ
+69 Đà Nẵng Fusion suites Đà Nẵng 88 Võ Nguyên Giáp, Mân Thái, Sơn Trà, Đà Nẵng
+70 Quảng Trị Sun Spa Resort Võ Nguyên Giáp, Mỹ Cảnh, Đồng Hới, Quảng Trị
+71 Khánh Hòa Sheraton Nha Trang 26-28 Trần Phú, Lộc Thọ, Nha Trang, Khánh Hòa
+72 Đà Nẵng Sheraton Grand Danang Resort 35 Trường Sa, Phường Ngũ Hành Sơn, Đà Nẵng
+73 Đà Nẵng Furama Resort 103 -105 Võ Nguyên Giáp, Phường Ngũ Hành Sơn, Đà Nẵng
+74 An Giang NOVOTEL PHU QUOC Ấp Đường Bảo, Đặc khu Phú Quốc, An Giang
+75 Đà Nẵng Vinpearl Condotel Riverfront Da Nang 341 Trần Hưng Đạo, Phường An Hải, Đà Nẵng
+STT Khu vực TÊN KHÁCH SẠN ĐỊA CHỈ
+76 Khánh Hoà VINPEARL LUXURY NHA TRANG Đảo Hòn Tre, Nha Trang, Khánh Hòa
+77 Khánh Hoà
+VINPEARL RESORT &
+SPA LONG BEACH
+NHA TRANG
+Phường Vĩnh Nguyên, Nha Trang, Khánh Hòa
+78 Khánh Hoà VINPEARL RESORT NHA TRANG Đảo Hòn Tre, Phường Nha Trang, Khánh Hòa
+79 An Giang VinOasis Phú Quốc Bãi Dài, Đặc khu Phú Quốc, An Giang
+80 An Giang Vinpearl Resort & Phú Quốc Bãi Dài, Đặc khu Phú Quốc, An Giang
+81 An Giang Vinpearl Resort & Spa Phu Quoc Bãi Dài, Đặc khu Phú Quốc, An Giang
+82 Hà Nội Hotel de L'Opera Hanoi 29 Tràng Tiền, Phường Cửa Nam, Thành phố Hà Nội
+83 Khánh Hoà Khu nghỉ dưỡng MerPerle Hòn Tằm Đảo Hòn Tằm, Nha Trang, Khánh Hòa
+84 Khánh Hoà Royal Beach Boton Blue Hotel & Spa 04 Dương Hiến Quyền, Phường Vĩnh Hoà, Nha Trang, Khánh Hòa
+85 Khánh Hoà Queen Ann Nha Trang 100 Trần Phú, Phường Lộc Thọ, Nha Trang, Khánh Hòa
+86 Khánh Hoà D'Qua Hotel 29 Phan Chu Trinh, Phường Vạn Thạnh, Nha Trang, Khánh Hòa
+87 Khánh Hoà Khu nghỉ dưỡng Pandanus Số 03 Nguyễn Hữu Thọ, Phường Mũi Né, Phan Thiết, Lâm Đồng
+88 Lào Cai Silk Path Grand Resort & Spa Đồi Quan 6, Nhóm 5, Sapa, Lào Cai
+89 TP.HCM Le Meridien Saigon 3C Tôn Đức Thắng, Phường Sài Gòn, Hồ Chí Minh
+90 TP.HCM Khách Sạn Grand Sài Gòn Số 8 Đồng Khởi , Phường Sài Gòn, Hồ Chí Minh
+STT Khu vực TÊN KHÁCH SẠN ĐỊA CHỈ
+91 An Giang Seashells Phu Quoc Hotel & Spa 01 Võ Thị Sáu, Dương Đông, Phú Quốc, An Giang
+92 An Giang InterContinental Phu Quoc Long Beach Resort 196 Nguyễn Trung Trực, Đặc khu Phú Quốc , An Giang
+93 An Giang Salinda Resort Phu Quoc Island Tổ 1, ấp Cửa Lấp, Đặc khu Phú Quốc, An Giang
+94 Lâm Đồng Khách Sạn Đà Lạt Palace Heritage 02 Trần Phú, Phường 3, Thành phố Đà Lạt, Tỉnh Lâm Đồng
+95 Lâm Đồng Ana Villas Dalat Resort & Spa Lê Lai - Phường 5- Thành phố Đà Lạt - Lâm Đồng
+96 Thanh Hóa FLC Sam Son Beach & Resort Hồ Xuân Hương, Phường Sầm Sơn, Thanh Hóa
+97 Gia Lai FLC Luxury Resort Quy Nhon Khu 4 Nhơn Lý – Cát Tiến, Phường Quy Nhơn Đông, Gia Lai
+98 Đà Nẵng Hyatt Regency Danang Resort & Spa 5 Trường Sa, Phường Ngũ Hành Sơn, Đà Nẵng
+99 Hà Nội Sofitel Legend Metropole Hà Nội 15 P. Ngô Quyền, Phường Hoàn Kiếm, Hà Nội
+100 Hà Nội Melia BaVi Mountain Retreat Vườn Quốc Gia Ba Vì, Phường Ba Vì, Hà Nội
+101 Khánh Hòa Mia Resort Nha Trang Bãi Dông, Phường Cam Lâm, Khánh Hòa
+102 Khánh Hòa Evason Ana Mandara Nha Trang Trần Phú, Phường Lộc Thọ, Nha Trang, Khánh Hòa
+103 Gia Lai Crown Retreat Quy Nhon Resort Thôn Trung Lương, Xã Cát Tiến, Gia Lai
+104 Gia Lai Seaside Boutique Resort Quy Nhon QL1D, Cầu Bãi Bàng 2, Gia Lai
+105 Lào Cai Sapa Horizon Hotel 18 Phạm Xuân Huân, Phường Sapa, Lào Cai
+106 TP.HCM Eastin Grand Hotel Saigon 253 Đ. Nguyễn Văn Trỗi, Phường Phú Nhuận, Hồ Chí Minh
+STT Khu vực TÊN KHÁCH SẠN ĐỊA CHỈ
+107 Lâm Đồng Anantara Mũi Né 12A Nguyễn Đình Chiểu, Mũi Né, Lâm Đồng
+108 Khánh Hòa Emperor Cruises Emperor Cruises Khánh Hòa
+109 Quảng Ninh Emperor Cruises Emperor Cruises Quảng Ninh
+110 Lào Cai Khách sạn Pao Sa Pa Tổ dân phố Cầu Mây 1, Phường Sapa, Lào Cai
+111 Khánh Hòa Khách sạn và Spa Sheraton Nha Trang 26-28 Trần Phú, Phường Nha Trang, Khánh Hòa
+112 An Giang Pullman Phu Quoc Beach Resort Tổ 6, Xóm Bàn Quy, Đường Bào, Đặc khu Phú Quốc, An Giang
+113 Đà Nẵng Novotel Danang Premier Han River 36 Bạch Đằng, Phường Hải Châu, Đà Nẵng
+114 Đà Nẵng Danang Golden Bay Hotel 01 Lê Văn Duyệt, Sơn Trà, Đà Nẵng
+115 Khánh Hòa InterContinental Nha Trang 32-34 Trần Phú, Phường Nha Trang, Khánh Hòa
+116 Đà Nẵng Sunrise Premium Resort Hội An Âu Cơ, Hội An Đông, Đà Nẵng
+117 Đà Nẵng Palm Garden Resort - Hoi An Lạc Long Quân, Hội An Tây, Đà Nẵng
+118 TP. Huế Pilgrimage Village Boutique Resort & Spa 130 Minh Mạng, Phường Thúy Xuân, TP.Huế
+119 TP. Huế Azerai La Residence Azerai La Residence
+120 Quảng Ninh Du thuyền Paradise Du thuyền Paradise
+121 Quảng Ninh Le Theatre Cruise Le Theatre Cruise
+122 Quảng Ninh Halong Stellar Of The Seas Cruise Halong Stellar Of The Seas Cruise Quảng Ninh
+123 Quảng Ninh Sena Cruises Sena Cruises Quảng Ninh
+124 Quảng Ninh Indochina Sails Cruises Indochina Sails Cruises Quảng Ninh
+Ghi chú: Danh sách được cập nhật và điều chỉnh theo từng thời kỳ.
+6.8.1.1.1.1.1.5 Dịch vụ Thể thao:
+- Áp dụng giảm trừ điểm thưởng tương ứng với chi phí 10,000 VND hoặc bội số của 10,000
+VND được quy đổi của khách hàng giảm trừ trên giá dịch vụ thể thao tại 63 địa điểm áp dụng
+trên toàn quốc.
+- Bảng giá:
+STT Dịch vụ Đơn vị tính Giá trị trừ điểm KH (VND)
+(đã bao gồm VAT)
+1 Giảm trừ chi phí 10,000 VND Lượt 10,000
+- Địa điểm áp dụng:
+STT Khu vực Địa điểm áp dụng (Sân chơi áp dụng) Địa chỉ
+1 Hà Nội Sky Lake Phường Chương Mỹ, Hà Nội
+2 Hà Nội Legend Hill Xã Sóc Sơn, Hà Nội
+3 Hà Nội Kings Island Đồng Mô, Phường Sơn Tây, Hà Nội
+4 Hà Nội Long Bien Phường Phúc Đồng, Hà Nội
+5 Hà Nội Hanoi Club Xã Kim Anh, Hà Nội
+6 Phú Thọ Thanh Lanh Thanh Lanh, Xã Bình Tuyền, Phú Thọ
+7 Phú Thọ Tam Dao Resort Hợp Châu, Xã Tam Đảo, Phú Thọ
+8 Phú Thọ Dai Lai Phường Xuân Hoà, Phú Thọ
+9 Phú Thọ Heron Lake Đô Thị Nam Vĩnh yên, Phường Vĩnh Yên, Phú Thọ
+10 Phú Thọ HillTop Valley Phường Kỳ Sơn, Tỉnh Phú Thọ
+11 Phú Thọ Phoenix Lâm Sơn, Xã Lương Sơn, Tỉnh Phú Thọ
+12 Bắc Ninh Amber Hills Phường Tiền Phong, TP.Bắc Giang, Tỉnh Bắc Ninh
+13 Bắc Ninh Stone Highland Tân sơn, Vân Hà, Xã Việt Yên, Tỉnh Bắc Ninh
+STT Khu vực Địa điểm áp dụng (Sân chơi áp dụng) Địa chỉ
+14 Bắc Ninh Corn Hill Khám Lạng, Lục Nam, Bắc Ninh
+15 Hải Phòng Sono Felice Country Club Hai Phong Mỹ Liệt, Phường Lưu Kiếm, Thủy Nguyên, Hải Phòng
+16 Hải Phòng Vinpearl Hai Phong Đảo Vũ Yên, Nguyễn Bỉnh Khiêm, Hải Phòng
+17 Hải Phòng Dragon Link Khu du lịch Quốc tế Đồi Rồng, Phường Đồ Sơn, Hải Phòng
+18 Hải Phòng Ruby Tree Ngọc Xuyên, Phường Đồ Sơn, Hải Phòng
+19 Quảng Ninh Tuan Chau Đảo Tuần Châu, Phường Hạ Long, Quảng Ninh
+20 Quảng Ninh FLC Hạ Long Đồi Cột 3 - cột 8, Hồng Hà, Phường Hạ Long, Quảng Ninh
+21 Quảng Ninh PGA Silk Path Dong Trieu and Country An Sinh, Đông Triều, Quảng Ninh
+22 Quảng Ninh Mong Cai International Tràng Vĩ, P. Trà Cổ, Móng Cái, Quảng Ninh
+23 Thanh Hóa FLC Sam Sn Phường Quảng Cư, TP.Sầm Sơn, Thanh Hóa
+24 Hải Phòng Chi Linh Nguyễn Thái Học, Phường Chí Linh 1, TP.Hải Phòng
+25 Lào Cai Sapa Grand Tổ 9, xã Bát Xát, Tỉnh Lào Cai
+26 Yên Bái Yen Bai Star Phường Âu Lâu, Tỉnh Lào Cai
+27 Phú Thọ
+VĂN LANG
+EMPIRE T&T
+CLUB
+Khu 15, Tam Nông, Phú Thọ
+28 Ninh Bình Stone Valley Nguyễn Du, Phường Tam Chúc, Tỉnh Ninh Bình
+29 Ninh Bình Legend Valley Xã Tượng Lĩnh, Tỉnh Ninh Bình
+30 Ninh Bình Royal Phường Tam Điệp, Tỉnh Ninh Bình
+31 Ninh Bình Trang An Kỳ Phú, Xã Phú Long, Tỉnh Ninh Bình
+STT Khu vực Địa điểm áp dụng (Sân chơi áp dụng) Địa chỉ
+32 Đà Nẵng Legend Da Nang Trường Sa, Hoà Hải, Phường Ngũ Hành Sơn, Đà Nẵng
+33 Đà Nẵng Ba Na Hill Bà Nà - Suối Mơ, Phường Ngũ Hành Sơn, Đà Nẵng
+34 Đà Nẵng Montgomerie Links Phường Điện Bàn Đông, TP.Đà Nẵng
+35 Đà Nẵng Vinpearl Nam Hoi An Đường Thanh Niên, Xã Bình Dương, TP.Đà Nẵng
+36 Đà Nẵng Hoiana Shores Thôn Tây Sơn Tây, Xã Duy Nghĩa, TP.Đà Nẵng
+37 Khánh Hòa Diamond Bay Nguyễn Tất Thành, Phường Nha Trang, tỉnh Khánh Hòa
+38 Khánh Hòa Vinpearl Nha Trang Vĩnh Nguyên, Phường Nha Trang, Khánh Hòa
+39 Khánh Hòa KN Links Cam Ranh Xã Cam Hiệp, tỉnh Khánh Hòa
+40 Khánh Hòa ANARA Binh Tien Xã Công Hải, Tỉnh Khánh Hoà
+41 Nghệ An Cua Lo Resort Bình Minh, Phường Cửa Lò, Nghệ An
+42 Nghệ An Muong Thanh Dien Lam Diễn Lâm, Diễn Châu, Nghệ An
+43 Hà Tĩnh Muong Thanh Xuan Thanh Phường Vinh Lộc, Thành phố Vinh, Nghệ An
+44 Huế Laguna LangCo Course Xã Chân Mây – Lăng Cô, TP.Huế
+45 Huế Golden Sands Resort Phú Vang, TP. Huế
+46 Quảng Bình FLC Quang Binh Links Thôn Tân Hải, xã Ninh Châu, Quảng Trị
+47 Quy Nhơn FLC Quy Nhon Links Quốc lộ 19B, Nhơn Lý, Tp. Quy Nhơn, Gia Lai
+48 Lâm Đồng Dalat Palace Club Trần Nhân Tông, Phường Xuân Hương - Đà Lạt, Lâm Đồng
+STT Khu vực Địa điểm áp dụng (Sân chơi áp dụng) Địa chỉ
+49 Lâm Đồng Sam Tuyen Lam Resort Khu du lịch Hồ Tuyền Lâm, Phường 3, tp. Đà Lạt, Lâm Đồng
+50 Lâm Đồng The Dalat 1200 Xã Đạ Ròn, huyện Đơn Dương, Tp. Đà Lạt, tỉnh Lâm Đồng
+51 Lâm Đồng Sea Links Country Club 706B, Phường Mũi Né, Tỉnh Lâm Đồng
+52 Lâm Đồng PGA NovaWorld Phan Thiet Hòn Gió, Xã Tân Thành, Tỉnh Lâm Đồng
+53 TP Hồ Chí Minh The Bluffs Grand Ho Tram Ấp Hồ Tràm, Xã Hồ Tràm, TP.Hồ Chí Minh
+54 TP Hồ Chí Minh Paradise Nguyễn An Ninh, Tp. Hồ Chí Minh
+55 TP Hồ Chí Minh Sonadezi Chau Duc Khu công nghiệp - Đô thị Châu Đức, Đường Đ.02, Thôn Hữu Phước, Xã Ngãi Giao, TP. Hồ Chí Minh
+56 An Giang Eschuri Vung Bau Course Cửa Cạn, Phú Quốc, Kiên Giang
+57 An Giang Vinpearl Phu Quoc Bãi Dài, Gánh Dầu, Đặc khu Phú Quốc, An Giang
+58 Đồng Nai Taekwang Jeongsan Country Club Đảo Ông Cồn, Xã Đại Phước, Tỉnh Đồng Nai
+59 Đồng Nai Long Thanh Resort Phường Phước Tân, Tỉnh Đồng Nai
+60 Đồng Nai Dongnai Resort Quốc Lộ 1A, Xã Trảng Bom, Tỉnh Đồng Nai
+61 TP Hồ Chí Minh Harmonie Park 469 Trần Ngọc Lên, Bình Dương, TP Hồ Chí Minh
+62 TP Hồ Chí Minh Twin Doves Club 368 Trần Ngọc Lên, Bình Dương, TP Hồ Chí Minh
+63 TP Hồ Chí Minh Song Be 77 Đại lộ Bình Dương, Lái Thiêu, TP Hồ Chí Minh
+STT Khu vực Địa điểm áp dụng (Sân chơi áp dụng) Địa chỉ
+64 TP Hồ Chí Minh Tan Son Nhat 6 Tân Sơn, Phường 15, Tân Bình, Hồ Chí Minh
+65 TP Hồ Chí Minh Vietnam & Country Club Đường Số 1, Long Thạnh Mỹ, Thủ Đức, Hồ Chí Minh
+66 Tây Ninh Royal Long An N2, Đức Huệ, Tỉnh Tây Ninh
+67 Tây Ninh West Lake Số 145, tỉnh lộ 822, ấp Chánh Tân Mỹ, Tây Ninh
+6.8.1.1.1.1.1.6 Dịch vụ mua sắm/ẩm thực/giải trí/thương mại điện tử/viễn thông/y tế-làm đẹp/...
+- Các đơn vị cung cấp dịch vụ giảm trừ ưu đãi (không bao gồm VAT):
+Áp dụng giảm trừ điểm thưởng tương ứng với chi phí từ 10,000 VND hoặc bội số của 10,000
+VND được quy đổi từ điểm thưởng của khách hàng để giảm trừ trên hóa đơn mua hàng/đặt dịch
+vụ tại các đơn vị cung cấp dịch vụ mua sắm theo giá trị LPBank quy định cho khách hàng.
+- Bảng giá:
+STT Dịch vụ Đơn vị tính
+Giá trị trừ điểm KH (VND)
+(đã bao gồm VAT)
+1 Giảm trừ chi phí 10,000 VND Code 10,000
+- Địa điểm áp dụng:
+Ngành
+hàng
+Tỉnh/TP Tên
+thương
+hiệu
+Địa chỉ Đơn vị tính Giá trị trừ
+điểm KH
+(VND)
+1 Ẩm
+thực
+Toàn quốc
+(trừ nhà
+hàng tại
+khu vực
+Nghệ An,
+Hà Tĩnh)
+Golden
+Gate
+Hệ thống nhà hàng
+Golden Gate
+https://ggg.com.vn/
+1 code Áp dụng giảm
+trừ điểm
+thưởng tương
+ứng với chi phí
+từ 10,000 VND
+hoặc bội số của
+10,000 VND
+được quy đổi từ
+điểm thưởng
+của khách hàng
+để giảm trừ trên
+hóa đơn mua
+hàng/đặt dịch
+vụ tại các đơn
+vị cung cấp
+dịch vụ mua
+sắm theo giá trị
+LPBank quy
+định cho khách
+hàng.
+2 Ẩm
+thực
+Hà Nội,
+TP. HCM,
+Hải Phòng
+Monde
+Steak
+Hệ thống nhà hàng tại
+HN và HCM, Hải
+Phòng
+1 code
+3 Ẩm
+thực
+Hà Nội Shang
+Chi
+https://www.shangchi.
+vn/
+1 code
+4 Ẩm
+thực
+Hà Nội Yakimon
+https://yakimono.com.
+vn/
+1 code
+5 Ẩm
+thực
+Hà Nội,
+TP. HCM
+Katinat https://katinat.vn/cua-
+hang-2/
+1 code
+6 Ẩm
+thực
+Hà Nội,
+TP. HCM
+The
+Coffee
+House
+Hệ thống cửa hàng
+theo
+https://thecoffeehouse.
+com/
+1 code
+7 Ẩm
+thực
+Toàn quốc Phê La Hệ thống cửa hàng
+theo
+https://phela.vn/he-
+thong-cua-hang/
+1 code
+8 Ẩm
+thực
+Hà Nội,
+TP. HCM
+Beard
+Papas
+Hệ thống cửa hàng
+theo
+https://beardpapa.com.
+vn/he-thong-cua-hang/
+1 code
+9 Ẩm
+thực
+Hà Nội,
+TP. HCM
+Phúc
+Long
+Hệ thống cửa hàng
+theo
+https://www.phuclong.
+com.vn/find-store
+1 code
+11 Ẩm
+thực
+TP. HCM Hoàng
+Yến
+Buffet
+Tầng 5, Vạn Hạnh
+mall, 11 Sư Vạn Hạnh,
+Phường Hòa Hưng
+(P.12, Q.10 cũ), Tp. Hồ
+Chí Minh
+1 code
+12 Ẩm
+thực
+TP. HCM Bắc Kim
+Thang
+5F-53 Tầng 5,
+Crescent Mall, Số 101
+Tôn Dật Tiên, Phường
+Tân Mỹ, Thành phố Hồ
+Chí Minh, Việt Nam.
+L3-02 Tầng 3, Estella
+Place, Số 88 Song
+Hành, Phường Bình
+Trưng, Thành phố Hồ
+Chí Minh, Việt Nam.
+L2-14-15 Tầng 2,
+Saigon Marina IFC
+Tower, Số 02 Tôn Đức
+Thắng, Phường Sài
+Gòn, Thành phố Hồ
+Chí Minh, Việt Nam.
+L1-18 Tầng 1, Thiso
+Mall Sala, Số 10 Mai
+Chí Thọ, Phường An
+Khánh, Thành phố Hồ
+Chí Minh, Việt Nam.
+1 code
+13 Ẩm
+thực
+Hà Nội,
+TP. HCM,
+Đà Nẵng
+Thai
+Market
+Hệ thống cửa hàng
+theo
+https://thaimarket.com
+.vn/chi-nhanh/
+1 code
+14 Ẩm
+thực
+Đà Nẵng Nhà hàng
+Mor Fai
+17 Lê Hồng Phong, Đà
+Nẵng
+Tầng 4, Vincom Plaza,
+Đà Nẵng
+1 code
+18 Ẩm
+thực
+Hà Nội,
+TP. HCM
+Ssamjang Số 50 Đào Tấn, Giảng
+Võ, Hà Nội
+Ô 5, dãy A, lô TT3 dự
+án Tây Nam hồ Linh
+Đàm, Hà Nội
+1A Dịch Vọng Hậu,
+Cầu Giấy, Hà Nội
+Gian hàng SSamjang,
+tầng 1, GO! Thăng
+Long
+B2-R6-27, Vincom
+Royal City, 72A
+Nguyễn Trãi, Thanh
+Xuân
+Tầng 3 Vincom Plaza,
+đường 3/2, phường
+Vườn Lài, TP HCM
+1 code
+19 Ẩm
+thực
+Hà Nội MAMM
+23 Phan Đình Phùng,
+Ba Đình, Hà Nội
+1 code
+20 Ẩm
+thực
+Hà Nội Home
+Hanoi
+75 Nguyễn Đình
+Chiểu, Hai Bà Trưng,
+Hà Nội
+1 code
+21 Ẩm
+thực
+TP. HCM Home
+Saigon
+216/4 Điện Biên Phủ,
+Xuân Hòa, Hồ Chí
+Minh
+1 code
+22 Ẩm
+thực
+Đà Nẵng Home
+Hoi An
+Hệ thống cửa hàng
+theo
+https://alfrescos.com.v
+n/stores?srsltid=AfmB
+OopVHYLyoQ5sMQc
+HQ4dVKrLHJPIZY4s
+scLE8WIdnKXz7rHji
+ehgA
+1 code
+23 Ẩm
+thực
+TP.HCM Nhà hàng
+ZumWhe
+https://www.zumwher
+e.vn/vi/contact
+1 code
+24 Ẩm
+thực
+Hà Nội LẠC -
+Lost &
+Chill
+37 P. Phan Kế Bính,
+Giảng Võ, Hà Nội
+1 code
+25 Ẩm
+thực
+Hà Nội Pincho
+Tapas
+Kitchen
+& Drinks
+34A Cao Bá Quát Hà
+Nội, Ba Đình, Hà Nội
+1 code
+26 Ẩm
+thực
+Hà Nội Nhà hàng
+Salmonoi
+34C Cao Bá Quát Hà
+Nội, Ba Đình, Hà Nội
+1 code
+27 Ẩm
+thực
+Hà Nội Nhà hàng
+New
+Sake
+40-42 P. Đào Tấn,
+Giảng Võ, Hà Nội
+1 code
+28 Ẩm
+thực
+Hà Nội Nhà hàng
+Topaz
+28 Hoa Lan 1, Khu đô
+thị Vinhomes
+Riverside, Phúc Lợi,
+Hà Nội
+1 code
+29 Ẩm
+thực
+Hà Nội Nhà hàng
+Le Bistro
+Rouge
+28 Hoa Lan 1, Khu đô
+thị Vinhomes
+Riverside, Phúc Lợi,
+Hà Nội
+1 code
+30 Ẩm
+thực
+Hà Nội Nhà hàng
+Senté
+20 Nguyễn Quang
+Bích - Hoàn Kiếm - Hà
+Nội
+1 code
+31 Ẩm
+thực
+Hà Nội Saju
+Sushi &
+BBQ
+Restaura
+Somerset Hoa Binh
+Building, 106 Đ.
+Hoàng Quốc Việt,
+Nghĩa Đô, Hà Nội
+1 code
+32 Ẩm
+thực
+Hà Nội Nhà hàng
+Tùng Lộc
+28 Hoa Lan 1, Khu đô
+thị Vinhomes
+Riverside, Phúc Lợi,
+Hà Nội
+1 code
+33 Ẩm
+thực
+Hà Nội Nhà hàng
+Bow Thai
+28 Hoa Lan 1, Khu đô
+thị Vinhomes
+Riverside, Phúc Lợi,
+Hà Nội
+1 code
+34 Ẩm
+thực
+Hà Nội Nhà hàng
+Hương
+Vị Xưa
+28 Hoa Lan 1, Khu đô
+thị Vinhomes
+Riverside, Phúc Lợi,
+Hà Nội
+1 code
+35 Ẩm
+thực
+TP. HCM A MÀ
+Kitchen
+62 Võ Văn Tần,
+Phường Xuân Hòa，
+TP.HCM
+189 Cống Quỳnh,
+Phường Cầu Ông
+Lãnh, TP.HCM
+1 code
+36 Ẩm
+thực
+TP. HCM Ibuki
+Restaura
+New World Saigon
+Hotel, 76 Lê Lai, Bến
+Thành, Hồ Chí Minh
+1 code
+37 Ẩm
+thực
+TP. HCM Mylife
+Bistro
+257 Trần Hưng Đạo,
+Quận 1, HCMC
+04 Alexandre de
+Rhodes Str, Dist.1,
+HCMC
+1 code
+38 Mua
+sắm
+Hà Nội Bác Tôm https://bactom.com/he
+-thong-cua-hang/
+1 code
+39 Mua
+sắm
+Hà Nội,
+TP. HCM,
+Hải Phòng
+Homefar
+https://homefarm.vn/p
+ages/he-thong-cua-
+hang?srsltid=AfmBOo
+oHrdLZpjCcw_jdMoff
+5LM3Z9GE-4y8E-
+QBnaUyboQVIbWSP
+brU
+1 code
+40 Mua
+sắm
+Hà Nội,
+Hưng Yên
+Ohmee Ohmee - 35 Trần Kim
+Xuyến, Hà Nội
+Ohmee - GS5
+Vinhomes Smart City,
+Hà Nội
+Ohmee - 53 Triều
+Khúc, Hà Nội
+Ohmee - 48BT2 Trần
+Thủ Độ, Hà Nội
+Ohmee - Hanhomes
+Blue Star Gia Lâm, Hà
+Nội
+Ohmee - Swanlake
+Onsen EcoPark, Hưng
+Yên
+1 code
+41 Mua
+sắm
+Toàn quốc Di động
+việt
+https://didongviet.vn/c
+ua-hang-gan-ban/
+1 code
+42 Mua
+sắm
+Toàn quốc Everon https://everon.com/he-
+thong-cua-
+hang?srsltid=AfmBOo
+pitBv7SUmJyVvsf1sz
+hRnNY5U3FBxqIfYv
+AhgEIqMxT_mHjsv5
+1 code
+43 Mua
+sắm
+Toàn quốc Kid Plaza https://www.kidsplaza.
+vn/he-thong-cua-
+hang.html
+1 code
+44 Mua
+sắm
+Hà Nội,
+TP.HCM
+Annam
+Gourmet
+https://shop.annam-
+gourmet.com/hcm-
+est/store-
+locator?gad_source=1
+&gad_campaignid=14
+891582076&gbraid=0
+AAAAACU8isvqRVh
+uLmwNd0S1dHexiqv
+gm&gclid=Cj0KCQjw
+rs7RBhDuARIsAIVfB
+D1cFOxg1xTYKWQ
+N1wqwybVWsDRvQ
+XbdlJkvf5XRO1HX_l
+mdcOs2kvUaAhqhEA
+Lw_wcB
+1 code
+45 Mua
+sắm
+Hà Nội,
+TP. HCM,
+Khánh Hoà
+Innisfree https://vn.innisfree.co
+m/pages/store-locator
+1 code
+46 Mua
+sắm
+Toàn quốc Laneige https://www.laneige.c
+om.vn/
+1 code
+47 Mua
+sắm
+Toàn quốc Hasaki https://hotro.hasaki.vn/
+he-thong-cua-
+hang.html?is_spa=0&i
+s_dermahair=0&distri
+ct_id=0&province_id=
+1 code
+48 Mua
+sắm
+Toàn quốc PNJ https://www.pnj.com.v
+n/ho-tro-mua-hang/he-
+thong-cua-hang/
+1 code
+49 Mua
+sắm
+Toàn quốc TokyoLif
+https://tokyolife.vn/sto
+re-location
+1 code
+50 Mua
+sắm
+TP. HCM Ninh
+Khương
+32 đường Lê Lợi,
+phường Sài Gòn, TP.
+HCM
+71B đường Đồng
+Khởi, phường Sài Gòn,
+TP. HCM
+1 code
+51 Mua
+sắm
+Toàn quốc Canifa https://canifa.com/cua-
+hang.html
+1 code
+52 Mua
+sắm
+Toàn quốc Shopee https://shopee.vn/ 1 code
+53 Mua
+sắm
+Toàn quốc Lazada https://www.lazada.vn
+/?spm=a2o4n.homepa
+ge.header.dhome.2919
+3992Jkv987#?
+1 code
+54 Mua
+sắm
+Toàn quốc Anh
+Khuê
+Watch
+https://www.anhkhue
+watch.com.vn/pages/h
+e-thong-cua-hang
+1 code
+55 Du lịch Toàn quốc beDeliver
+https://be.com.vn/en/c
+onsumer/be-delivery/
+1 code
+56 Du lịch Toàn Quốc beTransp
+ort
+https://be.com.vn/en/c
+onsumer/be-transport/
+1 code
+57 Du lịch Toàn quốc beClean https://be.com.vn/khac
+h-hang-ca-nhan/be-
+clean/
+1 code
+58 Du lịch Toàn Quốc beFood https://food.be.com.vn
+1 code
+59 Du lịch Toàn Quốc Xanh SM https://www.greensm.
+com/vn-vi
+1 code
+60 Du lịch Toàn Quốc VETC https://vetc.com.vn/ 1 code
+61 Giải trí
+& Giáo
+dục
+Hà Nội KidZania https://kidzania.com.v
+1 code
+62 Giải trí
+& Giáo
+dục
+Hà Nội,
+Hải Phòng,
+TP.Hồ Chí
+Minh, Cần
+Thơ
+JUMP
+ARENA
+https://jumparena.vn/p
+ages/all-center
+1 code
+63 Giải trí
+& Giáo
+dục
+Hà Nội,
+TP. HCM,
+Hải Phòng,
+Huế, Cần
+Thơ, Buôn
+Ma Thuột
+tiNiWorl
+https://tiniworld.com/d
+anh-sach-tini-hoat-
+dong-1
+1 code
+64 Giải trí
+& Giáo
+dục
+Khánh Hòa VinWond
+ers Nha
+Trang
+Đảo Hòn Tre, Nha
+Trang, Khánh Hòa
+1 code
+65 Giải trí
+& Giáo
+dục
+Đà Nẵng VinWond
+ers Nam
+Hội An
+Võ Chí Công, Thăng
+An, Đà Nẵng
+1 code
+66 Giải trí
+& Giáo
+dục
+Phú Quốc VinWond
+ers Phú
+Quốc
+Khu Bãi Dài, Đặc Khu
+Phú Quốc, An Giang
+1 code
+67 Giải trí
+& Giáo
+dục
+Nghệ An VinWond
+ers Cửa
+Hội
+Bãi biển Cửa Lò, Đ,
+Bình Minh, Cửa Lò,
+Nghệ An
+1 code
+68 Giải trí
+& Giáo
+dục
+Khánh Hòa VinWond
+ers Wave
+Park &
+Water
+Park
+Đảo Hòn Tre, Nha
+Trang, Khánh Hòa
+1 code
+69 Giải trí
+& Giáo
+dục
+Hải Phòng VinWond
+ers Vũ
+Yên
+Thủy Nguyên, Hải
+Phòng
+1 code
+70 Giải trí
+& Giáo
+dục
+Toàn Quốc Elsa https://vn.elsaspeak.co
+1 code
+71 Giải trí
+& Giáo
+dục
+Hà Nội Nexavers
+458 P. Minh Khai, Khu
+đô thị Times City,
+Vĩnh Tuy, Hà Nội
+1 code
+72 Giải trí
+& Giáo
+dục
+Hải Phòng Khu du
+lịch quốc
+tế Đồi
+Rồng
+KDL Quốc tế Đồi
+Rồng, Phường Đồ Sơn,
+thành phố Hải Phòng.
+1 code
+73 Giải trí
+& Giáo
+dục
+Đà Lạt Euro
+Garden
+Đồi Chè, Xuân Trường
+- Đà Lạt, Lâm Đồng
+1 code
+74 Giải trí
+& Giáo
+dục
+Hà Nội Mini bus
+Hà Nội
+City Tour
+https://hopon-
+hopoff.vn/tour-
+category/city-tours
+1 code
+75 Làm
+đẹp
+Ninh Bình Coco Spa http://cocospacenter.c
+om/
+1 code
+76 Làm
+đẹp
+Hà Nội Trúc Lâm
+Dưỡng
+25 Ng. 59 P. Hoàng
+Cầu, Đống Đa, Hà Nội
+1 code
+77 Làm
+đẹp
+TP. Hồ Chí
+Minh
+Juna Spa 622 Lũy Bán Bích, P.
+Tân Phú, TPHCM
+1 code
+78 Làm
+đẹp
+Hà Nội Trầm
+Hương Y
+Đường
+3 Ng. 121 P. Thái Hà,
+Phường, Đống Đa, Hà
+Nội
+1 code
+79 Chăm
+sóc sức
+khoẻ
+Hà Nội Nha khoa
+Neo
+Smile
+93 Trường Chinh,
+Phương Liệt, Thanh
+Xuân, Hà Nội
+1 code
+80 Chăm
+sóc sức
+khoẻ
+TP.Hồ Chí
+Minh
+Phòng
+khám
+quốc tế
+Careplus
+https://www.careplusv
+n.com/vi/
+1 code
+81 Chăm
+sóc sức
+khoẻ
+TP.Hồ Chí
+Minh
+Kii
+Dental
+Clinic
+https://web.facebook.c
+om/KiiDentalClinic
+1 code
+82 Chăm
+sóc sức
+khoẻ
+Hà Nội,
+TP.Hồ Chí
+Minh, Đà
+Nẵng
+Nha khoa
+thẩm mỹ
+Quốc tế
+Win
+Smile
+https://winsmile.vn/ 1 code
+83 Chăm
+sóc sức
+khoẻ
+Toàn Quốc Bệnh
+Viện Đa
+Khoa
+Quốc Tế
+Thu Cúc
+http://benhvienthucuc.
+vn/
+1 code
+84 Chăm
+sóc sức
+khoẻ
+Toàn Quốc Phòng
+khám
+Mirai
+https://miraihealthcare
+.vn/
+1 code
+85 Chăm
+sóc sức
+khoẻ
+Hà Nội Phòng
+khám đa
+khoa
+quốc tế
+Tomec
+https://tomec.vn/ 1 code
+86 Chăm
+sóc sức
+khoẻ
+TP.Hồ Chí
+Minh
+Bệnh
+viện đa
+khoa
+quốc tế
+Nam Sài
+Gòn
+ttps://benhviennamsai
+gon.com
+1 code
+87 Chăm
+sóc sức
+khoẻ
+Toàn Quốc Phòng
+khám
+Victoria
+Healthcar
+https://www.victoriav
+n.com/
+1 code
+88 Chăm
+sóc sức
+khoẻ
+Toàn Quốc Bệnh
+viện đa
+khoa
+Phương
+Đông
+https://benhvienphuon
+gdong.vn/
+1 code
+89 Chăm
+sóc sức
+khoẻ
+Toàn Quốc GC&
+Phenikaa
+healthcar
+e Center
+Bệnh viện đại học
+Phenikaa, 99 Kiều
+Mai, Bắc Từ Liêm, Hà
+Nội
+1 code
+90 Chăm
+sóc sức
+khoẻ
+Toàn Quốc Bệnh
+viện đa
+khoa
+Medlatec
+https://medlatec.vn/ 1 code
+91 Chăm
+sóc sức
+khoẻ
+Hà Nội Bệnh
+viện đa
+khoa
+quốc tế
+Dolife
+https://dolifehospital.v
+1 code
+92 Chăm
+sóc sức
+khoẻ
+Toàn Quốc Hệ thống
+Bệnh
+viện Đa
+khoa
+Quốc tế
+Vinmec
+https://www.vinmec.c
+om/vie/
+1 code
+ Các đơn vị cung cấp dịch vụ giảm trừ ưu đãi (bao gồm VAT):
+- Đơn giá:
+STT Dịch vụ Đơn vị tính
+Giá trị trừ điểm KH (VND)
+(đã bao gồm VAT)
+1 Giảm trừ chi phí 100,000VND 1 code 100,000
+2 Giảm trừ chi phí 200,000VND 1 code 200,000
+3 Giảm trừ chi phí 500,000VND 1 code 500,000
+- Dịch vụ:
+STT Ngành
+hàng
+Tỉnh/TP Tên thương hiệu Địa chỉ Nội dung áp
+dụng mã code
+1 Thực phẩm sạch Hà Nội Luôn Tươi Sạch Hệ thống cửa hàng Luôn Tươi Sạch tại Khu vực TP.Hà Nội - Giảm chi phí code trên hóa đơn thanh toán.
+- Áp dụng cộng
+dồn cùng các
+chương trình
+2 Hoa & quà tặng Toàn quốc Hoa yêu thương Online website: https://hoayeuthuong.com/
+STT Ngành
+hàng
+Tỉnh/TP Tên thương hiệu Địa chỉ Nội dung áp
+dụng mã code
+3 Ẩm thực TP. HCM Nhà hàng Zum Where Hệ thống 4 điểm tại Tp.HCM khuyến mại khác.
+- Khách hàng
+được áp dụng
+cộng dồn nhiều
+mã code.
+4 Ẩm thực Hà Nội
+Nhà hàng
+MAMMOM -
+Vietnamese
+Cuisine
+23B P. Phan Đình Phùng,
+Quán Thánh, Ba Đình, Hà
+Nội
+5 Ẩm thực Sài Gòn Nhà hàng Home Sài Gòn 216/4 Điện Biên Phủ, Võ Thị Sáu, Xuân Hòa, Hồ Chí Minh
+6 Ẩm thực Hà Nội Nhà hàng Home Hanoi 75 P. Nguyễn Đình Chiểu, Phường Bạch Mai, Hà Nội
+7 Ẩm thực TP HCM YEN SUSHI & SAKE PUB https://yensushisake.vn/vi/
+8 Ẩm thực Hà Nội Cloud Nine Hanoi 27 Hàng Bè, Phường Hoàn Kiếm, TP.Hà Nội
+9 Thời trang Toàn quốc Thời Trang DMC https://www.dmcfashion.co m/
+10 Thời trang Toàn quốc Thời Trang SIXDO https://sixdo.vn/
+11 Du lịch Hà Nội – Sa Pa VÉ XE SAPA https://vexesapa.vn/
+12 Du lịch Toàn quốc VÉ TÀU HỎA https://vetau247.vn/
+13 Du lịch Toàn quốc TOUR DU LỊCH https://dulich24h.com/
+Ghi chú: danh mục quà tặng dành cho chủ thẻ LPBank Visa Platinum, thẻ LPBank Visa Standard, thẻ
+LPBank JCB Platinum, thẻ LPBank JCB Standard có thể thay đổi theo từng thời kỳ và được LPBank
+cập nhật chính thức trên website: https://lpbank.com.vn/.
+Ngân hàng Thương mại Cổ phần Lộc Phát Việt Nam (LPBank)
