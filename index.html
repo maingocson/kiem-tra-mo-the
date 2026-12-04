@@ -430,6 +430,12 @@ details.cp-sec:not([open]){gap:0}
 .topbar .tb-title{font-family:var(--serif);font-size:20px;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* logo ở giữa thanh trên như X: trang chủ hiện logo, trang khác hiện tên trang; logo góc phải chỉ để in PDF */
 .topbar #brandLogo{display:none!important}
+/* mũi tên quay lại như X: hiện ở trang con, thay chỗ avatar; bấm về màn hình trước đó */
+.tb-back{width:40px;height:40px;border-radius:50%;border:0;padding:0;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;justify-self:start;transition:background .15s}
+.tb-back svg{width:22px;height:22px}
+.tb-back:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.tb-back:active{background:color-mix(in srgb,var(--ink) 16%,transparent)}
+.tb-back[hidden],.topbar.has-back #meBtn{display:none}
 .tb-mid{display:flex;justify-content:center;min-width:0}
 .tb-mark{display:flex;align-items:center;justify-content:center;height:36px;padding:0;border:0;background:none;cursor:pointer}
 .tb-mark[hidden]{display:none}
@@ -965,6 +971,7 @@ nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
   .wrap{max-width:none;width:var(--cw);box-sizing:border-box;margin:0 0 0 calc(var(--x0) + var(--sbw));min-height:100vh;border-left:1px solid var(--line);border-right:1px solid var(--line);padding:0 20px 48px}
   .topbar{grid-template-columns:1fr;margin:0 -20px 6px;padding:12px 20px}.topbar #meBtn,.topbar .tb-r{display:none}
   .topbar .tb-mid{justify-content:flex-start}.topbar .tb-title{text-align:left}
+  .topbar.has-back{grid-template-columns:40px 1fr;gap:16px}
   nav.tabs{top:0;bottom:0;right:auto;left:var(--x0);width:var(--sbw);height:100vh;box-sizing:border-box;border-top:0;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;
     display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:8px 16px 16px 8px;gap:4px}
   nav.tabs .in{display:flex;flex-direction:column;gap:2px;max-width:none}
@@ -1025,6 +1032,7 @@ nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
 <div class="wrap">
   <header class="topbar">
     <button class="av s36" id="meBtn" type="button" aria-label="Mở menu tài khoản"></button>
+    <button class="tb-back" id="tbBack" type="button" aria-label="Quay lại" title="Quay lại" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="tb-mid"><div class="tb-title" id="tbTitle">Mở thẻ</div><button class="tb-mark" id="tbMark" type="button" aria-label="Smart-B – về đầu trang" hidden><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="#000"/><path d="M63.5 30C60 24 54.5 21 47.5 21C38.5 21 32 26 32 33.5C32 41 38 44 48 47C58 50 64.5 53.5 64.5 62C64.5 70.5 57.5 76 48 76C40.5 76 34.5 73 31 67" fill="none" stroke="#fff" stroke-width="10.5" stroke-linecap="round"/><path d="M48 14V83" stroke="#000" stroke-width="3"/><path fill="#fff" d="M48 3.5Q49.2 9.8 55.5 11Q49.2 12.2 48 18.5Q46.8 12.2 40.5 11Q46.8 9.8 48 3.5Z"/><path d="M48 82V88" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><img id="tbCustom" alt="Logo công ty" hidden></button></div>
     <span class="tb-r" aria-hidden="true"></span>
     <img id="brandLogo" alt="Smart-B" hidden>
@@ -4974,6 +4982,7 @@ function cpPageSet(pg){$("#cpView").dataset.page=pg;if(pg==="detail"){$("#cbBack
 function showTab(t){
   if((curView==="cbcfg"||curView==="dm")&&t!=="cbcfg"&&t!=="dm"&&cfgNChg){if(!confirm(`Danh mục thẻ hoàn có ${cfgNChg} thay đổi chưa lưu. Bỏ các thay đổi này?`))return;cfgDiscard()}
   if(t==="cb")t="look";
+  navRec(t);
   if(t!=="plandetail"&&t!=="plan"){cpNewOpen=false;cpEditEnd=false}
   if(t==="home"&&curView!=="home")hmF="all";
   curView=t;const v=t==="plan"||t==="plandetail"||t==="look"?"cb":t;
@@ -4992,10 +5001,35 @@ function showTab(t){
   document.querySelectorAll("nav.tabs [data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab));
   window.scrollTo(0,0);cpFabSync();
   if(t!=="rules")wantEdit=false;
-  showLock();showAdmin();
+  showLock();showAdmin();navSync();
 }
+/* ===== Quay lại như X: nhớ các màn hình đã đi qua (kèm khách và kế hoạch đang mở), mũi tên trên thanh tiêu đề
+   và cử chỉ vuốt/nút Back của trình duyệt đưa về đúng màn hình trước. Bấm tab dưới cùng = bắt đầu lại từ tab đó. */
+var navStk=[],navBusy=false,navTick=false;
+function navCid(){return cust&&cust.isMe?"me":(cust&&cust.id)||""}
+function navRec(t){
+  if(navBusy||t===curView)return;
+  if(navTick)return; // một thao tác đổi 2 màn liền nhau (VD mở khách rồi vào kế hoạch) chỉ tính 1 bước
+  navTick=true;queueMicrotask(()=>navTick=false);
+  navStk.push({t:curView,cid:navCid(),sel:cpSelId});if(navStk.length>40)navStk.shift();
+  try{history.pushState({sb:navStk.length},"")}catch(e){}
+}
+function navSync(){const on=navStk.length>0&&curView!=="home";$("#tbBack").hidden=!on;$(".topbar").classList.toggle("has-back",on)}
+function navBack(){
+  const e=navStk.pop();if(!e){navSync();return}
+  if(e.cid&&e.cid!==navCid()){custFlush();let c=null;
+    if(e.cid==="me")c=me;else{const r=custList().find(x=>x.id===e.cid);if(r){c=clone(r.cust);c.id=r.id;c.example=false}}
+    if(c){cust=c;cicFiles={};xState=null;$("#results").hidden=true;cpStep1Init=null;save(K_CUST,cust.isMe?{isMe:true}:cust);renderWho()}}
+  if(e.sel!==undefined)cpSelId=e.sel;
+  const from=curView;navBusy=true;try{showTab(e.t)}finally{navBusy=false}
+  if(curView===from&&from!==e.t){navStk.push(e);try{history.pushState({sb:navStk.length},"")}catch(x){}} // huỷ vì còn thay đổi chưa lưu
+  navSync();
+}
+$("#tbBack").addEventListener("click",()=>{if(history.state&&history.state.sb)history.back();else navBack()});
+window.addEventListener("popstate",()=>{if(navStk.length)navBack()});
+function navReset(){navStk=[];navSync()}
 document.querySelectorAll("nav.tabs [data-tab]").forEach(b=>{b.setAttribute("aria-label",b.textContent.trim());b.title=b.textContent.trim()});
-document.querySelectorAll("nav.tabs [data-tab]").forEach(b=>b.addEventListener("click",()=>b.dataset.tab==="me"?drOpen():showTab(b.dataset.tab)));
+document.querySelectorAll("nav.tabs [data-tab]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.tab==="me")return drOpen();showTab(b.dataset.tab);navReset()}));
 document.addEventListener("click",e=>{const b=e.target.closest(".crumb[data-back]");if(b)showTab(b.dataset.back)});
 
 /* ---------- Danh sách ngân hàng: thêm, xoá, sao lưu, phục hồi ---------- */
@@ -5494,7 +5528,7 @@ async function exportPdf(btn){
 }
 
 renderCust();showPolicy();showLock();showLogo();renderWho();
-custMigrate();showTab("home");
+custMigrate();navBusy=true;showTab("home");navBusy=false;
 renderVersions();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 showPolicy();
