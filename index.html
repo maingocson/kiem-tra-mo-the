@@ -437,6 +437,11 @@ details.cp-sec:not([open]){gap:0}
 .tb-back:active{background:color-mix(in srgb,var(--ink) 16%,transparent)}
 .tb-back[hidden],.topbar.has-back #meBtn{display:none}
 .tb-mid{display:flex;justify-content:center;min-width:0}
+/* tên trang như X: dòng lớn là loại trang (Kế hoạch, Kiểm tra mở thẻ…), dòng nhỏ dưới là khách đang xem; trang khách thì tên khách + "Hồ sơ khách hàng" */
+.tb-tt{min-width:0;display:flex;flex-direction:column;align-items:inherit;text-align:inherit}
+.tb-tt[hidden]{display:none}
+.tb-sub{font-size:12.5px;line-height:1.25;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.tb-sub[hidden]{display:none}
 .tb-mark{display:flex;align-items:center;justify-content:center;height:36px;padding:0;border:0;background:none;cursor:pointer}
 .tb-mark[hidden]{display:none}
 .tb-mark svg{width:34px;height:34px;display:block}
@@ -970,7 +975,7 @@ nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
   :root{--sbw:260px;--cw:620px;--rw:0px;--rg:0px;--tw:calc(var(--sbw) + var(--cw) + var(--rw) + var(--rg));--x0:max(0px,calc(50% - var(--tw)/2))}
   .wrap{max-width:none;width:var(--cw);box-sizing:border-box;margin:0 0 0 calc(var(--x0) + var(--sbw));min-height:100vh;border-left:1px solid var(--line);border-right:1px solid var(--line);padding:0 20px 48px}
   .topbar{grid-template-columns:1fr;margin:0 -20px 6px;padding:12px 20px}.topbar #meBtn,.topbar .tb-r{display:none}
-  .topbar .tb-mid{justify-content:flex-start}.topbar .tb-title{text-align:left}
+  .topbar .tb-mid{justify-content:flex-start}.topbar .tb-title,.topbar .tb-sub{text-align:left}
   .topbar.has-back{grid-template-columns:40px 1fr;gap:16px}
   nav.tabs{top:0;bottom:0;right:auto;left:var(--x0);width:var(--sbw);height:100vh;box-sizing:border-box;border-top:0;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;
     display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:8px 16px 16px 8px;gap:4px}
@@ -1033,7 +1038,7 @@ nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
   <header class="topbar">
     <button class="av s36" id="meBtn" type="button" aria-label="Mở menu tài khoản"></button>
     <button class="tb-back" id="tbBack" type="button" aria-label="Quay lại" title="Quay lại" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div class="tb-mid"><div class="tb-title" id="tbTitle">Mở thẻ</div><button class="tb-mark" id="tbMark" type="button" aria-label="Smart-B – về đầu trang" hidden><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="#000"/><path d="M63.5 30C60 24 54.5 21 47.5 21C38.5 21 32 26 32 33.5C32 41 38 44 48 47C58 50 64.5 53.5 64.5 62C64.5 70.5 57.5 76 48 76C40.5 76 34.5 73 31 67" fill="none" stroke="#fff" stroke-width="10.5" stroke-linecap="round"/><path d="M48 14V83" stroke="#000" stroke-width="3"/><path fill="#fff" d="M48 3.5Q49.2 9.8 55.5 11Q49.2 12.2 48 18.5Q46.8 12.2 40.5 11Q46.8 9.8 48 3.5Z"/><path d="M48 82V88" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><img id="tbCustom" alt="Logo công ty" hidden></button></div>
+    <div class="tb-mid"><div class="tb-tt" id="tbTT"><div class="tb-title" id="tbTitle">Mở thẻ</div><div class="tb-sub" id="tbSub" hidden></div></div><button class="tb-mark" id="tbMark" type="button" aria-label="Smart-B – về đầu trang" hidden><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="#000"/><path d="M63.5 30C60 24 54.5 21 47.5 21C38.5 21 32 26 32 33.5C32 41 38 44 48 47C58 50 64.5 53.5 64.5 62C64.5 70.5 57.5 76 48 76C40.5 76 34.5 73 31 67" fill="none" stroke="#fff" stroke-width="10.5" stroke-linecap="round"/><path d="M48 14V83" stroke="#000" stroke-width="3"/><path fill="#fff" d="M48 3.5Q49.2 9.8 55.5 11Q49.2 12.2 48 18.5Q46.8 12.2 40.5 11Q46.8 9.8 48 3.5Z"/><path d="M48 82V88" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><img id="tbCustom" alt="Logo công ty" hidden></button></div>
     <span class="tb-r" aria-hidden="true"></span>
     <img id="brandLogo" alt="Smart-B" hidden>
   </header>
@@ -4977,7 +4982,7 @@ function cbMode(plan){document.querySelectorAll("#cbSeg [data-seg]").forEach(x=>
   if(cbOk){$("#cpView").hidden=!plan;$("#cbCatA").hidden=plan;$("#cbCatB").hidden=plan}}
 function renderCrumbs(){const t=custTitle();$("#ckBack").textContent=t;$("#cbBack").textContent=t;$("#cbBack").dataset.back="cust"}
 /* kế hoạch có 2 trang: danh sách kế hoạch → chi tiết một kế hoạch */
-function cpPageTitle(){if(curView!=="plandetail")return;const P=cpSel(cpData());const t=P?`Kế hoạch ${cpPlanTitle(P)}`:"Kế hoạch";$("#cpH").textContent=t;$("#tbTitle").textContent=custTitle()}
+function cpPageTitle(){if(curView!=="plandetail")return;const P=cpSel(cpData());const t=P?`Kế hoạch ${cpPlanTitle(P)}`:"Kế hoạch";$("#cpH").textContent=t;tbSet()}
 function cpPageSet(pg){$("#cpView").dataset.page=pg;if(pg==="detail"){$("#cbBack").textContent="Danh sách kế hoạch";$("#cbBack").dataset.back="plan"}else $("#cpH").textContent="Kế hoạch chi tiêu"}
 function showTab(t){
   if((curView==="cbcfg"||curView==="dm")&&t!=="cbcfg"&&t!=="dm"&&cfgNChg){if(!confirm(`Danh mục thẻ hoàn có ${cfgNChg} thay đổi chưa lưu. Bỏ các thay đổi này?`))return;cfgDiscard()}
@@ -4987,7 +4992,7 @@ function showTab(t){
   if(t==="home"&&curView!=="home")hmF="all";
   curView=t;const v=t==="plan"||t==="plandetail"||t==="look"?"cb":t;
   ["home","check","custs","cust","rules","cb","me","cbcfg","dm"].forEach(x=>$("#v-"+x).hidden=x!==v);
-  tbMid(t==="home");$("#tbTitle").textContent={home:"Trang chủ",check:"Kiểm tra mở thẻ",plan:custTitle(),plandetail:custTitle(),look:"Tra cứu",me:"Tôi",custs:"Khách hàng",cust:custTitle(),rules:"Điều kiện",cbcfg:"Danh mục thẻ hoàn",dm:"Danh mục dùng chung"}[t]||"";
+  tbMid(t==="home");tbSet();
   $("#policyBar").hidden=t!=="check";
   renderCrumbs();
   if(t==="me")renderMe();
@@ -5309,7 +5314,7 @@ function renderCustPage(){const c=cust,isMe=!!c.isMe,st=CS_ST[custSt(c)];
   $("#cuSaved").innerHTML=(rec?`Tạo ${esc(fmtTime(rec.created||rec.at))} · sửa gần nhất ${esc(fmtTime(rec.at))}<br>`:"")+"Tự lưu trên máy khi sửa.";
   const nm=$("#cuNameIn");if(!String(c.name||"").trim()&&!isMe)setTimeout(()=>nm.focus(),60)}
 function cuSubHtml(){const c=cust;if(c.isMe)return"Hồ sơ của bạn – cũng sửa được ở tab Tôi";const st=CS_ST[custSt(c)];return`${c.phone?esc(c.phone)+" · ":""}<span class="chip ${st[1]}">${st[0]}</span>`}
-function cuHead(){$("#cuName").textContent=custTitle();$("#cuSub").innerHTML=cuSubHtml();$("#cuAv").innerHTML=avHtml(cust.isMe?me:cust);$("#tbTitle").textContent=custTitle();renderCrumbs()}
+function cuHead(){$("#cuName").textContent=custTitle();$("#cuSub").innerHTML=cuSubHtml();$("#cuAv").innerHTML=avHtml(cust.isMe?me:cust);tbSet();renderCrumbs()}
 function cuRows(){const c=cust;c.rows=c.rows||[];
   $("#cuCards").innerHTML=c.rows.length?c.rows.map((r,i)=>`<div class="mrow" data-i="${i}"><input data-mf="bank" type="text" list="bankList" placeholder="Ngân hàng" value="${esc(r.bank)}" aria-label="Ngân hàng"><input data-mf="cards" class="num" type="number" inputmode="numeric" min="0" value="${esc(r.cards)}" placeholder="1" aria-label="Số thẻ"><input data-mf="limit" class="num" type="text" inputmode="decimal" value="${esc(r.limit)}" placeholder="VD 50" aria-label="Hạn mức triệu"><input data-mf="used" class="num" type="text" inputmode="decimal" value="${esc(r.used)}" placeholder="VD 10" aria-label="Đã dùng triệu"><button class="icon-btn" type="button" data-mdel="${i}" aria-label="Xoá dòng">×</button></div>`).join(""):`<p class="note" style="margin:0">Chưa có thẻ nào – bấm <b>+ Thêm ngân hàng</b>, mỗi ngân hàng một dòng. Không có thẻ tín dụng thì để trống.</p>`;
   cuCardSum()}
@@ -5391,7 +5396,15 @@ $("#csYes").addEventListener("click",()=>{
 const K_LOGO="kmt.logo.v1";
 function logoNow(){try{return localStorage.getItem(K_LOGO)}catch(e){return null}}
 /* giữa thanh trên: trang chủ hiện logo (logo công ty nếu đã chọn), trang khác hiện tên trang */
-function tbMid(home){$("#tbMark").hidden=!home;$("#tbTitle").hidden=home}
+function tbMid(home){$("#tbMark").hidden=!home;$("#tbTT").hidden=home}
+/* Tên trên thanh tiêu đề theo kiểu X: tên loại trang, kèm dòng nhỏ cho biết đang xem của khách nào */
+function tbSet(){const t=curView,who=custTitle();let a,b="";
+  if(t==="cust"){a=who;b=cust&&cust.isMe?"Hồ sơ của tôi":"Hồ sơ khách hàng"}
+  else if(t==="check"){a="Kiểm tra mở thẻ";b=who}
+  else if(t==="plan"){a="Kế hoạch chi tiêu";b=who}
+  else if(t==="plandetail"){let P=null;if(cbOk)try{P=cpSel(cpData())}catch(e){}a=P?"Kế hoạch "+cpPlanTitle(P):"Kế hoạch";b=who}
+  else a={home:"Trang chủ",look:"Tra cứu",me:"Tôi",custs:"Khách hàng",rules:"Điều kiện",cbcfg:"Danh mục thẻ hoàn",dm:"Danh mục dùng chung"}[t]||"";
+  $("#tbTitle").textContent=a;$("#tbSub").textContent=b;$("#tbSub").hidden=!b}
 $("#tbMark").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
 function showLogo(){
   const src=logoNow(),img=$("#brandLogo"),own=$("#tbCustom");own.hidden=!src;if(src)own.src=src;else own.removeAttribute("src");$("#tbMark").classList.toggle("own",!!src);
