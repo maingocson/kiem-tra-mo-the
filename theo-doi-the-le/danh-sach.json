@@ -1,5 +1,5 @@
 {
- "ghi_chu": "Lấy từ file danh sách trên Google Drive (danh-sach-link-the-le.xlsx) – thay file trên Drive, không sửa file này.",
+ "ghi_chu": "Lấy từ file danh sách trên Google Drive (danh-sach-link-the-le_2026-12-03_1457.xlsx) – thay file trên Drive, không sửa file này.",
  "links": [
   {
    "url": "https://acb.com.vn/acbwebsite/files/The%20le%20chuong%20trinh%20uu%20dai%20the%20ACB%20Visa%20Platinum%2003%2031%2026.pdf",
@@ -60,8 +60,21 @@
    ]
   },
   {
+   "url": "https://lpbank.com.vn/api/content-file/public/file/view/e50d0250-3757-43d9-ba1a-f200e2e45d10",
+   "cards": [
+    {
+     "id": "lpb-jcb-ult",
+     "name": "LPBank JCB Ultimate"
+    }
+   ]
+  },
+  {
    "url": "https://lpbank.com.vn/api/content-file/public/file/view/47ee184c-2f77-42c3-94e3-f45627853766",
    "cards": [
+    {
+     "id": "lpb-visa-plat",
+     "name": "LPBank Visa Platinum"
+    },
     {
      "id": "lpb-jcb-plat",
      "name": "LPBank JCB Platinum"
@@ -71,21 +84,8 @@
      "name": "LPBank JCB Standard"
     },
     {
-     "id": "lpb-visa-plat",
-     "name": "LPBank Visa Platinum"
-    },
-    {
      "id": "lpb-visa-std",
      "name": "LPBank Visa Standard"
-    }
-   ]
-  },
-  {
-   "url": "https://lpbank.com.vn/api/content-file/public/file/view/e50d0250-3757-43d9-ba1a-f200e2e45d10",
-   "cards": [
-    {
-     "id": "lpb-jcb-ult",
-     "name": "LPBank JCB Ultimate"
     }
    ]
   },
@@ -165,24 +165,24 @@
    "url": "https://ocb.com.vn/vi/ca-nhan/the/chuong-trinh-khuyen-mai",
    "cards": [
     {
-     "id": "ocb-bamboo",
-     "name": "OCB Bamboo Airways Mastercard Platinum"
-    },
-    {
      "id": "ocb-doctor",
      "name": "OCB Doctor Mastercard Platinum"
-    },
-    {
-     "id": "ocb-jcbg",
-     "name": "OCB JCB Gold"
     },
     {
      "id": "ocb-jcbp",
      "name": "OCB JCB Platinum"
     },
     {
+     "id": "ocb-jcbg",
+     "name": "OCB JCB Gold"
+    },
+    {
      "id": "ocb-igen",
      "name": "OCB iGen Mastercard Platinum"
+    },
+    {
+     "id": "ocb-bamboo",
+     "name": "OCB Bamboo Airways Mastercard Platinum"
     }
    ]
   },
@@ -313,6 +313,15 @@
    ]
   },
   {
+   "url": "https://shinhan.com.vn/public/uploads/card/2026/Supreme%20Card/T%26C_Point%20Accumulation%20Program_Supreme%20Card_VN.pdf",
+   "cards": [
+    {
+     "id": "sh-supreme",
+     "name": "Shinhan Bank Supreme"
+    }
+   ]
+  },
+  {
    "url": "https://shinhan.com.vn/vi/card/the-tin-dung-tiki-shinhan-hang-bach-kim.html",
    "cards": [
     {
@@ -325,16 +334,16 @@
    "url": "https://shinhan.com.vn/public/uploads/card/PDF/TnC/TC_Cash-Back-Program-CashBack_VN_upload_01.pdf",
    "cards": [
     {
-     "id": "sh-cb-bk",
-     "name": "Shinhan Bank Visa Cash Back Bạch Kim"
-    },
-    {
      "id": "sh-cb-chuan",
      "name": "Shinhan Bank Visa Cash Back Chuẩn"
     },
     {
      "id": "sh-cb-vang",
      "name": "Shinhan Bank Visa Cash Back Vàng"
+    },
+    {
+     "id": "sh-cb-bk",
+     "name": "Shinhan Bank Visa Cash Back Bạch Kim"
     }
    ]
   },
@@ -344,15 +353,6 @@
     {
      "id": "sh-ecard",
      "name": "Shinhan Bank Visa E-Card"
-    }
-   ]
-  },
-  {
-   "url": "https://shinhan.com.vn/public/uploads/card/PDF/TnC/T%26C_Point%20Accumulation%20Program_Hi-point_VN_upload-01.pdf",
-   "cards": [
-    {
-     "id": "sh-hipoint",
-     "name": "Shinhan Bank Visa Hi-Point Bạch Kim"
     }
    ]
   },
@@ -411,35 +411,6 @@
    ]
   },
   {
-   "url": "https://www.vib.com.vn/vn/the-tin-dung/diem-thuong-hoan-tien",
-   "cards": [
-    {
-     "id": "vib-cb",
-     "name": "VIB Cash Back"
-    },
-    {
-     "id": "vib-family",
-     "name": "VIB Family Link"
-    },
-    {
-     "id": "vib-laz",
-     "name": "VIB LazCard"
-    },
-    {
-     "id": "vib-one",
-     "name": "VIB One Card"
-    },
-    {
-     "id": "vib-online",
-     "name": "VIB Online Plus 2in1"
-    },
-    {
-     "id": "vib-super",
-     "name": "VIB Super Card"
-    }
-   ]
-  },
-  {
    "url": "https://www.vib.com.vn/vn/max-card/diem-thuong-hoan-tien",
    "cards": [
     {
@@ -449,12 +420,46 @@
    ]
   },
   {
-   "url": "https://www.vpbank.com.vn/tin-tuc/tin-vpbank/2024/vpbank-dieu-chinh-uu-dai-hoan-tien-cua-the-tin-dung-vpbank-diamond-world",
+   "url": "https://www.vib.com.vn/vn/the-tin-dung/diem-thuong-hoan-tien",
+   "cards": [
+    {
+     "id": "vib-one",
+     "name": "VIB One Card"
+    },
+    {
+     "id": "vib-super",
+     "name": "VIB Super Card"
+    },
+    {
+     "id": "vib-cb",
+     "name": "VIB Cash Back"
+    },
+    {
+     "id": "vib-family",
+     "name": "VIB Family Link"
+    },
+    {
+     "id": "vib-online",
+     "name": "VIB Online Plus 2in1"
+    },
+    {
+     "id": "vib-laz",
+     "name": "VIB LazCard"
+    }
+   ]
+  },
+  {
+   "url": "https://www.vpbank.com.vn/ca-nhan/the-tin-dung/diamond-world",
    "cards": [
     {
      "id": "vpb-diamond-world",
      "name": "VPBank Diamond World"
-    },
+    }
+   ]
+  },
+  {
+   "url": "https://www.vpbank.com.vn/ca-nhan/the-tin-dung/diamond-world-lady",
+   "cards": [
     {
      "id": "vpb-diamond-lady",
      "name": "VPBank Diamond World Lady"
@@ -480,7 +485,16 @@
    ]
   },
   {
-   "url": "https://shopeecard.vpbank.com.vn/",
+   "url": "https://www.vpbank.com.vn/-/media/vpbank-latest/1retail/cards/credit-cards/The-le-uu-dai-hoan-tien-danh-cho-chu-the-tin-dung-VPBank-MWG.pdf",
+   "cards": [
+    {
+     "id": "vpb-mwg",
+     "name": "VPBank MWG Mastercard Credit"
+    }
+   ]
+  },
+  {
+   "url": "https://www.vpbank.com.vn//-/media/VPBank%20Latest/1Retail/Promotion/For%20Cardholder/2026/The-le-uu-dai-tich-xu-danh-cho-chu-the-Shopee---dieu-chinh-final--1-.pdf",
    "cards": [
     {
      "id": "vpb-srewards",
@@ -498,7 +512,7 @@
    ]
   },
   {
-   "url": "https://www.vpbank.com.vn/-/media/vpbank-latest/1retail/files/cards/2025/TnC-Step-Up-082025-.pdf",
+   "url": "https://www.vpbank.com.vn/-/media/vpbank-latest/1retail/cards/credit-cards/thang-11/The-le-tinh-nang-the-Step-Up-2026.pdf",
    "cards": [
     {
      "id": "vpb-stepup",
@@ -528,12 +542,12 @@
    "url": "https://www.vietinbank.vn/ca-nhan/san-pham-dich-vu/danh-sach-the",
    "cards": [
     {
-     "id": "ctg-mccb",
-     "name": "VietinBank Mastercard Platinum Cashback"
-    },
-    {
      "id": "ctg-visacb",
      "name": "VietinBank Visa Platinum Cashback"
+    },
+    {
+     "id": "ctg-mccb",
+     "name": "VietinBank Mastercard Platinum Cashback"
     }
    ]
   },

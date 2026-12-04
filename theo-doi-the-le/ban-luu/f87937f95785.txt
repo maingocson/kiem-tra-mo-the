@@ -1,21 +1,18 @@
-THỂ LỆ
-ƯU ĐÃI TÍNH NĂNG THẺ DÀNH CHO CHỦ THẺ TÍN DỤNG
-VPBANK STEPUP MASTERCARD
 Văn bản này chứa các thông tin là tài sản của VPBank; Nghiêm cấm sao chép, in ấn dưới bất cứ hình thức nào
 nếu không được sự cho phép của cấp có thẩm quyền của VPBank.
 Trang số: 1
 THỂ LỆ
 ƯU ĐÃI TÍNH NĂNG DÀI HẠN DÀNH CHO CHỦ THẺ TÍN DỤNG
 VPBANK STEPUP MASTERCARD
-1. Tên chương trình: “Ưu đãi tính năng dài hạn dành cho chủ thẻ tín dụng VPBank
-STEPUP Mastercard”
+1. Tên chương trình: “Ưu đãi tính năng dài hạn dành cho chủ thẻ tín dụng VPBank STEPUP
+Mastercard”
 2. Đối tượng áp dụng: Khách hàng cá nhân đáp ứng điều kiện phát hành và nhận ưu đãi thẻ
 tín dụng VPBank STEPUP Mastercard.
 3. Phạm vi triển khai (địa bàn): Toàn hệ thống VPBank
 4. Hình thức khuyến mại: Hoàn tiền cho chủ thẻ tín dụng VPBank Step Up Mastercard
 thỏa điều kiện
-5. Thời gian triển khai: từ ngày 21/11/2024 đến 20/11/2025 hoặc đến khi hết ngân sách
-dành cho ưu đãi của chương trình, tùy thuộc sự kiện nào đến trước.
+5. Thời gian triển khai: Hiệu lực từ ngày 21/11/2026 đến khi có thông báo, cập nhật mới từ
+VPBank (Sau khi đã bổ sung đầy đủ thủ tục theo quy định của pháp luật).
 6. Hàng hóa, dịch vụ khuyến mại:
 Khách hàng sử dụng thẻ tín dụng cá nhân VPBank STEPUP Mastercard có đầu BIN như
 sau:
@@ -24,7 +21,7 @@ STEPUP MASTERCARD 52397579
 Và các đầu BIN mới của các loại thẻ này do VPBank phát hành trong thời gian diễn ra
 chương trình (nếu có).
 7. Hàng hoá dùng để khuyến mại: Tiền (hoàn tiền).
-8. Tổng giá trị giải thưởng: 95.000.000.000 VND
+8. Tổng giá trị giải thưởng: 170 tỷ
 9. Nội dung chi tiết của Chương trình khuyến mại:
 9.1 Quà tặng chào mừng:
 a) Nội dung quà chào mừng:
@@ -36,13 +33,10 @@ b) Điều kiện khách hàng:
 triển khai chương trình.
 - Không áp dụng cho Khách hàng đã có thẻ tín dụng tại VPBank phát hành thêm thẻ tín
 dụng STEPUP và không áp dụng cho Khách hàng mở lại, thay thế hoặc gia hạn thẻ.
-THỂ LỆ
-ƯU ĐÃI TÍNH NĂNG THẺ DÀNH CHO CHỦ THẺ TÍN DỤNG
-VPBANK STEPUP MASTERCARD
+- Quà tặng chào mừng chỉ trao cho thẻ chính vật lý.
 Văn bản này chứa các thông tin là tài sản của VPBank; Nghiêm cấm sao chép, in ấn dưới bất cứ hình thức nào
 nếu không được sự cho phép của cấp có thẩm quyền của VPBank.
 Trang số: 2
-- Quà tặng chào mừng chỉ trao cho thẻ chính vật lý.
 - Mỗi Khách hàng chỉ được phát hành 01 lần quà chào mừng cho tất cả các thẻ tín dụng
 được phát hành tại VPBank.
 - Tại thời điểm trao quà, thẻ chính vật lý của Khách hàng vẫn ở tình trạng hoạt động.
@@ -54,19 +48,36 @@ VPBank.
 - Giao dịch thực hiện trong 30 ngày kể từ ngày mở thẻ trên hệ thống và được ghi nhận
 thành công về hệ thống VPBank trong vòng 40 ngày kể từ ngày mở thẻ trên hệ thống.
 - Tổng doanh số giao dịch chỉ tính giao dịch của thẻ chính (thẻ vật lý & thẻ phi vật lý).
-- Giao dịch hợp lệ không bao gồm các loại giao dịch sau đây:
- Giao dịch rút tiền mặt
- Các loại thuế hàng hóa, dịch vụ.
- Những loại phí/lãi khác mà VPBank thu khi Khách hàng mở và sử dụng thẻ như
-phí thường niên, phí rút tiền mặt, lãi suất, số tiền thanh toán dư nợ thẻ tín dụng,
-phí trả chậm...
- Các giao dịch chi tiêu thanh toán tự động trên VPBank NEO, mua xăng dầu hay
-thanh toán hóa đơn xăng dầu, điện, gas, nước, dầu sưởi, thanh toán dịch vụ hệ
-thống công nghệ thông tin và dịch vụ viễn thông (thanh toán tiền điện thoại,
-internet, truyền hình cáp…).
- Giao dịch hủy/ hoàn lại.
- Giao dịch nghi ngờ rút tiền mặt hoặc giao dịch gian lận. (Giao dịch không có mục
-đích tiêu dùng hợp pháp).
+- Giao dịch không hợp lệ bao gồm:
+ Không hoàn tiền đối với thẻ chậm thanh toán phát sinh nợ xấu hoặc bị hủy trong
+thời gian hoàn tiền.
+ Số tiền không được tính vào Chi tiêu xét hoàn tiền:
+ Các loại thuế hàng hóa, dịch vụ.
+ Những loại phí/lãi khác mà VPBank thu khi Khách hàng mở và sử dụng thẻ
+như phí thường niên, phí rút tiền mặt, lãi suất, số tiền thanh toán dư nợ thẻ
+tín dụng, phí trả chậm...
+ Các giao dịch chi tiêu mua xăng dầu hay thanh toán hóa đơn điện, gas, nước,
+dầu sưởi; thanh toán dịch vụ hệ thống công nghệ thông tin và dịch vụ viễn
+thông.
+ Giao dịch rút tiền mặt.
+ Giao dịch nghi ngờ rút tiền mặt hoặc gian lận.
+ Giao dịch trên VPBank NEO.
+ Giao dịch trả góp.
+ Chuyển khoản dư nợ
+ Giao dịch hủy/ hoàn lại (charge back).
+ Giao dịch ví điện tử (bao gồm nhưng không giới hạn các giao dịch trên VTC
+Pay, Zalo Pay, Ngan Luong Online, Ngan Luong-Alepay, Vi Momo, VN
+Pay...)
+ Giao dịch liên quan đến hoạt động mua bán chứng khoán, ngoại hối
+ Giao dịch liên quan đến hoạt động chuyển tiền trên các trang điện tử (bao
+gồm nhưng không giới hạn các trang điện tử Paypal, SKR skrill.com)
+ Giao dịch liên quan đến hoạt động nạp tiền vào thẻ thanh toán trước
+ Giao dịch chuyển đổi ngoại tệ (bao gồm nhưng không giới hạn các giao dịch
+trên Forex.com)
+ Các giao dịch khác do Ngân Hàng quy định tùy từng thời điểm.
+Văn bản này chứa các thông tin là tài sản của VPBank; Nghiêm cấm sao chép, in ấn dưới bất cứ hình thức nào
+nếu không được sự cho phép của cấp có thẩm quyền của VPBank.
+Trang số: 3
 d) Thời gian và phương thức trả thưởng:
 - Thời gian trả thưởng: Trong khoảng thời gian từ ngày 20 – 30 tháng T+2, VPBank sẽ
 hoàn tiền cho KH mở thẻ vào tháng T và thỏa các điều kiện của chương trình.
@@ -77,12 +88,6 @@ ngành siêu thị trong vòng 30 ngày kể từ ngày mở thẻ chính. KH s�
 được VPBank thông báo trong từng thời kỳ.
 9.2 Hoàn tiền:
 a) Tỷ lệ hoàn tiền:
-THỂ LỆ
-ƯU ĐÃI TÍNH NĂNG THẺ DÀNH CHO CHỦ THẺ TÍN DỤNG
-VPBANK STEPUP MASTERCARD
-Văn bản này chứa các thông tin là tài sản của VPBank; Nghiêm cấm sao chép, in ấn dưới bất cứ hình thức nào
-nếu không được sự cho phép của cấp có thẩm quyền của VPBank.
-Trang số: 3
 Khi Khách hàng (KH) thực hiện giao dịch hợp lệ bằng thẻ STEPUP, KH được nhận tiền
 hoàn lại theo danh mục hoàn tiền và tỷ lệ hoàn tiền cụ thể như sau:
 Nhóm 1: KH có tổng doanh số giao dịch từ 100 triệu/kỳ sao kê trở lên:
@@ -100,6 +105,9 @@ Nhóm 3: KH có tổng doanh số giao dịch dưới 10 triệu/kỳ sao kê:
 Mục Danh mục hoàn tiền (*) Tỷ lệ hoàn tiền Số tiền hoàn tối đa/ kỳ sao kê (VNĐ)
 (1) Giao dịch chi tiêu trực tuyến 6% 300.000
 (2) Giao dịch chi tiêu ăn uống 2% 100.000
+Văn bản này chứa các thông tin là tài sản của VPBank; Nghiêm cấm sao chép, in ấn dưới bất cứ hình thức nào
+nếu không được sự cho phép của cấp có thẩm quyền của VPBank.
+Trang số: 4
 (3) Các giao chi tiêu còn lại 0.1% Không giới hạn
 (*) Danh mục hoàn tiền sẽ tuân theo các mã danh mục được nêu cụ thể tại phụ lục 01.
 Ví dụ 1: Khách hàng có tổng doanh số chi tiêu xét hoàn tiền trong một kỳ sao kê như sau:
@@ -107,12 +115,6 @@ Ví dụ 1: Khách hàng có tổng doanh số chi tiêu xét hoàn tiền trong
 - 5 triệu đồng chi tiêu cho nhóm ngành Ăn uống
 - 5 triệu đồng chi tiêu khác
  Tổng chi tiêu hợp lệ: 110 triệu đồng, khách hàng thuộc nhóm 1
-THỂ LỆ
-ƯU ĐÃI TÍNH NĂNG THẺ DÀNH CHO CHỦ THẺ TÍN DỤNG
-VPBANK STEPUP MASTERCARD
-Văn bản này chứa các thông tin là tài sản của VPBank; Nghiêm cấm sao chép, in ấn dưới bất cứ hình thức nào
-nếu không được sự cho phép của cấp có thẩm quyền của VPBank.
-Trang số: 4
 Mục Danh mục hoàn tiền (*)
 Chi tiêu xét hoàn
 tiền tại Danh
@@ -141,6 +143,9 @@ Số tiền KH được hoàn lại/ kỳ sao kê
 Tổng 905.000
 Số tiền Khách hàng được hoàn trong kỳ sao kê 905.000 VNĐ
 Ví dụ 2: Khách hàng có tổng doanh số chi tiêu xét hoàn tiền trong một kỳ sao kê như sau:
+Văn bản này chứa các thông tin là tài sản của VPBank; Nghiêm cấm sao chép, in ấn dưới bất cứ hình thức nào
+nếu không được sự cho phép của cấp có thẩm quyền của VPBank.
+Trang số: 5
 - 3 triệu đồng chi tiêu nhóm ngành Online
 - 3 triệu đồng chi tiêu cho nhóm ngành Ăn uống
 - 3 triệu đồng chi tiêu khác
@@ -151,12 +156,6 @@ tiền tại Danh mục
 hoàn tiền
 Số tiền KH được hoàn lại/ kỳ sao
 kê (VNĐ)
-THỂ LỆ
-ƯU ĐÃI TÍNH NĂNG THẺ DÀNH CHO CHỦ THẺ TÍN DỤNG
-VPBANK STEPUP MASTERCARD
-Văn bản này chứa các thông tin là tài sản của VPBank; Nghiêm cấm sao chép, in ấn dưới bất cứ hình thức nào
-nếu không được sự cho phép của cấp có thẩm quyền của VPBank.
-Trang số: 5
 (1) Giao dịch chi tiêu trực tuyến 6% x 3 triệu 180.000
 (2) Giao dịch chi tiêu ăn uống 2% x 3 triệu 60.000
 (3) Các giao chi tiêu còn lại 0.1% * 3 triệu 3.000
@@ -185,6 +184,9 @@ Ví dụ: Kỳ sao kê thẻ STEPUP của tháng 11 (cho các giao dịch từ 2
  Không hoàn tiền đối với thẻ chậm thanh toán phát sinh nợ xấu hoặc bị hủy trong
 thời gian hoàn tiền.
  Số tiền không được tính vào Chi tiêu xét hoàn tiền:
+Văn bản này chứa các thông tin là tài sản của VPBank; Nghiêm cấm sao chép, in ấn dưới bất cứ hình thức nào
+nếu không được sự cho phép của cấp có thẩm quyền của VPBank.
+Trang số: 6
  Các loại thuế hàng hóa, dịch vụ.
  Những loại phí/lãi khác mà VPBank thu khi Khách hàng mở và sử dụng thẻ
 như phí thường niên, phí rút tiền mặt, lãi suất, số tiền thanh toán dư nợ thẻ
@@ -192,12 +194,6 @@ tín dụng, phí trả chậm...
  Các giao dịch chi tiêu mua xăng dầu hay thanh toán hóa đơn điện, gas, nước,
 dầu sưởi; thanh toán dịch vụ hệ thống công nghệ thông tin và dịch vụ viễn
 thông.
-THỂ LỆ
-ƯU ĐÃI TÍNH NĂNG THẺ DÀNH CHO CHỦ THẺ TÍN DỤNG
-VPBANK STEPUP MASTERCARD
-Văn bản này chứa các thông tin là tài sản của VPBank; Nghiêm cấm sao chép, in ấn dưới bất cứ hình thức nào
-nếu không được sự cho phép của cấp có thẩm quyền của VPBank.
-Trang số: 6
  Giao dịch rút tiền mặt.
  Giao dịch nghi ngờ rút tiền mặt hoặc gian lận.
  Giao dịch trên VPBank NEO.
@@ -214,6 +210,7 @@ gồm nhưng không giới hạn các trang điện tử Paypal, SKR skrill.com
  Giao dịch chuyển đổi ngoại tệ (bao gồm nhưng không giới hạn các giao dịch
 trên Forex.com)
  Các giao dịch khác do Ngân Hàng quy định tùy từng thời điểm.
+ Giao dịch trả góp
 - Kỳ sao kê: được tính theo ngày vật lý từ ngày 21 tháng hiện tại đến hết ngày 20 tháng
 tiếp theo hoặc theo quy định mới của VPBank tại từng thời kỳ.
  Giao dịch để tính hoàn tiền:
@@ -227,6 +224,9 @@ phụ (thẻ vật lý và phi vật lý) trên cùng 01 Hợp đồng thẻ ST
  Không hoàn tiền đối với thẻ chậm thanh toán phát sinh nợ xấu hoặc bị hủy trong
 thời gian hoàn tiền.
  Số tiền không được tính vào Chi tiêu xét hoàn tiền:
+Văn bản này chứa các thông tin là tài sản của VPBank; Nghiêm cấm sao chép, in ấn dưới bất cứ hình thức nào
+nếu không được sự cho phép của cấp có thẩm quyền của VPBank.
+Trang số: 7
  Các loại thuế hàng hóa, dịch vụ.
  Những loại phí/lãi khác mà VPBank thu khi Khách hàng mở và sử dụng thẻ
 như phí thường niên, phí rút tiền mặt, lãi suất, số tiền thanh toán dư nợ thẻ
@@ -234,12 +234,6 @@ tín dụng, phí trả chậm...
  Các giao dịch chi tiêu mua xăng dầu hay thanh toán hóa đơn điện, gas, nước,
 dầu sưởi; thanh toán dịch vụ hệ thống công nghệ thông tin và dịch vụ viễn
 thông.
-THỂ LỆ
-ƯU ĐÃI TÍNH NĂNG THẺ DÀNH CHO CHỦ THẺ TÍN DỤNG
-VPBANK STEPUP MASTERCARD
-Văn bản này chứa các thông tin là tài sản của VPBank; Nghiêm cấm sao chép, in ấn dưới bất cứ hình thức nào
-nếu không được sự cho phép của cấp có thẩm quyền của VPBank.
-Trang số: 7
  Giao dịch rút tiền mặt.
  Giao dịch nghi ngờ rút tiền mặt hoặc gian lận.
  Giao dịch trên VPBank NEO.
@@ -270,18 +264,15 @@ Khách hàng chỉ được nhận hoàn tiền theo tỷ lệ căn cứ thể l
 đồng thẻ STEPUP duy nhât.
 - Toàn bộ số tiền hoàn mà Khách hàng được nhận sẽ được hệ thống VPBank tự động
 tính và được ghi nhận vào 01 Tài khoản hoàn tiền của Khách hàng. Tài khoản hoàn
+Văn bản này chứa các thông tin là tài sản của VPBank; Nghiêm cấm sao chép, in ấn dưới bất cứ hình thức nào
+nếu không được sự cho phép của cấp có thẩm quyền của VPBank.
+Trang số: 8
 tiền: bao gồm số tiền hoàn Khách hàng được ghi nhận từ tất cả thẻ tín dụng cá nhân
 có ưu đãi hoàn tiền do VPBank phát hành.
 - Khách hàng sử dụng dịch vụ VPBank NEO để theo dõi tổng số tiền hoàn đã tích lũy
 trong Tài khoản hoàn tiền.
 - Thời hạn cuối cùng VBank có trách nhiệm thông báo và ghi nhận tiền hoàn cho Khách
 hàng là trong khoảng từ ngày 20 – 30 tháng T + 2 với T là kỳ chốt hoàn tiền.
-THỂ LỆ
-ƯU ĐÃI TÍNH NĂNG THẺ DÀNH CHO CHỦ THẺ TÍN DỤNG
-VPBANK STEPUP MASTERCARD
-Văn bản này chứa các thông tin là tài sản của VPBank; Nghiêm cấm sao chép, in ấn dưới bất cứ hình thức nào
-nếu không được sự cho phép của cấp có thẩm quyền của VPBank.
-Trang số: 8
 Ví dụ: Kỳ sao kê thẻ tháng 11 (cho các giao dịch được ghi nhận thành công trên hệ
 thống VPBank từ 21/10 đến 20/11) sẽ được chốt vào ngày 20/11. VPBank sẽ gửi sao
 kê hoàn tiền cho các giao dịch thỏa mãn điều kiện trong kỳ sao kê và ghi nhận số tiền
@@ -315,17 +306,14 @@ hoàn cho thẻ phụ) là đang hoạt động (Card ok), VPBank không có tr�
 tiền cho các khách hàng đã đóng thẻ hoặc có trạng thái thẻ khác với Card ok.
 - Không hoàn tiền cho thẻ chậm thanh toán phát sinh nợ xấu hoặc bị hủy trong thời gian
 hoàn tiền.
+Văn bản này chứa các thông tin là tài sản của VPBank; Nghiêm cấm sao chép, in ấn dưới bất cứ hình thức nào
+nếu không được sự cho phép của cấp có thẩm quyền của VPBank.
+Trang số: 9
 - Khách hàng sở hữu thẻ chính vẫn có quyền tham gia Chương trình này nếu thẻ phụ bị
 hủy.
 - Trường hợp khách hàng vừa là chủ thẻ chính và là chủ thẻ phụ, giao dịch của thẻ phụ
 sẽ được tính hoàn tiền vào thẻ chính tương ứng trong cùng Hợp đồng thẻ, giao dịch
 của thẻ chính sẽ vẫn được tính hoàn tiền theo thể lệ bình thường.
-THỂ LỆ
-ƯU ĐÃI TÍNH NĂNG THẺ DÀNH CHO CHỦ THẺ TÍN DỤNG
-VPBANK STEPUP MASTERCARD
-Văn bản này chứa các thông tin là tài sản của VPBank; Nghiêm cấm sao chép, in ấn dưới bất cứ hình thức nào
-nếu không được sự cho phép của cấp có thẩm quyền của VPBank.
-Trang số: 9
 - Khách hàng không được sử dụng, mua bán, trao đổi, tặng cho, chuyển khoản, chuyển
 nhượng số tiền hoàn mà mình được ghi nhận (chưa thực hiện yêu cầu hoàn tiền thành
 công).
@@ -347,59 +335,56 @@ hợp đồng thẻ chính. Khách hàng phải đảm bảo trạng thái th�
 thẻ hoặc có trạng thái thẻ khác với Card ok. Trong mọi trường hợp, quyền quyết định
 cuối cùng là VPBank.
 10. Một số quy định khác:
-a. Nếu được Khách hàng đồng ý, VPBank được phép sử dụng hình ảnh, tư liệu và các
+- Nếu được Khách hàng đồng ý, VPBank được phép sử dụng hình ảnh, tư liệu và các
 thông tin liên quan đến người trúng thưởng cho mục đích quảng cáo, khuyến mãi của
 VPBank và trên các phương tiện thông tin đại chúng mà không phải trả bất cứ chi phí
 nào thêm cho người nhận thưởng.
-b. Giao dịch chi tiêu hợp lệ được thực hiện bởi Chủ thẻ chính và/ hoặc thẻ phụ và phải
+- Giao dịch chi tiêu hợp lệ được thực hiện bởi Chủ thẻ chính và/ hoặc thẻ phụ và phải
 là các giao dịch mua bán thực tế và được phép theo quy định của pháp luật Việt Nam.
-c. VPBank có toàn quyền từ chối trao quà tặng/dịch vụ cho bất kỳ Khách hàng nào mà
-VPBank cho là gian lận, giả mạo, hoặc không đúng bản chất giao dịch thanh toán
-hàng hóa, dịch vụ phục vụ mục đích tiêu dùng cá nhân hợp pháp qua POS và Internet
-tại các ĐVCNY hoặc vi phạm bất kỳ Điều khoản và Điều kiện nào của Chương trình.
-d. VPBank có thể liên lạc với Khách hàng qua số điện thoại/ email đã đăng ký với
+- VPBank có toàn quyền từ chối trao quà tặng/dịch vụ cho bất kỳ Khách hàng nào mà
+VPBank cho là gian lận, giả mạo, hoặc không đúng bản chất giao dịch thanh toán hàng
+hóa, dịch vụ phục vụ mục đích tiêu dùng cá nhân hợp pháp qua POS và Internet tại
+các ĐVCNY hoặc vi phạm bất kỳ Điều khoản và Điều kiện nào của Chương trình.
+- VPBank có thể liên lạc với Khách hàng qua số điện thoại/ email đã đăng ký với
 VPBank để xác minh một số thông tin và yêu cầu bổ sung giấy tờ nếu cần thiết.
-e. VPBank được quyền chỉnh sửa số tiền hoàn trong trường hợp số tiền hoàn lại được
+- VPBank được quyền chỉnh sửa số tiền hoàn trong trường hợp số tiền hoàn lại được
 tính toán chưa chính xác.
-f. Trong trường hợp Khách hàng có khiếu nại Khách hàng cần thực hiện khiếu nại (nếu
-có) qua số điện thoại 1900 54 54 15 của Phòng Chăm Sóc Khách Hàng 24/7 - VPBank
-để được VPBank giải quyết.
-THỂ LỆ
-ƯU ĐÃI TÍNH NĂNG THẺ DÀNH CHO CHỦ THẺ TÍN DỤNG
-VPBANK STEPUP MASTERCARD
 Văn bản này chứa các thông tin là tài sản của VPBank; Nghiêm cấm sao chép, in ấn dưới bất cứ hình thức nào
 nếu không được sự cho phép của cấp có thẩm quyền của VPBank.
 Trang số: 10
-b) VPBank không phải nhà cung cấp dịch vụ thanh toán, mọi lĩnh vực chi tiêu được xác
+- Trong trường hợp Khách hàng có khiếu nại Khách hàng cần thực hiện khiếu nại (nếu
+có) qua số điện thoại 1900 54 54 15 của Phòng Chăm Sóc Khách Hàng 24/7 - VPBank
+để được VPBank giải quyết.
+- VPBank không phải nhà cung cấp dịch vụ thanh toán, mọi lĩnh vực chi tiêu được xác
 định dựa trên trường dữ liệu Merchant Category Code (MCC) của Tổ chức thẻ mà hệ
 thống VPBank ghi nhận căn cứ theo mã ngành hàng mà bên bán hàng/cửa hàng đăng
 ký với Ngân hàng thanh toán.
-c) Trong mọi trường hợp, VPBank sẽ không giải quyết khiếu nại về tỷ lệ hoàn tiền và số
+- Trong mọi trường hợp, VPBank sẽ không giải quyết khiếu nại về tỷ lệ hoàn tiền và số
 tiền hoàn khi VPBank đã hoàn tiền cho Khách hàng theo đúng mã ngành mà ĐVCNT
 nơi Khách hàng thực hiện giao dịch đăng ký với ngân hàng thanh toán tại thời điểm kỳ
 hoàn tiền.
-d) VPBank có quyền từ chối khiếu nại/hoàn tiền đối với các giao dịch không được hoàn
+- VPBank có quyền từ chối khiếu nại/hoàn tiền đối với các giao dịch không được hoàn
 theo thể lệ này hoặc điều chỉnh/thu hồi lại giá trị các giao dịch hoàn tiền đã thanh toán
 vào tài khoản tín dụng/ tài khoản hoàn tiền của khách hàng đối với các giao dịch không
 được hoàn tiền.
-e) Trường hợp VPBank nhận thấy có dấu hiệu nghi ngờ giao dịch thẻ không hợp lệ theo
+- Trường hợp VPBank nhận thấy có dấu hiệu nghi ngờ giao dịch thẻ không hợp lệ theo
 quy định tại thể lệ này, VPBank có quyền yêu cầu khách hàng cần cung cấp hóa đơn
 mua hàng/sử dụng dịch vụ tại các ĐVCNT (không chấp nhận hóa đơn cà thẻ) chứng
 minh giao dịch và có mục đích tiêu dùng hợp pháp.
-f) Trên hóa đơn cung cấp cho VPBank cần ghi rõ địa chỉ mua hàng (Tên cửa
+- Trên hóa đơn cung cấp cho VPBank cần ghi rõ địa chỉ mua hàng (Tên cửa
 hàng/ĐVCNT, địa điểm gồm số nhà/đường phố/quận, huyện/thành phố, các dịch vụ đã
 mua/sử dụng tại cửa hàng/ĐVCNT). VPBank kiểm tra, thực nghiệm thông tin mà khách
 hàng cung cấp và có quyền chấp nhận hoặc từ chối bổ sung hoàn tiền sau khi kiểm tra.
 Trong trường hợp có tranh chấp, VPBank sẽ xem xét phương án giải quyết tốt nhất cho
 Khách hàng theo quy định của pháp luật.
-g) VPBank, những công ty liên kết của VPBank, giám đốc, nhân viên và người đại diện
+- VPBank, những công ty liên kết của VPBank, giám đốc, nhân viên và người đại diện
 tương ứng của VPBank và những công ty liên kết này sẽ không chịu trách nhiệm cho
 bất kỳ mất mát, thiệt hại nào (bao gồm nhưng không giới hạn ở những mất mát gián
 tiếp và phái sinh) hoặc bất kỳ tai nạn cá nhân nào xảy ra từ việc tham gia vào Chương
 trình hoặc do việc tiếp nhận hoặc sử dụng quà tặng/dịch vụ, ngoại trừ những trách nhiệm
 được luật pháp quy định. VPBank vẫn sẽ tiếp nhận và hỗ trợ xử lý khiếu nại từ Khách
 hàng theo quy định của pháp luật.
-h) Với việc chấp nhận hay tiếp nhận quà tặng/dịch vụ, Khách hàng hay người nhận đồng
+- Với việc chấp nhận hay tiếp nhận quà tặng/dịch vụ, Khách hàng hay người nhận đồng
 ý đảm bảo và sẽ giữ cho VPBank, những công ty liên kết của VPBank, giám đốc, nhân
 viên và người đại diện của VPBank và những công ty liên kết này không bị thiệt hại
 bởi những khiếu kiện, hành động, khởi kiện, xét xử, thiệt hại, tổn thất, chi phí phát sinh
@@ -407,40 +392,34 @@ hay trách nhiệm nào dành cho VPBank, những công ty liên kết của VPB
 đốc, nhân viên và người đại diện của VPBank và những công ty liên kết này do có liên
 quan đến việc tham gia vào Chương trình hoặc tiếp nhận hoặc sử dụng Quà tặng/dịch
 vụ.
-i) Trường hợp giao dịch bị hủy hoặc hoàn trả một phần/ toàn phần, VPBank sẽ truy thu
+- Trường hợp giao dịch bị hủy hoặc hoàn trả một phần/ toàn phần, VPBank sẽ truy thu
 số tiền đã hoàn trước đó cho Khách hàng.
-j) Bằng việc tham gia Chương trình Khuyến mại này, Khách Hàng chấp thuận tất cả các
-Điều khoản và Điều Kiện của Chương trình Khuyến mại được liệt kê trên. Trong trường
-hợp có tranh chấp, VPBank sẽ xem xét phương án giải quyết tốt nhất cho Khách hàng
-THỂ LỆ
-ƯU ĐÃI TÍNH NĂNG THẺ DÀNH CHO CHỦ THẺ TÍN DỤNG
-VPBANK STEPUP MASTERCARD
+- Bằng việc tham gia Chương trình Khuyến mại này, Khách Hàng chấp thuận tất cả các
 Văn bản này chứa các thông tin là tài sản của VPBank; Nghiêm cấm sao chép, in ấn dưới bất cứ hình thức nào
 nếu không được sự cho phép của cấp có thẩm quyền của VPBank.
 Trang số: 11
+Điều khoản và Điều Kiện của Chương trình Khuyến mại được liệt kê trên. Trong trường
+hợp có tranh chấp, VPBank sẽ xem xét phương án giải quyết tốt nhất cho Khách hàng
 theo quy định của pháp luật.
-k) VPBank sẽ không chịu trách nhiệm đối với việc Chủ thẻ không nhận được thông báo
+- VPBank sẽ không chịu trách nhiệm đối với việc Chủ thẻ không nhận được thông báo
 do thay đổi địa chỉ liên hệ, email hay số điện thoại mà chưa cập nhật cho VPBank, hay
 việc thư Thông báo bị thất lạc, hưu hỏng hoặc mất cắp trong quá trình gửi.
-l) KH phải chịu mọi chi phí phát sinh (nếu có) liên quan đến việc nhận quà tặng/dịch vụ
+- KH phải chịu mọi chi phí phát sinh (nếu có) liên quan đến việc nhận quà tặng/dịch vụ
 từ Chương trình bao gồm không giới hạn khoản thuế thu nhập cá nhân (nếu có).
-m) Mọi quyết định của VPBank liên quan đến các chương trình khuyến mãi, bao gồm thay
+- Mọi quyết định của VPBank liên quan đến các chương trình khuyến mãi, bao gồm thay
 đổi và điều chỉnh tỷ lệ hoàn tiền, danh mục hoàn tiền, số tiền hoàn tối đa, kết quả Khách
 hàng nhận ưu đãi trong suốt Chương trình này có thể thay đổi tại từng thời điểm theo
 toàn quyền quyết định của VPBank sau khi đã thực hiện các thủ tục cần thiết theo quy
 định của pháp luật.
-n) Trong trường hợp chương trình có mâu thuẫn với bất kì quy định pháp luật hay chỉ thị
+- Trong trường hợp chương trình có mâu thuẫn với bất kì quy định pháp luật hay chỉ thị
 của bất kỳ cơ quan nhà nước nào, chương trình sẽ được thay đổi, hủy bỏ hay sửa đổi để
 phù hợp với quy định của luật, chỉ thị đó.
-o) Những vấn đề chưa được quy định cụ thể trong Thể lệ này sẽ được thực hiện theo các
+- Những vấn đề chưa được quy định cụ thể trong Thể lệ này sẽ được thực hiện theo các
 Quy định hiện hành có liên quan của VPBank và của Pháp luật.
-THỂ LỆ
-ƯU ĐÃI TÍNH NĂNG THẺ DÀNH CHO CHỦ THẺ TÍN DỤNG
-VPBANK STEPUP MASTERCARD
 Văn bản này chứa các thông tin là tài sản của VPBank; Nghiêm cấm sao chép, in ấn dưới bất cứ hình thức nào
 nếu không được sự cho phép của cấp có thẩm quyền của VPBank.
 Trang số: 12
-PHỤ LỤC: MÃ DANH MỤC CHO DANH MỤC HOÀN TIỀN
+PHỤ ĐÍNH: MÃ DANH MỤC CHO DANH MỤC HOÀN TIỀN
 Các nhóm ngành có thể được thay đổi, bổ sung các mã ngành phụ thuộc vào việc thiết lập
 Đơn vị chấp nhận thẻ với ngân hàng theo quy định của Tổ chức thẻ quốc tế
 Bảng 1: DANH SÁCH MÃ DANH MỤC CÓ TỶ LỆ HOÀN TIỀN ĐẶC BIỆT
@@ -464,13 +443,11 @@ Shopee Food
 5542 Automated Fuel Dispenser
 5983 Fuel Dealers - Fuel Oil
 4812 Telephone Service/Equip....
-THỂ LỆ
-ƯU ĐÃI TÍNH NĂNG THẺ DÀNH CHO CHỦ THẺ TÍN DỤNG
-VPBANK STEPUP MASTERCARD
+5271 Mobile Home Dealers
 Văn bản này chứa các thông tin là tài sản của VPBank; Nghiêm cấm sao chép, in ấn dưới bất cứ hình thức nào
 nếu không được sự cho phép của cấp có thẩm quyền của VPBank.
 Trang số: 13
-5271 Mobile Home Dealers
+# Danh mục hoàn tiền Mã danh mục (MCC)
 4814 Telecommunication Service
 4816 Computer Network/Informatio
 4899 Cable Services
@@ -480,4 +457,4 @@ Danh mục chi tiêu được xác định tùy thuộc vào Mã danh mục (MCC
 chức MasterCard. Ngân Hàng sẽ không chịu trách nhiệm trong trường hợp MCC đăng ký với
 MasterCard bị lỗi, bị sai hoặc trong trường hợp MasterCard và/hoặc bên bán hàng và/hoặc
 ngân hàng của bên bán hàng thay đổi Mã danh mục (MCC) mà không thông báo cho Ngân
-Hàng.
+Hàng
