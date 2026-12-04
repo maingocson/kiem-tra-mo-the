@@ -1,9 +1,12 @@
-# Theo dõi thể lệ thẻ: mỗi sáng tải các link thể lệ (theo-doi-the-le/danh-sach.json),
+# Theo dõi thể lệ thẻ: mỗi đêm tải các link thể lệ (theo-doi-the-le/danh-sach.json),
 # so với bản đã lưu và ghi theo-doi-the-le/ket-qua.json để app Smart-B báo thẻ nào có thể lệ thay đổi.
 name: Theo dõi thể lệ thẻ
 on:
   schedule:
-    - cron: "0 0 * * *" # 7:00 sáng giờ Việt Nam
+    # Giờ lẻ, tránh đầu giờ/nửa giờ (GitHub đông nhất, hay trễ hoặc bỏ lượt hẹn giờ).
+    # Hai lượt: lượt 2 là dự phòng nếu GitHub bỏ lượt 1 (kết quả không đổi thì không ghi gì).
+    - cron: "37 19 * * *" # 2:37 sáng giờ Việt Nam
+    - cron: "13 22 * * *" # 5:13 sáng giờ Việt Nam (dự phòng)
   workflow_dispatch:
   push:
     branches: [main]
