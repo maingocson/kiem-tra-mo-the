@@ -1167,8 +1167,8 @@ nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
     <details class="panel cp-step" id="smpBox">
       <summary><span class="cbk">Khách mẫu để thử app</span></summary>
       <div class="stack">
-        <p class="note" style="margin:0">Tạo 10 khách giả, mỗi khách 5 thẻ hoàn tiền khác ngân hàng (hoặc 1 khách 20 / 30 thẻ để thử khách nhiều thẻ), có kế hoạch đang chạy và vài khoản chi để xem Việc cần làm, Quẹt thẻ nào… Tên có chữ <b>[Mẫu]</b>; xoá một lần là hết, không đụng khách thật.</p>
-        <div class="row-btns"><button class="btn2 acc" id="smpMake" type="button">Tạo 10 khách mẫu (5 thẻ)</button><button class="btn2" id="smpMake20" type="button">+ Khách 20 thẻ</button><button class="btn2" id="smpMake3x20" type="button">+ 3 khách 20 thẻ</button><button class="btn2" id="smpMake30" type="button">+ Khách 30 thẻ</button><button class="btn2 danger" id="smpDel" type="button" hidden>Xoá khách mẫu</button></div>
+        <p class="note" style="margin:0">Tạo 10 khách giả, mỗi khách 5 thẻ hoàn tiền khác ngân hàng (hoặc 1 khách 20 / 30 thẻ để thử khách nhiều thẻ), có kế hoạch đang chạy và vài khoản chi để xem Việc cần làm, Quẹt thẻ nào… Tên có chữ <b>[Mẫu]</b>; xoá một lần là hết, không đụng khách thật. <b>Khách thử trần hoàn</b>: mỗi trường hợp trần (trần cả thẻ, trần từng nhóm, trần chung, mức theo tổng chi, chọn nhóm, trần năm, không có trần, nhiều thẻ cùng loại chi) một khách, ghi chú của khách ghi kết quả kế hoạch có chạm trần không.</p>
+        <div class="row-btns"><button class="btn2 acc" id="smpMake" type="button">Tạo 10 khách mẫu (5 thẻ)</button><button class="btn2" id="smpMake20" type="button">+ Khách 20 thẻ</button><button class="btn2" id="smpMake3x20" type="button">+ 3 khách 20 thẻ</button><button class="btn2" id="smpMake30" type="button">+ Khách 30 thẻ</button><button class="btn2" id="smpCap" type="button">+ Khách thử trần hoàn</button><button class="btn2 danger" id="smpDel" type="button" hidden>Xoá khách mẫu</button></div>
       </div>
     </details>
   </div>
@@ -2549,10 +2549,14 @@ function cbApvH(c,g){g=g||{};return cbHs(JSON.stringify([c.name,c.bank,c.tiers,c
   c.groups.map(x=>[x.g,x.r,x.cap,x.share,x.day,x.minAmtF,x.catTxt,x.pick,x.mcc,x.mccX,x.mer,x.ch]),g.basis||"",g.free||"",g.segs||[]]))}
 function cbApv(c,D){const g=(D||{})[c.id]||{},a=g.apv;if(!a||!a.at)return{s:"",at:""};return{s:a.h===cbApvH(c,g)?"ok":"chg",at:a.at}}
 const cbApvChip=a=>a.s==="ok"?`<span class="chip apv">✓ Đã duyệt ${esc(fmtDay(a.at))}</span>`:a.s==="chg"?`<span class="chip warn">sửa sau khi duyệt – cần duyệt lại</span>`:"";
+/* nhóm không có trần hoàn mỗi kỳ ở mức nào đó: không trần nhóm, không trần chung, không trần cả thẻ (trần năm không tính – kế hoạch theo kỳ) (bỏ nhóm ≤ hoàn cơ bản và ưu đãi đặc biệt ≥50%) */
+function cbNoCap(c){if(!c)return[];const out=[];(c.groups||[]).forEach(g=>{const ks=[];for(let k=0;k<c.nt;k++){const r=g.r[k];if(r==null||r<=(c.base||0)||r>=50)continue;
+    if(g.cap[k]!=null||c.capT[k]!=null)continue;const S=g.share&&c.shared.find(s=>s.n===g.share);if(S&&S.cap[k]!=null)continue;ks.push(k)}if(ks.length)out.push({g:g.g,ks})});return out}
+function cbNoCapTxt(c,L){return L.map(x=>esc(x.g)+(c.nt>1&&x.ks.length<c.nt?` (${x.ks.map(k=>esc(c.tiers[k].n||"Mức "+(k+1))).join(", ")})`:"")).join("; ")}
 function cbCard(c,hit,apv){
   const per=cbPer(c),nt=c.nt,capMax=Math.max(0,...c.capT.filter(v=>v!=null));
   const chips=[apv?cbApvChip(apv):"",c.top!=null?`<span class="chip ok">đến ${cbPct(c.top)}</span>`:"",capMax?`<span class="chip ch">trần ${cbMoney(capMax)}/${per}</span>`:"",
-    c.pick?`<span class="chip ch">khách chọn nhóm</span>`:"",c.stop?`<span class="chip bad">ngừng phát hành</span>`:"",c.exp?`<span class="chip bad">hết hạn ${esc(c.to)}</span>`:""].join("");
+    c.pick?`<span class="chip ch">khách chọn nhóm</span>`:"",cbNoCap(c).length?`<span class="chip bad">không có trần hoàn</span>`:"",c.stop?`<span class="chip bad">ngừng phát hành</span>`:"",c.exp?`<span class="chip bad">hết hạn ${esc(c.to)}</span>`:""].join("");
   const head=`<div class="cbh"><div class="cbh-l">${cbImg(c)}<div>${cbBk(c)}<b>${esc(c.name)}</b><div class="cbsub">${esc(c.net||"")}</div></div></div><span class="lv ${esc(c.lv)}" title="Mức tin cậy">${esc(c.lv)}</span></div><div class="chips">${chips}</div>`;
   const kv=[["Chu kỳ tính hoàn",(cpBasis(c)==="thang"?"Tháng dương lịch":"Kỳ sao kê")+(cpBasisOk(c)?"":" (theo thể lệ, chưa xác nhận)")],["Xếp mức theo",c.by],["Hoàn cơ bản",c.base!=null?cbPct(c.base)+" chi tiêu khác":""],["Trần năm",c.capY!=null?cbMoney(c.capY):""],
     ["Phí thường niên",c.fee!=null?(c.fee?cbMoney(c.fee):"Miễn phí"):""],["Phí ngoại tệ",c.fx!=null?cbPct(c.fx):""],["Số GD tối thiểu",c.minTxn?c.minTxn+" giao dịch/"+per:""],
@@ -2574,6 +2578,7 @@ function cbCard(c,hit,apv){
   const body=`<div class="cbb">
     ${kv.length?`<div class="kv two">${kv.map(([k,v])=>`<div><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join("")}</div>`:""}
     ${tierFrom}${table}${tierNote}${shared}
+    ${(L=>L.length?`<div><div class="cbk" style="color:var(--bad)">Không có trần hoàn</div><p class="note" style="margin:0;color:var(--bad)">${cbNoCapTxt(c,L)}: không có trần nhóm, trần chung hay trần cả thẻ. ${c.capY!=null?`Thẻ chỉ có trần năm ${cbMoney(c.capY)}. `:""}Kế hoạch tự tính tạm giao ${cbMoney(CP_NOCAP)}/kỳ cho mỗi nhóm này. Kiểm tra lại thể lệ – có thể đang thiếu trần (VD trần chung ghi chung một dòng).</p></div>`:"")(cbNoCap(c))}
     ${c.welcome?`<div><div class="cbk">Ưu đãi mở mới</div><p class="note" style="margin:0;color:var(--ink)">${esc(c.welcome)}</p></div>`:""}
     ${c.pay?`<div><div class="cbk">Cách nhận tiền</div><p class="note" style="margin:0;color:var(--ink)">${esc(c.pay)}</p></div>`:""}
     ${exHtml}
@@ -3238,10 +3243,12 @@ function cpCardMax(c,e,ti){
   const KS=CP_CATS.map(z=>z[0]);for(const x of gs){/* nhóm gồm nhiều loại chi (VD Giao dịch trực tuyến = Shopee + online khác): ưu tiên loại khớp tên nhóm */
     const nm=plain(x.g.g),cand=KS.filter(k=>x.cats.has(k)),hit=k=>{const z=CP_CATS.find(z=>z[0]===k);return!!z&&z[2].some(w=>nm.includes(w))};
     const k=cand.find(k=>hit(k)&&!used.has(k))||cand.find(k=>!used.has(k))||cand[0];if(!k)continue;/* cùng loại chi có nhiều nhóm (VD đối tác 5% và ẩm thực 2%): nhóm sau nhận phần vượt trần nhóm trước */
-    let cc=x.g.cap[ti]!=null?x.g.cap[ti]:Infinity;if(x.g.share&&shLeft[x.g.share]!=null)cc=Math.min(cc,shLeft[x.g.share]);cc=Math.min(cc,cardLeft);
-    if(cc<=0)continue;let amt=cc===Infinity?CP_NOCAP:cc/(x.r/100);amt=Math.ceil(amt/50000)*50000;
+    let cc=x.g.cap[ti]!=null?x.g.cap[ti]:Infinity;if(x.g.share&&shLeft[x.g.share]!=null)cc=Math.min(cc,shLeft[x.g.share]);
+    /* không có trần mỗi kỳ (không trần nhóm, trần chung, trần thẻ – có thể chỉ có trần năm): tạm tính CP_NOCAP, vẫn không vượt trần năm còn lại */
+    const noK=cc===Infinity&&c.capT[ti]==null;cc=Math.min(cc,cardLeft);
+    if(cc<=0)continue;let amt=noK?(cc===Infinity?CP_NOCAP:Math.min(CP_NOCAP,cc/(x.r/100))):cc/(x.r/100);amt=Math.ceil(amt/50000)*50000;
     const got=Math.min(cc,amt*x.r/100);cardLeft-=got;if(x.g.share&&shLeft[x.g.share]!=null)shLeft[x.g.share]-=got;
-    used.add(k);out.push(cc===Infinity?{k,amt,r:x.r,nc:x.g.g}:{k,amt,r:x.r})}
+    used.add(k);out.push(noK?{k,amt,r:x.r,nc:x.g.g}:{k,amt,r:x.r})}
   const t=c.tiers[ti],tot=out.reduce((a,b)=>a+b.amt,0);
   if(cpSpendTier(c)&&t&&t.from&&tot<t.from){
     if(e&&e.fill!=null&&ti<=e.fill)out.push({k:"khac",amt:t.from-tot,r:c.base||0,fill:true});
@@ -4963,13 +4970,19 @@ $("#cimgFile").addEventListener("change",async e=>{const f=e.target.files&&e.tar
     if(!load(K_CIMG)||!load(K_CIMG)[id]){delete cimgStore[id];toast("Máy hết chỗ lưu ảnh – thử ảnh nhỏ hơn");return}
     cfgRender();toast("Đã đổi ảnh thẻ")}catch(err){toast("Không đọc được ảnh này")}});
 $("#cfgAddFileBtn").addEventListener("click",()=>{if(unlocked)$("#cfgAddFile").click()});
+/* file thêm thẻ: nhóm không có trần (không Trần M*, không Nhóm trần chung, thẻ không có Trần thẻ M* / Trần năm) – báo trước khi thêm */
+function cfgNoCapRaw(got,id){const T=got.the,N=got.nhom;if(!T||!N)return[];const P=h=>plain(String(h||"")),num=v=>{const n=parseFloat(String(v==null?"":v).replace(",","."));return isNaN(n)?null:n};
+  const ki=cfgKeyIx(T,"the"),row=T.rows.find(r=>String(r[ki]||"").trim()===id);if(!row)return[];
+  if(T.h.some((h,i)=>/^tran (the m\d|nam)/.test(P(h))&&num(row[i])!=null))return[];const bi=T.h.findIndex(h=>/^hoan co ban/.test(P(h))),base=bi>=0?num(row[bi])||0:0;
+  const kn=cfgKeyIx(N,"nhom"),gi=N.h.findIndex(h=>P(h)==="nhom"),ri=N.h.map((h,i)=>/^ty le m\d/.test(P(h))?i:-1).filter(i=>i>=0),ci=N.h.map((h,i)=>/^tran m\d/.test(P(h))?i:-1).filter(i=>i>=0),si=N.h.findIndex(h=>P(h)==="nhom tran chung");
+  return N.rows.filter(r=>String(r[kn]||"").trim()===id).filter(r=>ri.some(i=>{const v=num(r[i]);return v!=null&&v>base&&v<50})&&!ci.some(i=>num(r[i])!=null)&&!(si>=0&&String(r[si]||"").trim())).map(r=>String(r[gi]||"?"))}
 $("#cfgAddFile").addEventListener("change",async e=>{const files=[...e.target.files];e.target.value="";if(!files.length)return;let r;
   r=await cfgReadFiles(files);
   const{got,bad}=r;if(!Object.keys(got).length&&bad.length){toast(cfgBadMsg(bad));return}if(!got.the){toast("Không thấy trang Thẻ trong file – cần có trang Thẻ (cột Mã thẻ, Ngân hàng, Tên thẻ…)");return}
   const S=got.the,ki=cfgKeyIx(S,"the"),bi=S.h.findIndex(h=>plain(h)==="ngan hang"),ni=S.h.findIndex(h=>plain(h)==="ten the"),T=cfgTables();
   const cards=S.rows.map(row=>({id:String(row[ki]||"").trim(),bank:row[bi]||"",name:row[ni]||""})).filter(x=>x.id);if(!cards.length){toast("Trang Thẻ không có dòng nào có Mã thẻ");return}
   const kn=got.nhom?cfgKeyIx(got.nhom,"nhom"):0,cnt=id=>got.nhom?got.nhom.rows.filter(r=>String(r[kn]||"").trim()===id).length:0,has=id=>T.the.rows.some(r=>r[cfgKeyIx(T.the,"the")]===id);
-  cfgAddCand=got;$("#cfgAddMsg").innerHTML=`<b>Đọc được ${cards.length} thẻ</b><ul style="margin:4px 0;padding-left:18px">${cards.map(x=>`<li>${esc(x.bank+" "+x.name)} <span class="note">(${esc(x.id)})</span> – ${has(x.id)?`<b style="color:var(--warn)">cập nhật thẻ đã có</b>`:`<b style="color:var(--ok)">thêm mới</b>`} · ${cnt(x.id)} nhóm hoàn${!x.bank||!x.name?` <b style="color:var(--bad)">· thiếu ${!x.bank?"Ngân hàng":""}${!x.bank&&!x.name?", ":""}${!x.name?"Tên thẻ":""}</b>`:""}${!cnt(x.id)&&!has(x.id)?` <b style="color:var(--warn)">· chưa có nhóm hoàn (trang Nhóm) – thẻ chỉ hoàn cơ bản</b>`:""}</li>`).join("")}</ul><span class="note">${[got.tc?"có Trần chung":"",got.lt?"có Loại trừ ngân hàng":"",got.seg?"có Chu kỳ & phân khúc":"",bad.length?`bỏ qua ${bad.length} file lạ`:""].filter(Boolean).join(" · ")}${got.tc||got.lt||got.seg||bad.length?" · ":""}Thẻ vào ở trạng thái <b>chưa duyệt</b>; thêm xong kiểm tra rồi bấm <b>Lưu</b>.</span>${cards.some(x=>!x.bank||!x.name)?`<p class="note" style="margin:6px 0 0;color:var(--bad)">Sửa file cho đủ Ngân hàng và Tên thẻ rồi chọn lại.</p>`:""}`;$("#cfgAddOk").disabled=cards.some(x=>!x.bank||!x.name);$("#cfgAddBox").hidden=false});
+  cfgAddCand=got;$("#cfgAddMsg").innerHTML=`<b>Đọc được ${cards.length} thẻ</b><ul style="margin:4px 0;padding-left:18px">${cards.map(x=>`<li>${esc(x.bank+" "+x.name)} <span class="note">(${esc(x.id)})</span> – ${has(x.id)?`<b style="color:var(--warn)">cập nhật thẻ đã có</b>`:`<b style="color:var(--ok)">thêm mới</b>`} · ${cnt(x.id)} nhóm hoàn${!x.bank||!x.name?` <b style="color:var(--bad)">· thiếu ${!x.bank?"Ngân hàng":""}${!x.bank&&!x.name?", ":""}${!x.name?"Tên thẻ":""}</b>`:""}${!cnt(x.id)&&!has(x.id)?` <b style="color:var(--warn)">· chưa có nhóm hoàn (trang Nhóm) – thẻ chỉ hoàn cơ bản</b>`:""}${(L=>L.length?`<br><b style="color:var(--bad)">Không có trần hoàn: ${esc(L.join(", "))}</b> <span class="note" style="color:var(--bad)">– không có trần nhóm, trần chung hay trần thẻ; kế hoạch sẽ tạm tính ${cbMoney(CP_NOCAP)}/kỳ. Kiểm tra lại thể lệ.</span>`:"")(cfgNoCapRaw(got,x.id))}</li>`).join("")}</ul><span class="note">${[got.tc?"có Trần chung":"",got.lt?"có Loại trừ ngân hàng":"",got.seg?"có Chu kỳ & phân khúc":"",bad.length?`bỏ qua ${bad.length} file lạ`:""].filter(Boolean).join(" · ")}${got.tc||got.lt||got.seg||bad.length?" · ":""}Thẻ vào ở trạng thái <b>chưa duyệt</b>; thêm xong kiểm tra rồi bấm <b>Lưu</b>.</span>${cards.some(x=>!x.bank||!x.name)?`<p class="note" style="margin:6px 0 0;color:var(--bad)">Sửa file cho đủ Ngân hàng và Tên thẻ rồi chọn lại.</p>`:""}`;$("#cfgAddOk").disabled=cards.some(x=>!x.bank||!x.name);$("#cfgAddBox").hidden=false});
 $("#cfgAddNo").addEventListener("click",()=>{cfgAddCand=null;$("#cfgAddBox").hidden=true});
 $("#cfgAddOk").addEventListener("click",()=>{const got=cfgAddCand;if(!got||!unlocked)return;const T=cfgTables(),ki=cfgKeyIx(got.the,"the");
   const ids=got.the.rows.map(r=>String(r[ki]||"").trim()).filter(Boolean);
@@ -5201,7 +5214,35 @@ function smpDel(b){const n=custList().filter(x=>x.cust&&x.cust.sample).length;if
 $("#smpMake").addEventListener("click",()=>smpMake());
 $("#smpMake20").addEventListener("click",()=>smpMake(["Khách 20 thẻ – Trịnh Văn Phúc"],20));
 $("#smpMake3x20").addEventListener("click",()=>smpMake(["Khách 20 thẻ – Phan Minh Khôi","Khách 20 thẻ – Đỗ Thu Hà","Khách 20 thẻ – Vũ Quang Huy"],20));
-$("#smpMake30").addEventListener("click",()=>smpMake(["Khách 30 thẻ – Lý Thị Quỳnh"],30));$("#smpDel").addEventListener("click",e=>smpDel(e.currentTarget));
+$("#smpMake30").addEventListener("click",()=>smpMake(["Khách 30 thẻ – Lý Thị Quỳnh"],30));
+/* khách thử trần hoàn: mỗi trường hợp trần 1 khách, lấy thẻ đầu tiên trong danh mục khớp trường hợp; ghi chú khách = kết quả kế hoạch (chạm trần hay chưa) */
+function smpCap(){const t0=dToday(),all=cbAll().filter(c=>!c.stop&&c.groups&&c.groups.length&&!(c.to&&String(c.to)<dKey(t0)));
+  const gcap=c=>c.groups.some(g=>g.cap.some(v=>v!=null)),top=c=>cpSpendTier(c)?0:c.nt-1,used=new Set();
+  const one=f=>{const c=all.find(c=>!used.has(c.id)&&f(c))||all.find(f);if(c)used.add(c.id);return c?[c]:[]};
+  const two=()=>{for(const k of CP_CATS.map(z=>z[0])){const L=all.filter(c=>c.groups.some(g=>!g.pick&&g.cap.some(v=>v!=null)&&(x=>x!=="ALL"&&x.has(k))(cpGroupCats(g))));if(L.length>=2)return L.slice(0,2)}return[]};
+  const CASES=[
+    ["Trần cả thẻ",one(c=>c.capT.some(v=>v!=null)&&!gcap(c)&&!c.shared.length&&!cbNoCap(c).length)],
+    ["Trần riêng từng nhóm",one(c=>gcap(c)&&!c.shared.length&&!cbNoCap(c).length)],
+    ["Trần chung nhiều nhóm",one(c=>c.shared.length>0&&!cbNoCap(c).length)],
+    ["Mức theo tổng chi (ngưỡng)",one(c=>cpSpendTier(c)&&c.tiers.some(t=>t.from>0)&&!cbNoCap(c).length)],
+    ["Khách chọn nhóm",one(c=>c.groups.some(g=>g.pick)&&!cbNoCap(c).length)],
+    ["Trần năm",one(c=>c.capY!=null&&!cbNoCap(c).length)],
+    ["Nhóm không có trần",one(c=>{const L=cbNoCap(c).map(x=>x.g);return c.groups.some(g=>L.includes(g.g)&&(x=>x!=="ALL"&&x.size>0)(cpGroupCats(g)))})],
+    ["Nhiều thẻ cùng loại chi",two()]].filter(x=>x[1].length);
+  if(!CASES.length){toast("Danh mục chưa có thẻ phù hợp");return}
+  const list=custList(),made=[],now=new Date().toISOString(),mon=`${t0.getFullYear()}-${String(t0.getMonth()+1).padStart(2,"0")}`;
+  CASES.forEach(([nm,cards],i)=>{const ents=cards.map((c,j)=>({id:c.id,tier:top(c),sk:10+j*5}));
+    const owned=cpOwnedOf({cb:{cards:ents,hist:[]}}),{moc}=cpNwBal(owned,{y:t0.getFullYear(),m:t0.getMonth()}),sp4=cpM4Span(owned,mon,moc);
+    /* kết quả: chi theo kế hoạch → hoàn; chi thêm 20% vào các nhóm mà hoàn không tăng = đã chạm trần */
+    let chk=[];try{cpAutoNeeds(owned,0);const L=cpAutoNeeds.last||[];owned.forEach(({c,e})=>{const sp={};L.filter(x=>x.card===c.id).forEach(x=>sp[x.k]=(sp[x.k]||0)+x.amt);
+      const tot=Object.values(sp).reduce((a,b)=>a+b,0);if(!tot){chk.push(`${c.bank} ${c.name}: kế hoạch không giao chi`);return}
+      const r=cpCalc(c,e,sp),sp2={};Object.entries(sp).forEach(([k,v])=>sp2[k]=k==="khac"?v:v*1.2);const r2=cpCalc(c,e,sp2),nc=cbNoCap(c);
+      chk.push(`${c.bank} ${c.name}${c.nt>1?" ("+(c.tiers[r.ti]||{}).n+")":""}: chi ${cbMoney(tot)} → hoàn ${cbMoney(r.cash)} · ${nc.length?"có nhóm không trần ("+nc.map(x=>x.g).join(", ")+") – tạm tính "+cbMoney(CP_NOCAP)+"/kỳ":r2.cash<=r.cash+1?"đã chạm trần ✓":"CHƯA chạm trần ✗ (chi thêm vẫn tăng hoàn "+cbMoney(r2.cash-r.cash)+")"}`)})}catch(err){chk.push("Lỗi tính: "+err.message)}
+    const id=newCustId()+"c"+i,c={id,name:"[Mẫu] Thử trần – "+nm,phone:"",note:chk.join("\n"),rows:[],finCos:0,job:"hdld",bhxh:false,badDebt:false,example:false,sample:true,created:now,status:"moi",
+      cb:{cards:ents,hist:[],plans:[sp4?{id:newPlanId()+"c"+i,kind:"m4",mon,moc,from:dKey(sp4.from),to:dKey(sp4.to),status:sp4.to<t0?"done":"active",needs:{},needsSrc:"auto",known:[],pins:{},created:now}:{id:newPlanId()+"c"+i,from:dKey(t0),to:dKey(dAdd(t0,29)),status:"active",needs:{},needsSrc:"auto",known:[],pins:{},created:now}],paid:{},stmt:{},recv:{}}};
+    let sm=null;try{sm=summaryOf(c)}catch(e){}made.push({id,at:now,created:now,cust:c,summary:sm})});
+  if(!setCustList(made.concat(list)))return;renderCustList();smpRefresh();toast(`Đã tạo ${made.length} khách thử trần hoàn – xem ghi chú từng khách`)}
+$("#smpCap").addEventListener("click",smpCap);$("#smpDel").addEventListener("click",e=>smpDel(e.currentTarget));
 $("#smpBox").addEventListener("toggle",smpRefresh);
 /* hồ sơ / trang khách: nút nhảy tới phần ① ② ③; ở trang khách nút kèm số tóm tắt lấy từ ô kết quả */
 function cuJSync(){const c=($("#cuCheckS")||{}).textContent||"",p=($("#cuPlanS")||{}).textContent||"",m=c.match(/Mở được (\d+) ngân hàng/),v=p.match(/Việc cần làm: (\d+)\/(\d+)/),r=v?+v[2]-+v[1]:0,h=p.match(/dự kiến hoàn ([^·\n]+)/);
