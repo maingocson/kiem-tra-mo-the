@@ -431,11 +431,14 @@ details.cp-sec:not([open]){gap:0}
 /* logo ở giữa thanh trên như X: trang chủ hiện logo, trang khác hiện tên trang; logo góc phải chỉ để in PDF */
 .topbar #brandLogo{display:none!important}
 /* mũi tên quay lại như X: hiện ở trang con, thay chỗ avatar; bấm về màn hình trước đó */
+.amt-h{display:block;font-size:12.5px;color:var(--muted);margin:-2px 0 4px;min-height:0}.amt-h:empty{display:none}.amt-h.warn{color:var(--warn);font-weight:600}.amt-h.bad{color:var(--bad)}
 .tb-back{width:40px;height:40px;border-radius:50%;border:0;padding:0;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;justify-self:start;transition:background .15s}
 .tb-back svg{width:22px;height:22px}
 .tb-back:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .tb-back:active{background:color-mix(in srgb,var(--ink) 16%,transparent)}
 .tb-back[hidden],.topbar.has-back #meBtn{display:none}
+/* một lối quay lại duy nhất: mũi tên trên thanh tiêu đề (nút ‹ trong trang chỉ còn để app biết màn hình cha) */
+.view .crumb[data-back]{display:none!important}
 .tb-mid{display:flex;justify-content:center;min-width:0}
 /* tên trang như X: dòng lớn là loại trang (Kế hoạch, Kiểm tra mở thẻ…), dòng nhỏ dưới là khách đang xem; trang khách thì tên khách + "Hồ sơ khách hàng" */
 .tb-tt{min-width:0;display:flex;flex-direction:column;align-items:inherit;text-align:inherit}
@@ -1188,7 +1191,7 @@ nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
       <div class="panel stack">
         <label class="f" for="cuNameIn">Họ tên<input id="cuNameIn" type="text" placeholder="Họ và tên" autocomplete="off"></label>
         <div class="grid2">
-          <label class="f" for="cuPhone">Số điện thoại<input id="cuPhone" type="tel" inputmode="tel" placeholder="Không bắt buộc" autocomplete="off"></label>
+          <label class="f" for="cuPhone">Số điện thoại<input id="cuPhone" type="tel" inputmode="tel" placeholder="Không bắt buộc" autocomplete="off"><small class="amt-h warn" id="cuPhoneW"></small></label>
           <label class="f" id="cuStatL" for="cuStat">Trạng thái<select id="cuStat"></select></label>
         </div>
         <label class="f" id="cuNoteL" for="cuNote">Ghi chú<textarea id="cuNote" rows="2" placeholder="VD nhu cầu, lịch hẹn, thẻ khách quan tâm…"></textarea></label>
@@ -3167,8 +3170,22 @@ function cpPdf(){const D=cpShareData,W=1240,H=1754,M=84,CW=W-2*M,pages=[];let cv
 /* số tiền gõ tay → triệu đồng: 150k, 150 nghìn/ngàn, 1,5tr, 1 triệu, 1tr5, 1.500.000; số trơn 100–999 hiểu là nghìn (500 = 500k) */
 function cpAmt(v){v=String(v||"").trim().toLowerCase().replace(/\s|đ|vnd/g,"").normalize("NFD").replace(/[\u0300-\u036f]/g,"");if(!v)return null;
   const t=v.match(/^(\d+)(tr|trieu|m)(\d{1,3})$/);if(t)return +t[1]+ +("0."+t[3]);
-  const m=v.match(/^([\d.,]+)(k|n|ng|nghin|ngan|tr|trieu|m)?$/);if(!m)return null;const n=cbN(m[1]);if(n==null)return null;
-  if(/^(k|n|ng|nghin|ngan)$/.test(m[2]||""))return n/1000;if(m[2])return n;return n>=1000?n/1e6:n>=100&&Number.isInteger(n)?n/1000:n}
+  const m=v.match(/^([\d.,]+)(k|n|ng|nghin|ngan|tr|trieu|m|ty|ti)?$/);if(!m)return null;const n=cbN(m[1]);if(n==null)return null;
+  if(/^(k|n|ng|nghin|ngan)$/.test(m[2]||""))return n/1000;if(/^(ty|ti)$/.test(m[2]||""))return n*1000;if(m[2])return n;return n>=1000?n/1e6:n>=100&&Number.isInteger(n)?n/1000:n}
+/* ô số tiền chi tiêu: hiện ngay số app hiểu; số trơn dưới 100 (hiểu là triệu) hoặc từ 200tr phải bấm Ghi lần 2 */
+const CP_AMT_BIG=200,CP_AMT_MAX=1e5;/* từ 100 tỷ: chắc chắn gõ nhầm, không cho ghi */
+function cpAmtInfo(raw){const v=cpAmt(raw),t=String(raw||"").trim().toLowerCase().replace(/\s|đ|vnd/g,"");
+  return{v,amb:v!=null&&/^\d{1,2}([.,]\d+)?$/.test(t)&&v<100&&v>=1,big:v!=null&&v>=CP_AMT_BIG}}
+function cpAmtHint(inp){if(!inp||inp.dataset.amtH)return;inp.dataset.amtH="1";const h=document.createElement("small");h.className="amt-h";h.setAttribute("aria-live","polite");
+  (inp.closest(".cp-add")||inp).after(h);const up=()=>{const raw=inp.value,I=cpAmtInfo(raw);inp.dataset.amtSure="";
+    if(!String(raw).trim()){h.textContent="";h.className="amt-h";return}
+    if(I.v==null||!(I.v>0)){h.textContent="Chưa hiểu số tiền – VD 150k, 1,5tr, 2tr5";h.className="amt-h bad";return}
+    if(I.v>=CP_AMT_MAX){h.textContent="= "+Math.round(I.v*TRV).toLocaleString("vi-VN")+"đ – quá lớn, chắc gõ nhầm";h.className="amt-h bad";return}h.textContent="= "+Math.round(I.v*TRV).toLocaleString("vi-VN")+"đ"+(I.amb?` – hiểu là ${String(I.v).replace(".",",")} triệu; nếu là nghìn hãy gõ ${raw.trim()}k`:I.big?" – số rất lớn, kiểm tra lại":"");h.className="amt-h"+(I.amb||I.big?" warn":"")};
+  inp.addEventListener("input",up);inp._amtUp=up}
+function cpAmtSet(q,v){const i=$(q);if(!i)return;i.value=v;if(i._amtUp)i._amtUp()}
+/* true = được ghi; số mơ hồ / rất lớn: lần bấm đầu chỉ cảnh báo */
+function cpAmtOk(inp){const I=cpAmtInfo(inp.value);if(I.v!=null&&I.v>=CP_AMT_MAX){toast("Số tiền quá lớn ("+cbMoney(I.v*TRV)+") – kiểm tra lại");inp.focus();return false}if(!(I.amb||I.big))return true;if(inp.dataset.amtSure===inp.value)return true;
+  inp.dataset.amtSure=inp.value;toast(`Sẽ ghi ${cbMoney(I.v*TRV)}${I.amb?` (hiểu "${inp.value.trim()}" là triệu)`:""} – bấm Ghi lần nữa để xác nhận`);if(inp._amtUp){const k=inp.dataset.amtSure;inp._amtUp();inp.dataset.amtSure=k}return false}
 /* phân bổ nhu cầu chi tiêu vào các thẻ để tổng tiền hoàn lớn nhất.
    fix = {mã thẻ: {nhóm: đồng}} đã quẹt trong kỳ – tính vào mức/trần nhưng không dời; ctxs = {mã thẻ: ctx của cpCalc} (kỳ trước, trần năm).
    Tối ưu cho nhiều thẻ: chỉ xét thẻ có nhóm hợp với từng loại chi tiêu, lưu sẵn mức lợi của từng ô và chỉ tính lại thẻ vừa đổi. */
@@ -3862,11 +3879,11 @@ $("#cpView").addEventListener("click",e=>{
 cpCardsBind("#cpCards",()=>cust,cpSave,full=>full?renderPlan():renderPlanOut());
 $("#cpView").addEventListener("input",e=>{const k=e.target.dataset.cpNeed;if(!k)return;const v=e.target.value.trim();const d=cpData();if(v==="")delete d.needs[k];else d.needs[k]=v;d.needsSrc="tay";$("#cpNeedsSrc").hidden=true;cpSave();clearTimeout(renderPlanOut.t);renderPlanOut.t=setTimeout(renderPlanOut,350)});
 $("#cpHAdd").addEventListener("click",()=>{const p=$("#cpPer").value,card=$("#cpHCard").value,cat=$("#cpHCat").value,amt=cpAmt($("#cpHAmt").value);
-  if(!card){toast("Thêm thẻ đang có ở bước 1 trước");return}if(!p){toast("Chọn tháng");return}if(!amt||amt<=0){toast("Nhập số tiền, ví dụ 150k hoặc 1,5tr");return}
-  cpData().hist.push({p,card,cat,amt});cpSave();$("#cpHAmt").value="";renderPlan();toast("Đã thêm vào lịch sử")});
+  if(!card){toast("Thêm thẻ đang có ở bước 1 trước");return}if(!p){toast("Chọn tháng");return}if(!amt||amt<=0){toast("Nhập số tiền, ví dụ 150k hoặc 1,5tr");return}if(!cpAmtOk($("#cpHAmt")))return;
+  cpData().hist.push({p,card,cat,amt});cpSave();cpAmtSet("#cpHAmt","");renderPlan();toast("Đã thêm vào lịch sử")});
 $("#cpQAdd").addEventListener("click",()=>{const card=$("#cpQCard").value,cat=$("#cpQCat").value,amt=cpAmt($("#cpQAmt").value);
-  if(!card){toast("Thêm thẻ đang có ở bước 1 trước");return}if(!amt||amt<=0){toast("Nhập số tiền, ví dụ 150k hoặc 1,5tr");return}
-  if(!cpLogTx(card,cat,amt,$("#cpQDate").value,$("#cpQAdd")))return;$("#cpQAmt").value="";renderPlan();toast(`Đã ghi ${cbMoney(amt*TRV)} – kế hoạch đã cập nhật`)});
+  if(!card){toast("Thêm thẻ đang có ở bước 1 trước");return}if(!amt||amt<=0){toast("Nhập số tiền, ví dụ 150k hoặc 1,5tr");return}if(!cpAmtOk($("#cpQAmt")))return;
+  if(!cpLogTx(card,cat,amt,$("#cpQDate").value,$("#cpQAdd")))return;cpAmtSet("#cpQAmt","");renderPlan();toast(`Đã ghi ${cbMoney(amt*TRV)} – kế hoạch đã cập nhật`)});
 $("#cpQAmt").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#cpQAdd").click()}});
 $("#cpFromHist").addEventListener("click",()=>{const d=cpData();const pers=[...new Set(d.hist.map(h=>h.p))].filter(p=>p<cpNowPer()).sort();if(!pers.length){toast("Chưa có lịch sử chi tiêu");return}
   const last=pers[pers.length-1],n={};d.hist.filter(h=>h.p===last).forEach(h=>n[h.cat]=(n[h.cat]||0)+h.amt);
@@ -3892,13 +3909,13 @@ function qsOpen(card,cat,left,any,pick){const c=cbAll().find(x=>x.id===card);if(
 function qsSub(cat,left){const ch=[100,200,500,1000,2000].map(v=>[v<1000?v+"k":v/1000+"tr",v/1000]);if(left>0)ch.push([`Còn lại ${cbMoney(left)}`,Math.round(left/1e4)/100]);
   $("#qsSub").textContent=`${$("#qsCat").hidden?(CP_NAME[cat]||cat):"Chọn nhóm chi tiêu"}${left>0?` · kế hoạch còn ${cbMoney(left)}`:""}`;
   $("#qsChips").innerHTML=ch.map(([t,v])=>`<button type="button" data-v="${v}">${esc(t)}</button>`).join("");
-  $("#qsAmt").value="";$("#qsDate").value=dKey(dToday());$("#qsDate").max=dKey(dToday());$("#qsPer").textContent=qsCur?cpPerInfo(qsCur.card,$("#qsDate").value):"";$("#qs").hidden=false;$("#qsBg").classList.add("on");setTimeout(()=>$("#qsAmt").focus(),50)}
+  cpAmtSet("#qsAmt","");$("#qsDate").value=dKey(dToday());$("#qsDate").max=dKey(dToday());$("#qsPer").textContent=qsCur?cpPerInfo(qsCur.card,$("#qsDate").value):"";$("#qs").hidden=false;$("#qsBg").classList.add("on");setTimeout(()=>$("#qsAmt").focus(),50)}
 /* nút nổi Ghi chi tiêu: chọn thẻ trong khung, mặc định thẻ còn nhiều tiền cần chi nhất theo kế hoạch */
 function qsOpenPick(){$("#qsNote").value="";const owned=cpOwned();if(!owned.length){toast("Chưa có thẻ hoàn tiền – thêm thẻ trước");return}
   const left=id=>CP_CATS.reduce((s,[k])=>s+(qsLeft[id+"|"+k]||0),0),ord=owned.map(o=>o.c).sort((a,b)=>left(b.id)-left(a.id));
   $("#qsCard").innerHTML=ord.map(c=>`<option value="${esc(c.id)}">${esc(c.bank+" "+c.name)}${left(c.id)>0?` – còn ${cbMoney(left(c.id))}`:""}</option>`).join("");
   const id=ord[0].id,cat=(CP_CATS.find(([k])=>qsLeft[id+"|"+k]>0)||["khac"])[0];$("#qsCard").value=id;qsOpen(id,cat,0,true,true)}
-$("#qsCard").addEventListener("change",e=>{const id=e.target.value,a=$("#qsAmt").value,dt=$("#qsDate").value,cat=(CP_CATS.find(([k])=>qsLeft[id+"|"+k]>0)||["khac"])[0];qsOpen(id,cat,0,true,true);$("#qsAmt").value=a;if(dt){$("#qsDate").value=dt;$("#qsPer").textContent=cpPerInfo(id,dt)}});
+$("#qsCard").addEventListener("change",e=>{const id=e.target.value,a=$("#qsAmt").value,dt=$("#qsDate").value,cat=(CP_CATS.find(([k])=>qsLeft[id+"|"+k]>0)||["khac"])[0];qsOpen(id,cat,0,true,true);cpAmtSet("#qsAmt",a);if(dt){$("#qsDate").value=dt;$("#qsPer").textContent=cpPerInfo(id,dt)}});
 function qsClose(){$("#qs").hidden=true;$("#qsBg").classList.remove("on");qsCur=null}
 /* "Mở Thẻ & kỳ": về danh sách kế hoạch, mở đúng thẻ ở mục Thẻ & kỳ và cuộn tới đó */
 $("#cpOut").addEventListener("click",e=>{const a=e.target.closest("[data-tk-go]");if(!a)return;e.preventDefault();const id=a.dataset.tkGo;cpOpenSet.add("tk:"+id);showTab("plan");
@@ -3909,13 +3926,13 @@ $("#cpOut").addEventListener("click",e=>{const b=e.target.closest("[data-due-pai
   d.paid[k]={at:new Date().toISOString()};cpSave();const y=scrollY;renderPlan();window.scrollTo(0,y);toast("Đã đánh dấu đã thanh toán sao kê")});
 $("#cpOut").addEventListener("click",e=>{const b=e.target.closest("[data-q-card]");if(!b)return;$("#qsNote").value="";qsOpen(b.dataset.qCard,b.dataset.qCat,+b.dataset.qLeft||0,!!b.dataset.qAny)});
 $("#qsCat").addEventListener("change",e=>{if(!qsCur)return;qsCur.cat=e.target.value;qsSub(qsCur.cat,qsLeft[qsCur.card+"|"+qsCur.cat]||0)});
-$("#qsChips").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;$("#qsAmt").value=String(b.dataset.v).replace(".",",")+"tr"});
+$("#qsChips").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;cpAmtSet("#qsAmt",String(b.dataset.v).replace(".",",")+"tr")});
 $("#qsX").addEventListener("click",qsClose);
 $("#qsDate").addEventListener("change",()=>{if(qsCur)$("#qsPer").textContent=cpPerInfo(qsCur.card,$("#qsDate").value)});
 const cpQPerUp=()=>{if(!$("#cpQDate").value)$("#cpQDate").value=dKey(dToday());$("#cpQDate").max=dKey(dToday());$("#cpQPer").textContent=cpPerInfo($("#cpQCard").value,$("#cpQDate").value)};
 $("#cpQCard").addEventListener("change",cpQPerUp);$("#cpQDate").addEventListener("change",cpQPerUp);$("#qsBg").addEventListener("click",qsClose);
 $("#qsAmt").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#qsOk").click()}});
-$("#qsOk").addEventListener("click",()=>{if(!qsCur)return;const amt=cpAmt($("#qsAmt").value);if(!amt||amt<=0){toast("Nhập số tiền, ví dụ 150k hoặc 1,5tr");return}
+$("#qsOk").addEventListener("click",()=>{if(!qsCur)return;const amt=cpAmt($("#qsAmt").value);if(!amt||amt<=0){toast("Nhập số tiền, ví dụ 150k hoặc 1,5tr");return}if(!cpAmtOk($("#qsAmt")))return;
   if(!cpLogTx(qsCur.card,qsCur.cat,amt,$("#qsDate").value,$("#qsOk"),$("#qsNote").value))return;qsClose();
   const y=scrollY;renderPlan();window.scrollTo(0,y);toast(`Đã ghi ${cbMoney(amt*TRV)} – kế hoạch đã cập nhật`)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&qsCur)qsClose()});
@@ -3943,9 +3960,10 @@ $("#cpTK").addEventListener("click",e=>{const b=e.target.closest("[data-tk-paid]
   if(d.paid[k])delete d.paid[k];else d.paid[k]={at:new Date().toISOString()};cpSave();const y=scrollY;renderPlan();window.scrollTo(0,y);toast(d.paid[k]?"Đã đánh dấu đã thanh toán":"Đã bỏ đánh dấu")});
 $("#cpTK").addEventListener("change",e=>{const t=e.target,d=cpData();const k=t.dataset.tkStmt||t.dataset.tkRecv;if(!k)return;const box=t.dataset.tkStmt?(d.stmt=d.stmt||{}):(d.recv=d.recv||{});
   const v=cpAmt(t.value);if(v==null||!(v>=0))delete box[k];else box[k]=Math.round(v*TRV);cpSave();const y=scrollY;renderPlan();window.scrollTo(0,y);toast("Đã lưu để đối chiếu")});
+["#cpQAmt","#cpHAmt","#qsAmt","#cpKnA"].forEach(q=>cpAmtHint($(q)));
 $("#cpKnAdd").addEventListener("click",()=>{const d=cpData(),PL=cpSel(d);if(!PL)return;const dt=$("#cpKnD").value,amt=cpAmt($("#cpKnA").value);
-  if(!dt||dt<PL.from||dt>PL.to){toast("Chọn ngày trong khoảng kế hoạch");return}if(!amt||amt<=0){toast("Nhập số tiền, VD 8tr");return}
-  (PL.known=PL.known||[]).push({d:dt,cat:$("#cpKnC").value,amt:String(Math.round(amt*100)/100),note:$("#cpKnN").value.trim()});$("#cpKnA").value="";$("#cpKnN").value="";cpSave();renderPlan();toast("Đã thêm khoản chi biết trước")});
+  if(!dt||dt<PL.from||dt>PL.to){toast("Chọn ngày trong khoảng kế hoạch");return}if(!amt||amt<=0){toast("Nhập số tiền, VD 8tr");return}if(!cpAmtOk($("#cpKnA")))return;
+  (PL.known=PL.known||[]).push({d:dt,cat:$("#cpKnC").value,amt:String(Math.round(amt*100)/100),note:$("#cpKnN").value.trim()});cpAmtSet("#cpKnA","");$("#cpKnN").value="";cpSave();renderPlan();toast("Đã thêm khoản chi biết trước")});
 $("#cpKnList").addEventListener("click",e=>{const b=e.target.closest("[data-kn-del]");if(!b)return;const PL=cpSel(cpData());if(!PL)return;PL.known.splice(+b.dataset.knDel,1);cpSave();renderPlan()});
 $("#cpPins").addEventListener("change",e=>{const s=e.target.closest("[data-pin]");if(!s)return;const PL=cpSel(cpData());if(!PL)return;PL.pins=PL.pins||{};if(s.value)PL.pins[s.dataset.pin]=s.value;else delete PL.pins[s.dataset.pin];cpSave();renderPlan()});
 
@@ -5030,29 +5048,35 @@ function showTab(t){
 }
 /* ===== Quay lại như X: nhớ các màn hình đã đi qua (kèm khách và kế hoạch đang mở), mũi tên trên thanh tiêu đề
    và cử chỉ vuốt/nút Back của trình duyệt đưa về đúng màn hình trước. Bấm tab dưới cùng = bắt đầu lại từ tab đó. */
-var navStk=[],navBusy=false,navTick=false;
+var navStk=[],navBusy=false,navTick=false,navIgnore=false;
+/* lịch sử trình duyệt: chỉ giữ 1 mục phụ (sb) khi có màn hình để quay lại – Back của trình duyệt/cử chỉ luôn có tác dụng, không còn bấm "chết" */
+const navHas=()=>!!(history.state&&history.state.sb);
+function navPush(){if(!navHas())try{history.pushState({sb:1},"")}catch(e){}}
+function navDrop(){if(navHas()){navIgnore=true;history.back()}}
 function navCid(){return cust&&cust.isMe?"me":(cust&&cust.id)||""}
 function navRec(t){
   if(navBusy||t===curView)return;
   if(navTick)return; // một thao tác đổi 2 màn liền nhau (VD mở khách rồi vào kế hoạch) chỉ tính 1 bước
   navTick=true;queueMicrotask(()=>navTick=false);
-  navStk.push({t:curView,cid:navCid(),sel:cpSelId});if(navStk.length>40)navStk.shift();
-  try{history.pushState({sb:navStk.length},"")}catch(e){}
+  navStk.push({t:curView,cid:navCid(),sel:cpSelId});if(navStk.length>40)navStk.shift();navPush();
 }
-function navSync(){const on=navStk.length>0&&curView!=="home";$("#tbBack").hidden=!on;$(".topbar").classList.toggle("has-back",on)}
+/* màn hình cha (theo nút ‹ cũ trong trang) – dùng khi không còn lịch sử để quay lại */
+function navParent(){const b=[...document.querySelectorAll(".view .crumb[data-back]")].find(x=>!x.closest("[hidden]"));return b?b.dataset.back:""}
+function navSync(){const on=curView!=="home"&&(navStk.length>0||!!navParent());$("#tbBack").hidden=!on;$(".topbar").classList.toggle("has-back",on)}
 function navBack(){
-  const e=navStk.pop();if(!e){navSync();return}
+  const e=navStk.pop();if(!e){const p=navParent();if(p){navBusy=true;try{showTab(p)}finally{navBusy=false}}navSync();return}
   if(e.cid&&e.cid!==navCid()){custFlush();let c=null;
     if(e.cid==="me")c=me;else{const r=custList().find(x=>x.id===e.cid);if(r){c=clone(r.cust);c.id=r.id;c.example=false}}
     if(c){cust=c;cicFiles={};xState=null;$("#results").hidden=true;cpStep1Init=null;save(K_CUST,cust.isMe?{isMe:true}:cust);renderWho()}}
   if(e.sel!==undefined)cpSelId=e.sel;
   const from=curView;navBusy=true;try{showTab(e.t)}finally{navBusy=false}
-  if(curView===from&&from!==e.t){navStk.push(e);try{history.pushState({sb:navStk.length},"")}catch(x){}} // huỷ vì còn thay đổi chưa lưu
+  if(curView===from&&from!==e.t)navStk.push(e); // huỷ vì còn thay đổi chưa lưu
   navSync();
 }
-$("#tbBack").addEventListener("click",()=>{if(history.state&&history.state.sb)history.back();else navBack()});
-window.addEventListener("popstate",()=>{if(navStk.length)navBack()});
-function navReset(){navStk=[];navSync()}
+$("#tbBack").addEventListener("click",()=>{if(navStk.length&&navHas())history.back();else navBack()});
+window.addEventListener("popstate",()=>{if(navIgnore){navIgnore=false;return}if(navStk.length){navBack();if(navStk.length)navPush()}else if(navHas())history.back()/* mục phụ cũ (trước khi tải lại) – lùi tiếp */});
+function navReset(){navStk=[];navDrop();navSync()}
+if(navHas())history.back();/* tải lại trang: lùi qua các mục phụ cũ */
 document.querySelectorAll("nav.tabs [data-tab]").forEach(b=>{b.setAttribute("aria-label",b.textContent.trim());b.title=b.textContent.trim()});
 document.querySelectorAll("nav.tabs [data-tab]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.tab==="me")return drOpen();showTab(b.dataset.tab);navReset()}));
 document.addEventListener("click",e=>{const b=e.target.closest(".crumb[data-back]");if(b)showTab(b.dataset.back)});
@@ -5336,7 +5360,7 @@ function openCust(id,go){if(go==="tlcfg"){tlGo();return}custFlush();cpSelId=null
   cicFiles={};xState=null;$("#results").hidden=true;cpStep1Init=null;save(K_CUST,cust.isMe?{isMe:true}:cust);renderWho();showTab("cust");
   if(go==="plan"||go==="plandetail"){if(go==="plandetail")cpSelId=null;showTab(go);if(!cbOk)toast("Nhập mật khẩu Hoàn tiền để xem kế hoạch")}else if(go==="check"){showTab("check");if(custHasCredit(cust))runCheck(false);else $("#results").hidden=true}}
 /* trang khách */
-function renderCustPage(){const c=cust,isMe=!!c.isMe,st=CS_ST[custSt(c)];
+function renderCustPage(){setTimeout(()=>{try{cuPhoneW()}catch(e){}},0);const c=cust,isMe=!!c.isMe,st=CS_ST[custSt(c)];
   $("#cuAv").innerHTML=avHtml(isMe?me:c);$("#cuName").textContent=custTitle();$("#cuSub").innerHTML=cuSubHtml();
   let sm=null;try{sm=summaryOf(c)}catch(e){}const s1=stats(c);
   $("#cuCheckS").innerHTML=[custHasCredit(c)?`${fmt(s1.cards)} thẻ ở ${s1.bankCount} ngân hàng · dùng ${Math.round(s1.util)}% hạn mức`:"Chưa nhập thẻ tín dụng hoặc CIC",c.cic&&c.cic.at?`CIC ngày ${esc(String(c.cic.at))}`:"",
@@ -5368,7 +5392,8 @@ function cuRows(){const c=cust;c.rows=c.rows||[];
   cuCardSum()}
 function cuCardSum(){const st=stats(cust);$("#cuCardSum").textContent=st.cards?`${fmt(st.cards)} thẻ · ${fmt(st.limit)} tr · dùng ${Math.round(st.util)}%`:""}
 function cuCbRender(){const q=$("#cuCbQ");q.hidden=cbOf(cust).cards.length<=6;$("#cuCbCards").innerHTML=cpCardsHtml(cust,"Chưa có thẻ hoàn tiền nào. Gõ tên thẻ hoặc ngân hàng bên dưới để thêm.",q.value);cpFillSel("#cuCbFind","#cuCbCard",cust)}
-[["#cuNameIn","name"],["#cuPhone","phone"],["#cuNote","note"]].forEach(([sel,f])=>$(sel).addEventListener("input",e=>{cust[f]=e.target.value;edited();cuHead()}));
+[["#cuNameIn","name"],["#cuPhone","phone"],["#cuNote","note"]].forEach(([sel,f])=>$(sel).addEventListener("input",e=>{cust[f]=e.target.value;edited();cuHead();if(f==="phone")cuPhoneW()}));
+function cuPhoneW(){const w=$("#cuPhoneW");if(!w)return;const c=phCheck(cust.phone,cust.id);w.textContent=!c.ok?c.msg:c.dup?`Trùng số với khách ${c.dup}`:""}
 $("#cuJob").addEventListener("change",e=>{cust.job=e.target.value;edited()});
 $("#cuBhxh").addEventListener("change",e=>{cust.bhxh=e.target.checked;edited()});
 $("#cuDebt").addEventListener("change",e=>{cust.debtGroup=+e.target.value;cust.badDebt=cust.debtGroup>=2;edited()});
@@ -5407,7 +5432,14 @@ $("#cuLink").addEventListener("click",e=>{const b=e.target.closest("[data-cu-fin
 function csNewOpen(){$("#csNew").hidden=false;$("#csNewBtn").hidden=true;setTimeout(()=>$("#csNewName").focus(),50)}
 $("#csNewBtn").addEventListener("click",csNewOpen);
 $("#csNewX").addEventListener("click",()=>{$("#csNew").hidden=true;$("#csNewBtn").hidden=false});
+/* số điện thoại: chỉ số (cho phép + . - khoảng trắng), báo trùng với khách khác */
+const phDig=v=>String(v||"").replace(/[\s.\-()]/g,"").replace(/^\+84/,"0");
+function phCheck(v,selfId){const t=String(v||"").trim();if(!t)return{ok:true};if(!/^\+?[\d\s.\-()]+$/.test(t))return{ok:false,msg:"Số điện thoại chỉ gồm chữ số"};
+  const d=phDig(t);if(d.length<9||d.length>11)return{ok:false,msg:"Số điện thoại cần 9–11 chữ số"};
+  const dup=custList().find(x=>x.id!==selfId&&x.cust&&!x.cust.sample&&phDig(x.cust.phone)===d);return{ok:true,dup:dup?dup.cust.name||"khách khác":""}}
 $("#csNew").addEventListener("submit",e=>{e.preventDefault();const name=$("#csNewName").value.trim();if(!name){toast("Nhập tên khách hàng");$("#csNewName").focus();return}
+  {const P=$("#csNewPhone"),c=phCheck(P.value);if(!c.ok){toast(c.msg);P.focus();return}
+   if(c.dup&&P.dataset.sure!==P.value){P.dataset.sure=P.value;toast(`Số này đã có ở khách ${c.dup} – bấm Tạo lần nữa nếu vẫn tạo khách mới`);return}}
   custFlush();const now=new Date().toISOString();
   cust={id:newCustId(),name,phone:$("#csNewPhone").value.trim(),note:"",rows:[{bank:"",cards:1,limit:"",used:""}],finCos:0,job:"hdld",bhxh:false,badDebt:false,example:false,created:now};
   $("#csNewName").value="";$("#csNewPhone").value="";$("#csNew").hidden=true;$("#csNewBtn").hidden=false;
@@ -5601,5 +5633,6 @@ try{railRender()}catch(e){}
 if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))window.__kmt={cpWhere,cbBuild,cpCRule,cpGRule,cbSrc,dmGrids,dmFromGrid,cpPdf,cpXlsx,xlsxBlob,xlsxRead,cfgTables,cfgSegGrid,cfgSegFrom,cfgKindOf,csvGrid,gridCsv,cpStmt,cpCalc,cpActual,cpOptimize,cpAutoNeeds,cbAll,cpCycle,cpAmt,cpGroupCats,shareText:()=>cpShareTxt,cpOwnedOf,cpAutoPlan,cpCardMax,cbOf,cpMocFix,cpM4Span,cpPlanKy,cpCardOpts,cpNwBal,cpKyF,cpSk,cpCycle};
 })();
 </script>
+<script>/* mở được khi mất mạng (sw.js) – chỉ chạy trên https */try{if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){})}catch(e){}</script>
 </body>
 </html>

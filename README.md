@@ -324,3 +324,10 @@ icon.png                 biểu tượng trên màn hình chính
 logo.svg, logo.png       logo Smart-B
 mau-bang-dieu-kien.csv   bảng điều kiện mẫu (có thể Phục hồi từ file này)
 ```
+
+## Nhập liệu an toàn & dùng khi mất mạng
+
+- Ô số tiền chi tiêu hiện ngay số app hiểu (VD gõ `50` → "= 50.000.000đ – hiểu là 50 triệu; nếu là nghìn hãy gõ 50k"). Số trơn dưới 100 hoặc từ 200tr phải bấm Ghi lần 2 để xác nhận; từ 100 tỷ trở lên không cho ghi. Nhận cả đơn vị `tỷ`.
+- Số điện thoại khách: chỉ chữ số (cho phép +84, dấu cách, chấm, gạch), 9–11 số; trùng số khách khác thì cảnh báo và phải bấm lần 2.
+- Nút Back của trình duyệt/iPhone: mỗi lần bấm lùi đúng một màn, không còn lần bấm "chết" sau khi tải lại trang hay đổi tab. Chỉ còn một nút quay lại (mũi tên trên đầu trang).
+- `sw.js`: mở được app khi mất mạng (bản đã lưu lần gần nhất). Có mạng thì luôn lấy bản mới nhất. Dữ liệu khách vẫn chỉ nằm trên máy.
