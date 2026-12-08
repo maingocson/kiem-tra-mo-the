@@ -3220,8 +3220,10 @@ function cpOptimize(owned,needs,fine,fix,ctxs,lims,strict){
 }
 /* tự tính nhu cầu chi tiêu từ thẻ đang có: mỗi thẻ chi vừa đủ để lấy hết trần các nhóm hoàn cao và đủ ngưỡng mức
    (bỏ ưu đãi chỉ áp dụng vài ngày trong tuần; không dồn chi quá nhiều chỉ để lên mức);
-   nhóm không có trần thì tạm tính 3tr; có ngân sách (đồng) thì cắt phần tỷ lệ thấp trước */
-const CP_NOCAP=3*TRV,CP_AUTO_MAX=10*TRV;
+   nhóm không có trần (không trần nhóm, trần chung hay trần thẻ) thì tạm tính 3tr/kỳ và báo đỏ trong kế hoạch;
+   nhóm có trần: giao đủ số chi để chạm trần, không giới hạn số tiền (quy tắc: mỗi thẻ lấy hết trần riêng);
+   có ngân sách (đồng) thì cắt phần tỷ lệ thấp trước */
+const CP_NOCAP=3*TRV;
 const cpQualTier=c=>c.tiers.findIndex((t,i)=>c.groups.some(g=>g.r[i]!=null&&g.r[i]<50&&g.r[i]>(c.base||0)));
 function cpCardMax(c,e,ti){
   const rate=g=>{const v=g.r[ti];return v==null?null:v};/* nhóm theo ngày (VD cuối tuần) vẫn đưa vào kế hoạch – quẹt đúng ngày là đủ tỷ lệ */
@@ -3233,11 +3235,13 @@ function cpCardMax(c,e,ti){
   gs.sort((a,b)=>b.r-a.r);
   let cardLeft=c.capT[ti]!=null?c.capT[ti]:Infinity;if(c.capY!=null&&e&&e.yl!=null)cardLeft=Math.min(cardLeft,e.yl);/* trần năm: chỉ phần còn lại của năm */const shLeft={};c.shared.forEach(s=>{if(s.cap[ti]!=null)shLeft[s.n]=s.cap[ti]});
   const used=new Set(),out=[];
-  const KS=CP_CATS.map(z=>z[0]);for(const x of gs){const k=KS.find(k=>x.cats.has(k)&&!used.has(k))||KS.find(k=>x.cats.has(k));if(!k)continue;/* cùng loại chi có nhiều nhóm (VD đối tác 5% và ẩm thực 2%): nhóm sau nhận phần vượt trần nhóm trước */
+  const KS=CP_CATS.map(z=>z[0]);for(const x of gs){/* nhóm gồm nhiều loại chi (VD Giao dịch trực tuyến = Shopee + online khác): ưu tiên loại khớp tên nhóm */
+    const nm=plain(x.g.g),cand=KS.filter(k=>x.cats.has(k)),hit=k=>{const z=CP_CATS.find(z=>z[0]===k);return!!z&&z[2].some(w=>nm.includes(w))};
+    const k=cand.find(k=>hit(k)&&!used.has(k))||cand.find(k=>!used.has(k))||cand[0];if(!k)continue;/* cùng loại chi có nhiều nhóm (VD đối tác 5% và ẩm thực 2%): nhóm sau nhận phần vượt trần nhóm trước */
     let cc=x.g.cap[ti]!=null?x.g.cap[ti]:Infinity;if(x.g.share&&shLeft[x.g.share]!=null)cc=Math.min(cc,shLeft[x.g.share]);cc=Math.min(cc,cardLeft);
-    if(cc<=0)continue;let amt=cc===Infinity?CP_NOCAP:cc/(x.r/100);amt=Math.min(CP_AUTO_MAX,Math.ceil(amt/50000)*50000);
+    if(cc<=0)continue;let amt=cc===Infinity?CP_NOCAP:cc/(x.r/100);amt=Math.ceil(amt/50000)*50000;
     const got=Math.min(cc,amt*x.r/100);cardLeft-=got;if(x.g.share&&shLeft[x.g.share]!=null)shLeft[x.g.share]-=got;
-    used.add(k);out.push({k,amt,r:x.r})}
+    used.add(k);out.push(cc===Infinity?{k,amt,r:x.r,nc:x.g.g}:{k,amt,r:x.r})}
   const t=c.tiers[ti],tot=out.reduce((a,b)=>a+b.amt,0);
   if(cpSpendTier(c)&&t&&t.from&&tot<t.from){
     if(e&&e.fill!=null&&ti<=e.fill)out.push({k:"khac",amt:t.from-tot,r:c.base||0,fill:true});
@@ -3779,7 +3783,10 @@ function renderPlanOut0(){
     todo:alerts.filter(a=>!a.done).map(a=>({t:(a.t.replace(/<span class="pace[^"]*">/," (")+(a.t.includes('class="pace')?")":"")).replace(/<[^>]+>/g,""),s:a.s.replace(/<[^>]+>/g,"").replace(/ · Mở Thẻ &(amp;)? kỳ ›/,"")})),
     due:owned.filter(({c,e})=>cpSk(c,e)).flatMap(({c,e})=>{const o=[];let st=cpStmt(c,e,dAdd(t0,-40));for(let i=0;i<4;i++){if(st.due>=t0&&st.due<=to&&(st.close>=t0||cpTxsIn(d.hist,c.id,st.s,st.t).length)&&!(d.paid&&d.paid[c.id+"|"+dKey(st.close)]))o.push({card:c.bank+" "+c.name,close:dDMY(st.close),due:dDMY(st.due),dt:st.due});st=cpStmt(c,e,st.t)}return o}).sort((a,b)=>a.dt-b.dt)};
   const nLeft=Object.keys(left).length;O.classList.add("multi");cpAnimLater={id:PL.id,cash:cashNow,spent};
-  O.innerHTML=(mocHtml?cpSec("cpSecMoc","sum","Mốc chi","Các mốc chi trong tháng","Mỗi thẻ chi trong 1 mốc · hạn mềm và hạn cứng",mocHtml,""):"")+(boardHtml?cpSec("cpSecBoard","sum","Thống kê","Thống kê tiền hoàn theo thẻ","Đã có / dự kiến, chia theo ngày chốt kỳ của thẻ",offerHtml+boardHtml,`<span class="cp-n">${bUse.length} thẻ dùng</span>`):"")+cpSec("cpSecSum","sum","Tổng quan","Kết quả phân bổ","Tiền hoàn dự kiến, đã chi và tiến độ",chgHtml+(boardHtml?"":offerHtml)+big+cpTLHtml(owned,from,to)+logHtml+`<details class="grp"><summary>App ước tính thế nào?</summary><p class="note" style="margin:4px 0 0">${CP_TXRULE}</p><p class="note" style="margin:6px 0 0">Ước tính theo dữ liệu tab Hoàn tiền. Kiểu chu kỳ, số ngày miễn lãi và phân khúc theo cấu hình của quản lý (Cấu hình → Danh mục thẻ hoàn); ngày sao kê theo từng khách nhập ở bước 1. Thẻ chưa đủ số giao dịch, chi tiêu tối thiểu hoặc điểm tối thiểu thì chưa được tính tiền hoàn. Kế hoạch giả định chi đều các ngày; tiền đã hoàn tính theo đúng ngày, số tiền và số giao dịch đã ghi. Phần vượt trần không được hoàn; không tính ưu đãi đối tác riêng. Luôn đối chiếu thể lệ trước khi tư vấn.</p></details>`,`<button class="btn2" type="button" data-cp-share="1">Gửi khách</button>`)
+  /* nhóm không có trần: số chi là app tạm tính 3tr/kỳ, không phải theo thể lệ – báo đỏ để người dùng tự cân nhắc */
+  let ncHtml="";try{cpAutoNeeds(owned,0);const byI=Object.fromEntries(owned.map(o=>[o.c.id,o.c])),L=(cpAutoNeeds.last||[]).filter(x=>x.nc&&byI[x.card]);
+    if(L.length)ncHtml=`<p class="note cp-nc" style="margin:0 0 10px;color:var(--bad)"><b>Nhóm không có trần hoàn – app tạm tính ${cbMoney(CP_NOCAP)}/kỳ:</b> ${L.map(x=>`${esc(byI[x.card].bank+" "+byI[x.card].name)} · ${esc(x.nc)} (${String(x.r).replace(".",",")}%)`).join("; ")}. Thể lệ không giới hạn tiền hoàn nên không có số chi "đủ trần"; nhóm này thường là phần hoàn % thấp – chi nhiều hay ít tuỳ bạn.</p>`}catch(e){}
+  O.innerHTML=(mocHtml?cpSec("cpSecMoc","sum","Mốc chi","Các mốc chi trong tháng","Mỗi thẻ chi trong 1 mốc · hạn mềm và hạn cứng",ncHtml+mocHtml,""):"")+(boardHtml?cpSec("cpSecBoard","sum","Thống kê","Thống kê tiền hoàn theo thẻ","Đã có / dự kiến, chia theo ngày chốt kỳ của thẻ",offerHtml+boardHtml,`<span class="cp-n">${bUse.length} thẻ dùng</span>`):"")+cpSec("cpSecSum","sum","Tổng quan","Kết quả phân bổ","Tiền hoàn dự kiến, đã chi và tiến độ",(mocHtml?"":ncHtml)+chgHtml+(boardHtml?"":offerHtml)+big+cpTLHtml(owned,from,to)+logHtml+`<details class="grp"><summary>App ước tính thế nào?</summary><p class="note" style="margin:4px 0 0">${CP_TXRULE}</p><p class="note" style="margin:6px 0 0">Ước tính theo dữ liệu tab Hoàn tiền. Kiểu chu kỳ, số ngày miễn lãi và phân khúc theo cấu hình của quản lý (Cấu hình → Danh mục thẻ hoàn); ngày sao kê theo từng khách nhập ở bước 1. Thẻ chưa đủ số giao dịch, chi tiêu tối thiểu hoặc điểm tối thiểu thì chưa được tính tiền hoàn. Kế hoạch giả định chi đều các ngày; tiền đã hoàn tính theo đúng ngày, số tiền và số giao dịch đã ghi. Phần vượt trần không được hoàn; không tính ưu đãi đối tác riêng. Luôn đối chiếu thể lệ trước khi tư vấn.</p></details>`,`<button class="btn2" type="button" data-cp-share="1">Gửi khách</button>`)
     +(todo?cpSec("cpSecTodo","todo","Việc cần làm","Việc cần làm","Xếp theo mức gấp – làm từ trên xuống",todo,`<span class="cp-n">${nDone}/${alerts.length}</span>`):"")
 
     +(nextHtml?cpSec("cpSecGo","go","Quẹt thẻ nào","Quẹt thẻ nào cho từng nhóm","Quẹt xong bấm vào ô thẻ để ghi số tiền – kế hoạch tự cập nhật",nextHtml,`<span class="cp-n">${nLeft} nhóm</span>`):"")
