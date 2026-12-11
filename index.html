@@ -697,6 +697,24 @@ tr.cp-row{cursor:pointer} tr.cp-row td:not(:first-child){white-space:nowrap} tr.
 .cu-fn .t small{font-size:13px;color:var(--muted);line-height:1.45}
 .cu-fn .t small b{font-family:inherit;font-size:inherit;color:var(--ink)}
 .cu-fn .go{color:var(--muted);font-size:24px}
+.ckx{display:flex;flex-direction:column;gap:10px}.ck-pick,.ck-body{display:flex;flex-direction:column;gap:10px}.ck-pick[hidden],.ck-body[hidden]{display:none}
+.ck-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ck-tile{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 10px;border:1px solid var(--line2);border-radius:var(--r);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;text-align:center}
+.ck-tile svg{width:30px;height:30px;margin-bottom:4px}.ck-tile b{font-size:16px}.ck-tile small{font-size:12.5px;color:var(--muted)}
+.ck-tile.acc{border:2px solid var(--accent)}.ck-tile.acc svg{color:var(--accent)}.ck-tile:active{background:var(--sunk)}
+.ck-st{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--sunk);font-size:14px}
+.ck-st.ok{background:var(--ok-soft);color:var(--ok)}.ck-st .t{flex:1;min-width:0;font-weight:600}.ck-st-i svg{width:20px;height:20px;display:block}
+.ckx .lk{border:0;background:none;color:var(--link);font:inherit;font-weight:700;cursor:pointer;padding:4px 2px}
+.ck-sum{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ck-sb{display:flex;flex-direction:column;gap:2px;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.ck-sb small{font-size:12px;color:var(--muted)}.ck-sb b{font-size:14px}.ck-sb[aria-expanded="true"]{border-color:var(--accent)}
+.ck-list{padding-top:4px}.ckx .sec-head{margin-top:6px}
+.ck-row{display:flex;align-items:center;gap:8px;width:100%;padding:12px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.ck-row .l{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ck-row .l{color:var(--muted)}.ck-row .l b{color:var(--ink)}.ck-row .r{font-variant-numeric:tabular-nums}.ck-row .go{color:var(--muted);font-size:20px}
+.mrow.ck-ed{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}.ck-ed3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ck-ed3 label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}.ck-eda{display:flex;justify-content:space-between}.ckx .lk.del{color:var(--bad);font-weight:600}
+.ck-list .add{margin-top:10px}
+.cu-fn.ck-go{background:var(--ink);color:var(--bg);border-color:var(--ink)}.cu-fn.ck-go .t small,.cu-fn.ck-go .t small b,.cu-fn.ck-go .go{color:var(--bg)}.cu-fn.ck-go .t small{opacity:.85}.cu-fn.ck-go .ma-ic{background:transparent;color:var(--bg)}
+.ck-go2{margin-top:4px}
 .tk{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .tk>summary{list-style:none;display:flex;gap:10px;align-items:center;padding:10px;cursor:pointer}.tk>summary::-webkit-details-marker{display:none}
 .tk-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.tk-t b{font-size:15px}.tk-t small{font-size:13px;color:var(--muted);line-height:1.4}
@@ -1198,26 +1216,30 @@ nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
       </div>
     </section>
     <div class="pf-kick"><span class="n">1</span><span><b>Tra cứu mở thẻ mới</b><small>Chỉ cần việc làm, CIC và các thẻ tín dụng đang có – nhập nhanh, không cần chọn dòng thẻ</small></span></div>
-    <section>
-      <h2>Việc làm &amp; tín dụng</h2>
-      <div class="panel stack">
+    <section class="ckx" data-ckp="cu">
+      <div class="ck-pick" id="cuPick">
+        <div class="ck-tiles"><button class="ck-tile acc" type="button" data-ck="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-6M9.5 13.5 12 11l2.5 2.5"/></svg><b>Tải file CIC</b><small>App tự điền hết</small></button>
+        <button class="ck-tile" type="button" data-ck="tay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><b>Nhập tay</b><small>Khi chưa có CIC</small></button></div>
+        <p class="note" style="margin:0">File CIC vay / CIC thẻ (PDF) chỉ đọc trên máy này, không gửi đi đâu.</p>
+      </div>
+      <div class="ck-body" id="cuBody" hidden>
+        <div class="ck-st" id="cuSt"></div>
+        <div class="ck-sum" id="cuSum"></div>
+        <div class="panel stack ck-prof" id="cuProf" hidden>
         <label class="f" for="cuJob">Việc làm<select id="cuJob"></select></label>
         <label class="switch" for="cuBhxh"><span><span style="font-weight:600">Có đóng BHXH</span><br><span class="note">Đang tham gia bảo hiểm xã hội</span></span><input type="checkbox" id="cuBhxh"></label>
         <label class="f" for="cuDebt">Nhóm nợ trên CIC<select id="cuDebt"><option value="1">Nhóm 1 – nợ đủ tiêu chuẩn / không có nợ</option><option value="2">Nhóm 2 – nợ cần chú ý</option><option value="3">Nhóm 3 – nợ dưới tiêu chuẩn</option><option value="4">Nhóm 4 – nợ nghi ngờ</option><option value="5">Nhóm 5 – nợ có khả năng mất vốn</option></select></label>
         <label class="f" for="cuFin">Số công ty tài chính đang có dư nợ<input id="cuFin" type="number" inputmode="numeric" min="0" class="num"></label>
-        <p class="note" id="cuCic" style="margin:0"></p>
+          <button class="btn2" type="button" data-ck="profok">Xong</button>
+        </div>
+        <div class="sec-head"><h2>Thẻ tín dụng đang có</h2><span class="note" id="cuCardSum"></span></div>
+        <div class="panel ck-list">
+          <div id="cuCards"></div>
+          <button class="add" id="cuAddCard" type="button"><b>+</b> Thêm ngân hàng</button>
+        </div>
       </div>
     </section>
-    <section>
-      <div class="sec-head"><h2>Thẻ tín dụng đang có</h2><span class="note" id="cuCardSum"></span></div>
-      <div class="panel stack">
-        <div class="mhead"><span>Ngân hàng</span><span>Số thẻ</span><span>HM (tr)</span><span>Đã dùng (tr)</span><span></span></div>
-        <div class="stack" id="cuCards"></div>
-        <button class="add" id="cuAddCard" type="button"><b>+</b> Thêm ngân hàng</button>
-        <p class="note pf-hint">Mỗi ngân hàng một dòng: <b>Số thẻ</b> đang có ở ngân hàng đó · <b>HM</b> tổng hạn mức · <b>Đã dùng</b> dư nợ hiện tại (đơn vị triệu). Ví dụ: VPBank · 2 · 80 · 15. App dùng để xem còn mở thêm được thẻ ở ngân hàng nào.</p>
-      </div>
-    </section>
-    <button class="cu-fn" type="button" id="cuCheck"><span class="ma-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></svg></span><span class="t"><b>Kiểm tra mở thẻ</b><small id="cuCheckS"></small></span><span class="go">›</span></button>
+    <button class="cu-fn ck-go" type="button" id="cuCheck"><span class="ma-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></svg></span><span class="t"><b>Kiểm tra mở thẻ</b><small id="cuCheckS"></small></span><span class="go">›</span></button>
     <div class="pf-kick"><span class="n">2</span><span><b>Quản lý hoàn tiền chi tiêu</b><small>Khi nào khách cần theo dõi hoàn tiền, lên kế hoạch chi tiêu thì mới nhập phần này</small></span></div>
     <div id="cuLink"></div>
     <section class="me-act">
@@ -1504,26 +1526,31 @@ nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
       </div>
     </section>
     <div class="pf-kick"><span class="n">1</span><span><b>Tra cứu mở thẻ mới</b><small>Chỉ cần việc làm, CIC và các thẻ tín dụng đang có – nhập nhanh, không cần chọn dòng thẻ</small></span></div>
-    <section>
-      <h2>Việc làm &amp; tín dụng</h2>
-      <div class="panel stack">
+    <section class="ckx" data-ckp="me">
+      <div class="ck-pick" id="mePick">
+        <div class="ck-tiles"><button class="ck-tile acc" type="button" data-ck="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-6M9.5 13.5 12 11l2.5 2.5"/></svg><b>Tải file CIC</b><small>App tự điền hết</small></button>
+        <button class="ck-tile" type="button" data-ck="tay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><b>Nhập tay</b><small>Khi chưa có CIC</small></button></div>
+        <p class="note" style="margin:0">File CIC vay / CIC thẻ (PDF) chỉ đọc trên máy này, không gửi đi đâu.</p>
+      </div>
+      <div class="ck-body" id="meBody" hidden>
+        <div class="ck-st" id="meSt"></div>
+        <div class="ck-sum" id="meSum"></div>
+        <div class="panel stack ck-prof" id="meProf" hidden>
         <label class="f" for="meJob">Việc làm<select id="meJob"></select></label>
         <label class="switch" for="meBhxh"><span><span style="font-weight:600">Có đóng BHXH</span><br><span class="note">Đang tham gia bảo hiểm xã hội</span></span><input type="checkbox" id="meBhxh"></label>
         <label class="f" for="meDebt">Nhóm nợ trên CIC<select id="meDebt">
           <option value="1">Nhóm 1 – nợ đủ tiêu chuẩn / không có nợ</option><option value="2">Nhóm 2 – nợ cần chú ý</option><option value="3">Nhóm 3 – nợ dưới tiêu chuẩn</option><option value="4">Nhóm 4 – nợ nghi ngờ</option><option value="5">Nhóm 5 – nợ có khả năng mất vốn</option></select></label>
         <label class="f" for="meFin">Số công ty tài chính đang có dư nợ<input id="meFin" type="number" inputmode="numeric" min="0" class="num"></label>
+          <button class="btn2" type="button" data-ck="profok">Xong</button>
+        </div>
+        <div class="sec-head"><h2>Thẻ tín dụng đang có</h2><span class="note" id="meCardSum"></span></div>
+        <div class="panel ck-list">
+          <div id="meCards"></div>
+          <button class="add" id="meAddCard" type="button"><b>+</b> Thêm ngân hàng</button>
+        </div>
       </div>
     </section>
-    <section>
-      <div class="sec-head"><h2>Thẻ tín dụng đang có</h2><span class="note" id="meCardSum"></span></div>
-      <div class="panel stack">
-        <div class="mhead"><span>Ngân hàng</span><span>Số thẻ</span><span>HM (tr)</span><span>Đã dùng (tr)</span><span></span></div>
-        <div class="stack" id="meCards"></div>
-        <button class="add" id="meAddCard" type="button"><b>+</b> Thêm ngân hàng</button>
-        <p class="note pf-hint">Mỗi ngân hàng một dòng: <b>Số thẻ</b> đang có ở ngân hàng đó · <b>HM</b> tổng hạn mức · <b>Đã dùng</b> dư nợ hiện tại (đơn vị triệu). Ví dụ: VPBank · 2 · 80 · 15. App dùng để xem còn mở thêm được thẻ ở ngân hàng nào.</p>
-        <button class="ma-item" id="meCheck" type="button"><span class="ma-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></svg></span><span class="ma-t"><b>Kiểm tra mở thẻ mới cho tôi</b><small>Ngân hàng nào còn có thể mở thẻ</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
-      </div>
-    </section>
+    <button class="ma-item ck-go2" id="meCheck" type="button"><span class="ma-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></svg></span><span class="ma-t"><b>Kiểm tra mở thẻ mới cho tôi</b><small>Ngân hàng nào còn có thể mở thẻ</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
     <div class="pf-kick"><span class="n">2</span><span><b>Quản lý hoàn tiền chi tiêu</b><small>Khi nào bạn cần theo dõi hoàn tiền, lên kế hoạch chi tiêu thì mới nhập phần này</small></span></div>
     <section class="me-act">
       <h2>Thẻ hoàn tiền đang có</h2>
@@ -2313,7 +2340,7 @@ async function cicRead(files){
   }finally{cicBusy=false;b.disabled=false;b.textContent=old}
   if(errs.length)toast(errs[0]);
   renderCic();
-  if(Object.keys(cicFiles).length)$("#cicSec").scrollIntoView({behavior:"smooth",block:"start"});
+  if(Object.keys(cicFiles).length){if(curView!=="check"){showTab("check");renderCust()}setTimeout(()=>$("#cicSec").scrollIntoView({behavior:"smooth",block:"start"}),40)}
 }
 function cicApply(){
   const R=cicResult();if(R.err)return;
@@ -4181,10 +4208,7 @@ $("#bkYes").addEventListener("click",()=>{if(!bkCand)return;const{ks,data}=bkCan
   try{sessionStorage.setItem("kmt.restored","1")}catch(e){}location.reload()});
 try{if(sessionStorage.getItem("kmt.restored")){sessionStorage.removeItem("kmt.restored");setTimeout(()=>toast("Đã phục hồi dữ liệu từ file sao lưu"),300)}}catch(e){}
 /* trang Tôi */
-function meRows(){
-  $("#meCards").innerHTML=me.rows.length?me.rows.map((r,i)=>`<div class="mrow" data-i="${i}"><input data-mf="bank" type="text" list="bankList" placeholder="Ngân hàng" value="${esc(r.bank)}" aria-label="Ngân hàng"><input data-mf="cards" class="num" type="number" inputmode="numeric" min="0" value="${esc(r.cards)}" placeholder="1" aria-label="Số thẻ"><input data-mf="limit" class="num" type="text" inputmode="decimal" value="${esc(r.limit)}" placeholder="VD 50" aria-label="Hạn mức triệu"><input data-mf="used" class="num" type="text" inputmode="decimal" value="${esc(r.used)}" placeholder="VD 10" aria-label="Đã dùng triệu"><button class="icon-btn" type="button" data-mdel="${i}" aria-label="Xoá dòng">×</button></div>`).join(""):`<p class="note" style="margin:0">Chưa có thẻ nào – bấm <b>+ Thêm ngân hàng</b>, mỗi ngân hàng một dòng. Không có thẻ tín dụng thì để trống.</p>`;
-  const st=stats(me);$("#meCardSum").textContent=st.cards?`${fmt(st.cards)} thẻ · ${fmt(st.limit)} tr · dùng ${Math.round(st.util)}%`:"";
-}
+function meRows(){me.rows=me.rows||[];ckRender("me")}
 function renderMe(){
   bkInfo();
   $("#meAv").innerHTML=avHtml(me);$("#meAvDel").hidden=!me.avatar;
@@ -4222,8 +4246,8 @@ $("#meBhxh").addEventListener("change",e=>{me.bhxh=e.target.checked;meChanged(fa
 $("#meDebt").addEventListener("change",e=>{me.debtGroup=+e.target.value;me.badDebt=me.debtGroup>=2;meChanged(false)});
 $("#meFin").addEventListener("input",e=>{me.finCos=Math.max(0,parseInt(e.target.value)||0);meChanged(false)});
 $("#meCards").addEventListener("input",e=>{const f=e.target.dataset.mf;if(!f)return;me.rows[+e.target.closest(".mrow").dataset.i][f]=e.target.value;const st=stats(me);$("#meCardSum").textContent=st.cards?`${fmt(st.cards)} thẻ · ${fmt(st.limit)} tr · dùng ${Math.round(st.util)}%`:"";save(K_ME,me)});
-$("#meCards").addEventListener("click",e=>{const d=e.target.closest("[data-mdel]");if(!d)return;me.rows.splice(+d.dataset.mdel,1);meRows();save(K_ME,me)});
-$("#meAddCard").addEventListener("click",()=>{me.rows.push({bank:"",cards:1,limit:"",used:""});meRows();save(K_ME,me);const el=$("#meCards .mrow:last-child input");el&&el.focus()});
+$("#meCards").addEventListener("click",e=>{const d=e.target.closest("[data-mdel]");if(!d)return;me.rows.splice(+d.dataset.mdel,1);ckUi.me.edit=-1;meRows();save(K_ME,me)});
+$("#meAddCard").addEventListener("click",()=>{me.rows.push({bank:"",cards:1,limit:"",used:""});ckUi.me.edit=me.rows.length-1;meRows();save(K_ME,me);const el=$("#meCards .mrow input");el&&el.focus()});
 $("#meSave").addEventListener("click",()=>{save(K_ME,me);if(cust.isMe)cust=me;renderWho();toast("Đã lưu hồ sơ của bạn trên máy")});
 $("#meCheck").addEventListener("click",()=>{save(K_ME,me);if(!cust.isMe){cust=me;cicFiles={};xState=null;saveCust()}showTab("check");renderCust();runCheck(true)});
 let cbGoPlan=false;
@@ -5411,9 +5435,7 @@ function openCust(id,go){if(go==="tlcfg"){tlGo();return}custFlush();cpSelId=null
 /* trang khách */
 function renderCustPage(){setTimeout(()=>{try{cuPhoneW()}catch(e){}},0);const c=cust,isMe=!!c.isMe,st=CS_ST[custSt(c)];
   $("#cuAv").innerHTML=avHtml(isMe?me:c);$("#cuName").textContent=custTitle();$("#cuSub").innerHTML=cuSubHtml();
-  let sm=null;try{sm=summaryOf(c)}catch(e){}const s1=stats(c);
-  $("#cuCheckS").innerHTML=[custHasCredit(c)?`${fmt(s1.cards)} thẻ ở ${s1.bankCount} ngân hàng · dùng ${Math.round(s1.util)}% hạn mức`:"Chưa nhập thẻ tín dụng hoặc CIC",c.cic&&c.cic.at?`CIC ngày ${esc(String(c.cic.at))}`:"",
-    sm?(sm.ok.length?`<b>Mở được ${sm.ok.length} ngân hàng</b>: ${esc(sm.ok.slice(0,4).join(", "))}${sm.ok.length>4?"…":""}`:sm.warn.length?`<b>Cần giảm dư nợ</b>: ${esc(sm.warn.slice(0,3).join(", "))}`:"Chưa có ngân hàng phù hợp"):""].filter(Boolean).join("<br>");
+  cuCheckSum(c);
   const d=cbOf(c),n=d.cards.length,{ap,ps}=psCur(c),dues=custDues(c),nPl=d.plans.filter(x=>x.status!=="draft").length,nNext=d.plans.some(x=>cpStOf(x)==="next");
   $("#cuPlanS").innerHTML=(n?[`${n} thẻ hoàn tiền · ${nPl} kế hoạch${nNext?" (có kế hoạch sắp tới)":""}`,ap?`Kế hoạch ${cpDM(dParse(ap.from))}–${cpDM(dParse(ap.to))} (còn ${dDiff(dToday(),dParse(ap.to))+1} ngày)${ps&&ps.tot?`: <b>dự kiến hoàn ${cbMoney(ps.cash)}</b> · đã chi ${cbMoney(ps.spent)}/${cbMoney(ps.tot)}`:""}`:`<b style="color:var(--warn)">Chưa có kế hoạch đang áp dụng</b>`,
     ps&&ps.todo?`Việc cần làm: ${ps.done||0}/${ps.todo} hoàn tất`:"",dues.length?`<b style="color:var(--${dues[0].type==="over"?"bad":"warn"})">${dues[0].type==="over"?"Quá hạn thanh toán":"Hạn thanh toán"} ${cpDM(dues[0].due)}</b> · ${esc(dues[0].c.bank+" "+dues[0].c.name)}`:""]
@@ -5430,16 +5452,50 @@ function renderCustPage(){setTimeout(()=>{try{cuPhoneW()}catch(e){}},0);const c=
   $("#cuStat").innerHTML=`<option value="">Tự động: ${CS_ST[custAutoSt(c)][0]}</option>`+Object.entries(CS_ST).map(([k,v])=>`<option value="${k}"${c.status===k?" selected":""}>${v[0]}</option>`).join("");
   if(!$("#cuJob").options.length)$("#cuJob").innerHTML=Object.entries(JOBS).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("");
   $("#cuJob").value=c.job||"hdld";$("#cuBhxh").checked=!!c.bhxh;$("#cuDebt").value=String(c.debtGroup||(c.badDebt?2:1));$("#cuFin").value=+c.finCos||0;
-  $("#cuCic").innerHTML=c.cic?`CIC: ${c.cic.at?"ngày "+esc(String(c.cic.at)):"đã đọc"}${c.cic.rank?" · hạng "+esc(String(c.cic.rank)):""}${c.cic.score?" · "+esc(String(c.cic.score))+" điểm":""} – đọc lại CIC trong <b>Kiểm tra mở thẻ</b>.`:"Chưa đọc CIC – tải file CIC trong <b>Kiểm tra mở thẻ</b> để app tự điền.";
   cuRows();cuCbRender();
   $("#cuSaved").innerHTML=(rec?`Tạo ${esc(fmtTime(rec.created||rec.at))} · sửa gần nhất ${esc(fmtTime(rec.at))}<br>`:"")+"Tự lưu trên máy khi sửa.";
   const nm=$("#cuNameIn");if(!String(c.name||"").trim()&&!isMe)setTimeout(()=>nm.focus(),60)}
+function cuCheckSum(c){c=c||cust;
+  let sm=null;try{sm=summaryOf(c)}catch(e){}const s1=stats(c);
+  $("#cuCheckS").innerHTML=[custHasCredit(c)?`${fmt(s1.cards)} thẻ ở ${s1.bankCount} ngân hàng · dùng ${Math.round(s1.util)}% hạn mức`:"Chưa nhập thẻ tín dụng hoặc CIC",c.cic&&c.cic.at?`CIC ngày ${esc(String(c.cic.at))}`:"",
+    sm?(sm.ok.length?`<b>Mở được ${sm.ok.length} ngân hàng</b>: ${esc(sm.ok.slice(0,4).join(", "))}${sm.ok.length>4?"…":""}`:sm.warn.length?`<b>Cần giảm dư nợ</b>: ${esc(sm.warn.slice(0,3).join(", "))}`:"Chưa có ngân hàng phù hợp"):""].filter(Boolean).join("<br>");}
+let cuCkT=0;const cuCkLater=()=>{clearTimeout(cuCkT);cuCkT=setTimeout(()=>{if(curView==="cust")cuCheckSum()},250)};
 function cuSubHtml(){const c=cust;if(c.isMe)return"Hồ sơ của bạn – cũng sửa được ở tab Tôi";const st=CS_ST[custSt(c)];return`${c.phone?esc(c.phone)+" · ":""}<span class="chip ${st[1]}">${st[0]}</span>`}
 function cuHead(){$("#cuName").textContent=custTitle();$("#cuSub").innerHTML=cuSubHtml();$("#cuAv").innerHTML=avHtml(cust.isMe?me:cust);tbSet();renderCrumbs()}
-function cuRows(){const c=cust;c.rows=c.rows||[];
-  $("#cuCards").innerHTML=c.rows.length?c.rows.map((r,i)=>`<div class="mrow" data-i="${i}"><input data-mf="bank" type="text" list="bankList" placeholder="Ngân hàng" value="${esc(r.bank)}" aria-label="Ngân hàng"><input data-mf="cards" class="num" type="number" inputmode="numeric" min="0" value="${esc(r.cards)}" placeholder="1" aria-label="Số thẻ"><input data-mf="limit" class="num" type="text" inputmode="decimal" value="${esc(r.limit)}" placeholder="VD 50" aria-label="Hạn mức triệu"><input data-mf="used" class="num" type="text" inputmode="decimal" value="${esc(r.used)}" placeholder="VD 10" aria-label="Đã dùng triệu"><button class="icon-btn" type="button" data-mdel="${i}" aria-label="Xoá dòng">×</button></div>`).join(""):`<p class="note" style="margin:0">Chưa có thẻ nào – bấm <b>+ Thêm ngân hàng</b>, mỗi ngân hàng một dòng. Không có thẻ tín dụng thì để trống.</p>`;
-  cuCardSum()}
+function cuRows(){cust.rows=cust.rows||[];ckRender("cu");cuCkLater()}
 function cuCardSum(){const st=stats(cust);$("#cuCardSum").textContent=st.cards?`${fmt(st.cards)} thẻ · ${fmt(st.limit)} tr · dùng ${Math.round(st.util)}%`:""}
+/* phần 1 – Tra cứu mở thẻ: chọn Tải CIC / Nhập tay; có dữ liệu thì hiện dải trạng thái, hồ sơ thu gọn, thẻ dạng danh sách (bấm dòng để sửa) */
+const ckUi={cu:{k:null,tay:false,prof:false,edit:-1},me:{k:null,tay:false,prof:false,edit:-1}};
+const ckObj=px=>px==="me"?me:cust;
+function ckHas(P,u){return!!(u.tay||P.cic||(P.rows||[]).some(r=>String(r.bank||"").trim())||+P.finCos>0||+P.debtGroup>1||P.bhxh)}
+function ckRender(px){const P=ckObj(px),u=ckUi[px],key=px==="me"?"me":(P.id||"new");if(u.k!==key){Object.assign(u,{k:key,tay:false,prof:false,edit:-1})}
+  P.rows=P.rows||[];const has=ckHas(P,u);$("#"+px+"Pick").hidden=has;$("#"+px+"Body").hidden=!has;{const g=$(px==="me"?"#meCheck":"#cuCheck");if(g)g.hidden=!has}
+  const dg=+(P.debtGroup||(P.badDebt?2:1)),cic=P.cic;
+  $("#"+px+"St").innerHTML=cic?`<span class="ck-st-i ok">${ckIcF}</span><span class="t">CIC ${cic.at?"ngày "+esc(String(cic.at)):"đã đọc"} · Nhóm ${dg}${cic.rank?" · hạng "+esc(String(cic.rank)):""}</span><button type="button" class="lk" data-ck="cic">Đọc lại</button>`
+    :`<span class="ck-st-i">${ckIcP}</span><span class="t">Nhập tay · chưa có CIC</span><button type="button" class="lk" data-ck="cic">Tải CIC</button>`;
+  $("#"+px+"St").className="ck-st"+(cic?" ok":"");
+  const job=JOBS[P.job||"hdld"]||"";
+  $("#"+px+"Sum").innerHTML=`<button type="button" class="ck-sb" data-ck="prof" aria-expanded="${u.prof}"><small>Việc làm</small><b>${esc(job.replace(/^Đi làm có /,""))}${P.bhxh?" · BHXH":""}</b></button><button type="button" class="ck-sb" data-ck="prof" aria-expanded="${u.prof}"><small>Nợ & cty tài chính</small><b>Nhóm ${dg} · ${+P.finCos||0} cty TC</b></button>`;
+  $("#"+px+"Prof").hidden=!u.prof;
+  const n=v=>{const x=String(v==null?"":v).trim();return x===""?"–":esc(x)};
+  $("#"+px+"Cards").innerHTML=P.rows.length?P.rows.map((r,i)=>(i===u.edit||!String(r.bank||"").trim())
+    ?`<div class="mrow ck-ed" data-i="${i}"><input data-mf="bank" type="text" list="bankList" placeholder="Tên ngân hàng (VD VPBank)" value="${esc(r.bank)}" aria-label="Ngân hàng"><div class="ck-ed3"><label>Số thẻ<input data-mf="cards" class="num" type="number" inputmode="numeric" min="0" value="${esc(r.cards)}" placeholder="1"></label><label>Hạn mức (tr)<input data-mf="limit" class="num" type="text" inputmode="decimal" value="${esc(r.limit)}" placeholder="VD 50"></label><label>Đã dùng (tr)<input data-mf="used" class="num" type="text" inputmode="decimal" value="${esc(r.used)}" placeholder="VD 10"></label></div><div class="ck-eda"><button class="lk del" type="button" data-mdel="${i}">Xoá dòng</button><button type="button" class="lk" data-ck="done">Xong</button></div></div>`
+    :`<button type="button" class="ck-row" data-ck="edit" data-i="${i}"><span class="l"><b>${esc(r.bank)}</b> · ${n(r.cards)} thẻ</span><span class="r">${n(r.limit)}tr · dùng ${String(r.used==null?"":r.used).trim()===""?0:esc(r.used)}</span><span class="go">›</span></button>`).join("")
+    :`<p class="note" style="margin:0 0 8px">Chưa có thẻ nào. Không có thẻ tín dụng thì để trống.</p>`;
+  const st=stats(P);$("#"+px+"CardSum").textContent=st.cards?`${fmt(st.cards)} thẻ · ${fmt(st.limit)} tr · dùng ${Math.round(st.util)}%`:""}
+const ckIcF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/></svg>',
+  ckIcP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg>';
+function ckSaved(px){if(px==="me"){save(K_ME,me);if(cust.isMe)cust=me}else edited()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ck]");if(!b)return;const w=b.closest("[data-ckp]");if(!w)return;const px=w.dataset.ckp,u=ckUi[px],a=b.dataset.ck;
+  if(a==="cic"){if(px==="me"&&!cust.isMe){save(K_ME,me);cust=me;cicFiles={};xState=null;saveCust()}$("#cicFile").click();return}
+  if(a==="tay"){u.tay=true;u.prof=true;ckRender(px);setTimeout(()=>{const j=$("#"+px+"Job");j&&j.focus()},30);return}
+  if(a==="prof"){u.prof=!u.prof;ckRender(px);return}
+  if(a==="profok"){u.prof=false;ckRender(px);return}
+  if(a==="edit"){u.edit=+b.dataset.i;ckRender(px);const el=$(`#${px}Cards .mrow input[data-mf="limit"]`);el&&el.focus();return}
+  if(a==="done"){u.edit=-1;ckRender(px);ckSaved(px)}});
+["cu","me"].forEach(px=>["Job","Bhxh","Debt","Fin"].forEach(f=>$("#"+px+f).addEventListener("change",()=>setTimeout(()=>{if(px==="cu")cuCkLater();if(!ckUi[px].prof)return;const P=ckObj(px),dg=+(P.debtGroup||(P.badDebt?2:1)),job=JOBS[P.job||"hdld"]||"";
+  const bs=$("#"+px+"Sum").querySelectorAll("b");if(bs.length===2){bs[0].textContent=job.replace(/^Đi làm có /,"")+(P.bhxh?" · BHXH":"");bs[1].textContent=`Nhóm ${dg} · ${+P.finCos||0} cty TC`}
+  if(P.cic)$("#"+px+"St .t").textContent=$("#"+px+"St .t").textContent.replace(/Nhóm \d/,"Nhóm "+dg)},0))));
 function cuCbRender(){const q=$("#cuCbQ");q.hidden=cbOf(cust).cards.length<=6;$("#cuCbCards").innerHTML=cpCardsHtml(cust,"Chưa có thẻ hoàn tiền nào. Gõ tên thẻ hoặc ngân hàng bên dưới để thêm.",q.value);cpFillSel("#cuCbFind","#cuCbCard",cust)}
 [["#cuNameIn","name"],["#cuPhone","phone"],["#cuNote","note"]].forEach(([sel,f])=>$(sel).addEventListener("input",e=>{cust[f]=e.target.value;edited();cuHead();if(f==="phone")cuPhoneW()}));
 function cuPhoneW(){const w=$("#cuPhoneW");if(!w)return;const c=phCheck(cust.phone,cust.id);w.textContent=!c.ok?c.msg:c.dup?`Trùng số với khách ${c.dup}`:""}
@@ -5447,9 +5503,9 @@ $("#cuJob").addEventListener("change",e=>{cust.job=e.target.value;edited()});
 $("#cuBhxh").addEventListener("change",e=>{cust.bhxh=e.target.checked;edited()});
 $("#cuDebt").addEventListener("change",e=>{cust.debtGroup=+e.target.value;cust.badDebt=cust.debtGroup>=2;edited()});
 $("#cuFin").addEventListener("input",e=>{cust.finCos=Math.max(0,parseInt(e.target.value)||0);edited()});
-$("#cuCards").addEventListener("input",e=>{const f=e.target.dataset.mf;if(!f)return;cust.rows[+e.target.closest(".mrow").dataset.i][f]=e.target.value;cuCardSum();edited()});
-$("#cuCards").addEventListener("click",e=>{const d=e.target.closest("[data-mdel]");if(!d)return;cust.rows.splice(+d.dataset.mdel,1);cuRows();edited()});
-$("#cuAddCard").addEventListener("click",()=>{cust.rows=cust.rows||[];cust.rows.push({bank:"",cards:1,limit:"",used:""});cuRows();edited();const el=$("#cuCards .mrow:last-child input");el&&el.focus()});
+$("#cuCards").addEventListener("input",e=>{const f=e.target.dataset.mf;if(!f)return;cust.rows[+e.target.closest(".mrow").dataset.i][f]=e.target.value;cuCardSum();edited();cuCkLater()});
+$("#cuCards").addEventListener("click",e=>{const d=e.target.closest("[data-mdel]");if(!d)return;cust.rows.splice(+d.dataset.mdel,1);ckUi.cu.edit=-1;cuRows();edited()});
+$("#cuAddCard").addEventListener("click",()=>{cust.rows=cust.rows||[];cust.rows.push({bank:"",cards:1,limit:"",used:""});ckUi.cu.edit=cust.rows.length-1;cuRows();edited();const el=$("#cuCards .mrow input");el&&el.focus()});
 cpCardsBind("#cuCbCards",()=>cust,()=>saveCust(),full=>{if(full)cuCbRender()});
 $("#cuCbQ").addEventListener("input",()=>{$("#cuCbCards").innerHTML=cpCardsHtml(cust,"",$("#cuCbQ").value)});
 $("#cuCbFind").addEventListener("input",()=>cpFillSel("#cuCbFind","#cuCbCard",cust));

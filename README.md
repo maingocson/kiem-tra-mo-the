@@ -331,3 +331,9 @@ mau-bang-dieu-kien.csv   bảng điều kiện mẫu (có thể Phục hồi t�
 - Số điện thoại khách: chỉ chữ số (cho phép +84, dấu cách, chấm, gạch), 9–11 số; trùng số khách khác thì cảnh báo và phải bấm lần 2.
 - Nút Back của trình duyệt/iPhone: mỗi lần bấm lùi đúng một màn, không còn lần bấm "chết" sau khi tải lại trang hay đổi tab. Chỉ còn một nút quay lại (mũi tên trên đầu trang).
 - `sw.js`: mở được app khi mất mạng (bản đã lưu lần gần nhất). Có mạng thì luôn lấy bản mới nhất. Dữ liệu khách vẫn chỉ nằm trên máy.
+
+## Phần 1 – Tra cứu mở thẻ (hồ sơ khách và tab Tôi)
+
+- Chưa có dữ liệu: hai ô lớn **Tải file CIC** (app đọc PDF CIC vay/CIC thẻ và tự điền) và **Nhập tay**.
+- Đã có dữ liệu: dải trạng thái "CIC ngày … · Nhóm …" (hoặc "Nhập tay · chưa có CIC") kèm nút Đọc lại / Tải CIC; hồ sơ thu gọn thành hai ô Việc làm và Nợ & cty tài chính (bấm để sửa); thẻ tín dụng hiện thành danh sách, bấm một dòng để sửa.
+- Nút **Kiểm tra mở thẻ** ở cuối, cập nhật số ngân hàng mở được ngay khi nhập.
