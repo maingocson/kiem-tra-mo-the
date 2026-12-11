@@ -215,6 +215,7 @@ body.editing .wrap{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))}
 .cnotes .b{color:var(--bad);font-weight:600} .cnotes .w,.cnotes .u{color:var(--warn)}
 .cic-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .cic-head b{font-size:16px}
+.pmoi{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;background:#fff6db;color:#7a5600;border:1px solid #f1d27a;border-radius:10px;padding:10px;margin:-6px 0 14px}.pmoi[hidden]{display:none}.pmoi span{flex:1 1 200px}
 .confirm{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;background:var(--bad-soft);color:var(--bad);border-radius:10px;padding:10px}
 @media (max-width:380px){.rule.edit .grid3{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr}.grid3 label:first-child{grid-column:1/-1}.totals strong{font-size:13px}}
 /* Hoàn tiền */
@@ -1064,6 +1065,7 @@ nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
     <img id="brandLogo" alt="Smart-B" hidden>
   </header>
   <div class="policy" id="policyBar"><span class="dot" id="pDot"></span><span id="pText">…</span><button class="btn2" id="pSync" type="button" title="Tải bảng chính sách chung mới nhất">⟳ Cập nhật</button></div>
+  <div id="pMoi" class="pmoi" hidden><span id="pMoiTxt"></span><button class="btn2 acc" id="pMoiOk" type="button">Cập nhật ngay</button><button class="btn2" id="pMoiSau" type="button">Để sau</button></div>
   <input type="file" id="pFile" accept=".csv,text/csv,text/plain" hidden>
   <div id="pConfirm" class="confirm" hidden style="margin:-6px 0 14px"><span id="pMsg"></span>
     <button class="btn2 danger" id="pYes" type="button">Cập nhật</button><button class="btn2" id="pNo" type="button">Huỷ</button></div>
@@ -1893,7 +1895,7 @@ function dungChung(p){ /* dùng bảng chung + ghi lại ai gửi, lúc nào (hi
   applyPolicy(p,"chung");
   if(p.meta){cache.meta=p.meta;save(K_CACHE,cache);const v=versions();if(v[0]&&v[0].text===p.text){v[0].source="Bảng chung · "+moTaChung(p.meta);save(K_VER,v)}renderVersions();showPolicy()}
 }
-function nutChung(moi){const b=$("#pSync");b.classList.toggle("acc",!!moi);b.textContent=moi?"⟳ Có bảng mới":"⟳ Cập nhật"}
+function nutChung(moi){$("#pMoi").hidden=!moi||$("#pMoi").dataset.sau==="1";const b=$("#pSync");b.classList.toggle("acc",!!moi);b.textContent=moi?"⟳ Có bảng mới":"⟳ Cập nhật"}
 $("#pSync").addEventListener("click",async()=>{
   if(editing){toast("Đang sửa điều kiện: Lưu hoặc Huỷ trước rồi bấm Cập nhật");return}
   const b=$("#pSync");b.disabled=true;b.textContent="Đang tải…";
@@ -1912,11 +1914,13 @@ function kiemChung(){
   if(editing)return;
   taiChung().then(p=>{
     if(giongChung(p))return nutChung(false);
-    if(!autoChung()){nutChung(true);if(daBaoChung===p.text)return;daBaoChung=p.text;toast(`Có bảng chính sách mới${p.meta?` (${moTaChung(p.meta)})`:""}. Bấm ⟳ Có bảng mới ở đầu trang để cập nhật.`);return}
+    if(!autoChung()){if(daBaoChung!==p.text){daBaoChung=p.text;$("#pMoi").dataset.sau="";$("#pMoiTxt").textContent=`🔔 Có bảng chính sách mở thẻ mới${p.meta?` (${moTaChung(p.meta)})`:""}.`}nutChung(true);return}
     dungChung(p);nutChung(false);toast(`Đã tự cập nhật bảng chính sách chung: ${rules.length} ngân hàng`);
     if(!$("#results").hidden)runCheck(false);
   }).catch(()=>{});
 }
+$("#pMoiOk").addEventListener("click",()=>$("#pSync").click());
+$("#pMoiSau").addEventListener("click",()=>{$("#pMoi").dataset.sau="1";$("#pMoi").hidden=true});
 $("#autoChung").checked=autoChung();
 $("#autoChung").addEventListener("change",e=>{localStorage.setItem(K_AUTO,e.target.checked?"1":"0");toast(e.target.checked?"Máy này sẽ tự cập nhật bảng chính sách chung":"Đã tắt tự cập nhật");if(e.target.checked)kiemChung()});
 setTimeout(kiemChung,1500);
