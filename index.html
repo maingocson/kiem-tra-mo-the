@@ -2096,6 +2096,13 @@ function cRows(lines){
   });
   return rows;
 }
+const cLaSTT=l=>/^\d+$/.test(l.it[0].s)&&l.it[0].x<85;
+/* hàng có số STT nằm giữa: mỗi dòng thuộc về số STT gần nó nhất theo chiều dọc (cùng trang) */
+function cRowsGiua(lines){
+  const neo=lines.filter(cLaSTT),rows=neo.map(l=>({l,ds:[]}));
+  lines.forEach(l=>{let best=null,d=1e9;rows.forEach(r=>{if(r.l.p!==l.p)return;const x=Math.abs(r.l.y-l.y);if(x<d||(x===d&&r.l.y>l.y)){d=x;best=r}});if(best)best.ds.push(l)});
+  return rows.map(r=>({it:r.ds.sort((a,b)=>b.y-a.y).flatMap(l=>l===r.l?l.it.slice(1):l.it)}));
+}
 function cicCommon(L){
   const t=L.map(l=>l.t).join("\n");
   return{name:cField(L,/^Tên khách hàng:?\s+(.+)$/),cic:cField(L,/^Mã số CIC:?\s+(\d+)/),id:cField(L,/^Số CMTND\/MST HKD\s+(\d+)/),
@@ -2147,10 +2154,25 @@ function parseThe(L){
   const s12=cSlice(L,/^1\.2\.\s/,/^(1\.3\.|2\.\s)/)||[];
   const hd=s12.find(l=>l.it.some(i=>i.s==="Tình"));
   if(hd){
-    const tens=hd.it.filter(i=>i.s==="Tên"),xs=hd.it.find(i=>i.s==="Tình").x-6;
-    const xc=(tens[1]||{x:xs-70}).x-15,xl=(hd.it.find(i=>i.s==="Hạn")||{x:xs+62}).x-8;
-    cRows(s12).forEach(row=>{
-      const g=[[],[],[],[]];row.it.forEach(i=>g[i.x>=xl?3:i.x>=xs?2:i.x>=xc?1:0].push(i.s));
+    let tens=hd.it.filter(i=>i.s==="Tên"),xs=hd.it.find(i=>i.s==="Tình").x-6;
+    let xc=(tens[1]||{x:xs-70}).x-15,xl=(hd.it.find(i=>i.s==="Hạn")||{x:xs+62}).x-8,rows=null;
+    if(tens.length<2){
+      /* Mẫu PVcomBank: tiêu đề cột nằm trên nhiều dòng, mỗi ô 1 cụm chữ; số STT nằm giữa hàng (chữ của hàng ở cả trên lẫn dưới số STT) */
+      const isH=l=>l.it.every(i=>/^(STT|Tên|Tình|trạng|thái|Hạn|mức|tín dụng|dụng|\(|Triệu|VNĐ|Đơn vị)/i.test(i.s));
+      const k=s12.indexOf(hd);let a=k,b=k;while(a>0&&isH(s12[a-1]))a--;while(b<s12.length-1&&isH(s12[b+1]))b++;
+      const hi=s12.slice(a,b+1).flatMap(l=>l.it),ten=hi.filter(i=>/^Tên/.test(i.s)).sort((x,y)=>x.x-y.x),han=hi.find(i=>/^Hạn/.test(i.s));
+      if(ten.length>1)xc=ten[1].x-15;
+      if(han)xl=han.x-8;
+      const body=s12.slice(b+1).filter(l=>!isH(l));
+      if(body.length&&!cLaSTT(body[0]))rows=cRowsGiua(body);
+    }
+    (rows||cRows(s12)).forEach(row=>{
+      const g=[[],[],[],[]];
+      if(rows){
+        /* mẫu PVcomBank: chữ trong ô canh giữa nên không dựa hẳn vào vị trí cột; tình trạng nhận theo chữ, hạn mức là số ở cột cuối */
+        const TT=/^(Đang|hoạt|động|Đã|đóng|Tạm|khóa|khoá|Ngừng|ngừng|sử|dụng|Chưa|kích|Hủy|hủy|Huỷ|huỷ)$/;
+        row.it.forEach(i=>{if(i.x<xc)g[0].push(i.s);else if(TT.test(i.s))g[2].push(i.s);else if(i.x>=xl&&NUM.test(i.s))g[3].push(i.s);else g[1].push(i.s)});
+      }else row.it.forEach(i=>g[i.x>=xl?3:i.x>=xs?2:i.x>=xc?1:0].push(i.s));
       r.cards.push({raw:g[0].join(" "),card:g[1].join(" "),status:g[2].join(" "),limit:cInt(g[3].join(""))});
     });
   }
@@ -2186,7 +2208,8 @@ const fmtD=t=>new Date(t).toLocaleDateString("vi-VN",{day:"2-digit",month:"2-dig
 function cicCombine(q,t){
   const a=q||t,notes=[],why=[];
   const rows=new Map(),add=(raw,cards,limit,used)=>{const b=cicBank(raw),k=canon(b.name);const o=rows.get(k)||{bank:b.name,cards:0,limit:0,used:0,known:b.known};o.cards+=cards;o.limit+=limit;o.used+=used;rows.set(k,o)};
-  if(q&&q.cards)q.cards.forEach(c=>{if(c.count||c.limit||c.used)add(c.raw,c.count||1,c.limit,c.used)});
+  /* CIC vay có mục thẻ nhưng không đọc ra số nào (mẫu khác) thì lấy thẻ từ CIC thẻ */
+  if(q&&q.cards&&q.cards.some(c=>c.count||c.limit||c.used))q.cards.forEach(c=>{if(c.count||c.limit||c.used)add(c.raw,c.count||1,c.limit,c.used)});
   else if(t){
     const due=new Map();t.pay.forEach(p=>{const k=canon(cicBank(p.raw).name);due.set(k,(due.get(k)||0)+p.due)});
     const seen=new Set();
@@ -2254,7 +2277,8 @@ async function cicRead(files){
       try{L=await pdfLines(f)}catch(e){console.error(e);if(!window.pdfjsLib){errs.push("Chưa tải được bộ đọc PDF – kiểm tra kết nối mạng");break}errs.push(`${f.name}: không mở được file`);continue}
       const all=L.map(l=>l.t).join(" ");
       if(!L.length){errs.push(`${f.name}: file là ảnh chụp, không có chữ để đọc`);continue}
-      const kind=/BÁO CÁO THÔNG TIN THẺ TÍN DỤNG/i.test(all)?"the":/QUAN HỆ TÍN DỤNG/i.test(all)?"qhtd":null;
+      /* CIC thẻ: tiêu đề mẫu TPBank, hoặc có mục "1.2. Thông tin về tổ chức phát hành thẻ" (mẫu PVcomBank tiêu đề khác) */
+      const kind=(/BÁO CÁO THÔNG TIN THẺ TÍN DỤNG/i.test(all)||/\d\.\d\.\s*Thông tin về tổ chức phát hành thẻ/i.test(all))?"the":/QUAN HỆ TÍN DỤNG/i.test(all)?"qhtd":null;
       if(!kind){errs.push(`${f.name}: không phải báo cáo CIC vay hoặc CIC thẻ`);continue}
       const r=kind==="the"?parseThe(L):parseQhtd(L);
       const other=cicFiles[kind==="the"?"qhtd":"the"];
