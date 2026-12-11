@@ -1806,7 +1806,7 @@ const fmtDay=t=>new Date(t).toLocaleDateString("vi-VN",{day:"2-digit",month:"2-d
 /* thanh đầu trang: ngày của bảng điều kiện đang dùng; nạp file điều kiện mới ở menu trái > Cập nhật điều kiện mở thẻ */
 function showPolicy(){
   if(usingSample)return setPolicy("wait",`Bảng điều kiện mặc định · ${rules.length} ngân hàng`);
-  setPolicy("on",`Điều kiện ngày <b>${fmtDay(cache.at)}</b> · ${rules.length} ngân hàng`);
+  setPolicy("on",`Điều kiện ngày <b>${fmtDay(cache.at)}</b> · ${rules.length} ngân hàng${cache.meta&&cache.meta.nguoi?` · ${esc(cache.meta.nguoi)}`:""}`);
 }
 /* ---------- Lưu trên máy: lịch sử, sao lưu, phục hồi ---------- */
 const SRC={edit:"Sửa trên app",file:"Phục hồi từ file",old:"Khôi phục bản cũ",drive:"Tải từ Drive",admin:"Sửa trên app",shared:"Bản chung (cũ)"};
@@ -1884,9 +1884,15 @@ async function taiChung(){
   const r=await fetch(CHUNG_URL+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw r.status;
   const text=chuanCsv(await r.text()),list=parseCSV(text);
   if(!list.map(normRule).some(x=>x.name))throw "csv";
-  return{text,list};
+  let meta=null;try{const m=await fetch("chinh-sach-chung.json?t="+Date.now(),{cache:"no-store"});if(m.ok)meta=await m.json()}catch(e){}
+  return{text,list,meta};
 }
 const giongChung=p=>!!cache&&chuanCsv(cache.text)===p.text;
+const moTaChung=m=>m?[m.nguoi&&`${m.nguoi} gửi`,m.gui_luc,m.duyet&&m.duyet!==m.nguoi&&`${m.duyet} duyệt`].filter(Boolean).join(" · "):"";
+function dungChung(p){ /* dùng bảng chung + ghi lại ai gửi, lúc nào (hiện ở thanh trên cùng và danh sách bản đã lưu) */
+  applyPolicy(p,"chung");
+  if(p.meta){cache.meta=p.meta;save(K_CACHE,cache);const v=versions();if(v[0]&&v[0].text===p.text){v[0].source="Bảng chung · "+moTaChung(p.meta);save(K_VER,v)}renderVersions();showPolicy()}
+}
 function nutChung(moi){const b=$("#pSync");b.classList.toggle("acc",!!moi);b.textContent=moi?"⟳ Có bảng mới":"⟳ Cập nhật"}
 $("#pSync").addEventListener("click",async()=>{
   if(editing){toast("Đang sửa điều kiện: Lưu hoặc Huỷ trước rồi bấm Cập nhật");return}
@@ -1894,25 +1900,26 @@ $("#pSync").addEventListener("click",async()=>{
   try{
     const p=await taiChung();
     if(giongChung(p))toast("Máy này đã có bảng chính sách mới nhất");
-    else{applyPolicy(p,"chung");toast(`Đã cập nhật bảng chính sách chung: ${rules.length} ngân hàng`);if(!$("#results").hidden)runCheck(false)}
+    else{dungChung(p);toast(`Đã cập nhật bảng chính sách chung: ${rules.length} ngân hàng`);if(!$("#results").hidden)runCheck(false)}
     nutChung(false);
   }catch(e){nutChung(false);toast(e===404?"Chưa có bảng chính sách chung":"Chưa tải được bảng chung, kiểm tra mạng rồi thử lại")}
   b.disabled=false;
 });
-/* mở app, quay lại app, và mỗi 5 phút: có bảng mới thì nút sáng lên; máy bật "Tự cập nhật" thì thay luôn */
+/* mở app và quay lại app (Sơn 11/12: không quét định kỳ): có bảng mới thì nút sáng lên; máy bật "Tự cập nhật" thì thay luôn */
 const K_AUTO="kmt.autoChung.v1",autoChung=()=>localStorage.getItem(K_AUTO)==="1";
+let daBaoChung="";
 function kiemChung(){
   if(editing)return;
   taiChung().then(p=>{
     if(giongChung(p))return nutChung(false);
-    if(!autoChung())return nutChung(true);
-    applyPolicy(p,"chung");nutChung(false);toast(`Đã tự cập nhật bảng chính sách chung: ${rules.length} ngân hàng`);
+    if(!autoChung()){nutChung(true);if(daBaoChung===p.text)return;daBaoChung=p.text;toast(`Có bảng chính sách mới${p.meta?` (${moTaChung(p.meta)})`:""}. Bấm ⟳ Có bảng mới ở đầu trang để cập nhật.`);return}
+    dungChung(p);nutChung(false);toast(`Đã tự cập nhật bảng chính sách chung: ${rules.length} ngân hàng`);
     if(!$("#results").hidden)runCheck(false);
   }).catch(()=>{});
 }
 $("#autoChung").checked=autoChung();
 $("#autoChung").addEventListener("change",e=>{localStorage.setItem(K_AUTO,e.target.checked?"1":"0");toast(e.target.checked?"Máy này sẽ tự cập nhật bảng chính sách chung":"Đã tắt tự cập nhật");if(e.target.checked)kiemChung()});
-setTimeout(kiemChung,1500);setInterval(kiemChung,5*60e3);
+setTimeout(kiemChung,1500);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)kiemChung()});
 /* ---------- Sửa điều kiện trên app ---------- */
 const HEAD=["Ngân hàng","Tên gọi khác","Áp dụng","Tỷ lệ sử dụng tối đa (%)","Số thẻ tối đa","Số CTTC tối đa","Cần công việc","Cần thẻ cũ","Bắt buộc BHXH","Ghi chú"];
