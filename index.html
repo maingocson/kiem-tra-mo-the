@@ -1045,7 +1045,7 @@ nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
     <span class="tb-r" aria-hidden="true"></span>
     <img id="brandLogo" alt="Smart-B" hidden>
   </header>
-  <div class="policy" id="policyBar"><span class="dot" id="pDot"></span><span id="pText">…</span></div>
+  <div class="policy" id="policyBar"><span class="dot" id="pDot"></span><span id="pText">…</span><button class="btn2" id="pSync" type="button" title="Tải bảng chính sách chung mới nhất">⟳ Cập nhật</button></div>
   <input type="file" id="pFile" accept=".csv,text/csv,text/plain" hidden>
   <div id="pConfirm" class="confirm" hidden style="margin:-6px 0 14px"><span id="pMsg"></span>
     <button class="btn2 danger" id="pYes" type="button">Cập nhật</button><button class="btn2" id="pNo" type="button">Huỷ</button></div>
@@ -1847,6 +1847,31 @@ function applyPolicy(p,source){
   setRules(p.list,true);showPolicy();
   if(changed||!versions().some(x=>x.text===p.text))addVersion(p.text,rules.length,source||"drive");else renderVersions();
 }
+/* ---------- Bảng chính sách chung (Sơn 11/12) ----------
+   Người được chỉ định gửi file CSV "Sao lưu chính sách mở thẻ" cho bot Sonai/SonAI-Tele,
+   bot đưa lên đây thành chinh-sach-chung.csv. Ai bấm ⟳ Cập nhật là máy đó có bảng mới. */
+SRC.chung="Bảng chung";
+const CHUNG_URL="chinh-sach-chung.csv",chuanCsv=t=>String(t||"").replace(/^\uFEFF/,"").replace(/\r\n/g,"\n");
+async function taiChung(){
+  const r=await fetch(CHUNG_URL+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw r.status;
+  const text=chuanCsv(await r.text()),list=parseCSV(text);
+  if(!list.map(normRule).some(x=>x.name))throw "csv";
+  return{text,list};
+}
+const giongChung=p=>!!cache&&chuanCsv(cache.text)===p.text;
+function nutChung(moi){const b=$("#pSync");b.classList.toggle("acc",!!moi);b.textContent=moi?"⟳ Có bảng mới":"⟳ Cập nhật"}
+$("#pSync").addEventListener("click",async()=>{
+  if(editing){toast("Đang sửa điều kiện: Lưu hoặc Huỷ trước rồi bấm Cập nhật");return}
+  const b=$("#pSync");b.disabled=true;b.textContent="Đang tải…";
+  try{
+    const p=await taiChung();
+    if(giongChung(p))toast("Máy này đã có bảng chính sách mới nhất");
+    else{applyPolicy(p,"chung");toast(`Đã cập nhật bảng chính sách chung: ${rules.length} ngân hàng`);if(!$("#results").hidden)runCheck(false)}
+    nutChung(false);
+  }catch(e){nutChung(false);toast(e===404?"Chưa có bảng chính sách chung":"Chưa tải được bảng chung, kiểm tra mạng rồi thử lại")}
+  b.disabled=false;
+});
+setTimeout(()=>taiChung().then(p=>nutChung(!giongChung(p))).catch(()=>{}),1500); /* mở app: có bảng mới thì nút sáng lên */
 /* ---------- Sửa điều kiện trên app ---------- */
 const HEAD=["Ngân hàng","Tên gọi khác","Áp dụng","Tỷ lệ sử dụng tối đa (%)","Số thẻ tối đa","Số CTTC tối đa","Cần công việc","Cần thẻ cũ","Bắt buộc BHXH","Ghi chú"];
 const JOBK=["hdld","hkd","online","tudo"],JOBN={hdld:"HĐLĐ",hkd:"HKD",online:"Online",tudo:"Tự do"};
