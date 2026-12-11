@@ -215,7 +215,12 @@ body.editing .wrap{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))}
 .cnotes .b{color:var(--bad);font-weight:600} .cnotes .w,.cnotes .u{color:var(--warn)}
 .cic-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .cic-head b{font-size:16px}
-.pmoi{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;background:#fff6db;color:#7a5600;border:1px solid #f1d27a;border-radius:10px;padding:10px;margin:-6px 0 14px}.pmoi[hidden]{display:none}.pmoi span{flex:1 1 200px}
+/* thẻ "Có bảng chính sách mới": cùng kiểu thẻ Thể lệ vừa đổi, màu nhấn của app */
+.pmoi{display:flex;align-items:center;gap:12px;background:color-mix(in srgb,var(--accent) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:14px;padding:11px 10px 11px 14px;margin-bottom:12px;cursor:pointer}.pmoi[hidden]{display:none}
+.pmoi .ic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff}.pmoi .ic svg{width:18px;height:18px}
+.pmoi .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.35}.pmoi .t b{font-size:15px;color:var(--ink)}.pmoi .t small{font-size:13px;color:var(--muted)}
+.pmoi .ok{flex:none;font:inherit;font-size:13px;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:999px;padding:7px 12px;cursor:pointer}
+.pmoi .x{flex:none;font:inherit;font-size:18px;line-height:1;color:var(--muted);background:transparent;border:0;padding:4px 6px;cursor:pointer}
 .confirm{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;background:var(--bad-soft);color:var(--bad);border-radius:10px;padding:10px}
 @media (max-width:380px){.rule.edit .grid3{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr}.grid3 label:first-child{grid-column:1/-1}.totals strong{font-size:13px}}
 /* Hoàn tiền */
@@ -1065,7 +1070,6 @@ nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
     <img id="brandLogo" alt="Smart-B" hidden>
   </header>
   <div class="policy" id="policyBar"><span class="dot" id="pDot"></span><span id="pText">…</span><button class="btn2" id="pSync" type="button" title="Tải bảng chính sách chung mới nhất">⟳ Cập nhật</button></div>
-  <div id="pMoi" class="pmoi" hidden><span id="pMoiTxt"></span><button class="btn2 acc" id="pMoiOk" type="button">Cập nhật ngay</button><button class="btn2" id="pMoiSau" type="button">Để sau</button></div>
   <input type="file" id="pFile" accept=".csv,text/csv,text/plain" hidden>
   <div id="pConfirm" class="confirm" hidden style="margin:-6px 0 14px"><span id="pMsg"></span>
     <button class="btn2 danger" id="pYes" type="button">Cập nhật</button><button class="btn2" id="pNo" type="button">Huỷ</button></div>
@@ -1154,7 +1158,7 @@ nav.tabs .sb-logo,nav.tabs .sb-x,nav.tabs .sb-me,.rail{display:none}
   <div class="view" id="v-home" hidden>
     <section class="hm-head"><b id="hmHi"></b><small id="hmDate"></small></section>
     <div class="xtabs" id="hmTabs" role="tablist"><button type="button" role="tab" data-hmtab="sum" aria-selected="true">Tổng quan</button><button type="button" role="tab" data-hmtab="todo" aria-selected="false">Việc cần làm<span class="xn" id="hmTodoN" hidden></span></button></div>
-    <div id="hmSum" class="stack"><div id="hmTl"></div><div id="hmMe"></div><div class="hm-stats" id="hmStats"></div></div>
+    <div id="hmSum" class="stack"><div id="pMoi" class="pmoi" hidden role="button" tabindex="0"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span><span class="t"><b>Bảng chính sách mới</b><small id="pMoiTxt"></small></span><button class="ok" id="pMoiOk" type="button">Cập nhật</button><button class="x" id="pMoiSau" type="button" aria-label="Để sau" title="Để sau">✕</button></div><div id="hmTl"></div><div id="hmMe"></div><div class="hm-stats" id="hmStats"></div></div>
     <div id="hmTodo" class="stack" hidden></div>
   </div>
 
@@ -1914,13 +1918,14 @@ function kiemChung(){
   if(editing)return;
   taiChung().then(p=>{
     if(giongChung(p))return nutChung(false);
-    if(!autoChung()){if(daBaoChung!==p.text){daBaoChung=p.text;$("#pMoi").dataset.sau="";$("#pMoiTxt").textContent=`🔔 Có bảng chính sách mở thẻ mới${p.meta?` (${moTaChung(p.meta)})`:""}.`}nutChung(true);return}
+    if(!autoChung()){if(daBaoChung!==p.text){daBaoChung=p.text;$("#pMoi").dataset.sau="";$("#pMoiTxt").textContent=p.meta?moTaChung(p.meta).replace(/(\d\d\/\d\d)\/\d{4}/,"$1"):"Bấm để dùng bảng mới trên máy này"}nutChung(true);return}
     dungChung(p);nutChung(false);toast(`Đã tự cập nhật bảng chính sách chung: ${rules.length} ngân hàng`);
     if(!$("#results").hidden)runCheck(false);
   }).catch(()=>{});
 }
-$("#pMoiOk").addEventListener("click",()=>$("#pSync").click());
-$("#pMoiSau").addEventListener("click",()=>{$("#pMoi").dataset.sau="1";$("#pMoi").hidden=true});
+$("#pMoi").addEventListener("click",()=>$("#pSync").click());
+$("#pMoiOk").addEventListener("click",e=>{e.stopPropagation();$("#pSync").click()});
+$("#pMoiSau").addEventListener("click",e=>{e.stopPropagation();$("#pMoi").dataset.sau="1";$("#pMoi").hidden=true});
 $("#autoChung").checked=autoChung();
 $("#autoChung").addEventListener("change",e=>{localStorage.setItem(K_AUTO,e.target.checked?"1":"0");toast(e.target.checked?"Máy này sẽ tự cập nhật bảng chính sách chung":"Đã tắt tự cập nhật");if(e.target.checked)kiemChung()});
 setTimeout(kiemChung,1500);
