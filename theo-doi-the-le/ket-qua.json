@@ -1,6 +1,6 @@
 {
  "v": 1,
- "checked": "2026-12-11T18:53:12+07:00",
+ "checked": "2026-12-12T17:35:39+07:00",
  "n": 55,
  "sheet": "ok",
  "items": [
@@ -12,7 +12,7 @@
      "name": "ACB Visa Platinum"
     }
    ],
-   "checked": "2026-12-11T18:33:46+07:00",
+   "checked": "2026-12-12T17:17:45+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:19:10+07:00",
    "status": "ok",
@@ -26,7 +26,7 @@
      "name": "ACB Visa Signature (và Privilege Visa Signature)"
     }
    ],
-   "checked": "2026-12-11T18:33:52+07:00",
+   "checked": "2026-12-12T17:17:52+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:19:15+07:00",
    "status": "ok",
@@ -40,7 +40,7 @@
      "name": "CIMB OCTO Preferred (Revi cho khách ưu tiên)"
     }
    ],
-   "checked": "2026-12-11T18:34:31+07:00",
+   "checked": "2026-12-12T17:18:30+07:00",
    "kind": "html",
    "since": "2026-12-03T12:19:17+07:00",
    "status": "ok",
@@ -58,7 +58,7 @@
      "name": "Cake by VPBank Thẻ tín dụng 2in1 – cơ chế Premium"
     }
    ],
-   "checked": "2026-12-11T18:34:31+07:00",
+   "checked": "2026-12-12T17:18:30+07:00",
    "kind": "img",
    "since": "2026-12-03T12:19:17+07:00",
    "status": "ok",
@@ -72,7 +72,7 @@
      "name": "Kienlongbank JCB Ultimate"
     }
    ],
-   "checked": "2026-12-11T18:34:31+07:00",
+   "checked": "2026-12-12T17:18:30+07:00",
    "status": "ok",
    "kind": "html",
    "since": "2026-12-03T12:46:51+07:00",
@@ -86,7 +86,7 @@
      "name": "Kienlongbank Visa Elite"
     }
    ],
-   "checked": "2026-12-11T18:34:31+07:00",
+   "checked": "2026-12-12T17:18:31+07:00",
    "status": "ok",
    "kind": "html",
    "since": "2026-12-03T12:46:51+07:00",
@@ -100,7 +100,7 @@
      "name": "LPBank JCB Ultimate"
     }
    ],
-   "checked": "2026-12-11T18:34:31+07:00",
+   "checked": "2026-12-12T17:18:31+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:22:32+07:00",
    "status": "ok",
@@ -126,7 +126,7 @@
      "name": "LPBank Visa Standard"
     }
    ],
-   "checked": "2026-12-11T18:34:34+07:00",
+   "checked": "2026-12-12T17:18:33+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:22:35+07:00",
    "status": "ok",
@@ -140,7 +140,7 @@
      "name": "LPBank Visa Signature"
     }
    ],
-   "checked": "2026-12-11T18:35:26+07:00",
+   "checked": "2026-12-12T17:18:37+07:00",
    "kind": "html",
    "since": "2026-12-03T12:22:40+07:00",
    "status": "ok",
@@ -154,7 +154,7 @@
      "name": "MSB Mastercard Family"
     }
    ],
-   "checked": "2026-12-11T18:35:26+07:00",
+   "checked": "2026-12-12T17:18:43+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:22:44+07:00",
    "status": "ok",
@@ -168,7 +168,7 @@
      "name": "MSB Mastercard Green World"
     }
    ],
-   "checked": "2026-12-11T18:35:29+07:00",
+   "checked": "2026-12-12T17:18:47+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:22:47+07:00",
    "status": "ok",
@@ -182,7 +182,7 @@
      "name": "MSB Mastercard World Elite"
     }
    ],
-   "checked": "2026-12-11T18:35:32+07:00",
+   "checked": "2026-12-12T17:18:50+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:22:49+07:00",
    "status": "ok",
@@ -196,7 +196,7 @@
      "name": "MSB Visa M.Wave (kinh doanh)"
     }
    ],
-   "checked": "2026-12-11T18:35:35+07:00",
+   "checked": "2026-12-12T17:18:53+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:22:51+07:00",
    "status": "ok",
@@ -210,7 +210,7 @@
      "name": "MSB Visa Online"
     }
    ],
-   "checked": "2026-12-11T18:35:37+07:00",
+   "checked": "2026-12-12T17:18:56+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:22:54+07:00",
    "status": "ok",
@@ -224,7 +224,7 @@
      "name": "MSB Visa Signature"
     }
    ],
-   "checked": "2026-12-11T18:35:39+07:00",
+   "checked": "2026-12-12T17:18:59+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:22:57+07:00",
    "status": "ok",
@@ -238,7 +238,7 @@
      "name": "MSB Visa Travel"
     }
    ],
-   "checked": "2026-12-11T18:35:41+07:00",
+   "checked": "2026-12-12T17:19:02+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:22:59+07:00",
    "status": "ok",
@@ -268,7 +268,7 @@
      "name": "OCB Bamboo Airways Mastercard Platinum"
     }
    ],
-   "checked": "2026-12-11T18:35:44+07:00",
+   "checked": "2026-12-12T17:19:04+07:00",
    "status": "ok",
    "kind": "html",
    "since": "2026-12-03T12:58:35+07:00",
@@ -291,7 +291,7 @@
      "name": "OCB Mastercard Lifestyle"
     }
    ],
-   "checked": "2026-12-11T18:36:21+07:00",
+   "checked": "2026-12-12T17:19:07+07:00",
    "status": "ok",
    "kind": "html",
    "since": "2026-12-03T12:59:35+07:00",
@@ -314,7 +314,7 @@
      "name": "OCB Mastercard Platinum"
     }
    ],
-   "checked": "2026-12-11T18:36:56+07:00",
+   "checked": "2026-12-12T17:19:09+07:00",
    "status": "ok",
    "kind": "html",
    "since": "2026-12-03T13:00:15+07:00",
@@ -337,7 +337,7 @@
      "name": "OCB Mastercard World 2in1"
     }
    ],
-   "checked": "2026-12-11T18:37:31+07:00",
+   "checked": "2026-12-12T17:19:10+07:00",
    "status": "ok",
    "kind": "html",
    "since": "2026-12-03T13:32:47+07:00",
@@ -360,11 +360,11 @@
      "name": "SHB Mastercard Cashback"
     }
    ],
-   "checked": "2026-12-11T18:37:34+07:00",
+   "checked": "2026-12-12T17:19:14+07:00",
    "status": "error",
    "err": "HTTP 403",
    "errSince": "2026-12-03T12:24:58+07:00",
-   "errN": 22
+   "errN": 23
   },
   {
    "url": "https://www.seabank.com.vn/ca-nhan/the/the-tin-dung-quoc-te/the-tin-dung-brg-elite",
@@ -374,7 +374,7 @@
      "name": "SeABank BRG Elite"
     }
    ],
-   "checked": "2026-12-11T18:37:35+07:00",
+   "checked": "2026-12-12T17:19:16+07:00",
    "kind": "html",
    "since": "2026-12-03T12:24:59+07:00",
    "status": "ok",
@@ -388,7 +388,7 @@
      "name": "SeABank SeA-Easy"
     }
    ],
-   "checked": "2026-12-11T18:37:37+07:00",
+   "checked": "2026-12-12T17:19:18+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:25:02+07:00",
    "status": "ok",
@@ -402,7 +402,7 @@
      "name": "SeABank SeALady Cashback (Visa Gold / Mastercard Titanium)"
     }
    ],
-   "checked": "2026-12-11T18:37:39+07:00",
+   "checked": "2026-12-12T17:19:19+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:03+07:00",
    "status": "ok",
@@ -416,7 +416,7 @@
      "name": "SeABank SeATravel"
     }
    ],
-   "checked": "2026-12-11T18:37:40+07:00",
+   "checked": "2026-12-12T17:19:37+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:04+07:00",
    "status": "ok",
@@ -430,7 +430,7 @@
      "name": "SeABank Visa FlexCard"
     }
    ],
-   "checked": "2026-12-11T18:37:42+07:00",
+   "checked": "2026-12-12T17:19:39+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:25:04+07:00",
    "status": "ok",
@@ -444,7 +444,7 @@
      "name": "SeABank Visa Platinum"
     }
    ],
-   "checked": "2026-12-11T18:37:42+07:00",
+   "checked": "2026-12-12T17:19:41+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:25:06+07:00",
    "status": "ok",
@@ -458,7 +458,7 @@
      "name": "SeABank Visa Signature"
     }
    ],
-   "checked": "2026-12-11T18:37:44+07:00",
+   "checked": "2026-12-12T17:19:43+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:25:08+07:00",
    "status": "ok",
@@ -472,14 +472,14 @@
      "name": "Shinhan Bank 365 Cashback Bạch Kim"
     }
    ],
-   "checked": "2026-12-11T18:37:45+07:00",
+   "checked": "2026-12-12T17:19:45+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:10+07:00",
    "status": "error",
    "lines": 244,
    "err": "timed out",
    "errSince": "2026-12-09T13:48:42+07:00",
-   "errN": 5
+   "errN": 6
   },
   {
    "url": "https://shinhan.com.vn/vi/card/the-tin-dung-baemin-shinhan.html",
@@ -489,14 +489,14 @@
      "name": "Shinhan Bank BAEMIN – Shinhan"
     }
    ],
-   "checked": "2026-12-11T18:39:22+07:00",
+   "checked": "2026-12-12T17:21:22+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:12+07:00",
    "status": "error",
    "lines": 194,
    "err": "timed out",
    "errSince": "2026-12-09T13:50:19+07:00",
-   "errN": 5
+   "errN": 6
   },
   {
    "url": "https://shinhan.com.vn/vi/card/the-tin-dung-shinhan-mylife-hang-bach-kim.html",
@@ -506,14 +506,14 @@
      "name": "Shinhan Bank MyLife Bạch Kim"
     }
    ],
-   "checked": "2026-12-11T18:40:58+07:00",
+   "checked": "2026-12-12T17:22:59+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:14+07:00",
    "status": "error",
    "lines": 229,
    "err": "timed out",
    "errSince": "2026-12-09T13:51:55+07:00",
-   "errN": 5
+   "errN": 6
   },
   {
    "url": "https://shinhan.com.vn/public/uploads/card/2026/Supreme%20Card/T%26C_Point%20Accumulation%20Program_Supreme%20Card_VN.pdf",
@@ -523,14 +523,14 @@
      "name": "Shinhan Bank Supreme"
     }
    ],
-   "checked": "2026-12-11T18:42:35+07:00",
+   "checked": "2026-12-12T17:24:36+07:00",
    "kind": "pdf",
    "since": "2026-12-04T12:18:14+07:00",
    "status": "error",
    "lines": 203,
    "err": "timed out",
    "errSince": "2026-12-09T13:53:31+07:00",
-   "errN": 5
+   "errN": 6
   },
   {
    "url": "https://shinhan.com.vn/vi/card/the-tin-dung-tiki-shinhan-hang-bach-kim.html",
@@ -540,14 +540,14 @@
      "name": "Shinhan Bank Tiki – Shinhan (Chuẩn, Bạch Kim)"
     }
    ],
-   "checked": "2026-12-11T18:44:12+07:00",
+   "checked": "2026-12-12T17:26:13+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:17+07:00",
    "status": "error",
    "lines": 262,
    "err": "timed out",
    "errSince": "2026-12-09T13:55:08+07:00",
-   "errN": 5
+   "errN": 6
   },
   {
    "url": "https://shinhan.com.vn/public/uploads/card/PDF/TnC/TC_Cash-Back-Program-CashBack_VN_upload_01.pdf",
@@ -565,14 +565,14 @@
      "name": "Shinhan Bank Visa Cash Back Bạch Kim"
     }
    ],
-   "checked": "2026-12-11T18:45:48+07:00",
+   "checked": "2026-12-12T17:27:50+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:25:20+07:00",
    "status": "error",
    "lines": 126,
    "err": "timed out",
    "errSince": "2026-12-09T13:56:45+07:00",
-   "errN": 5
+   "errN": 6
   },
   {
    "url": "https://shinhan.com.vn/vi/card/the-tin-dung-quoc-te-visa-ca-nhan-e-card.html",
@@ -582,14 +582,14 @@
      "name": "Shinhan Bank Visa E-Card"
     }
    ],
-   "checked": "2026-12-11T18:47:25+07:00",
+   "checked": "2026-12-12T17:29:27+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:22+07:00",
    "status": "error",
    "lines": 182,
    "err": "timed out",
    "errSince": "2026-12-09T13:58:21+07:00",
-   "errN": 5
+   "errN": 6
   },
   {
    "url": "https://shinhan.com.vn/vi/card/the-tin-dung-quoc-te-shinhan-visa-pwm-hang-bach-kim.html",
@@ -599,14 +599,14 @@
      "name": "Shinhan Bank Visa PWM Bạch Kim"
     }
    ],
-   "checked": "2026-12-11T18:49:02+07:00",
+   "checked": "2026-12-12T17:31:04+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:30+07:00",
    "status": "error",
    "lines": 245,
    "err": "timed out",
    "errSince": "2026-12-09T13:59:58+07:00",
-   "errN": 5
+   "errN": 6
   },
   {
    "url": "https://shinhan.com.vn/vi/card/the-tin-dung-quoc-te-shinhan-visa-travel-hang-bach-kim.html",
@@ -616,14 +616,14 @@
      "name": "Shinhan Bank Visa Travel Bạch Kim"
     }
    ],
-   "checked": "2026-12-11T18:50:38+07:00",
+   "checked": "2026-12-12T17:32:41+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:33+07:00",
    "status": "error",
    "lines": 261,
    "err": "timed out",
    "errSince": "2026-12-09T14:01:35+07:00",
-   "errN": 5
+   "errN": 6
   },
   {
    "url": "https://techcombank.com/khach-hang-ca-nhan/chi-tieu/the/the-tin-dung/techcombank-everyday",
@@ -633,7 +633,7 @@
      "name": "Techcombank Everyday"
     }
    ],
-   "checked": "2026-12-11T18:52:15+07:00",
+   "checked": "2026-12-12T17:34:18+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:33+07:00",
    "status": "ok",
@@ -647,7 +647,7 @@
      "name": "Techcombank Private Visa Infinite"
     }
    ],
-   "checked": "2026-12-11T18:52:17+07:00",
+   "checked": "2026-12-12T17:34:19+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:35+07:00",
    "status": "ok",
@@ -661,7 +661,7 @@
      "name": "Techcombank Spark"
     }
    ],
-   "checked": "2026-12-11T18:52:19+07:00",
+   "checked": "2026-12-12T17:34:20+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:35+07:00",
    "status": "ok",
@@ -675,7 +675,7 @@
      "name": "Techcombank Visa Signature"
     }
    ],
-   "checked": "2026-12-11T18:52:21+07:00",
+   "checked": "2026-12-12T17:34:22+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:37+07:00",
    "status": "ok",
@@ -689,11 +689,11 @@
      "name": "VIB Max Card"
     }
    ],
-   "checked": "2026-12-11T18:52:21+07:00",
+   "checked": "2026-12-12T17:34:22+07:00",
    "status": "error",
    "err": "trang chỉ hiện nội dung khi mở bằng trình duyệt – cần xem tay",
    "errSince": "2026-12-03T12:25:37+07:00",
-   "errN": 22
+   "errN": 23
   },
   {
    "url": "https://www.vib.com.vn/vn/the-tin-dung/diem-thuong-hoan-tien",
@@ -723,11 +723,11 @@
      "name": "VIB LazCard"
     }
    ],
-   "checked": "2026-12-11T18:52:22+07:00",
+   "checked": "2026-12-12T17:34:23+07:00",
    "status": "error",
    "err": "trang chỉ hiện nội dung khi mở bằng trình duyệt – cần xem tay",
    "errSince": "2026-12-03T12:25:37+07:00",
-   "errN": 22
+   "errN": 23
   },
   {
    "url": "https://www.vpbank.com.vn/ca-nhan/the-tin-dung/diamond-world",
@@ -737,7 +737,7 @@
      "name": "VPBank Diamond World"
     }
    ],
-   "checked": "2026-12-11T18:52:22+07:00",
+   "checked": "2026-12-12T17:34:23+07:00",
    "kind": "html",
    "since": "2026-12-04T12:18:30+07:00",
    "status": "ok",
@@ -751,7 +751,7 @@
      "name": "VPBank Diamond World Lady"
     }
    ],
-   "checked": "2026-12-11T18:52:24+07:00",
+   "checked": "2026-12-12T17:34:25+07:00",
    "kind": "html",
    "since": "2026-12-04T12:18:32+07:00",
    "status": "ok",
@@ -765,7 +765,7 @@
      "name": "VPBank Lady Mastercard"
     }
    ],
-   "checked": "2026-12-11T18:52:27+07:00",
+   "checked": "2026-12-12T17:34:27+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:25:40+07:00",
    "status": "ok",
@@ -779,7 +779,7 @@
      "name": "VPBank Lady Mastercard"
     }
    ],
-   "checked": "2026-12-11T18:52:28+07:00",
+   "checked": "2026-12-12T17:34:27+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:42+07:00",
    "status": "ok",
@@ -793,7 +793,7 @@
      "name": "VPBank MWG Mastercard Credit"
     }
    ],
-   "checked": "2026-12-11T18:52:30+07:00",
+   "checked": "2026-12-12T17:34:29+07:00",
    "kind": "pdf",
    "since": "2026-12-04T12:18:36+07:00",
    "status": "ok",
@@ -807,7 +807,7 @@
      "name": "VPBank S Rewards Mastercard (Shopee)"
     }
    ],
-   "checked": "2026-12-11T18:52:31+07:00",
+   "checked": "2026-12-12T17:34:29+07:00",
    "kind": "pdf",
    "since": "2026-12-04T12:18:37+07:00",
    "status": "ok",
@@ -821,7 +821,7 @@
      "name": "VPBank Shopee Platinum"
     }
    ],
-   "checked": "2026-12-11T18:52:31+07:00",
+   "checked": "2026-12-12T17:34:30+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:44+07:00",
    "status": "ok",
@@ -835,7 +835,7 @@
      "name": "VPBank StepUp"
     }
    ],
-   "checked": "2026-12-11T18:52:33+07:00",
+   "checked": "2026-12-12T17:34:32+07:00",
    "kind": "pdf",
    "since": "2026-12-04T12:18:39+07:00",
    "status": "ok",
@@ -849,7 +849,7 @@
      "name": "VPBank Super Shopee Platinum"
     }
    ],
-   "checked": "2026-12-11T18:52:34+07:00",
+   "checked": "2026-12-12T17:34:32+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:25:45+07:00",
    "status": "ok",
@@ -863,7 +863,7 @@
      "name": "VPBank Z JCB"
     }
    ],
-   "checked": "2026-12-11T18:52:35+07:00",
+   "checked": "2026-12-12T17:34:32+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:47+07:00",
    "status": "ok",
@@ -900,20 +900,20 @@
      "name": "VietinBank Mastercard Platinum Cashback"
     }
    ],
-   "checked": "2026-12-11T18:53:10+07:00",
+   "checked": "2026-12-12T17:34:34+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:48+07:00",
    "status": "ok",
    "lines": 142,
-   "changed": "2026-12-11T17:13:45+07:00",
+   "changed": "2026-12-12T17:35:07+07:00",
    "diff": {
     "del": [
-     "Còn 202 ngày",
-     "Còn 21 ngày"
-    ],
-    "add": [
      "Còn 201 ngày",
      "Còn 20 ngày"
+    ],
+    "add": [
+     "Còn 200 ngày",
+     "Còn 19 ngày"
     ]
    }
   },
@@ -925,20 +925,20 @@
      "name": "VietinBank Visa Signature"
     }
    ],
-   "checked": "2026-12-11T18:53:11+07:00",
+   "checked": "2026-12-12T17:35:07+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:48+07:00",
    "status": "ok",
    "lines": 50,
-   "changed": "2026-12-11T17:14:17+07:00",
+   "changed": "2026-12-12T17:35:39+07:00",
    "diff": {
     "del": [
-     "Còn 202 ngày",
-     "Còn 21 ngày"
-    ],
-    "add": [
      "Còn 201 ngày",
      "Còn 20 ngày"
+    ],
+    "add": [
+     "Còn 200 ngày",
+     "Còn 19 ngày"
     ]
    }
   }
