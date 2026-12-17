@@ -204,8 +204,9 @@ def text_of(url):
     try:
         b, ct, st = fetch(url)
     except Exception as e:
-        # bị chặn / quá giờ khi tải thường: thử mở bằng trình duyệt ẩn
-        if isinstance(e, urllib.error.HTTPError) and e.code in (404, 410):
+        # web chặn kiểu tải thường (403/401/429): thử mở bằng trình duyệt ẩn.
+        # Quá giờ/không kết nối thì không thử (trình duyệt cũng không vào được, chỉ làm lượt chạy lâu thêm).
+        if not (isinstance(e, urllib.error.HTTPError) and e.code in (401, 403, 429)):
             raise
         L = None
         try:
