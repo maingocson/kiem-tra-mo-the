@@ -156,8 +156,65 @@ def fetch(url):
     raise last
 
 
+# ---------------------------------------------------------------- mở bằng trình duyệt ẩn
+# Trang chỉ hiện chữ sau khi chạy JavaScript (VIB…), hoặc chặn kiểu tải thường (403, quá giờ):
+# mở bằng Chromium ẩn (Playwright) như người dùng mở trình duyệt. Không cài Playwright thì bỏ qua.
+_PW = {}
+
+
+def browser_text(url):
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        return None
+    if "b" not in _PW:
+        _PW["p"] = sync_playwright().start()
+        _PW["b"] = _PW["p"].chromium.launch()
+    ctx = _PW["b"].new_context(user_agent=UA, locale="vi-VN", viewport={"width": 1280, "height": 900})
+    try:
+        pg = ctx.new_page()
+        r = pg.goto(url, wait_until="domcontentloaded", timeout=60000)
+        try:
+            pg.wait_for_load_state("networkidle", timeout=20000)
+        except Exception:
+            pass
+        pg.wait_for_timeout(2500)  # khối nội dung tải chậm
+        ct = ((r and r.headers.get("content-type")) or "").lower()
+        if "pdf" in ct:
+            return None
+        h = pg.content()
+    finally:
+        ctx.close()
+    t = TextOf()
+    t.feed(h)
+    return clean(t.out)
+
+
+def browser_close():
+    if "b" in _PW:
+        try:
+            _PW["b"].close()
+            _PW["p"].stop()
+        except Exception:
+            pass
+        _PW.clear()
+
+
 def text_of(url):
-    b, ct, st = fetch(url)
+    try:
+        b, ct, st = fetch(url)
+    except Exception as e:
+        # bị chặn / quá giờ khi tải thường: thử mở bằng trình duyệt ẩn
+        if isinstance(e, urllib.error.HTTPError) and e.code in (404, 410):
+            raise
+        L = None
+        try:
+            L = browser_text(url)
+        except Exception:
+            pass
+        if L:
+            return "html", L
+        raise e
     if b[:4] == b"%PDF" or "pdf" in ct:
         L = pdf_lines(b)
         # PDF scan (toàn ảnh, không có chữ): so bằng mã kiểm tra của cả file
@@ -166,7 +223,15 @@ def text_of(url):
         return "img", ["Ảnh thể lệ, mã kiểm tra " + hashlib.sha256(b).hexdigest()[:16]]
     t = TextOf()
     t.feed(b.decode("utf-8", "replace"))
-    return "html", clean(t.out)
+    L = clean(t.out)
+    if len(L) < 5:  # trang dựng bằng JavaScript: tải thường chỉ được khung trống
+        try:
+            L2 = browser_text(url)
+            if L2 and len(L2) > len(L):
+                return "html", L2
+        except Exception as e:
+            print("   trình duyệt ẩn lỗi:", str(e)[:120])
+    return "html", L
 
 
 # ---------------------------------------------------------------- danh sách từ Google Drive
@@ -295,7 +360,7 @@ def kiem_tra():
         try:
             kind, lines = text_of(u)
             if not lines:
-                raise ValueError("trang chỉ hiện nội dung khi mở bằng trình duyệt – cần xem tay")
+                raise ValueError("trang không có chữ kể cả khi mở bằng trình duyệt ẩn – cần xem tay")
             it["kind"] = kind
             prev = open(p, encoding="utf-8").read().splitlines() if os.path.exists(p) else None
             if prev and len(prev) >= 6 and len(lines) < len(prev) * 0.5:
@@ -354,6 +419,7 @@ def kiem_tra():
     for f in os.listdir(BL):
         if f not in keep:
             os.remove(os.path.join(BL, f))
+    browser_close()
     print(f"Xong: {len(items)} link, {n_chg} thay đổi, {n_err} lỗi")
 
 

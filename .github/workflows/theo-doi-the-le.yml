@@ -28,7 +28,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q pypdf truststore openpyxl
+      - run: pip install -q pypdf truststore openpyxl playwright
+      - name: Cài trình duyệt ẩn (đọc trang cần JavaScript như VIB)
+        run: python -m playwright install --with-deps chromium
       - name: Kiểm tra link thể lệ
         run: python cong-cu/theo-doi-the-le.py
         env:
