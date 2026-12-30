@@ -177,8 +177,7 @@ Lưu ý:
 - Lượt sử dụng phòng chờ chỉ áp dụng dành riêng cho chủ thẻ OCB Mastercard World.
 Lưu ý chung:
 (*) Chi tiết thể lệ của từng chương trình. Vui lòng tham khảo tại đây.
-2Lượt miễn phí sử dụng đầu tiên sẽ được gửi tặng trong vòng 45 ngày kể từ ngày kích hoạt thẻ.
-3Lượt sử dụng miễn phí tiếp theo sẽ được gửi tặng trong vòng tối đa 2 kỳ sao kê sau đó.
+Lượt miễn phí sử dụng sẽ được gửi tặng trong vòng 45 ngày kể từ ngày chốt sao kê hàng tháng.
 Biểu phí
 Biểu mẫu
 Đăng ký dịch vụ
