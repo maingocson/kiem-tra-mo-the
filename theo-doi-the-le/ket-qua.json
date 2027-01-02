@@ -1,6 +1,6 @@
 {
  "v": 1,
- "checked": "2027-01-01T10:05:22+07:00",
+ "checked": "2027-01-02T08:23:47+07:00",
  "n": 55,
  "sheet": "ok",
  "items": [
@@ -12,7 +12,7 @@
      "name": "ACB Visa Platinum"
     }
    ],
-   "checked": "2027-01-01T09:42:58+07:00",
+   "checked": "2027-01-02T08:00:56+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:19:10+07:00",
    "status": "ok",
@@ -26,7 +26,7 @@
      "name": "ACB Visa Signature (và Privilege Visa Signature)"
     }
    ],
-   "checked": "2027-01-01T09:43:01+07:00",
+   "checked": "2027-01-02T08:00:59+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:19:15+07:00",
    "status": "ok",
@@ -40,33 +40,20 @@
      "name": "CIMB OCTO Preferred (Revi cho khách ưu tiên)"
     }
    ],
-   "checked": "2027-01-01T09:43:04+07:00",
+   "checked": "2027-01-02T08:01:02+07:00",
    "kind": "html",
    "since": "2026-12-03T12:19:17+07:00",
-   "status": "error",
+   "status": "ok",
    "lines": 110,
-   "changed": "2026-12-30T07:59:01+07:00",
+   "changed": "2027-01-02T08:01:48+07:00",
    "diff": {
     "del": [
-     "Chương trình được áp dụng từ ngày 01/10/2026 đến hết ngày 31/12/2026 hoặc đến khi hết ngân sách khuyến mại dành cho Chương trình, tùy theo điều kiện nào đến trước",
-     "Tham khảo Điều khoản & Điều kiện chương trình - Q4/2026",
-     "Tham khảo Điều khoản & Điều kiện chương trình - Q3/2026",
-     "Tham khảo Điều khoản & Điều kiện chương trình - Q2/2026",
-     "Bạn sắp vào trang web của bên thứ ba và chính sách bảo mật của Tập đoàn CIMB sẽ ngừng áp dụng.",
-     "Liên kết này chỉ được cung cấp để thuận tiện cho bạn và sẽ không được Ngân hàng CIMB coi hoặc hiểu là sự chứng thực hoặc xác minh của trang web được liên kết đó hoặc nội dung của nó.",
-     "Ngân hàng CIMB không bảo đảm về trạng thái của liên kết này hoặc thông tin có trong trang web mà bạn sắp truy cập.",
-     "Bạn có muốn tiếp tục?",
-     "Vâng, hãy tiếp tục",
-     "Chúng tôi sử dụng cookies nhằm mang lại cho Quý khách những trải nghiệm tốt nhất trên trang web. Bằng cách tiếp tục truy cập trang này, Quý khách đồng ý với thông báo bảo mật và chính sách cookie."
+     "Việc lựa chọn Danh mục chi tiêu tùy chọn được thực hiện thông qua ứng dụng OCTO by CIMB tại màn hình “Danh mục hoàn tiền” trước điểm bắt đầu Chương Trình (trước ngày 01/10/2026)."
     ],
     "add": [
-     "Chương trình được áp dụng từ ngày 01/01/2027 đến hết ngày 31/03/2027 hoặc đến khi hết ngân sách khuyến mại dành cho Chương trình, tùy theo điều kiện nào đến trước",
-     "Tham khảo Điều khoản & Điều kiện chương trình"
+     "Việc lựa chọn Danh mục chi tiêu tùy chọn được thực hiện thông qua ứng dụng OCTO by CIMB tại màn hình “Danh mục hoàn tiền” trước điểm bắt đầu Chương Trình (trước mỗi quý)."
     ]
-   },
-   "err": "trang tải thiếu nội dung (8/110 dòng) – bỏ qua lần này",
-   "errSince": "2026-12-31T07:39:52+07:00",
-   "errN": 4
+   }
   },
   {
    "url": "https://static.cake.vn/homepage/DKDK_the_2in1_f1448f1959/DKDK_the_2in1_f1448f1959.jpg",
@@ -80,7 +67,7 @@
      "name": "Cake by VPBank Thẻ tín dụng 2in1 – cơ chế Premium"
     }
    ],
-   "checked": "2027-01-01T09:43:08+07:00",
+   "checked": "2027-01-02T08:01:48+07:00",
    "kind": "img",
    "since": "2026-12-03T12:19:17+07:00",
    "status": "ok",
@@ -94,7 +81,7 @@
      "name": "Kienlongbank JCB Ultimate"
     }
    ],
-   "checked": "2027-01-01T09:43:09+07:00",
+   "checked": "2027-01-02T08:01:49+07:00",
    "status": "ok",
    "kind": "html",
    "since": "2026-12-03T12:46:51+07:00",
@@ -117,7 +104,7 @@
      "name": "Kienlongbank Visa Elite"
     }
    ],
-   "checked": "2027-01-01T09:43:12+07:00",
+   "checked": "2027-01-02T08:01:52+07:00",
    "status": "ok",
    "kind": "html",
    "since": "2026-12-03T12:46:51+07:00",
@@ -140,7 +127,7 @@
      "name": "LPBank JCB Ultimate"
     }
    ],
-   "checked": "2027-01-01T09:43:15+07:00",
+   "checked": "2027-01-02T08:01:55+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:22:32+07:00",
    "status": "ok",
@@ -166,7 +153,7 @@
      "name": "LPBank Visa Standard"
     }
    ],
-   "checked": "2027-01-01T09:43:18+07:00",
+   "checked": "2027-01-02T08:01:58+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:22:35+07:00",
    "status": "ok",
@@ -180,7 +167,7 @@
      "name": "LPBank Visa Signature"
     }
    ],
-   "checked": "2027-01-01T09:44:22+07:00",
+   "checked": "2027-01-02T08:02:01+07:00",
    "kind": "html",
    "since": "2026-12-03T12:22:40+07:00",
    "status": "ok",
@@ -194,7 +181,7 @@
      "name": "MSB Mastercard Family"
     }
    ],
-   "checked": "2027-01-01T09:44:22+07:00",
+   "checked": "2027-01-02T08:02:08+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:22:44+07:00",
    "status": "ok",
@@ -208,7 +195,7 @@
      "name": "MSB Mastercard Green World"
     }
    ],
-   "checked": "2027-01-01T09:44:26+07:00",
+   "checked": "2027-01-02T08:02:11+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:22:47+07:00",
    "status": "ok",
@@ -222,7 +209,7 @@
      "name": "MSB Mastercard World Elite"
     }
    ],
-   "checked": "2027-01-01T09:44:28+07:00",
+   "checked": "2027-01-02T08:02:14+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:22:49+07:00",
    "status": "ok",
@@ -236,7 +223,7 @@
      "name": "MSB Visa M.Wave (kinh doanh)"
     }
    ],
-   "checked": "2027-01-01T09:44:31+07:00",
+   "checked": "2027-01-02T08:02:16+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:22:51+07:00",
    "status": "ok",
@@ -250,7 +237,7 @@
      "name": "MSB Visa Online"
     }
    ],
-   "checked": "2027-01-01T09:44:34+07:00",
+   "checked": "2027-01-02T08:02:19+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:22:54+07:00",
    "status": "ok",
@@ -264,7 +251,7 @@
      "name": "MSB Visa Signature"
     }
    ],
-   "checked": "2027-01-01T09:44:37+07:00",
+   "checked": "2027-01-02T08:02:21+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:22:57+07:00",
    "status": "ok",
@@ -278,7 +265,7 @@
      "name": "MSB Visa Travel"
     }
    ],
-   "checked": "2027-01-01T09:44:39+07:00",
+   "checked": "2027-01-02T08:02:24+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:22:59+07:00",
    "status": "ok",
@@ -308,48 +295,18 @@
      "name": "OCB Bamboo Airways Mastercard Platinum"
     }
    ],
-   "checked": "2027-01-01T09:44:41+07:00",
+   "checked": "2027-01-02T08:02:27+07:00",
    "status": "ok",
    "kind": "html",
    "since": "2026-12-03T12:58:35+07:00",
    "lines": 126,
-   "changed": "2027-01-01T07:57:55+07:00",
+   "changed": "2027-01-02T08:03:04+07:00",
    "diff": {
     "del": [
-     "10/10/2025",
-     "[Ưu đãi thẻ] Sắm Honor Magic V5 - Nhận ngay ưu đãi 2 triệu với thẻ OCB tại FPT Shop",
-     "31/10/2025",
-     "16/09/2025",
-     "[Ưu đãi thẻ] Giảm 1 triệu đồng khi mua iPhone 17 Series với thẻ OCB",
-     "31/12/2025",
-     "15/09/2025",
-     "[Ưu đãi thẻ] Chương trình ưu đãi “Happy weekend” dành cho chủ thẻ OCB JCB",
-     "31/03/2026",
-     "24/07/2025",
-     "[Ưu đãi thẻ] Giảm giá 2 vé xem phim 2D cuối tuần chỉ với 99.000 đồng",
-     "15/03/2026",
-     "04/07/2025",
-     "[Ưu đãi thẻ] Giảm ngay 500K khi mua sắm điện máy với thẻ tín dụng quốc tế OCB",
-     "30/06/2026",
-     "27/06/2025",
-     "[Ưu đãi thẻ] Thanh toán Apple Pay cùng thẻ OCB NAPAS giảm ngay 50% tại AEON MALL",
-     "17/07/2025",
-     "1800 6678"
+     "Công cụ & Tiện ích"
     ],
     "add": [
-     "Công cụ & Tiện ích",
-     "21/10/2026",
-     "[Ưu đãi thẻ] Hoàn tiền đến 6 triệu/năm dành cho chủ thẻ OCB Bamboo Airways Mastercard Platinum",
-     "21/10/2026",
-     "[Ưu đãi thẻ] Hoàn tiền đến 18 triệu/năm dành cho chủ thẻ OCB Doctor Mastercard Platinum",
-     "21/10/2026",
-     "[Ưu đãi thẻ] Hoàn tiền đến 12 triệu/năm dành cho chủ thẻ OCB iGen Mastercard Platinum",
-     "21/10/2026",
-     "[Ưu đãi thẻ] Tự động trả góp mọi giao dịch với thẻ OCB Installment Mastercard Platinum",
-     "21/10/2026",
-     "[Ưu đãi thẻ] Hoàn tiền đến 18 triệu/năm dành cho chủ thẻ OCB JCB Gold",
-     "21/10/2026",
-     "[Ưu đãi thẻ] Hoàn tiền đến 18 triệu/năm dành cho chủ thẻ OCB JCB Platinum"
+     "1800 6678"
     ]
    }
   },
@@ -361,18 +318,18 @@
      "name": "OCB Mastercard Lifestyle"
     }
    ],
-   "checked": "2027-01-01T09:45:42+07:00",
+   "checked": "2027-01-02T08:03:04+07:00",
    "status": "ok",
    "kind": "html",
    "since": "2026-12-03T12:59:35+07:00",
    "lines": 157,
-   "changed": "2027-01-01T09:46:19+07:00",
+   "changed": "2027-01-02T08:03:42+07:00",
    "diff": {
     "del": [
-     "19001846"
+     "1800 6678"
     ],
     "add": [
-     "1800 6678"
+     "19001846"
     ]
    }
   },
@@ -384,18 +341,18 @@
      "name": "OCB Mastercard Platinum"
     }
    ],
-   "checked": "2027-01-01T09:46:19+07:00",
+   "checked": "2027-01-02T08:03:42+07:00",
    "status": "ok",
    "kind": "html",
    "since": "2026-12-03T13:00:15+07:00",
    "lines": 154,
-   "changed": "2027-01-01T09:46:55+07:00",
+   "changed": "2027-01-02T08:04:20+07:00",
    "diff": {
     "del": [
-     "19001846"
+     "1800 6678"
     ],
     "add": [
-     "1800 6678"
+     "19001846"
     ]
    }
   },
@@ -407,8 +364,8 @@
      "name": "OCB Mastercard World 2in1"
     }
    ],
-   "checked": "2027-01-01T09:46:55+07:00",
-   "status": "ok",
+   "checked": "2027-01-02T08:04:20+07:00",
+   "status": "error",
    "kind": "html",
    "since": "2026-12-03T13:32:47+07:00",
    "lines": 187,
@@ -421,7 +378,10 @@
     "add": [
      "Lượt miễn phí sử dụng sẽ được gửi tặng trong vòng 45 ngày kể từ ngày chốt sao kê hàng tháng."
     ]
-   }
+   },
+   "err": "trang tải thiếu nội dung (69/187 dòng) – bỏ qua lần này",
+   "errSince": "2027-01-02T08:04:25+07:00",
+   "errN": 1
   },
   {
    "url": "https://www.shb.com.vn/the-tin-dung-quoc-te-shb-mastercard-cashback/",
@@ -431,7 +391,7 @@
      "name": "SHB Mastercard Cashback"
     }
    ],
-   "checked": "2027-01-01T09:47:09+07:00",
+   "checked": "2027-01-02T08:04:25+07:00",
    "status": "ok",
    "kind": "html",
    "since": "2026-12-17T17:15:16+07:00",
@@ -458,7 +418,7 @@
      "name": "SeABank BRG Elite"
     }
    ],
-   "checked": "2027-01-01T09:48:08+07:00",
+   "checked": "2027-01-02T08:05:25+07:00",
    "kind": "html",
    "since": "2026-12-03T12:24:59+07:00",
    "status": "ok",
@@ -472,7 +432,7 @@
      "name": "SeABank SeA-Easy"
     }
    ],
-   "checked": "2027-01-01T09:48:08+07:00",
+   "checked": "2027-01-02T08:05:25+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:25:02+07:00",
    "status": "ok",
@@ -486,7 +446,7 @@
      "name": "SeABank SeALady Cashback (Visa Gold / Mastercard Titanium)"
     }
    ],
-   "checked": "2027-01-01T09:48:43+07:00",
+   "checked": "2027-01-02T08:06:02+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:03+07:00",
    "status": "ok",
@@ -500,7 +460,7 @@
      "name": "SeABank SeATravel"
     }
    ],
-   "checked": "2027-01-01T09:48:43+07:00",
+   "checked": "2027-01-02T08:06:02+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:04+07:00",
    "status": "ok",
@@ -514,7 +474,7 @@
      "name": "SeABank Visa FlexCard"
     }
    ],
-   "checked": "2027-01-01T09:48:44+07:00",
+   "checked": "2027-01-02T08:06:04+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:25:04+07:00",
    "status": "ok",
@@ -528,7 +488,7 @@
      "name": "SeABank Visa Platinum"
     }
    ],
-   "checked": "2027-01-01T09:48:44+07:00",
+   "checked": "2027-01-02T08:06:06+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:25:06+07:00",
    "status": "ok",
@@ -542,7 +502,7 @@
      "name": "SeABank Visa Signature"
     }
    ],
-   "checked": "2027-01-01T09:48:46+07:00",
+   "checked": "2027-01-02T08:06:08+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:25:08+07:00",
    "status": "ok",
@@ -556,14 +516,14 @@
      "name": "Shinhan Bank 365 Cashback Bạch Kim"
     }
    ],
-   "checked": "2027-01-01T09:48:47+07:00",
+   "checked": "2027-01-02T08:06:11+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:10+07:00",
    "status": "error",
    "lines": 244,
    "err": "timed out",
    "errSince": "2026-12-09T13:48:42+07:00",
-   "errN": 48
+   "errN": 49
   },
   {
    "url": "https://shinhan.com.vn/vi/card/the-tin-dung-baemin-shinhan.html",
@@ -573,14 +533,14 @@
      "name": "Shinhan Bank BAEMIN – Shinhan"
     }
    ],
-   "checked": "2027-01-01T09:50:23+07:00",
+   "checked": "2027-01-02T08:07:48+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:12+07:00",
    "status": "error",
    "lines": 194,
    "err": "timed out",
    "errSince": "2026-12-09T13:50:19+07:00",
-   "errN": 48
+   "errN": 49
   },
   {
    "url": "https://shinhan.com.vn/vi/card/the-tin-dung-shinhan-mylife-hang-bach-kim.html",
@@ -590,14 +550,14 @@
      "name": "Shinhan Bank MyLife Bạch Kim"
     }
    ],
-   "checked": "2027-01-01T09:52:00+07:00",
+   "checked": "2027-01-02T08:09:25+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:14+07:00",
    "status": "error",
    "lines": 229,
    "err": "timed out",
    "errSince": "2026-12-09T13:51:55+07:00",
-   "errN": 48
+   "errN": 49
   },
   {
    "url": "https://shinhan.com.vn/public/uploads/card/2026/Supreme%20Card/T%26C_Point%20Accumulation%20Program_Supreme%20Card_VN.pdf",
@@ -607,14 +567,14 @@
      "name": "Shinhan Bank Supreme"
     }
    ],
-   "checked": "2027-01-01T09:53:37+07:00",
+   "checked": "2027-01-02T08:11:01+07:00",
    "kind": "pdf",
    "since": "2026-12-04T12:18:14+07:00",
    "status": "error",
    "lines": 203,
    "err": "timed out",
    "errSince": "2026-12-09T13:53:31+07:00",
-   "errN": 48
+   "errN": 49
   },
   {
    "url": "https://shinhan.com.vn/vi/card/the-tin-dung-tiki-shinhan-hang-bach-kim.html",
@@ -624,14 +584,14 @@
      "name": "Shinhan Bank Tiki – Shinhan (Chuẩn, Bạch Kim)"
     }
    ],
-   "checked": "2027-01-01T09:55:14+07:00",
+   "checked": "2027-01-02T08:12:38+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:17+07:00",
    "status": "error",
    "lines": 262,
    "err": "timed out",
    "errSince": "2026-12-09T13:55:08+07:00",
-   "errN": 48
+   "errN": 49
   },
   {
    "url": "https://shinhan.com.vn/public/uploads/card/PDF/TnC/TC_Cash-Back-Program-CashBack_VN_upload_01.pdf",
@@ -649,14 +609,14 @@
      "name": "Shinhan Bank Visa Cash Back Bạch Kim"
     }
    ],
-   "checked": "2027-01-01T09:56:51+07:00",
+   "checked": "2027-01-02T08:14:15+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:25:20+07:00",
    "status": "error",
    "lines": 126,
    "err": "timed out",
    "errSince": "2026-12-09T13:56:45+07:00",
-   "errN": 48
+   "errN": 49
   },
   {
    "url": "https://shinhan.com.vn/vi/card/the-tin-dung-quoc-te-visa-ca-nhan-e-card.html",
@@ -666,14 +626,14 @@
      "name": "Shinhan Bank Visa E-Card"
     }
    ],
-   "checked": "2027-01-01T09:58:28+07:00",
+   "checked": "2027-01-02T08:15:52+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:22+07:00",
    "status": "error",
    "lines": 182,
    "err": "timed out",
    "errSince": "2026-12-09T13:58:21+07:00",
-   "errN": 48
+   "errN": 49
   },
   {
    "url": "https://shinhan.com.vn/vi/card/the-tin-dung-quoc-te-shinhan-visa-pwm-hang-bach-kim.html",
@@ -683,14 +643,14 @@
      "name": "Shinhan Bank Visa PWM Bạch Kim"
     }
    ],
-   "checked": "2027-01-01T10:00:05+07:00",
+   "checked": "2027-01-02T08:17:29+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:30+07:00",
    "status": "error",
    "lines": 245,
    "err": "timed out",
    "errSince": "2026-12-09T13:59:58+07:00",
-   "errN": 48
+   "errN": 49
   },
   {
    "url": "https://shinhan.com.vn/vi/card/the-tin-dung-quoc-te-shinhan-visa-travel-hang-bach-kim.html",
@@ -700,14 +660,14 @@
      "name": "Shinhan Bank Visa Travel Bạch Kim"
     }
    ],
-   "checked": "2027-01-01T10:01:41+07:00",
+   "checked": "2027-01-02T08:19:06+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:33+07:00",
    "status": "error",
    "lines": 261,
    "err": "timed out",
    "errSince": "2026-12-09T14:01:35+07:00",
-   "errN": 48
+   "errN": 49
   },
   {
    "url": "https://techcombank.com/khach-hang-ca-nhan/chi-tieu/the/the-tin-dung/techcombank-everyday",
@@ -717,7 +677,7 @@
      "name": "Techcombank Everyday"
     }
    ],
-   "checked": "2027-01-01T10:03:18+07:00",
+   "checked": "2027-01-02T08:20:43+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:33+07:00",
    "status": "ok",
@@ -758,7 +718,7 @@
      "name": "Techcombank Private Visa Infinite"
     }
    ],
-   "checked": "2027-01-01T10:03:20+07:00",
+   "checked": "2027-01-02T08:20:45+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:35+07:00",
    "status": "ok",
@@ -772,7 +732,7 @@
      "name": "Techcombank Spark"
     }
    ],
-   "checked": "2027-01-01T10:03:22+07:00",
+   "checked": "2027-01-02T08:20:46+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:35+07:00",
    "status": "ok",
@@ -813,7 +773,7 @@
      "name": "Techcombank Visa Signature"
     }
    ],
-   "checked": "2027-01-01T10:03:23+07:00",
+   "checked": "2027-01-02T08:20:48+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:37+07:00",
    "status": "ok",
@@ -854,28 +814,14 @@
      "name": "VIB Max Card"
     }
    ],
-   "checked": "2027-01-01T10:03:25+07:00",
+   "checked": "2027-01-02T08:20:49+07:00",
    "status": "ok",
    "kind": "html",
    "since": "2026-12-17T17:39:23+07:00",
    "lines": 281,
-   "changed": "2027-01-01T10:04:17+07:00",
+   "changed": "2027-01-02T08:21:38+07:00",
    "diff": {
     "del": [
-     "69 lượt xem",
-     "142 lượt xem",
-     "219 lượt xem",
-     "72 lượt xem",
-     "69 lượt xem",
-     "300 lượt xem",
-     "69 lượt xem",
-     "142 lượt xem",
-     "219 lượt xem",
-     "72 lượt xem",
-     "69 lượt xem",
-     "300 lượt xem"
-    ],
-    "add": [
      "83 lượt xem",
      "156 lượt xem",
      "226 lượt xem",
@@ -888,6 +834,20 @@
      "89 lượt xem",
      "78 lượt xem",
      "319 lượt xem"
+    ],
+    "add": [
+     "190 lượt xem",
+     "377 lượt xem",
+     "371 lượt xem",
+     "189 lượt xem",
+     "157 lượt xem",
+     "535 lượt xem",
+     "190 lượt xem",
+     "377 lượt xem",
+     "371 lượt xem",
+     "189 lượt xem",
+     "157 lượt xem",
+     "535 lượt xem"
     ]
    }
   },
@@ -919,28 +879,14 @@
      "name": "VIB LazCard"
     }
    ],
-   "checked": "2027-01-01T10:04:17+07:00",
+   "checked": "2027-01-02T08:21:38+07:00",
    "status": "ok",
    "kind": "html",
    "since": "2026-12-17T17:39:30+07:00",
    "lines": 822,
-   "changed": "2027-01-01T10:05:07+07:00",
+   "changed": "2027-01-02T08:22:30+07:00",
    "diff": {
     "del": [
-     "142 lượt xem",
-     "4.472 lượt xem",
-     "768 lượt xem",
-     "72 lượt xem",
-     "300 lượt xem",
-     "69 lượt xem",
-     "142 lượt xem",
-     "4.472 lượt xem",
-     "768 lượt xem",
-     "72 lượt xem",
-     "300 lượt xem",
-     "69 lượt xem"
-    ],
-    "add": [
      "156 lượt xem",
      "4.486 lượt xem",
      "769 lượt xem",
@@ -953,6 +899,20 @@
      "89 lượt xem",
      "319 lượt xem",
      "83 lượt xem"
+    ],
+    "add": [
+     "378 lượt xem",
+     "4.640 lượt xem",
+     "782 lượt xem",
+     "189 lượt xem",
+     "535 lượt xem",
+     "190 lượt xem",
+     "378 lượt xem",
+     "4.640 lượt xem",
+     "782 lượt xem",
+     "189 lượt xem",
+     "535 lượt xem",
+     "190 lượt xem"
     ]
    }
   },
@@ -964,7 +924,7 @@
      "name": "VPBank Diamond World"
     }
    ],
-   "checked": "2027-01-01T10:05:07+07:00",
+   "checked": "2027-01-02T08:22:30+07:00",
    "kind": "html",
    "since": "2026-12-04T12:18:30+07:00",
    "status": "ok",
@@ -987,7 +947,7 @@
      "name": "VPBank Diamond World Lady"
     }
    ],
-   "checked": "2027-01-01T10:05:09+07:00",
+   "checked": "2027-01-02T08:22:31+07:00",
    "kind": "html",
    "since": "2026-12-04T12:18:32+07:00",
    "status": "ok",
@@ -1010,7 +970,7 @@
      "name": "VPBank Lady Mastercard"
     }
    ],
-   "checked": "2027-01-01T10:05:10+07:00",
+   "checked": "2027-01-02T08:22:33+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:25:40+07:00",
    "status": "ok",
@@ -1024,7 +984,7 @@
      "name": "VPBank Lady Mastercard"
     }
    ],
-   "checked": "2027-01-01T10:05:11+07:00",
+   "checked": "2027-01-02T08:22:34+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:42+07:00",
    "status": "ok",
@@ -1047,7 +1007,7 @@
      "name": "VPBank MWG Mastercard Credit"
     }
    ],
-   "checked": "2027-01-01T10:05:13+07:00",
+   "checked": "2027-01-02T08:22:35+07:00",
    "kind": "pdf",
    "since": "2026-12-04T12:18:36+07:00",
    "status": "ok",
@@ -1061,7 +1021,7 @@
      "name": "VPBank S Rewards Mastercard (Shopee)"
     }
    ],
-   "checked": "2027-01-01T10:05:14+07:00",
+   "checked": "2027-01-02T08:22:36+07:00",
    "kind": "pdf",
    "since": "2026-12-04T12:18:37+07:00",
    "status": "ok",
@@ -1075,7 +1035,7 @@
      "name": "VPBank Shopee Platinum"
     }
    ],
-   "checked": "2027-01-01T10:05:15+07:00",
+   "checked": "2027-01-02T08:22:38+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:44+07:00",
    "status": "ok",
@@ -1098,7 +1058,7 @@
      "name": "VPBank StepUp"
     }
    ],
-   "checked": "2027-01-01T10:05:17+07:00",
+   "checked": "2027-01-02T08:22:40+07:00",
    "kind": "pdf",
    "since": "2026-12-04T12:18:39+07:00",
    "status": "ok",
@@ -1112,7 +1072,7 @@
      "name": "VPBank Super Shopee Platinum"
     }
    ],
-   "checked": "2027-01-01T10:05:18+07:00",
+   "checked": "2027-01-02T08:22:40+07:00",
    "kind": "pdf",
    "since": "2026-12-03T12:25:45+07:00",
    "status": "ok",
@@ -1126,7 +1086,7 @@
      "name": "VPBank Z JCB"
     }
    ],
-   "checked": "2027-01-01T10:05:18+07:00",
+   "checked": "2027-01-02T08:22:40+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:47+07:00",
    "status": "ok",
@@ -1159,20 +1119,18 @@
      "name": "VietinBank Mastercard Platinum Cashback"
     }
    ],
-   "checked": "2027-01-01T10:05:20+07:00",
+   "checked": "2027-01-02T08:22:42+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:48+07:00",
    "status": "ok",
    "lines": 150,
-   "changed": "2027-01-01T08:19:40+07:00",
+   "changed": "2027-01-02T08:23:15+07:00",
    "diff": {
     "del": [
-     "Còn 181 ngày",
-     "Hết hạn hôm nay"
+     "Còn 180 ngày"
     ],
     "add": [
-     "Còn 180 ngày",
-     "Hết hạn"
+     "Còn 179 ngày"
     ]
    }
   },
@@ -1184,20 +1142,18 @@
      "name": "VietinBank Visa Signature"
     }
    ],
-   "checked": "2027-01-01T10:05:21+07:00",
+   "checked": "2027-01-02T08:23:15+07:00",
    "kind": "html",
    "since": "2026-12-03T12:25:48+07:00",
    "status": "ok",
    "lines": 51,
-   "changed": "2027-01-01T08:20:12+07:00",
+   "changed": "2027-01-02T08:23:47+07:00",
    "diff": {
     "del": [
-     "Còn 181 ngày",
-     "Hết hạn hôm nay"
+     "Còn 180 ngày"
     ],
     "add": [
-     "Còn 180 ngày",
-     "Hết hạn"
+     "Còn 179 ngày"
     ]
    }
   }

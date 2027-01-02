@@ -95,7 +95,7 @@ Danh mục chi tiêu tùy chọn (*)
 400.000 VNĐ
 2.000.000 VNĐ
 (*): Danh mục chi tiêu tùy chọn là danh mục được Khách hàng lựa chọn để được hưởng ưu đãi hoàn tiền bao gồm một trong những danh mục sau: Ăn uống; Giáo dục; Sức khỏe; Bảo hiểm; Làm đẹp, Spa và Fitness
-Việc lựa chọn Danh mục chi tiêu tùy chọn được thực hiện thông qua ứng dụng OCTO by CIMB tại màn hình “Danh mục hoàn tiền” trước điểm bắt đầu Chương Trình (trước ngày 01/10/2026).
+Việc lựa chọn Danh mục chi tiêu tùy chọn được thực hiện thông qua ứng dụng OCTO by CIMB tại màn hình “Danh mục hoàn tiền” trước điểm bắt đầu Chương Trình (trước mỗi quý).
 Trong trường hợp, Khách hàng không thực hiện lựa chọn bất kỳ danh mục chi tiêu tùy chọn nào trước điểm bắt đầu Chương Trình, danh mục chi tiêu tùy chọn của Khách hàng sẽ được ấn định là Ăn uống.
 Giao dịch không được ghi nhận là giao dịch thành công trên hệ thống của CIMB trong thời gian khuyến mại bao gồm:
 Các giao dịch được thực hiện tại thời điểm Khách hàng chưa được định danh là OCTO Preferred (hoặc Digital Preferred) trên hệ thống CIMB.

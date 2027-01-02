@@ -99,7 +99,6 @@ Apple Pay
 Google Wallet
 Câu hỏi thường gặp
 Dịch vụ thẻ online
-Công cụ & Tiện ích
 Giải pháp tài chính
 Tỷ giá
 Lãi suất
@@ -124,3 +123,4 @@ Chương trình khuyến mãi
 21/10/2026
 [Ưu đãi thẻ] Hoàn tiền đến 18 triệu/năm dành cho chủ thẻ OCB JCB Platinum
 Hỗ trợ khách hàng
+1800 6678
